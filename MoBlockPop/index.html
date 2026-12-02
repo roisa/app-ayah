@@ -1276,7 +1276,7 @@ function startGame(mode,level,resume){
   G.busy=true;ov('bism',true);
 }
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));G.busy=false;if(!G.tray.length||G.tray.every(v=>!v))setTimeout(deal,250);else afterMove();boardDirty=true;
-  if(!store.get('hinted',0))setTimeout(showHint,1600)};
+  if(!store.get('hinted',0))setTimeout(showHint,600)};
 function winStars(st){const is=$('#winStars').children;[...is].forEach((i,k)=>{i.className='';if(k<st)setTimeout(()=>{i.className='on';tone(880+k*220,.25,'triangle',.12)},400+k*300)})}
 const chapterDone=c=>{for(let n=c*10+1;n<=c*10+10;n++)if(!prog.stars[n])return false;return true};
 function levelWin(){
@@ -1357,7 +1357,7 @@ function showHint(){if(!G||G.busy||drag||cur!=='game')return;
     for(let y=0;y<=N-sh.h;y++)for(let x=0;x<=N-sh.w;x++)if(fits(G.grid,sh,x,y)){
       const s=trayEl.querySelector(`.slot[data-i="${i}"]`).getBoundingClientRect();const [tx,ty]=boardToScreen(x+sh.w/2-.5,y+sh.h-.5);
       const h=$('#hint');h.style.display='block';
-      hintAnim=h.animate([{transform:`translate(${s.left+s.width/2-14}px,${s.top+s.height/2}px) scale(1)`,opacity:0},{transform:`translate(${s.left+s.width/2-14}px,${s.top+s.height/2}px) scale(.85)`,opacity:1,offset:.15},
+      hintAnim=h.animate([{transform:`translate(${s.left+s.width/2-14}px,${s.top+s.height/2}px) scale(1)`,opacity:0},{transform:`translate(${s.left+s.width/2-14}px,${s.top+s.height/2}px) scale(.85)`,opacity:1,offset:.06},
         {transform:`translate(${tx-14}px,${ty+CELL}px) scale(.85)`,opacity:1,offset:.7},{transform:`translate(${tx-14}px,${ty+CELL}px) scale(1)`,opacity:0}],{duration:2200,iterations:Infinity});return}}}
 /* idle motion: when nobody has touched the game for a few seconds the next pieces wiggle in turn,
    a treasure (or a block) on the board gives a little bounce, and for little ones the helping hand comes back */
@@ -1367,7 +1367,8 @@ function idleTick(){
   if(cur!=='game'||!G||G.busy||G.ended||drag||window.praying||document.querySelector('.ov.on'))return;
   const now=performance.now(),idle=now-lastAct;
   if(idle>4500&&now-lastWig>2800){lastWig=now;wiggle(idleWigs++%3===0)}
-  if(age==='little'&&idle>12000&&!hintAnim)showHint();
+  // the helping hand comes quickly: after 2.5 s for little ones, 6 s for big kids
+  if(idle>(age==='little'?2500:6000)&&!hintAnim)showHint();
 }
 function wiggle(withSound){
   [...trayEl.querySelectorAll('.slot')].filter(s=>s.querySelector('canvas')&&!s.classList.contains('off')&&!s.classList.contains('lift')).forEach((s,i)=>
