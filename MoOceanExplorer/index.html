@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mo Ocean Explorer: Islamic Ocean Adventure Game for Kids | Mo Games</title>
+<meta name="description" content="Mo Ocean Explorer: a free Islamic ocean exploration game for kids aged 3–9. Dive with Baby Mo, discover sea animals, find hidden treasure, help a sea turtle and build your own aquarium. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
+<meta name="keywords" content="Islamic kids game, ocean game for kids, sea animals for kids, Muslim kids game, game anak muslim, game edukasi islami, belajar hewan laut">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoOceanExplorer/">
+<meta name="theme-color" content="#2f9fff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mo Ocean Explorer">
+<meta property="og:description" content="Dive with Baby Mo, discover sea animals and care for the ocean. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:url" content="https://roisa.github.io/app-ayah/MoOceanExplorer/">
+<meta property="og:image" content="https://roisa.github.io/app-ayah/MoOceanExplorer/icons/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scene.css">
+</head>
+<body>
+
+<!-- 1. SPLASH -->
+<section id="splash" class="scr on">
+  <div class="sea" data-sea="14"></div>
+  <div class="logo" aria-label="Mo Ocean Explorer"><span class="l1 fun"><i>M</i><i>o</i><b>Ocean</b></span><span class="l2 fun">Explorer</span></div>
+  <div class="subwrap"><div class="sub" data-sub></div></div>
+  <span class="by" data-t="by">A Mo Games adventure</span>
+  <span class="tap" data-t="tapStart">Tap to start</span>
+</section>
+
+<!-- 2. MAIN MENU -->
+<section id="home" class="scr">
+  <div class="sea" data-sea="12"><div class="homefish" id="homeFish"></div><div class="homefloor" id="homeFloor"></div></div>
+  <div class="bar">
+    <a class="rb" href="../" aria-label="Mo Games"><img class="ico" src="ui/games.webp" alt="" draggable="false"></a>
+    <button class="chip lv" id="goProfile" aria-label="Explorer profile"><b class="lvN">1</b><span class="lvT"></span></button>
+    <span class="sp"></span>
+    <button class="rb" id="setBtn" aria-label="Settings"><img class="ico" src="ui/gear.webp" alt="" draggable="false"></button>
+    <button class="rb" id="langBtn" aria-label="Language"><img class="ico" id="langIco" src="ui/lang-en.webp" alt="" draggable="false"></button>
+    <button class="rb" id="sndBtn" aria-label="Sound"><img class="ico" id="sndIco" src="ui/sound-on.webp" alt="" draggable="false"></button>
+  </div>
+  <div class="scroll">
+    <div class="hero">
+      <div class="logo" aria-label="Mo Ocean Explorer"><span class="l1 fun"><i>M</i><i>o</i><b>Ocean</b></span><span class="l2 fun">Explorer</span></div>
+      <div class="subwrap"><div class="sub" data-sub></div></div>
+      <p class="tag" data-t="tag">Play Games the Islamic Way</p>
+      <p class="pchip" id="pchip"></p>
+    </div>
+    <div class="menu">
+      <button class="playbtn" id="goExplore"><img src="art/ui/binoculars.webp" alt=""><span class="fun" data-t="explore">Explore</span></button>
+      <div class="menu3">
+        <button class="mbtn a" id="goAqua"><span class="mi" data-art="bowl"></span><span class="fun" data-t="myAqua">My Aquarium</span></button>
+        <button class="mbtn b" id="goBook"><span class="mi" data-art="book"></span><span class="fun" data-t="book">Ocean Book</span><small id="bookCount"></small></button>
+        <button class="mbtn c" id="goTreasure"><span class="mi"><img src="art/treasures/chest.webp" alt=""></span><span class="fun" data-t="treasures">Treasures</span><small id="trCount"></small></button>
+      </div>
+    </div>
+    <p class="legal" data-t="legal">No ads · No data collected · Works offline</p>
+  </div>
+</section>
+
+<!-- 3. WORLD SELECTION -->
+<section id="worlds" class="scr">
+  <div class="sea" data-sea="8"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="worlds">Ocean Worlds</h2>
+    <span class="sp"></span>
+    <span class="chip"><img src="art/creatures/clownfish.webp" alt=""><b class="foundN">0</b></span>
+  </div>
+  <div class="scroll"><div class="wmap" id="wmap"></div></div>
+</section>
+
+<!-- 4. WORLD INTRODUCTION -->
+<section id="intro" class="scr">
+  <div class="sea" data-sea="8"></div>
+  <div class="bar"><button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button></div>
+  <div class="scroll">
+    <div class="icard">
+      <div class="wport" id="inPort"></div>
+      <h3 id="inName"></h3>
+      <p id="inLearn"></p>
+      <div class="ifind" id="inFind"></div>
+      <div class="ibism"><img src="art/mo/mo-dua.webp" alt=""><div><div class="arb ar">بِسْمِ اللَّهِ</div><p data-t="bismS">Say Bismillah before we dive</p></div></div>
+      <button class="bigbtn" id="inGo"><img src="ui/play.webp" alt=""><span data-t="bismB">Bismillah!</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. UNDERWATER EXPLORATION -->
+<section id="explore" class="scr">
+  <div id="ocean"><div class="rays"><i></i><i></i><i></i><i></i></div><div id="cam"></div><div class="bubbles" id="xBubbles"></div></div>
+  <div class="hud">
+    <button class="rb" id="xBack" aria-label="Finish dive"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <div class="xinfo">
+      <span class="xworld" id="xWorld"></span>
+      <div class="xchips">
+        <span class="chip" id="xcFound"><img src="art/creatures/clownfish.webp" alt=""><b>0/10</b></span>
+        <span class="chip" id="xcTr"><img src="art/treasures/chest.webp" alt=""><b>0/6</b></span>
+        <span class="chip" id="xcPz"><span data-art="heart"></span><b>0/3</b></span>
+      </div>
+    </div>
+    <span class="sp"></span>
+    <button class="rb" id="xBook" aria-label="Ocean Book"><span data-art="book" style="width:66%;height:66%"></span></button>
+    <button class="rb hint" id="xHint" aria-label="Hint"><img class="ico" src="ui/help.webp" alt="" draggable="false"></button>
+  </div>
+  <div class="xhintarrow" id="xArrow" data-art="arrowR"></div>
+  <button class="nav l" id="navL" aria-label="Swim left" data-art="arrowL"></button>
+  <button class="nav r" id="navR" aria-label="Swim right" data-art="arrowR"></button>
+  <div class="mosay" id="moSay"><img src="art/mo/mo.webp" alt=""><p></p></div>
+</section>
+
+<!-- 9. PUZZLE -->
+<section id="puzzle" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb" id="pzBack" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" id="pzTitle"></h2>
+    <span class="sp"></span>
+    <div class="pz-dots" id="pzDots"></div>
+  </div>
+  <div class="pz-top"><img id="pzMo" src="art/mo/mo.webp" alt=""><p id="pzSay"></p></div>
+  <div class="pz-stage" id="pzStage"></div>
+</section>
+
+<!-- 7. OCEAN BOOK -->
+<section id="book" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="book">Ocean Book</h2>
+    <span class="sp"></span>
+    <span class="chip"><img src="art/creatures/clownfish.webp" alt=""><b id="bookN">0/10</b></span>
+  </div>
+  <div class="cats" id="bookCats"></div>
+  <div class="scroll"><div class="cards" id="bookGrid"></div></div>
+</section>
+
+<!-- 8. ANIMAL PAGE -->
+<section id="animal" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" id="anName"></h2>
+  </div>
+  <div class="scroll"><div class="apage" id="anPage"></div></div>
+</section>
+
+<!-- 10. TREASURES -->
+<section id="treasures" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="treasures">Treasures</h2>
+    <span class="sp"></span>
+    <span class="chip"><img src="art/treasures/chest.webp" alt=""><b id="trN">0/8</b></span>
+  </div>
+  <div class="scroll"><div class="shelf" id="trShelf"></div></div>
+</section>
+
+<!-- 11 + 12. MY AQUARIUM (and edit mode) -->
+<section id="aqua" class="scr">
+  <div class="sea" data-sea="0"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="myAqua">My Aquarium</h2>
+  </div>
+  <div class="tankwrap"><div class="tank" id="tank"></div><div class="tbin" id="tbin" data-art="trash"></div></div>
+  <div class="aqbar">
+    <div class="lay-tabs" id="layTabs"></div>
+    <button class="widebtn" id="aqEdit"><span class="i" data-art="pencil"></span><span data-t="decorate">Decorate</span></button>
+  </div>
+  <div class="aqtray">
+    <div class="aqtabs" id="aqTabs"></div>
+    <div class="aqlist" id="aqList"></div>
+    <p class="aqhint" id="aqHint"></p>
+  </div>
+</section>
+
+<!-- 13. EXPLORER PROFILE -->
+<section id="profile" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="profile">Explorer</h2>
+  </div>
+  <div class="scroll"><div class="prof" id="profIn"></div></div>
+</section>
+
+<!-- 14. BADGES -->
+<section id="badges" class="scr">
+  <div class="sea" data-sea="6"></div>
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="badges">Badges</h2>
+    <span class="sp"></span>
+    <span class="chip"><img src="art/ui/award.webp" alt=""><b id="bdN">0/9</b></span>
+  </div>
+  <div class="scroll"><div class="shelf"><div class="trow" id="bdGrid"></div></div></div>
+</section>
+
+<div id="fx" aria-hidden="true"></div>
+<img id="hand" src="ui/hand.webp" alt="">
+
+<!-- 6. ANIMAL DISCOVERY -->
+<div class="ov" id="found"><div class="ovfx" id="foundFx"></div><div class="box">
+  <div class="fstage"><div class="burst"></div><div class="fart" id="fArt"></div></div>
+  <div class="ribbon" id="fRib">SubhanAllah!</div>
+  <h3 id="fName"></h3>
+  <span class="fcat" id="fCat"></span>
+  <p class="fsay" id="fSay"></p>
+  <div class="ffacts" id="fFacts"></div>
+  <div class="fadded" id="fAdded"><span data-art="book"></span><b data-t="addedBook">Added to your Ocean Book</b></div>
+  <div class="btns">
+    <button class="pill" id="fBook"><span data-art="book"></span><span data-t="openBook">Read more</span></button>
+    <button class="bigbtn" id="fOk"><img src="ui/ok.webp" alt=""><span data-t="keepGoing">Keep exploring</span></button>
+  </div>
+</div></div>
+
+<!-- TREASURE · BADGE · LEVEL · PUZZLE DONE · END OF DIVE -->
+<div class="ov" id="notice"><div class="ovfx" id="noticeFx"></div><div class="box">
+  <img class="mo" id="nMo" src="art/mo/mo-cheer.webp" alt="">
+  <div class="arb ar" id="nArb"></div>
+  <div class="nart" id="nArt"></div>
+  <h3 id="nTitle"></h3>
+  <span class="nrar" id="nRar"></span>
+  <p id="nSub"></p>
+  <div id="nExtra"></div>
+  <div class="fact" id="nFact"><b data-t="dyk">Did you know?</b><p id="nFactP"></p></div>
+  <div class="btns" id="nBtns"></div>
+</div></div>
+
+<!-- PRAYER PAUSE -->
+<div class="ov lockov" id="lock"><div class="box">
+  <div class="lrib" id="lockRib">Time to pray</div>
+  <img class="lmasjid" src="ui/masjid.webp" alt="">
+  <div class="arb ar">حَيَّ عَلَى الصَّلَاةِ</div>
+  <h3 id="lockTitle"></h3>
+  <p id="lockBody"></p>
+  <div class="lcount" id="lockCount"></div>
+  <button class="bigbtn" id="bPrayed" style="animation:none"></button>
+</div></div>
+
+<!-- 15. SETTINGS -->
+<div class="ov" id="settings"><div class="box setbox">
+  <button class="x" id="stClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="settings">Settings</h3>
+  <div class="fld toggles" id="togSound"></div>
+  <div class="fld"><label data-t="pLang">Language</label><div class="seg" id="segLang"></div></div>
+  <div class="fld toggles" id="togEasy"></div>
+  <small class="small" data-t="easyS">Easy swimming adds two big arrow buttons and makes things to find glow.</small>
+  <div class="setrow"><button class="pill" id="toParents"><img src="ui/lock.webp" alt=""><span data-t="setT">For parents</span></button></div>
+</div></div>
+
+<!-- 16. PARENT AREA -->
+<div class="ov" id="parents"><div class="box setbox">
+  <button class="x" id="sClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="setT">For parents</h3>
+
+  <h4 data-t="pProgress">Progress and learning</h4>
+  <div class="report" id="report"></div>
+
+  <h4 data-t="pAccess">Accessibility</h4>
+  <div class="fld toggles" id="togAccess"></div>
+
+  <h4 data-t="pPrayer">Prayer pause</h4>
+  <div class="fld"><label data-t="city">City</label><select id="citySel"></select>
+    <div class="ll" id="llRow"><input id="latIn" inputmode="decimal" placeholder="-7.98"><input id="lngIn" inputmode="decimal" placeholder="112.63"></div></div>
+  <div class="fld"><label data-t="wait">Prayer pause lasts at least</label><div class="seg" id="segWait"></div></div>
+  <div class="fld"><label data-t="today">Prayer times today</label><div class="ptimes" id="ptimes"></div><small data-t="method">Kemenag RI method</small></div>
+  <button class="bigbtn sm" id="bPreview" data-t="preview">Preview the prayer pause</button>
+
+  <h4 data-t="pAbout">About this game</h4>
+  <p class="small" data-t="aboutAqua">The aquarium is a pretend, digital habitat. The game teaches that real sea animals belong in the sea.</p>
+  <p class="small" data-t="aboutFacts">Animal facts are kept simple and were checked against general references. The "Did you know?" cards give their source.</p>
+
+  <h4 data-t="pReset">Start over</h4>
+  <p class="small" data-t="resetS">This clears discoveries, treasures, badges and the aquarium on this device. It cannot be undone.</p>
+  <div class="resetrow"><div class="hb hold danger" id="resetHold"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#f2453d" stroke="#4a2c14" stroke-width=".8"/></svg><span class="ring"></span></div><span data-t="resetH">Hold for 3 seconds to reset progress</span></div>
+
+  <p class="small about" data-t="about">Mo Ocean Explorer has no ads, no accounts, no chat and no purchases. Nothing your child does leaves this device.</p>
+</div></div>
+
+<!-- PARENT GATE -->
+<div class="ov" id="gate"><div class="box">
+  <button class="x" id="gClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="gateT">For grown-ups</h3>
+  <p data-t="gateS">Hold the button for 3 seconds</p>
+  <div class="hb hold" id="gHold"><img src="ui/lock.webp" alt=""><span class="ring"></span></div>
+</div></div>
+
+<div id="toast"></div>
+
+<!-- core -->
+<script src="js/core/util.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/data/text.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/prayer.js"></script>
+<!-- data -->
+<script src="js/data/creatures.js"></script>
+<script src="js/data/worlds.js"></script>
+<!-- game -->
+<script src="js/game/art.js"></script>
+<script src="js/game/life.js"></script>
+<script src="js/game/progress.js"></script>
+<script src="js/game/explore.js"></script>
+<script src="js/game/puzzles.js"></script>
+<!-- screens -->
+<script src="js/ui/ui.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/book.js"></script>
+<script src="js/ui/aquarium.js"></script>
+<script src="js/ui/parents.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
