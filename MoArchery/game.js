@@ -295,7 +295,7 @@ const ITEM={chest:{hp:3.4,c:2},gift:{hp:2.4,c:1},star:{hp:2,c:1},cage:{hp:3.4,c:
   opal:{hp:2.6,c:1},nugget:{hp:3,c:2},egg:{hp:2.6,c:1},amber:{hp:3,c:1},orb:{hp:2,c:1},feather:{hp:3,c:1},heart:{hp:2.4,c:1},diamond:{hp:2.6,c:2}};
 /* workshop upgrades (bought with coins) */
 const UPS={bow:{cost:[15,30,50]},quiver:{cost:[10,20,35]},sight:{cost:[8,18,30]}};
-const BOWK=[1,1.2,1.4,1.65],SIGHT=[.45,.8,1.3,2.4];
+const BOWK=[1,1.2,1.4,1.65],SIGHT=[.3,.5,.8,1.25];
 const upLv=k=>(prog.up&&prog.up[k])||0;
 
 /* =================================================================
@@ -309,15 +309,24 @@ const PAR=[1,1,2,1,2,4,2,2,2,2,1,4,2,2,3,2,3,2,2,5,1,3,1,4,4,2,4,6,2,7,4,3,2,4,3
 const LVK=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,0,1,1,0,1,2,4,7,0,1,2,1,4,0,0,3,1,6,0,9,2,0,0,3,8,2,3,10,5,39,10,6,1,1,0,5,11,12,5,1,14,3,1,3,3,4,6,0,15,19,10,9,0,0,1,1,0,4,1,0,7];
 /* special arrows the bot needed in each level (f fire, h heavy, t triple, d diamond, w firework) */
 const USE=["","","","","","","f1","f1","f1","","h1","h1","","f1","","t1","","","h1","h1","t1","t2","h1","h1","h1","h1","h1","d3","","d2","d1","t1","h1","d2","t1","f1","","h1d1","d2h1","t1h1","","","","t1","","t1","","","h1","","w1","","h1d1","","h2","h1","","","w1","d2","h1","d1","d2","d1","","d3h1","t1","d1f1","d1w1","t1d1","t1","","d1","d2","h1f1","h1","d1","h1d1","h1d1","f1h2d1","d1","d1h1","d1","d2f1","h1t1","t1d1","d1","h1d1","t1h1","f2w1","d1","d2t1","t1w1","h1","w1","d1","h1","h1f1","t1d1","h1w1"];
+/* Big Kid (ages 6+) plays its own, harder version of every level: more forts and more treasures (a minimum per world).
+   PARB, LVKB and USEB come from the same test bot, run on the Big Kid levels. */
+const PARB=[],LVKB=[],USEB=[];
+const BIGMIN=[3,5,5,7,7,7,10,10,10,10];
+const BIGLOW={49:4,76:2};   // the bot found no fair layout with the full minimum here
+const minGoals=n=>n<=3?0:BIGMIN[worldOf(n)]+Math.floor(((n-1)%WN)/4)-(BIGLOW[n]||0);
+const isBig=()=>age==='big';
 const LVC={};
-function genLevel(n){if(LVC[n])return LVC[n];let lv;const k0=LVK[n-1]||0;for(let k=k0;k<k0+(n>60?40:12);k++){lv=genRaw(n,k);if(stable(lv))break}return LVC[n]=lv}
+function genLevel(n,big){if(big===undefined)big=isBig();const key=(big?'b':'')+n;if(LVC[key])return LVC[key];let lv,first=null;const K=big?LVKB:LVK,k0=K[n-1]||0;
+  for(let k=k0;k<k0+(n>60||big?40:12);k++){lv=genRaw(n,k,big);if(stable(lv)){if(!big||lv.goals>=minGoals(n))break;if(!first)first=lv}}
+  if(big&&lv.goals<minGoals(n)&&first)lv=first;return LVC[key]=lv}
 function stable(lv){const S=makeSim(lv);for(let i=0;i<300;i++)simStep(S);return S.goals.every(g=>!g.done)&&!S.ev.some(e=>e.e==='break'||e.e==='boom')}
 const arrowsAt=n=>AORDER.filter(a=>ARROWS[a].unlock<=n);
-function genRaw(n,k){
-  const w=worldOf(n),i=(n-1)%WN,R=seeded(n*9973+7+k*7919),WD=WORLDS[w];
+function genRaw(n,k,big){
+  const w=worldOf(n),i=(n-1)%WN,R=seeded(n*9973+7+k*7919+(big?5557:0)),WD=WORLDS[w];
   const pick=a=>a[Math.floor(R()*a.length)],rnd=(a,b)=>a+R()*(b-a),r1=v=>Math.round(v*10)/10;
   const items=[];let top=0,ii=Math.floor(R()*WD.items.length),bi=Math.floor(R()*WD.birds.length),ci=0;
-  const lv={n,w,items,wind:0};
+  const lv={n,w,items,wind:0,big:!!big};
   /* the world's strongest material only shows up once the arrow for it is open */
   const mats=WD.mats.filter(m=>m!=='stone'||n>=ARROWS.diamond.unlock);
   const mat=()=>pick(mats);
@@ -351,9 +360,9 @@ function genRaw(n,k){
     /* some later levels put the forts far away, so the camera has to travel to them */
     /* from level 6: more forts, and every other level they stand further away */
     const H=w>=6;   // worlds 7-10: more forts, taller towers on higher rocks, more treasures, further away
-    const nS=H?3+(i>=3?1:0)+(i>=7?1:0):n<6?(i<2?1:2):2+(i>=4?1:0)+(n>=31&&i>=7?1:0);
+    const nS=(H?3+(i>=3?1:0)+(i>=7?1:0):n<6?(i<2?1:2):2+(i>=4?1:0)+(n>=31&&i>=7?1:0))+(big?1:0);
     const far=H?(nS>=4?r1(i%2):r1(3+i%3*1.5)):nS>=4?0:n>=6?(i%2===1?r1(3+w*.9):0):n>=4&&i%3===1?r1(3+w*.6):0;lv.far=far;let x=9.4+far;
-    for(let s=0;s<nS;s++){if(H&&x>29)break;
+    for(let s=0;s<nS;s++){if((H||big)&&x>(big?31:29))break;
       const ped=(w>=1&&R()<(H?.45:.3))?r1(rnd(.8,H?2.6:1.8)):0;
       const kind=n>=5&&R()<.3?'vault':n>5&&R()<.2?'pile':'tower';
       const L=kind==='tower'&&n>10&&R()<.3?4.3:2.3,span=kind==='pile'?CR*3+.2:kind==='vault'?CB*4:L;
@@ -362,8 +371,8 @@ function genRaw(n,k){
       if(kind==='vault')vault(x,base,mat());
       else if(kind==='pile')pile(x,base,n>15&&R()<.4?3:R()<.5?1:2,mat());
       else{const floors=H?3+Math.floor(R()*4):Math.max(1,maxF-2)+Math.floor(R()*Math.min(3,maxF)),ms=[...Array(floors)].map(mat);
-        const inside=[...Array(floors)].map((_,f)=>f===0?R()<(H?.8:.7):R()<(H?.65:.5));
-        let topK=pick(['goal','goal','roof','crate',null]);if(n>=5&&R()<.25)topK='barrel';
+        const inside=[...Array(floors)].map((_,f)=>f===0?R()<(big?.95:H?.8:.7):R()<(big?.85:H?.65:.5));
+        let topK=pick(big?['goal','goal','goal','roof','crate']:['goal','goal','roof','crate',null]);if(n>=5&&R()<.25)topK='barrel';
         if(!inside.some(Boolean)&&topK!=='goal')inside[floors-1]=1;
         tower(x,base,floors,L,ms,inside,topK)}
       // an iron shield in front sometimes (forest and later)
@@ -381,7 +390,7 @@ function genRaw(n,k){
   lv.width=Math.max(17,right+2.4);lv.top=Math.max(top,5.6);
   lv.goals=items.filter(it=>it.k==='goal').length;
   lv.mats=[...new Set(items.filter(it=>it.mat).map(it=>it.mat))];if(items.some(it=>it.k==='barrel'))lv.mats.push('barrel');
-  lv.par=PAR[n-1]||Math.max(1,Math.ceil(lv.goals/2));
+  lv.par=(big?PARB:PAR)[n-1]||Math.max(1,Math.ceil(lv.goals/2)+(big?1:0));
   return lv}
 
 /* =================================================================
@@ -1042,16 +1051,17 @@ function drawConf(){const d=DPR();fxx.setTransform(1,0,0,1,0,0);fxx.clearRect(0,
 /* =================================================================
    Playing a level
    ================================================================= */
-/* spare arrows over par: Big Kid 2, Little 4, plus the quiver upgrade. Little also gets refills. */
+/* spare arrows over par: Big Kid 1, Little 4, plus the quiver upgrade. Little also gets refills. */
 /* every arrow kind has its own count. Normal arrows: par + spare (+ quiver upgrade).
    Special arrows are precious: the ones the level needs get 1 spare (Little 2), the others 1 each. */
 const AK={f:'flame',h:'heavy',t:'triple',d:'diamond',w:'firework'};
 function ammoFor(lv){const n=lv.n,av=arrowsAt(n),lit=age==='little',need={};
-  (USE[n-1]||'').replace(/([a-z])(\d)/g,(_,k,v)=>{need[AK[k]]=+v});
+  ((lv.big?USEB:USE)[n-1]||'').replace(/([a-z])(\d)/g,(_,k,v)=>{need[AK[k]]=+v});
   if(lv.mats.includes('brick')&&av.includes('heavy'))need.heavy=Math.max(need.heavy||0,1);
   if(lv.mats.includes('stone')&&av.includes('diamond'))need.diamond=Math.max(need.diamond||0,1);
-  const a={normal:Math.max(lv.par,2)+(lit?4:2)+upLv('quiver')};
-  for(const k of av)if(k!=='normal')a[k]=need[k]?need[k]+(lit?2:1):1;
+  const a={normal:Math.max(lv.par,2)+(lit?4:1)+upLv('quiver')};
+  /* Big Kid: special arrows only as many as the level needs (a newly opened arrow still gets one to try) */
+  for(const k of av)if(k!=='normal')a[k]=need[k]?need[k]+(lit?2:0):lv.big&&ARROWS[k].unlock!==n?0:1;
   return a}
 const sumA=a=>Object.values(a).reduce((x,y)=>x+y,0);
 function startGame(n,lvo){
@@ -1666,5 +1676,5 @@ renderSnd();renderMus();applyLang();layout();setTimeout(()=>tickPrayer(Date.now(
 document.fonts&&document.fonts.ready.then(()=>renderHome());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* for automated tests only */
-window.__moa={get G(){return G},LVK,genLevel,genRaw,stable,makeSim,simulate,fire,simStep,turnDone,endTurn,ARROWS,AORDER,arrowsAt,PAR,startGame,shoot,
+window.__moa={get G(){return G},LVK,PARB,LVKB,USEB,minGoals,genLevel,genRaw,stable,makeSim,simulate,fire,simStep,turnDone,endTurn,ARROWS,AORDER,arrowsAt,PAR,startGame,shoot,
   get prog(){return prog},setProg(p){prog=p;store.set('prog',p)},cam};
