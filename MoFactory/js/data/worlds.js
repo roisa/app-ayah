@@ -49,19 +49,21 @@
 
   /* Things to buy with coins in "My Factory". Decoration only: no level ever needs them. */
   MF.SHOP = {
+    /* belt: a = top surface, b = front face */
     belt: [
-      { id: 'classic', price: 0, name: { en: 'Classic', id: 'Klasik' }, a: '#5b6472', b: '#444c58' },
-      { id: 'mint', price: 40, name: { en: 'Mint', id: 'Mint' }, a: '#22c08d', b: '#17a077' },
-      { id: 'candy', price: 60, name: { en: 'Candy', id: 'Permen' }, a: '#ff7fb8', b: '#f25c9f' },
-      { id: 'sky', price: 60, name: { en: 'Sky', id: 'Langit' }, a: '#58b6ff', b: '#3a97e8' },
-      { id: 'sunny', price: 90, name: { en: 'Sunny', id: 'Cerah' }, a: '#ffcf3f', b: '#f5b100' },
+      { id: 'classic', price: 0, name: { en: 'Classic', id: 'Klasik' }, a: '#9aa1b5', b: '#454a60' },
+      { id: 'mint', price: 40, name: { en: 'Mint', id: 'Mint' }, a: '#8fe6c8', b: '#16916b' },
+      { id: 'candy', price: 60, name: { en: 'Candy', id: 'Permen' }, a: '#ffb3d6', b: '#d9438a' },
+      { id: 'sky', price: 60, name: { en: 'Sky', id: 'Langit' }, a: '#a9d8ff', b: '#2a7fd0' },
+      { id: 'sunny', price: 90, name: { en: 'Sunny', id: 'Cerah' }, a: '#ffe08a', b: '#d98a00' },
     ],
+    /* wall: a = lower wall, b = upper wall, f = floor */
     wall: [
-      { id: 'sunny', price: 0, name: { en: 'Sunny Orange', id: 'Oranye Cerah' }, a: '#ffd58a', b: '#ffb347', f: '#f2a03a' },
-      { id: 'garden', price: 50, name: { en: 'Garden', id: 'Taman' }, a: '#c9f2c2', b: '#8fdc9b', f: '#6cc487' },
-      { id: 'ocean', price: 70, name: { en: 'Ocean', id: 'Laut' }, a: '#c6ecff', b: '#8fd0fb', f: '#6bb6ea' },
-      { id: 'berry', price: 70, name: { en: 'Berry', id: 'Beri' }, a: '#ffd3e8', b: '#ffa3cc', f: '#f285b6' },
-      { id: 'night', price: 120, name: { en: 'Starry Night', id: 'Malam Berbintang' }, a: '#5a55b8', b: '#34317e', f: '#2a2768' },
+      { id: 'blue', price: 0, name: { en: 'Blue Hall', id: 'Aula Biru' }, a: '#cfe6ff', b: '#8fc1f2', f: '#cfd0ea' },
+      { id: 'sunny', price: 50, name: { en: 'Sunny Orange', id: 'Oranye Cerah' }, a: '#ffe3ae', b: '#ffbe5c', f: '#f1d2a8' },
+      { id: 'garden', price: 50, name: { en: 'Garden', id: 'Taman' }, a: '#d6f5d0', b: '#93dba0', f: '#cfe6c8' },
+      { id: 'berry', price: 70, name: { en: 'Berry', id: 'Beri' }, a: '#ffdcec', b: '#ffa9cf', f: '#f0cfe0' },
+      { id: 'night', price: 120, name: { en: 'Starry Night', id: 'Malam Berbintang' }, a: '#5a55b8', b: '#34317e', f: '#8a86c4', dark: true },
     ],
     deco: [
       { id: 'plant', price: 30, name: { en: 'Potted Plant', id: 'Tanaman Pot' } },

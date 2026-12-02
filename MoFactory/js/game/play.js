@@ -18,8 +18,15 @@
     /* Portrait: order card on top. Wide screens (landscape phones, desktops): order card moves to
        the side so the factory can use the full height. */
     const wide = availW > availH * 1.25;
-    U = wide ? Math.max(2.2, Math.min(availW / 136, 6.6, availH / 97)) : Math.max(2.2, Math.min(availW / 100, 6.6, availH / 128));
+    /* height the scene needs, in units: board 31, belt 31, bins 37, lane 19, star bar 10, plus the
+       middle strip (machine trays and the pattern tray need more room than plain sorting) */
+    const type = P ? P.round.type : 'sort', midU = type === 'produce' ? 23 : type === 'pattern' ? 21 : 3;
+    U = wide ? Math.max(2.2, Math.min(availW / 138, 7, availH / (99 + midU))) : Math.max(2.2, Math.min(availW / 100, 7, availH / (130 + midU)));
     col.classList.toggle('wide', wide);
+    /* tall phones: spend spare height on breathing room instead of leaving one empty band */
+    const spare = Math.max(0, availH / U - (wide ? 97 : 128) - midU);
+    col.style.setProperty('--mid', midU + Math.min(spare * 0.3, 9));
+    col.style.setProperty('--gap', Math.min(spare * 0.25, 7));
     col.style.setProperty('--u', U + 'px'); col.style.width = U * (wide ? 136 : 100) + 'px';
     if (P) requestAnimationFrame(() => P.items.forEach((r) => { if (!r.flying && r !== drag.rec) goHome(r, false); }));
   }
@@ -40,12 +47,12 @@
       items: new Map(), queue: round.stream.slice(), slots: new Array(round.slots).fill(null),
       trays: {}, stationBusy: {}, stationQ: {}, pat: { k: 0, i: 0 }, missOn: {}, seen: new Set(), timers: [] };
     $('#play').dataset.type = round.type;
-    $('#pLevel').innerHTML = `<b>${level.id}</b><span>${level.name[MF.i18n.lang] || level.name.en}</span>`;
+    $('#pLvN').textContent = t('lvl', { n: level.id }); $('#pLvName').textContent = level.name[MF.i18n.lang] || level.name.en;
     $('#pCoins').textContent = MF.Save.data.coins;
     $('#slots').innerHTML = P.slots.map(() => '<span class="slot"></span>').join('');
     layer.innerHTML = ''; $('#lane').querySelectorAll('.cr').forEach((n) => n.remove());
     $('#truck').className = 'truck'; $('#truckN').textContent = '0';
-    renderTargets(); renderOrder(); renderDecos(); mo('idle');
+    renderTargets(); renderOrder(); renderDecos(); progress(); mo('idle');
     $('#pBub').classList.remove('on');
     fit();
   }
@@ -57,9 +64,10 @@
     row.innerHTML = R.targets.map((tg, i) => {
       if (tg.kind === 'chute') {
         const c = tg.rule.color ? MF.COLORS[tg.rule.color] : TINTS[i % 4];
-        return `<button class="tgt chute" data-t="${tg.id}" style="--c:${c};--c2:${MF.Art.dark(c, 0.18)};--c3:${MF.Art.light(c, 0.4)}">
-          <span class="plate">${MF.Art.label(tg.rule)}</span><span class="mouth"><i></i></span>
-          <span class="cnt"><b>0</b><i>/${tg.need}</i></span></button>`;
+        /* one bin component for every sorting rule: open top, picture plate, counter, lights */
+        return `<button class="tgt chute bin" data-t="${tg.id}" style="--c:${c};--c2:${MF.Art.dark(c, 0.2)};--c3:${MF.Art.light(c, 0.45)};--c4:${MF.Art.dark(c, 0.5)}">
+          <span class="body"><span class="plate">${MF.Art.label(tg.rule)}</span><span class="cnt"><b>0</b><i>/${tg.need}</i></span><span class="lights"><i></i><i></i><i></i></span></span>
+          <span class="rim"><span class="mouth"></span></span></button>`;
       }
       if (tg.kind === 'box') return `<button class="tgt bigbox" data-t="box">${MF.Art.box()}<span class="mouth"></span><span class="ghosts" id="ghosts"></span></button>`;
       if (tg.kind === 'share') return `<button class="tgt share" data-t="share">${MF.Art.basket()}<span class="mouth"></span><span class="cnt"><b>0</b></span></button>`;
@@ -99,13 +107,20 @@
       return `<div class="oline${o.have >= o.n ? ' done' : ''}" data-k="${k}"><span class="oi">${icon}</span><span class="onum">${num}</span></div>`;
     }).join('');
   }
+  /* The factory hall, in the colours and with the decorations chosen in My Factory. */
   function renderDecos() {
     const f = MF.Save.data.factory, play = $('#play');
     const belt = MF.SHOP.belt.find((b) => b.id === f.belt) || MF.SHOP.belt[0], wall = MF.SHOP.wall.find((w) => w.id === f.wall) || MF.SHOP.wall[0];
     play.style.setProperty('--belt', belt.a); play.style.setProperty('--belt2', belt.b);
-    play.style.setProperty('--wall', wall.a); play.style.setProperty('--wall2', wall.b); play.style.setProperty('--floor', wall.f);
-    play.classList.toggle('dark', wall.id === 'night');
-    $('#decos').innerHTML = f.deco.map((d) => `<span class="deco d-${d}">${MF.Art.deco(d)}</span>`).join('');
+    const key = wall.id + '|' + f.deco.join(',');
+    if (renderDecos.key !== key) { renderDecos.key = key; $('#scene').innerHTML = MF.Art.scene(wall) + f.deco.map((d) => `<span class="deco d-${d}">${MF.Art.deco(d)}</span>`).join(''); }
+  }
+  /* Star bar: the bar fills as the order is delivered. A star lights when its part of the way is
+     reached, and only if it can still be earned, so the bar always agrees with the win screen. */
+  function progress() {
+    const R = P.round, frac = R.total ? Math.min(1, P.placed / R.total) : 0, can = MF.Rules.stars(P.mistakes, P.age);
+    $('#pFill').style.width = (frac * 100).toFixed(1) + '%';
+    [1, 2, 3].forEach((k) => { const e = $('#pprog .s' + k), on = frac >= k / 3 - 0.001 && k <= can; if (on && !e.classList.contains('on') && P.started) A().sfx.star(k - 1); e.classList.toggle('on', on); e.classList.toggle('lost', k > can); });
   }
 
   /* ---------- Baby Mo ---------- */
@@ -228,7 +243,7 @@
     P.mistakes++; P.streak = 0; P.missOn[rec.it.uid] = (P.missOn[rec.it.uid] || 0) + 1;
     A().sfx.oops(); node.classList.remove('nope'); void node.offsetWidth; node.classList.add('nope');
     rec.el.classList.add('wob'); setTimeout(() => rec.el.classList.remove('wob'), 500);
-    goHome(rec, true);
+    goHome(rec, true); progress();
     const key = why && why.startsWith('needs:') ? 'hint.needs.' + why.slice(6) : 'hint.' + (why || 'wrongChute');
     bubble(t(key), true);
     /* Help quickly instead of letting a small child get stuck. */
@@ -253,7 +268,7 @@
     if (P.streak && P.streak % 3 === 0) cheer();
   }
   function landed(rec, node, tg, j) {
-    const R = P.round;
+    const R = P.round; setTimeout(() => P && progress(), 0);
     if (R.type === 'sort') {
       tg.have++; node.querySelector('.cnt b').textContent = tg.have; if (tg.have >= tg.need) node.classList.add('full');
       const line = R.order.find((o) => o.target === tg.id); line.have++; P.placed++;
@@ -403,10 +418,10 @@
     window.addEventListener('resize', fit); window.addEventListener('orientationchange', () => setTimeout(fit, 250));
     MF.on('prayer:start', () => { if (drag.rec) { const r = drag.rec; drag.rec = null; r.el.classList.remove('held', 'drag'); goHome(r, false); } clearHint(); });
     MF.on('prayer:end', idle);
-    $('#pHint').onclick = () => { A().sfx.tap(); showHint(); };
+    $('#pMoBtn').onclick = () => { A().sfx.tap(); showHint(); };          // tap Baby Mo for help
   }
 
-  MF.Play = { init, load, begin, cleanup, fit, showHint, renderDecos,
+  MF.Play = { init, load, begin, cleanup, fit, showHint, renderDecos, progress,
     get state() { return P; },
     /* used by the automated tests: where an item or a target is on the page */
     _pos(uid) { const r = P.items.get(uid), s = stage.getBoundingClientRect(); return r ? { x: r.x + s.left, y: r.y + s.top } : null; },

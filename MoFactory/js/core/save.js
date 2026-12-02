@@ -15,7 +15,7 @@
     unlockedWorlds: ['w1'],
     machines: ['belt', 'colorSort'],     // machines the child has met so far
     found: {},                           // collection book: product id -> 1
-    factory: { belt: 'classic', wall: 'sunny', deco: [], owned: ['belt:classic', 'wall:sunny'] },
+    factory: { belt: 'classic', wall: 'blue', deco: [], owned: ['belt:classic', 'wall:blue'] },
     settings: { sound: true, music: true, voice: true, calm: false, hints: true },
     stats: { plays: 0, wins: 0, mistakes: 0, skills: {} },
   });

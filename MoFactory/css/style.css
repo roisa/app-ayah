@@ -115,9 +115,11 @@ svg{display:block}
 
 /* ---------- my factory ---------- */
 .fprev{padding:6px 16px 0;max-width:560px;margin:0 auto}
-.fp-wall{position:relative;height:190px;border-radius:30px;border:5px solid var(--brown);overflow:hidden;background:linear-gradient(var(--wall),var(--wall2) 72%,var(--floor) 72%);box-shadow:0 6px 0 var(--brown)}
+.fp-wall{position:relative;height:200px;border-radius:30px;border:5px solid #fff;overflow:hidden;background:#a8cff5;box-shadow:0 6px 0 rgba(74,44,20,.3),0 12px 20px rgba(74,44,20,.2)}
+.fp-wall .scene-svg{position:absolute;left:0;top:-30%;width:100%;height:190%}
+.fp-wall .scene .deco{position:absolute}
 .fp-mo{position:absolute;left:10px;bottom:28px;height:110px}
-.fp-belt{position:absolute;left:28%;right:36%;bottom:34px;height:20px;border-radius:12px;border:4px solid var(--brown);background:repeating-linear-gradient(90deg,var(--belt) 0 14px,var(--belt2) 14px 28px);background-size:28px 100%;animation:belt28 1s linear infinite;display:flex;justify-content:space-around}
+.fp-belt{position:absolute;left:28%;right:36%;bottom:34px;height:20px;border-radius:12px;border:4px solid #ffc928;background:repeating-linear-gradient(90deg,var(--belt) 0 14px,var(--belt2) 14px 28px);background-size:28px 100%;animation:belt28 1s linear infinite;display:flex;justify-content:space-around}
 @keyframes belt28{to{background-position:28px 0}}
 .fp-belt img{width:38px;height:38px;margin-top:-34px}
 .fp-truck{position:absolute;right:8px;bottom:22px;width:34%}

@@ -78,7 +78,8 @@
       $('#winNext').onclick = () => { MF.UI.ov('win', false); Game.start(Game.level.id + 1); };
       $('#winAgain').onclick = () => { MF.UI.ov('win', false); Game.start(Game.level.id); };
       $('#winMap').onclick = () => { MF.UI.ov('win', false); MF.Play.cleanup(); MF.UI.back(); };
-      $('#pPause').onclick = () => { MF.Audio.sfx.tap(); MF.UI.ov('pause', true); };
+      const menu = (key) => () => { MF.Audio.sfx.tap(); $('#pauseT').textContent = t(key); MF.UI.ov('pause', true); };
+      $('#pPause').onclick = menu('paused'); $('#pSet').onclick = menu('settingsT');
       $('#paResume').onclick = () => { MF.Audio.sfx.tap(); MF.UI.ov('pause', false); };
       $('#paAgain').onclick = () => { MF.UI.ov('pause', false); Game.start(Game.level.id); };
       $('#paMap').onclick = () => { MF.UI.ov('pause', false); MF.Play.cleanup(); MF.UI.back(); };

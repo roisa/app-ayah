@@ -8,8 +8,8 @@
     render() {
       const f = MF.Save.data.factory, own = (k) => f.owned.includes(k);
       const belt = MF.SHOP.belt.find((b) => b.id === f.belt), wall = MF.SHOP.wall.find((w) => w.id === f.wall);
-      $('#fprev').innerHTML = `<div class="fp-wall${wall.id === 'night' ? ' dark' : ''}" style="--wall:${wall.a};--wall2:${wall.b};--floor:${wall.f};--belt:${belt.a};--belt2:${belt.b}">
-          <div class="decos">${f.deco.map((d) => `<span class="deco d-${d}">${MF.Art.deco(d)}</span>`).join('')}</div>
+      $('#fprev').innerHTML = `<div class="fp-wall" style="--belt:${belt.a};--belt2:${belt.b}">
+          <div class="scene">${MF.Art.scene(wall)}${f.deco.map((d) => `<span class="deco d-${d}">${MF.Art.deco(d)}</span>`).join('')}</div>
           <img class="fp-mo" src="art/mo/mo.webp" alt="">
           <div class="fp-belt"><img src="art/products/apple.webp" alt=""><img src="art/products/banana.webp" alt=""><img src="art/products/grapes.webp" alt=""></div>
           <span class="fp-truck">${MF.Art.truck()}</span>
@@ -21,7 +21,7 @@
       };
       $('#shop').innerHTML =
         `<h4 class="fun">${t('shop.belt')}</h4><div class="srow">` + MF.SHOP.belt.map((b) => card('belt', b, `<i class="sw belt" style="--a:${b.a};--b:${b.b}"></i>`)).join('') + '</div>' +
-        `<h4 class="fun">${t('shop.wall')}</h4><div class="srow">` + MF.SHOP.wall.map((w) => card('wall', w, `<i class="sw wall" style="--a:${w.a};--b:${w.b};--f:${w.f}"></i>`)).join('') + '</div>' +
+        `<h4 class="fun">${t('shop.wall')}</h4><div class="srow">` + MF.SHOP.wall.map((w) => card('wall', w, `<i class="sw wall" style="--a:${w.b};--b:${w.a};--f:${w.f}"></i>`)).join('') + '</div>' +
         `<h4 class="fun">${t('shop.deco')}</h4><div class="srow">` + MF.SHOP.deco.map((d) => card('deco', d, MF.Art.deco(d.id))).join('') + '</div>';
       MF.UI.coins();
     },

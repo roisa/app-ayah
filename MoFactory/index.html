@@ -86,23 +86,25 @@
 
 <!-- PLAY -->
 <section id="play" class="scr">
-  <div class="bar pbar">
-    <button class="rb" id="pPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" fill="#ff8a00" stroke="#4a2c14" stroke-width="1.2"/><rect x="14" y="4" width="5" height="16" rx="2" fill="#ff8a00" stroke="#4a2c14" stroke-width="1.2"/></svg></button>
-    <span class="chipL" id="pLevel"></span>
-    <span class="sp"></span>
-    <span class="coinchip"><span class="cico"></span><b id="pCoins">0</b></span>
-    <button class="rb" id="pHint" aria-label="Hint"><img class="ico" src="ui/help.webp" alt="" draggable="false"></button>
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="phead">
+    <button class="hbtn or" id="pPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.6" height="15" rx="2.3" fill="#fff"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="2.3" fill="#fff"/></svg></button>
+    <div class="psign"><span class="plv fun" id="pLvN">Level 1</span><span class="pname"><i id="pGear"></i><b class="fun" id="pLvName"></b></span></div>
+    <span class="pcoin"><span class="cico"></span><b class="fun" id="pCoins">0</b></span>
+    <button class="hbtn bl" id="pSet" aria-label="Settings"><span id="pSetIco"></span></button>
   </div>
   <div class="pwrap" id="pwrap"><div class="pcol" id="pcol">
     <div class="porder">
-      <div class="pmo"><img id="pMo" src="art/mo/mo.webp" alt="" draggable="false"><span class="bub" id="pBub"></span></div>
-      <div class="ocard"><div class="olines" id="oCard"></div></div>
+      <button class="pmo" id="pMoBtn" aria-label="Help"><img id="pMo" src="art/mo/mo.webp" alt="" draggable="false"><span class="bub" id="pBub"></span></button>
+      <div class="ocard"><span class="otab fun" data-t="order">Order</span><i class="clip l"></i><i class="clip r"></i><div class="olines" id="oCard"></div></div>
     </div>
     <div class="stage" id="stage">
-      <div class="beltrow"><span class="hop" id="hop"></span><div class="belt" id="belt"><div class="slots" id="slots"></div></div></div>
-      <div class="mid" id="mid"><div class="decos" id="decos"></div></div>
+      <div class="beltrow"><span class="hop" id="hop"></span>
+        <div class="belt" id="belt"><i class="btop"></i><i class="bfront"><b></b><b></b><b></b><b></b></i><i class="leg l"></i><i class="leg r"></i><div class="slots" id="slots"></div></div></div>
+      <div class="mid" id="mid"></div>
       <div class="tgts" id="tgts"></div>
-      <div class="lane" id="lane"><div class="truck" id="truck"><span id="truckArt"></span><b id="truckN">0</b></div></div>
+      <div class="lane" id="lane"><i class="lbelt"></i><div class="truck" id="truck"><span id="truckArt"></span><b id="truckN">0</b></div></div>
+      <div class="pprog" id="pprog"><span class="pbar2"><i id="pFill"></i></span><em class="s1"></em><em class="s2"></em><em class="s3"></em></div>
       <div class="items" id="items"></div>
     </div>
   </div></div>
@@ -164,7 +166,7 @@
 
 <!-- PAUSE -->
 <div class="ov" id="pause"><div class="box">
-  <h3 data-t="paused">Paused</h3>
+  <h3 id="pauseT" data-t="paused">Paused</h3>
   <p data-t="pausedS">Take your time. The factory will wait.</p>
   <div class="pbtns">
     <button class="bigbtn" id="paResume"><img src="ui/play.webp" alt=""><span data-t="resume">Keep playing</span></button>
