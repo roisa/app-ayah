@@ -6,6 +6,7 @@
 | `NurConnect/` | https://roisa.github.io/app-ayah/NurConnect/ | Nur Connect, current version (v2) |
 | `NurConnect/v1/` | https://roisa.github.io/app-ayah/NurConnect/v1/ | Nur Connect, first simple version |
 | `MoColorAndDraw/` | https://roisa.github.io/app-ayah/MoColorAndDraw/ | Mo Color & Draw: coloring and drawing for kids 3+ (see below) |
+| `MoFactory/` | https://roisa.github.io/app-ayah/MoFactory/ | Mo Factory – Build & Sort!: factory and sorting game for kids 3+ (see `MoFactory/README.md`) |
 
 The old links (`/v1/`, `/about/`, `/store-kit/`, `/privacy/`, `/support/`) redirect to their new place under `NurConnect/`. Paths inside the Nur Connect README below are relative to `NurConnect/`.
 
