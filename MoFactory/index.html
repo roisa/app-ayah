@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mo Factory – Build &amp; Sort! Islamic Sorting Game for Kids | Mo Games</title>
+<meta name="description" content="Mo Factory – Build & Sort!: a free Islamic factory and sorting game for kids aged 3+. Sort fruit by colour, shape and size, count orders, run the juice machines and send the delivery truck on its way. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
+<meta name="keywords" content="Islamic kids game, sorting game for kids, factory game for kids, Muslim kids game, game anak muslim, game edukasi islami, belajar warna bentuk angka">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoFactory/">
+<meta name="theme-color" content="#ffa51f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mo Factory – Build &amp; Sort!">
+<meta property="og:description" content="Sort, count, wash, squeeze and pack in Baby Mo's fruit factory. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:url" content="https://roisa.github.io/app-ayah/MoFactory/">
+<meta property="og:image" content="https://roisa.github.io/app-ayah/MoFactory/icons/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="scr on">
+  <div class="bar">
+    <a class="rb" href="../" aria-label="Mo Games"><img class="ico" src="ui/games.webp" alt="" draggable="false"></a>
+    <span class="sp"></span>
+    <button class="rb" id="setBtn" aria-label="Parents"><img class="ico" src="ui/gear.webp" alt="" draggable="false"></button>
+    <button class="rb" id="langBtn" aria-label="Language"><img class="ico" id="langIco" src="ui/lang-en.webp" alt="" draggable="false"></button>
+    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+    <button class="rb" id="sndBtn" aria-label="Sound"><img class="ico" id="sndIco" src="ui/sound-on.webp" alt="" draggable="false"></button>
+  </div>
+  <div class="scroll">
+    <div class="hero">
+      <div class="logo" aria-label="Mo Factory – Build & Sort!">
+        <span class="l1 fun"><i>M</i><i>o</i></span>
+        <span class="l2 fun">Factory</span>
+        <span class="l3 fun" data-t="sub">Build &amp; Sort!</span>
+      </div>
+      <img class="mo" src="art/mo/mo.webp" alt="Baby Mo">
+      <p class="tag" data-t="tag">Play Games the Islamic Way</p>
+      <p class="pchip" id="pchip"></p>
+    </div>
+    <div class="menu">
+      <button class="playbtn" id="goPlay"><img src="ui/play.webp" alt=""><span class="fun" data-t="play">Play</span></button>
+      <div class="menu2">
+        <button class="mbtn f" id="goFactory"><span class="mi" id="miFactory"></span><span class="fun" data-t="myFactory">My Factory</span></button>
+        <button class="mbtn c" id="goBook"><span class="mi" id="miBook"></span><span class="fun" data-t="book">Collection</span><small id="bookCount"></small></button>
+      </div>
+    </div>
+    <div class="age" id="age">
+      <button data-a="little"><span data-t="little">Little</span><small data-t="littleS">Ages 3+</small></button>
+      <button data-a="big"><span data-t="big">Big Kid</span><small data-t="bigS">Ages 6+</small></button>
+    </div>
+    <p class="legal" data-t="legal">No ads · No data collected · Works offline</p>
+  </div>
+  <div class="homebelt" aria-hidden="true"><div class="hb-items" id="hbItems"></div></div>
+</section>
+
+<!-- WORLDS -->
+<section id="worlds" class="scr">
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="worlds">Factories</h2>
+    <span class="sp"></span>
+    <span class="coinchip"><span class="cico"></span><b class="coinN">0</b></span>
+  </div>
+  <div class="scroll"><div class="wlist" id="wlist"></div></div>
+</section>
+
+<!-- LEVEL MAP -->
+<section id="map" class="scr">
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" id="mapT"></h2>
+    <span class="sp"></span>
+    <span class="starchip"><img src="ui/star.webp" alt=""><b id="mapStars">0</b></span>
+  </div>
+  <div class="scroll" id="mapScroll"><div class="path" id="path"></div></div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="scr">
+  <div class="bar pbar">
+    <button class="rb" id="pPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" fill="#ff8a00" stroke="#4a2c14" stroke-width="1.2"/><rect x="14" y="4" width="5" height="16" rx="2" fill="#ff8a00" stroke="#4a2c14" stroke-width="1.2"/></svg></button>
+    <span class="chipL" id="pLevel"></span>
+    <span class="sp"></span>
+    <span class="coinchip"><span class="cico"></span><b id="pCoins">0</b></span>
+    <button class="rb" id="pHint" aria-label="Hint"><img class="ico" src="ui/help.webp" alt="" draggable="false"></button>
+  </div>
+  <div class="pwrap" id="pwrap"><div class="pcol" id="pcol">
+    <div class="porder">
+      <div class="pmo"><img id="pMo" src="art/mo/mo.webp" alt="" draggable="false"><span class="bub" id="pBub"></span></div>
+      <div class="ocard"><div class="olines" id="oCard"></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="beltrow"><span class="hop" id="hop"></span><div class="belt" id="belt"><div class="slots" id="slots"></div></div></div>
+      <div class="mid" id="mid"><div class="decos" id="decos"></div></div>
+      <div class="tgts" id="tgts"></div>
+      <div class="lane" id="lane"><div class="truck" id="truck"><span id="truckArt"></span><b id="truckN">0</b></div></div>
+      <div class="items" id="items"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- MY FACTORY -->
+<section id="factory" class="scr">
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="myFactory">My Factory</h2>
+    <span class="sp"></span>
+    <span class="coinchip"><span class="cico"></span><b class="coinN">0</b></span>
+  </div>
+  <div class="scroll">
+    <div class="fprev" id="fprev"></div>
+    <div class="shop" id="shop"></div>
+  </div>
+</section>
+
+<!-- COLLECTION BOOK -->
+<section id="book" class="scr">
+  <div class="bar">
+    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
+    <h2 class="fun" data-t="book">Collection</h2>
+  </div>
+  <div class="scroll"><div class="bookin" id="bookIn"></div></div>
+</section>
+
+<div id="fx" aria-hidden="true"></div>
+<img id="hand" src="ui/hand.webp" alt="">
+
+<!-- BISMILLAH -->
+<div class="ov" id="bism"><div class="box">
+  <img class="mo" src="art/mo/mo-dua.webp" alt="">
+  <div class="arb ar">بِسْمِ اللَّهِ</div>
+  <p data-t="bismS">Say Bismillah before we start</p>
+  <div class="goal" id="bismGoal"></div>
+  <p class="goalT" id="bismText"></p>
+  <button class="bigbtn" id="bismBtn"><img src="ui/play.webp" alt=""><span data-t="bismB">Bismillah!</span></button>
+</div></div>
+
+<!-- LEVEL WIN -->
+<div class="ov" id="win"><div class="ovfx" id="winFx"></div><div class="box">
+  <img class="mo" src="art/mo/mo-cheer.webp" alt="">
+  <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
+  <h3 data-t="alh">Alhamdulillah!</h3>
+  <p id="winSub"></p>
+  <div class="stars3" id="winStars"><i></i><i></i><i></i></div>
+  <div class="wincoins"><span class="cico"></span><b id="winCoins">+0</b></div>
+  <div id="winExtra"></div>
+  <div class="made" id="winMade"></div>
+  <div class="fact"><b data-t="dyk">Did you know?</b><p id="winFact"></p></div>
+  <div class="btns">
+    <button class="rb" id="winMap" aria-label="Levels"><svg viewBox="0 0 24 24"><g fill="#4fb6f5" stroke="#4a2c14" stroke-width="1.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></svg></button>
+    <button class="rb" id="winAgain" aria-label="Play again"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg></button>
+    <button class="bigbtn" id="winNext"><span data-t="next">Next</span><img src="ui/play.webp" alt=""></button>
+  </div>
+</div></div>
+
+<!-- PAUSE -->
+<div class="ov" id="pause"><div class="box">
+  <h3 data-t="paused">Paused</h3>
+  <p data-t="pausedS">Take your time. The factory will wait.</p>
+  <div class="pbtns">
+    <button class="bigbtn" id="paResume"><img src="ui/play.webp" alt=""><span data-t="resume">Keep playing</span></button>
+    <div class="row">
+      <button class="pill" id="paAgain"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg><span data-t="again">Start again</span></button>
+      <button class="pill" id="paMap"><img src="ui/home.webp" alt=""><span data-t="levels">Levels</span></button>
+    </div>
+    <div class="row">
+      <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+      <button class="rb" id="paSnd" aria-label="Sound"><img class="ico" id="paSndIco" src="ui/sound-on.webp" alt="" draggable="false"></button>
+    </div>
+  </div>
+</div></div>
+
+<!-- PRAYER PAUSE -->
+<div class="ov lockov" id="lock"><div class="box">
+  <div class="lrib" id="lockRib">Time to pray</div>
+  <img class="lmasjid" src="ui/masjid.webp" alt="">
+  <div class="arb ar">حَيَّ عَلَى الصَّلَاةِ</div>
+  <h3 id="lockTitle"></h3>
+  <p id="lockBody"></p>
+  <div class="lcount" id="lockCount"></div>
+  <button class="bigbtn" id="bPrayed" style="animation:none"></button>
+</div></div>
+
+<!-- PARENT AREA -->
+<div class="ov" id="parents"><div class="box setbox">
+  <button class="x" id="sClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="setT">For parents</h3>
+
+  <h4 data-t="pPlayer">Player</h4>
+  <div class="fld"><label data-t="pAge">Difficulty</label><div class="seg" id="segAge"></div><small id="ageTip"></small></div>
+
+  <h4 data-t="pProgress">Progress and learning</h4>
+  <div class="report" id="report"></div>
+
+  <h4 data-t="pSound">Sound and language</h4>
+  <div class="fld toggles" id="togSound"></div>
+  <div class="fld"><label data-t="pLang">Language</label><div class="seg" id="segLang"></div></div>
+
+  <h4 data-t="pAccess">Accessibility</h4>
+  <div class="fld toggles" id="togAccess"></div>
+
+  <h4 data-t="pPrayer">Prayer pause</h4>
+  <div class="fld"><label data-t="city">City</label><select id="citySel"></select>
+    <div class="ll" id="llRow"><input id="latIn" inputmode="decimal" placeholder="-7.98"><input id="lngIn" inputmode="decimal" placeholder="112.63"></div></div>
+  <div class="fld"><label data-t="wait">Prayer pause lasts at least</label><div class="seg" id="segWait"></div></div>
+  <div class="fld"><label data-t="today">Prayer times today</label><div class="ptimes" id="ptimes"></div><small data-t="method">Kemenag RI method</small></div>
+  <button class="bigbtn sm" id="bPreview" data-t="preview">Preview the prayer pause</button>
+
+  <h4 data-t="pReset">Start over</h4>
+  <p class="small" data-t="resetS">This clears levels, stars, coins and the collection on this device. It cannot be undone.</p>
+  <div class="resetrow"><div class="hb hold danger" id="resetHold"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#f2453d" stroke="#4a2c14" stroke-width=".8"/></svg><span class="ring"></span></div><span data-t="resetH">Hold for 3 seconds to reset progress</span></div>
+
+  <p class="small about" data-t="about">Mo Factory has no ads, no accounts, no chat and no purchases. Nothing your child does leaves this device.</p>
+</div></div>
+
+<!-- PARENT GATE -->
+<div class="ov" id="gate"><div class="box">
+  <button class="x" id="gClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="gateT">For grown-ups</h3>
+  <p data-t="gateS">Hold the button for 3 seconds</p>
+  <div class="hb hold" id="gHold"><img src="ui/lock.webp" alt=""><span class="ring"></span></div>
+</div></div>
+
+<div id="toast"></div>
+
+<!-- core -->
+<script src="js/core/util.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/data/text.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/prayer.js"></script>
+<!-- data (each world's levels load when that world is opened) -->
+<script src="js/data/products.js"></script>
+<script src="js/data/worlds.js"></script>
+<script src="js/data/facts.js"></script>
+<!-- game -->
+<script src="js/game/art.js"></script>
+<script src="js/game/rules.js"></script>
+<script src="js/game/play.js"></script>
+<!-- screens -->
+<script src="js/ui/ui.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/factory.js"></script>
+<script src="js/ui/parents.js"></script>
+<script src="js/ui/flow.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
