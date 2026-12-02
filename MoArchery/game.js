@@ -41,6 +41,7 @@ en:{tag:'Play Games the Islamic Way',play:'Play',playS:'100 levels in 10 worlds'
  trailsT:'Arrow trails',use:'Use',using:'Using',TR:{none:'No trail',rainbow:'Rainbow',stars:'Stars',hearts:'Hearts',lantern:'Lantern glow',gold:'Gold sparkle'},
  BG:{sharp:'Sharp shooter',simple:'Simple archer',coins:'Coin catcher'},BGD:{sharp:'Finish with few arrows',simple:'Use only normal arrows',coins:'Catch every coin in the air'},newBadge:'+{n} coins for new badges!',
  inst:'Add to Home Screen',instT:'Add Mo Archery to your Home Screen',instS:'It opens full screen like an app, and works offline.',iosA:'Tap the Share button in Safari',iosB:'Choose “Add to Home Screen”',iosC:'Tap “Add”, then open Mo Archery from your Home Screen',anA:'Tap the menu button of your browser',anB:'Choose “Add to Home screen” or “Install app”',anC:'Confirm, then open Mo Archery from your Home Screen',instOk:'Mo Archery is on your Home Screen!',
+ helpA:'You can do it! +{n} extra arrows for this level.',
  daily:'Daily Challenge',dailyS:'A new level every day',dailyDone:'Daily challenge done! +{n} coins · day {d} in a row',dailyChip:'Daily',dailyAgain:'Done today. Come back tomorrow for a new one!',
  newA:'New arrow: {a}!',tough:'Too strong!',toughT:'Too strong for this arrow! Try the {a}.',toughL:'Too strong for this arrow! You will get the {a} at level {n}.',lookTip:'Drag on the right side to look around!',coinTip:'Coins buy upgrades in the Bow Workshop on the home screen!',unlockAt:'Opens at level {n}',noA:'No more: {a}!',overTL:'Let\'s try again!',overPL:'All the arrows are used up. Think about which arrow breaks which barrier, and try again!',bonusA:'+1 arrow!',
  IT:{opal:'Fire opal',nugget:'Golden stone',egg:'Dinosaur egg',amber:'Amber',orb:'Rainbow orb',feather:'Golden feather',heart:'Crystal heart',diamond:'Blue diamond',chest:'Treasure chest',gift:'Gift box',star:'Star',cage:'Bird cage',gem:'Jewel',gold:'Gold bars',pearl:'Pearl',crown:'Crown',ring:'Jewellery box',lantern:'Lantern',crystal:'Ice crystal'},
@@ -96,6 +97,7 @@ id:{tag:'Bermain dengan Cara Islami',play:'Main',playS:'100 level di 10 dunia',s
  trailsT:'Jejak panah',use:'Pakai',using:'Dipakai',TR:{none:'Tanpa jejak',rainbow:'Pelangi',stars:'Bintang',hearts:'Hati',lantern:'Cahaya lentera',gold:'Kilau emas'},
  BG:{sharp:'Pemanah jitu',simple:'Pemanah sederhana',coins:'Penangkap koin'},BGD:{sharp:'Selesai dengan sedikit panah',simple:'Hanya pakai panah biasa',coins:'Ambil semua koin di udara'},newBadge:'+{n} koin untuk lencana baru!',
  inst:'Tambah ke Layar Utama',instT:'Tambahkan Mo Archery ke Layar Utama',instS:'Terbuka layar penuh seperti aplikasi, dan bisa dimainkan tanpa internet.',iosA:'Ketuk tombol Bagikan di Safari',iosB:'Pilih “Tambah ke Layar Utama”',iosC:'Ketuk “Tambah”, lalu buka Mo Archery dari Layar Utama',anA:'Ketuk tombol menu di browser',anB:'Pilih “Tambahkan ke Layar utama” atau “Instal aplikasi”',anC:'Konfirmasi, lalu buka Mo Archery dari Layar Utama',instOk:'Mo Archery sudah ada di Layar Utama!',
+ helpA:'Kamu pasti bisa! +{n} anak panah tambahan untuk level ini.',
  daily:'Tantangan Harian',dailyS:'Level baru setiap hari',dailyDone:'Tantangan harian selesai! +{n} koin · hari ke-{d} berturut-turut',dailyChip:'Harian',dailyAgain:'Sudah selesai hari ini. Datang lagi besok!',
  newA:'Panah baru: {a}!',tough:'Terlalu kuat!',toughT:'Terlalu kuat untuk panah ini! Coba {a}.',toughL:'Terlalu kuat untuk panah ini! Kamu akan mendapat {a} di level {n}.',lookTip:'Geser di sisi kanan untuk melihat sekeliling!',coinTip:'Koin bisa dipakai untuk meningkatkan busur di Bengkel Busur di layar utama!',unlockAt:'Terbuka di level {n}',noA:'Habis: {a}!',overTL:'Ayo coba lagi!',overPL:'Anak panahnya sudah habis. Pikirkan panah mana yang bisa memecahkan penghalangnya, lalu coba lagi!',bonusA:'+1 anak panah!',
  IT:{opal:'Opal api',nugget:'Batu emas',egg:'Telur dinosaurus',amber:'Ambar',orb:'Bola pelangi',feather:'Bulu emas',heart:'Hati kristal',diamond:'Berlian biru',chest:'Peti harta',gift:'Kotak hadiah',star:'Bintang',cage:'Sangkar burung',gem:'Permata',gold:'Emas batangan',pearl:'Mutiara',crown:'Mahkota',ring:'Kotak perhiasan',lantern:'Lentera',crystal:'Kristal es'},
@@ -311,9 +313,9 @@ const LVK=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0
 const USE=["","","","","","","f1","f1","f1","","h1","h1","","f1","","t1","","","h1","h1","t1","t2","h1","h1","h1","h1","h1","d3","","d2","d1","t1","h1","d2","t1","f1","","h1d1","d2h1","t1h1","","","","t1","","t1","","","h1","","w1","","h1d1","","h2","h1","","","w1","d2","h1","d1","d2","d1","","d3h1","t1","d1f1","d1w1","t1d1","t1","","d1","d2","h1f1","h1","d1","h1d1","h1d1","f1h2d1","d1","d1h1","d1","d2f1","h1t1","t1d1","d1","h1d1","t1h1","f2w1","d1","d2t1","t1w1","h1","w1","d1","h1","h1f1","t1d1","h1w1"];
 /* Big Kid (ages 6+) plays its own, harder version of every level: more forts and more treasures (a minimum per world).
    PARB, LVKB and USEB come from the same test bot, run on the Big Kid levels. */
-const PARB=[],LVKB=[],USEB=[];
+const PARB=[1,1,2,4,3,5,4,3,5,4,4,4,5,4,7,6,4,4,5,5,5,4,4,5,4,7,7,7,5,5,6,6,5,5,8,9,8,6,12,6,5,7,6,7,7,8,7,7,4,8,5,5,7,5,6,7,5,6,7,10,6,9,6,7,9,12,8,9,8,8,6,6,7,9,7,5,8,8,7,8,7,9,7,6,9,9,8,7,9,12,7,6,7,8,7,7,8,7,7,9],LVKB=[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,0,1,1,0,0,0,0,1,1,1,0,0,0,4,0,5,2,2,8,5,6,4,4,13,16,15,15,19,14,3,4,0,12,8,7,27,12,11,19,5,3,7,43,7,21,5,0,47,13,24,38,8,30,2,3,0,7,12,7,8,20,1,0,2,21,29,31,4,9,3,8,9,11,64,3,21,44,5],USEB=["","","","","","f2","","","f1","","f1","h1","h1","h1","h1f1","h2","t1h1","h1t1","h2","t2","t1","t1","d1","d1t1","t1h2","h2t1","t1","d1","h1","h1","t2","t1","","h1","t1h2","h3","t1d1","t1","t1d1f1","h1d2","","t1d2","","","t1","t1","t1","d1f1","t1","t2","t1","h1","h1d1","h1","h1","d1","t1","d2","d3","d2t1","t1","h1t1d1","h1t1","t2d1","t1","t2","t1d1","t1f1h1d1","h2t1","t1","d1","f1","","t1f1","t2","d1","t1d2","d1w1","d3","d1","t1w1","t1h1","t2","h1f1","d2","t2","d1t2","h1","h1t1","w1d2","t1d2","d1","h2","d2","d1t1","h1","d1f1","w1t1","t1","d2"];
 const BIGMIN=[3,5,5,7,7,7,10,10,10,10];
-const BIGLOW={49:4,76:2};   // the bot found no fair layout with the full minimum here
+const BIGLOW={49:4,76:3};   // the bot found no fair layout with the full minimum here
 const minGoals=n=>n<=3?0:BIGMIN[worldOf(n)]+Math.floor(((n-1)%WN)/4)-(BIGLOW[n]||0);
 const isBig=()=>age==='big';
 const LVC={};
@@ -1051,7 +1053,7 @@ function drawConf(){const d=DPR();fxx.setTransform(1,0,0,1,0,0);fxx.clearRect(0,
 /* =================================================================
    Playing a level
    ================================================================= */
-/* spare arrows over par: Big Kid 1, Little 4, plus the quiver upgrade. Little also gets refills. */
+/* spare arrows over par: Big Kid 1 (2 on long levels), Little 4, plus the quiver upgrade. Little also gets refills. */
 /* every arrow kind has its own count. Normal arrows: par + spare (+ quiver upgrade).
    Special arrows are precious: the ones the level needs get 1 spare (Little 2), the others 1 each. */
 const AK={f:'flame',h:'heavy',t:'triple',d:'diamond',w:'firework'};
@@ -1059,14 +1061,17 @@ function ammoFor(lv){const n=lv.n,av=arrowsAt(n),lit=age==='little',need={};
   ((lv.big?USEB:USE)[n-1]||'').replace(/([a-z])(\d)/g,(_,k,v)=>{need[AK[k]]=+v});
   if(lv.mats.includes('brick')&&av.includes('heavy'))need.heavy=Math.max(need.heavy||0,1);
   if(lv.mats.includes('stone')&&av.includes('diamond'))need.diamond=Math.max(need.diamond||0,1);
-  const a={normal:Math.max(lv.par,2)+(lit?4:1)+upLv('quiver')};
+  const a={normal:Math.max(lv.par,2)+(lit?4:1+Math.floor(lv.par/7))+upLv('quiver')};
   /* Big Kid: special arrows only as many as the level needs (a newly opened arrow still gets one to try) */
   for(const k of av)if(k!=='normal')a[k]=need[k]?need[k]+(lit?2:0):lv.big&&ARROWS[k].unlock!==n?0:1;
   return a}
 const sumA=a=>Object.values(a).reduce((x,y)=>x+y,0);
 function startGame(n,lvo){
   const lv=lvo||genLevel(n);if(lvo)n=lv.n;G={daily:!!lvo,n,lv,sim:makeSim(lv,{dmgK:BOWK[upLv('bow')]}),state:'bism',shots:0,used:0,aim:null,won:false,shotT:0,idle:0,newB:[],coins:0,av:arrowsAt(n)};
-  G.ammo=G.daily?dailyAmmo(lv):ammoFor(lv);G.shots=sumA(G.ammo);
+  G.ammo=G.daily?dailyAmmo(lv):ammoFor(lv);
+  /* Big Kid safety net: after losing the same level twice, start with extra arrows (+2, +4, up to +6) */
+  if(!G.daily&&lv.big){const f=store.get('fails',{})[n]||0;if(f>=2){G.help=2*Math.min(3,f-1);G.ammo.normal+=G.help}}
+  G.shots=sumA(G.ammo);
   const pref=store.get('asel','normal');G.asel=G.av.includes(pref)&&G.ammo[pref]>0?pref:'normal';
   const nw=G.daily?null:store.get('newA',null);if(nw&&G.av.includes(nw)){G.asel=nw;store.set('newA',null);G.newA=nw}
   parts=[];flyers=[];texts=[];
@@ -1096,7 +1101,7 @@ function keyIcon(key,px){const c=document.createElement('canvas');c.width=c.heig
 function arrowIcon(at,px){const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.translate(px/2,px/2);
   if(at==='triple'&&!AI('ar-triple')){for(const k of [-1,0,1]){x.save();x.translate(0,k*px*.16);drawArrow(x,at,px*.75,.6);x.restore()}}else drawArrow(x,at,px*.85,.6);return c}
 function bowIcon(tier,px,view){const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d'),s=px/2.7/(view&&view.size==='big'?1.08:1);bowView=view||null;const gx=px*.45,gy=px*.94;drawBow(x,tier,gx,gy,gx,gy-OY*s,s,.55,.35,'normal');bowView=null;return c}
-$('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();voice('bismillah',t('sayBism'));if(!G)return;G.state='ready';G.walkT=performance.now();G.idle=performance.now();
+$('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();voice('bismillah',t('sayBism'));if(!G)return;if(G.help)setTimeout(()=>{if(G&&G.help)toast(tf('helpA',{n:G.help}))},900);G.state='ready';G.walkT=performance.now();G.idle=performance.now();
   const intro=canPan();if(intro){setTimeout(()=>{if(G&&G.camT===cam.max&&!G.panning){G.camT=cam.min;G.camSp=.035}},1100);
 }
   if(G.n<=2||!store.get('hinted',0))setTimeout(showHint,intro?3200:700);
@@ -1185,7 +1190,7 @@ function handleEvents(){
   if(S.goalsLeft<=0&&!G.won&&!G.winAt)G.winAt=performance.now()+1300}
 function levelWin(){
   if(G.daily){dailyWin();return}
-  const n=G.n,par=G.lv.par,st=G.used<=par?3:G.used<=par+2?2:1;G.won=true;G.state='end';
+  const n=G.n,par=G.lv.par,st=G.used<=par?3:G.used<=par+2?2:1;G.won=true;G.state='end';if(!G.daily){const f=store.get('fails',{});if(f[n]){delete f[n];store.set('fails',f)}}
   /* badges: sharp shooter (par arrows or fewer), simple archer (normal arrows only), coin catcher (every coin in the air) */
   const coinsAll=G.sim.bonus.filter(o=>o.k==='coin').every(o=>o.got),bits=(G.used<=par?1:0)|(G.special?0:2)|(coinsAll?4:0);
   prog.badges=prog.badges||{};const oldb=prog.badges[n]||0,nb=bits&~oldb;prog.badges[n]=oldb|bits;const nbc=[1,2,4].filter(b=>nb&b).length;
@@ -1215,7 +1220,7 @@ $('#winMap').onclick=()=>{ov('win',false);G=null;openMap()};
 $('#overAgain').onclick=()=>{ov('over',false);replay()};
 $('#overMap').onclick=()=>{ov('over',false);G=null;openMap()};
 function outOfShots(){
-  G.state='end';sfx.over();setTimeout(()=>{if(!G||cur!=='game')return;voice('lose');const L=age==='little';
+  G.state='end';sfx.over();if(!G.daily){const f=store.get('fails',{});f[G.n]=(f[G.n]||0)+1;store.set('fails',f)}setTimeout(()=>{if(!G||cur!=='game')return;voice('lose');const L=age==='little';
   $('#overT').textContent=t(L?'overTL':'overT');$('#overP').textContent=t(L?'overPL':'overP');
   $('#overFact').textContent=fact(G.n+Math.floor(Math.random()*9));ov('over',true)},500)}
 
