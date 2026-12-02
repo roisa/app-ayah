@@ -1006,7 +1006,7 @@ $('#undoBtn').onclick=()=>{if(!G||G.busy||drag)return;const s=G.undo.pop();if(!s
   clearHint();G.pos=s.pos;G.out=s.out;G.picks=s.picks;sfx.undo();G.L.blocks.forEach((b,i)=>{if(G.pos[i]>=0&&G.vis[i].x<-50){}});renderHud();dirty=true};
 /* hint: Mo works out the best next move and shows it */
 $('#hintBtn').onclick=()=>showHint();
-function showHint(){if(!G||G.busy||drag)return;clearHint();idleReset();
+function showHint(){if(!G||G.busy||drag)return;clearHint();clearTimeout(idleT);
   const L=G.L;let mv=null;
   const sol=solve(L,G.pos,G.out,age==='little'?40000:90000);
   if(sol&&sol.moves.length)mv=sol.moves[0];
@@ -1018,11 +1018,11 @@ function showHint(){if(!G||G.busy||drag)return;clearHint();idleReset();
   const h=$('#hint');h.style.display='block';
   hintAnim=h.animate([{transform:`translate(${sx-18}px,${sy-6}px) scale(1)`,opacity:0},{transform:`translate(${sx-18}px,${sy-6}px) scale(.85)`,opacity:1,offset:.15},
     {transform:`translate(${tx-18}px,${ty-6}px) scale(.85)`,opacity:1,offset:.7},{transform:`translate(${tx-18}px,${ty-6}px) scale(1)`,opacity:0}],{duration:1900,iterations:3});
-  hintAnim.onfinish=()=>clearHint()}
+  hintAnim.onfinish=()=>{clearHint();idleReset()}}
 let hintAnim=null;
 function clearHint(){if(hintAnim){hintAnim.cancel();hintAnim=null}$('#hint').style.display='none';if(G&&G.hint){G.hint=null;dirty=true}$('#hintBtn').classList.remove('glow')}
-/* little ones get a gentle nudge when nothing happens for a while */
-let idleT=0;function idleReset(){clearTimeout(idleT);$('#hintBtn').classList.remove('glow');if(!G||G.ended)return;idleT=setTimeout(()=>{if(cur!=='game'||!G||G.busy||G.ended)return;if(age==='little'||G.picks===0)showHint();else $('#hintBtn').classList.add('glow')},age==='little'?12000:30000)}
+/* little ones see Mo's hand show the next move after a short pause; big kids get a glowing ? button */
+let idleT=0;function idleReset(){clearTimeout(idleT);$('#hintBtn').classList.remove('glow');if(!G||G.ended)return;idleT=setTimeout(()=>{if(cur!=='game'||!G||G.ended)return;if(G.busy||drag){idleReset();return}if(age==='little'||G.picks===0)showHint();else $('#hintBtn').classList.add('glow')},age==='little'?2500:30000)}
 
 /* =================================================================
    Start / end of a level
@@ -1037,7 +1037,8 @@ function startGame(mode,level){
   $('#bismGoal').textContent=t('goal');ov('bism',true);
 }
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));G.busy=false;dirty=true;
-  if(G.mode==='adv'&&G.level===1&&age==='little'||!store.get('hinted_'+age,0)){store.set('hinted_'+age,1);setTimeout(()=>{if(G&&!G.picks)showHint()},1400)}idleReset()};
+  if(age==='little'){setTimeout(()=>{if(G&&!G.picks&&!G.ended)showHint()},700)}
+  else if(!store.get('hinted_'+age,0)){store.set('hinted_'+age,1);setTimeout(()=>{if(G&&!G.picks)showHint()},1400)}idleReset()};
 function starsFor(){const p=G.par||G.L.blocks.length,ex=age==='little'?1:0;return G.picks<=p+ex?3:G.picks<=p+ex+Math.max(2,Math.ceil(p/3))?2:1}
 function levelWin(){
   clearHint();clearTimeout(idleT);const st=starsFor();
