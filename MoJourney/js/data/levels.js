@@ -76,16 +76,16 @@
       world: 1, w: 6300, start: 120,
       ground: [[-200, 760], [880, 3900], [4480, 6500]],            // stretches of garden floor; the gaps are water
       plats: [                                                      // floating grass platforms (can be jumped through from below)
-        { x: 1230, y: 200, w: 270 },
+        { x: 1230, y: 200, w: 270 }, { x: 990, y: 322, w: 120, hidden: 's1' },
         { x: 1590, y: 345, w: 120, hidden: 'm1' }, { x: 1730, y: 255, w: 130, hidden: 'm1' },
         { x: 2020, y: 345, w: 130 }, { x: 2180, y: 260, w: 150 },
-        { x: 2730, y: 350, w: 120, hidden: 'm2' },
-        { x: 3010, y: 200, w: 290 },
+        { x: 2700, y: 350, w: 120, hidden: 'm2' },
+        { x: 3010, y: 200, w: 290 }, { x: 2870, y: 322, w: 110, hidden: 's2' },
         { x: 3360, y: 350, w: 130 },
-        { x: 4840, y: 200, w: 270 },
+        { x: 4840, y: 200, w: 270 }, { x: 4610, y: 322, w: 120, hidden: 's3' },
         { x: 5620, y: 340, w: 130 },
       ],
-      pads: [1150, 2930, 4760],                                     // star pads: Baby Mo bounces high
+      pads: [1170, 2990, 4780],                                     // star pads: Baby Mo bounces high (Baby Ais uses the hidden moon steps beside them)
       blocks: { x: 2440, n: 5 },                                    // a wall of star blocks: Baby Mo's Star Dash breaks it
       posts: [{ x: 3860, id: 'br', bridge: [{ x: 3915, w: 175 }, { x: 4105, w: 175 }, { x: 4295, w: 180 }] }],   // Moon Bridge
       plates: [{ kind: 'mo', x: 4975, y: 200 }, { kind: 'ais', x: 5240, y: 440 }],
@@ -96,7 +96,7 @@
         { x: 2340, t: 'tBlocks', who: 'mo' }, { x: 3740, t: 'tBridge', who: 'ais' }, { x: 4620, t: 'tBoth' },
       ],
       kiki: 2640,
-      apples: [[1900, 400], [2255, 212], [3090, 152], [2790, 300, 'm2'], 'bloop'],
+      apples: [[1900, 400], [2255, 212], [3090, 152], [2760, 300, 'm2'], 'bloop'],
       berry: [3425, 302],
       bloop: { x1: 3520, x2: 3740 },
       stars: [[1365, 140], [3225, 140], [4885, 140]],

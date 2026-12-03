@@ -12,12 +12,11 @@
       const st = MJ.Save.data.settings;
       $('#togSound').innerHTML = tog(st.sound, 'sound', 'tSound') + tog(st.music, 'music', 'tMusic') + tog(st.voice, 'voice', 'tVoice');
       $('#segLang').innerHTML = [['en', 'English'], ['id', 'Bahasa Indonesia']].map(([l, n]) => `<button data-l="${l}" class="${MJ.i18n.lang === l ? 'on' : ''}">${n}</button>`).join('');
-      $('#togEasy').innerHTML = tog(st.easy, 'easy', 'tEasy');
     },
     open() { Parents.render(); MJ.UI.ov('parents', true); },
     render() {
       const s = MJ.Save.data, st = s.settings, P = MJ.Progress;
-      $('#togAccess').innerHTML = tog(st.sound, 'sound', 'tSound') + tog(st.music, 'music', 'tMusic') + tog(st.voice, 'voice', 'tVoice') + tog(st.calm, 'calm', 'tCalm') + tog(st.hints, 'hints', 'tHints') + tog(st.easy, 'easy', 'tEasy');
+      $('#togAccess').innerHTML = tog(st.sound, 'sound', 'tSound') + tog(st.music, 'music', 'tMusic') + tog(st.voice, 'voice', 'tVoice') + tog(st.calm, 'calm', 'tCalm') + tog(st.hints, 'hints', 'tHints');
       const vals = P.values();
       $('#report').innerHTML = `<div class="rnums"><div><b>${P.levelsDone()}</b>${t('rLevels')}</div><div><b>${P.deedCount()}</b>${t('rDeeds')}</div><div><b>${MJ.Save.count('badges')} / ${MJ.BADGES.length}</b>${t('rBadges')}</div><div><b>${Math.round(s.stats.secs / 60)} ${t('min')}</b>${t('rTime')}</div></div>
         <label style="margin-top:10px">${t('rValues')}</label><div class="rlist">${vals.length ? vals.map((v) => `<span class="on">✓ ${t(v)}</span>`).join('') : '<span>—</span>'}</div>`;
@@ -35,7 +34,7 @@
         if (k === 'voice' && !st.voice) MJ.Audio.hush();
         MJ.Audio.sfx.tap(); MJ.UI.renderTop(); Parents.renderSettings(); if ($('#parents').classList.contains('on')) Parents.render();
       };
-      ['togSound', 'togEasy', 'togAccess'].forEach((id) => $('#' + id).addEventListener('click', onTog));
+      ['togSound', 'togAccess'].forEach((id) => $('#' + id).addEventListener('click', onTog));
       MJ.holdable($('#resetHold'), 3000, () => { MJ.Save.reset(); Parents.render(); MJ.UI.toast(t('resetDone')); });
       MJ.on('lang', () => { if ($('#parents').classList.contains('on')) Parents.render(); });
     },

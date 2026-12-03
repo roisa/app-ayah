@@ -70,7 +70,7 @@ body{background:#1db2fd}
 #hWho[data-k=ais]{background:radial-gradient(circle at 34% 26%,#fff 0 46%,#eadfff 100%)}
 #hWhoPic{position:absolute;left:10%;top:6%;width:80%;height:88%;object-fit:contain;object-position:center top;clip-path:inset(0 0 22% 0 round 0 0 40% 40%)}
 #hWhoSym{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(74,44,20,.4))}
-.two #hWho,.two #cSw{display:none}
+.two #hWho{display:none}
 .hobj{position:absolute;left:0;right:0;top:calc(66px + var(--safeT));display:flex;justify-content:center;padding:0 10px;z-index:5;pointer-events:none}
 #hObj{background:rgba(255,255,255,.93);border:3px solid var(--brown);border-radius:999px;padding:2px 16px;font-weight:800;font-size:clamp(13.5px,3.7vw,17px);color:var(--ink);text-align:center;line-height:1.25;max-width:100%}
 #hObj:empty{display:none}#hObj.pop{animation:bump .35s}
@@ -95,7 +95,7 @@ body{background:#1db2fd}
 #dpad i{width:84px;height:84px;background:linear-gradient(#6cc3ff,#3a97e8);pointer-events:none}
 #dpad i svg{width:52%}
 #dpad[data-on=l] i.l,#dpad[data-on=r] i.r,.cb.on{transform:translateY(5px);box-shadow:inset 0 6px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.16),0 1px 0 var(--brown);filter:brightness(1.08)}
-.acts{display:grid;grid-template-columns:auto auto;grid-template-areas:"sw pow" "jump jump";gap:6px 12px;justify-items:center;align-items:center}
+.acts{display:flex;align-items:flex-end;gap:14px}
 .cb.jump{grid-area:jump;width:96px;height:96px;background:linear-gradient(#5fe6c0,#16a97a)}.cb.jump svg{width:54%}
 .cb.pow{grid-area:pow;width:70px;height:70px;background:linear-gradient(#fff3a8,#ffc928)}.cb.pow[data-k=ais]{background:linear-gradient(#f1eaff,#b99aff)}.cb.pow img{width:68%;pointer-events:none}
 .cb.sw{grid-area:sw;width:64px;height:64px;background:#fff;overflow:visible}
@@ -106,7 +106,6 @@ body{background:#1db2fd}
   #pad{position:absolute;left:0;right:0;bottom:0;height:auto;background:none;border:0;pointer-events:none;padding:0 calc(16px + env(safe-area-inset-right,0px)) calc(10px + var(--safeB)) calc(16px + env(safe-area-inset-left,0px));align-items:flex-end}
   #pad>*{pointer-events:auto}
   #dpad i,.cb{opacity:.93}
-  .acts{grid-template-columns:auto auto auto;grid-template-areas:"sw pow jump";align-items:flex-end;gap:10px}
 }
 @media (orientation:landscape) and (max-height:520px){
   .hud .rb{width:42px;height:42px}#hWho{width:52px;height:52px}
@@ -195,3 +194,19 @@ body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 #inFind{background:none;padding:0;box-shadow:none;margin:10px 0 0;gap:8px}
 #inFind span{width:auto;height:auto;display:inline-flex}#inFind span>img{width:28px;height:28px}
 #garden .bar h2{font-size:clamp(17px,4.7vw,30px)}
+.cb.pow{width:78px;height:78px;margin-bottom:26px}
+.powhint .cb.pow{animation:powhint .7s ease-in-out infinite}
+@keyframes powhint{0%,100%{transform:scale(1);box-shadow:inset 0 6px 0 rgba(255,255,255,.4),inset 0 -7px 0 rgba(0,0,0,.16),0 6px 0 var(--brown),0 0 0 0 rgba(255,255,255,.9)}50%{transform:scale(1.14);box-shadow:inset 0 6px 0 rgba(255,255,255,.4),inset 0 -7px 0 rgba(0,0,0,.16),0 6px 0 var(--brown),0 0 0 14px rgba(255,255,255,0)}}
+/* choose your hero */
+.pick{margin-top:12px}.pick p{font:400 19px "Lilita One",sans-serif;color:#1c5fb8;margin:0 0 6px}
+.pick>div{display:flex;gap:10px}
+.pk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 9px;border-radius:26px;border:5px solid #cfd9e4;background:#f4f7fa;transition:transform .15s;position:relative}
+.pk .pp{height:104px;object-fit:contain;filter:grayscale(.55);opacity:.8;transition:.2s}
+.pk b{font:400 20px "Lilita One",sans-serif;color:#6b7f95;display:flex;align-items:center;gap:5px}.pk b img{width:24px;height:24px;object-fit:contain}
+.pk small{font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.15}
+.pk.on{border-color:var(--brown);box-shadow:0 5px 0 var(--brown);transform:translateY(-3px)}
+.pk.mo.on{background:linear-gradient(#fff9d6,#ffe27a)}.pk.ais.on{background:linear-gradient(#f6f0ff,#d9c8ff)}
+.pk.on .pp{filter:none;opacity:1;animation:bounce 1.2s ease-in-out infinite}.pk.on b{color:#1c5fb8}
+.pk.on::after{content:"✓";position:absolute;right:-8px;top:-10px;width:32px;height:32px;border-radius:50%;background:var(--grn);border:3px solid var(--brown);color:#fff;font:400 19px/26px "Lilita One",sans-serif}
+.calm .pk.on .pp,.calm .powhint .cb.pow{animation:none}
+@media (orientation:landscape) and (max-height:520px){.cb.pow{width:68px;height:68px;margin-bottom:0}}

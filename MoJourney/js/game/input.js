@@ -2,7 +2,7 @@
    Keyboard and on-screen buttons end up as the same small "pad" object:
      { left, right, jump (held), jumpP (just pressed), powerP (just pressed) }
    One player:  arrows or A/D to walk · Up, W or Space to jump · X, / or Shift for the power ·
-                C, Q or Tab to switch hero · P or Esc to pause.
+                P or Esc to pause. The hero is chosen before the level; there is no switching.
    Two players: player 1 (Baby Mo) arrows, Up or Space, / or Right Shift or Enter ·
                 player 2 (Baby Ais) A/D, W, E or F.
    To add a game controller later, write its state into `T` (touch) or add a third source in pad(). */
@@ -20,7 +20,6 @@
     held[c] = true;
     if (J1.includes(c)) edge.jump1++; if (J2.includes(c)) edge.jump2++;
     if (P1.includes(c) || PS.includes(c)) edge.pow1++; if (P2.includes(c)) edge.pow2++;
-    if (c === 'KeyC' || c === 'KeyQ' || c === 'Tab') edge.sw++;
     if (c === 'Escape' || c === 'KeyP') edge.pause++;
   });
   window.addEventListener('keyup', (e) => { held[e.code] = false; });
@@ -60,8 +59,6 @@
       };
       btn('#cJump', () => { T.jump = true; edge.jump1++; }, () => { T.jump = false; });
       btn('#cPow', () => { edge.pow1++; });
-      btn('#cSw', () => { edge.sw++; });
-      $('#hWho').addEventListener('click', () => { edge.sw++; });
       /* no scrolling, zooming or text selection while playing */
       $('#play').addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
       $('#play').addEventListener('contextmenu', (e) => e.preventDefault());

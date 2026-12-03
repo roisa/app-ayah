@@ -43,15 +43,15 @@ see rewards → see the garden grow.
 
 | | |
 |---|---|
-| Heroes | Baby Mo: higher jump, Star Dash (breaks star blocks), Star Bounce (star pads), star switch. Baby Ais: Crescent Glide (hold jump), Moon Light (shows hidden platforms and items), Moon Bridge, moon switch. Both: walk, run, jump, double jump |
-| Modes | One player with hero switching and a companion that follows; two players on one keyboard (Pause menu); "Helping hand" (Settings) floats the other hero to the right plate in two-hero puzzles |
+| Heroes | Baby Mo: higher jump, Star Dash (breaks star blocks), Star Bounce (star pads), star switch. Baby Ais: Crescent Glide (hold jump), Moon Light (shows hidden platforms and items), Moon Bridge, moon switch. Both: walk, run, jump, double jump. Every high ledge has two ways up: a star pad for Mo and hidden moon steps for Ais, so the level can be finished with either hero |
+| Modes | One player: the child chooses Baby Mo or Baby Ais on the level introduction and plays that hero for the whole level. There is no switching. The other hero follows and helps with their own power by themselves (Ais lights hidden things and the Moon Bridge for Mo; Mo breaks star blocks for Ais; at the gate the friend floats to the other plate). Two players on one keyboard (Pause menu) |
 | Collectibles | 69 Hasanat Tokens (some hidden), 3 stars, 3 crescents |
 | Good-deed missions | Helping others (find Kiki's 5 apples and bring them back), Sharing food (a strawberry for Bloop), Working together (the gate) |
 | Rewards | 3 of 8 badges (Kindness, Sharing, Friendship); garden growth (flowers, date palms, friendship lights, Kiki and Bloop visit); 8 decorations to buy with tokens |
 | Other | checkpoint flag that survives closing the game, pause, completion screen, world map, heroes page, settings, parent area (3-second hold gate) with a report that has no scores or rankings |
 
-Controls. Touch: walk strip, jump, power, switch. Keyboard: arrows or A/D, Up/W/Space to jump,
-X for the power, C to switch, P to pause. Two players: Mo uses arrows, Up and `/`; Ais uses A/D, W and E.
+Controls. Touch: walk strip, jump, power (it glows when the power is useful here). Keyboard: arrows
+or A/D, Up/W/Space to jump, X for the power, P to pause. Two players: Mo uses arrows, Up and `/`; Ais uses A/D, W and E.
 
 Forgiving physics (`TUNE` in `js/game/player.js`): coyote time, jump buffering, adjustable jump
 height, smooth acceleration, one-way platforms, wide collection range.

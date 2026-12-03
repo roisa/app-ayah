@@ -1,5 +1,5 @@
 // Journey to Jannah: offline support. Bump VERSION when files change.
-const VERSION = 'mojj-v1';
+const VERSION = 'mojj-v2';
 const FILES = [
   './',
   'art/garden/bee.webp',
