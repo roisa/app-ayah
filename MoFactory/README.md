@@ -65,6 +65,7 @@ MoFactory/
   js/ui/flow.js         starting a level, rewards, saving, win screen
   js/main.js            start-up
   sw.js                 offline support
+  art/f/                Mo Factory art set: bins, conveyor, machines, jellies, bottles, truck, badges
   art/products/         fruit and vegetable art (the Mo Games icon set, also used in Nur Connect)
   art/mo/               Baby Mo poses (approved artwork, copied from the other games)
   ui/, art/ui/          buttons and map art (copied from Mo Block Go! and Nur Connect)
@@ -104,9 +105,13 @@ version number; `MIGRATIONS` in `save.js` upgrades old saves. A broken save neve
 it starts clean and the broken text is kept under `mofa.save.bad`. Reset is in the parent area
 (hold for 3 seconds). Language is shared with the other games (`moLang`).
 
-## Replacing placeholder art and sound
+## Art and sound
 
-- Machines, jellies, bottles, the truck and decorations are vector drawings in `js/game/art.js`.
-  Each is one function; return an `<img>` there to use final artwork.
+- `art/f/` holds the Mo Factory art set (sorting bins, conveyor belts, feeder, machines with an idle
+  and a working picture, jellies, colour badges, bottles, box, basket, truck, coin, stars, world
+  badges, map buttons, decorations). Replace a file with one of the same name to update it.
+- Each bin picture has a blank white plate and a blank dark pill; the game draws the rule's icon and
+  the count on them. Where the plate sits in each colour's picture is set in `css/play.css` (`.b-<colour>`).
+- The factory hall background, the size icons and the number icons are still drawn by the game (`js/game/art.js`).
 - Sound effects are functions in `sfx` in `js/core/audio.js`; replace one with a file player to use a recording.
 - Spoken text uses the device's text-to-speech.

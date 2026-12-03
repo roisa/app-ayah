@@ -7,7 +7,8 @@
 (function () {
   const MF = window.MF, $ = MF.$, el = MF.el;
   const A = () => MF.Audio, t = (k, v) => MF.i18n.t(k, v);
-  const TINTS = ['#22c08d', '#3fa8ff', '#ff5fa8', '#ffc928'];
+  const BIN = { red: 1, yellow: 1, green: 1, orange: 1, purple: 1, blue: 1, pink: 1 }, BINTINT = ['green', 'blue', 'pink', 'yellow'];
+  const CRATE = { red: 'red', yellow: 'yellow', green: 'green', purple: 'purple', blue: 'blue' };
   let P = null;                       // the round being played
   let stage, layer, U = 4;            // stage element, item layer, size unit in px
 
@@ -20,13 +21,13 @@
     const wide = availW > availH * 1.25;
     /* height the scene needs, in units: board 31, belt 31, bins 37, lane 19, star bar 10, plus the
        middle strip (machine trays and the pattern tray need more room than plain sorting) */
-    const type = P ? P.round.type : 'sort', midU = type === 'produce' ? 23 : type === 'pattern' ? 21 : 3;
-    U = wide ? Math.max(2.2, Math.min(availW / 138, 7, availH / (99 + midU))) : Math.max(2.2, Math.min(availW / 100, 7, availH / (130 + midU)));
+    const type = P ? P.round.type : 'sort', midU = type === 'produce' ? 21 : type === 'pattern' ? 21 : type === 'order' ? 10 : 3;
+    U = wide ? Math.max(2.2, Math.min(availW / 138, 7, availH / (104 + midU))) : Math.max(2.2, Math.min(availW / 100, 7, availH / (137 + midU)));
     col.classList.toggle('wide', wide);
     /* tall phones: spend spare height on breathing room instead of leaving one empty band */
-    const spare = Math.max(0, availH / U - (wide ? 97 : 128) - midU);
-    col.style.setProperty('--mid', midU + Math.min(spare * 0.3, 9));
-    col.style.setProperty('--gap', Math.min(spare * 0.25, 7));
+    const spare = Math.max(0, availH / U - (wide ? 104 : 137) - midU);
+    col.style.setProperty('--mid', midU + Math.min(spare * 0.45, 12));
+    col.style.setProperty('--gap', Math.min(spare * 0.3, 8));
     col.style.setProperty('--u', U + 'px'); col.style.width = U * (wide ? 136 : 100) + 'px';
     if (P) requestAnimationFrame(() => P.items.forEach((r) => { if (!r.flying && r !== drag.rec) goHome(r, false); }));
   }
@@ -63,11 +64,11 @@
     row.className = 'tgts k' + R.targets.filter((x) => x.kind !== 'tray').length + ' ' + R.type;
     row.innerHTML = R.targets.map((tg, i) => {
       if (tg.kind === 'chute') {
-        const c = tg.rule.color ? MF.COLORS[tg.rule.color] : TINTS[i % 4];
-        /* one bin component for every sorting rule: open top, picture plate, counter, lights */
-        return `<button class="tgt chute bin" data-t="${tg.id}" style="--c:${c};--c2:${MF.Art.dark(c, 0.2)};--c3:${MF.Art.light(c, 0.45)};--c4:${MF.Art.dark(c, 0.5)}">
-          <span class="body"><span class="plate">${MF.Art.label(tg.rule)}</span><span class="cnt"><b>0</b><i>/${tg.need}</i></span><span class="lights"><i></i><i></i><i></i></span></span>
-          <span class="rim"><span class="mouth"></span></span></button>`;
+        /* one bin component for every sorting rule: the bin picture, with the rule's icon on its
+           white plate and the count on its dark pill */
+        const bc = tg.rule.color && BIN[tg.rule.color] ? tg.rule.color : BINTINT[i % 4];
+        return `<button class="tgt chute bin b-${bc}" data-t="${tg.id}" data-c="${bc}">${MF.Art.fimg('bin-' + bc, 'binimg')}
+          <span class="plate">${MF.Art.label(tg.rule)}</span><span class="cnt"><b>0</b><i>/${tg.need}</i></span><span class="mouth"></span></button>`;
       }
       if (tg.kind === 'box') return `<button class="tgt bigbox" data-t="box">${MF.Art.box()}<span class="mouth"></span><span class="ghosts" id="ghosts"></span></button>`;
       if (tg.kind === 'share') return `<button class="tgt share" data-t="share">${MF.Art.basket()}<span class="mouth"></span><span class="cnt"><b>0</b></span></button>`;
@@ -111,7 +112,7 @@
   function renderDecos() {
     const f = MF.Save.data.factory, play = $('#play');
     const belt = MF.SHOP.belt.find((b) => b.id === f.belt) || MF.SHOP.belt[0], wall = MF.SHOP.wall.find((w) => w.id === f.wall) || MF.SHOP.wall[0];
-    play.style.setProperty('--belt', belt.a); play.style.setProperty('--belt2', belt.b);
+    $('#belt').style.backgroundImage = `url(art/f/belt-${belt.id}.webp)`;
     const key = wall.id + '|' + f.deco.join(',');
     if (renderDecos.key !== key) { renderDecos.key = key; $('#scene').innerHTML = MF.Art.scene(wall) + f.deco.map((d) => `<span class="deco d-${d}">${MF.Art.deco(d)}</span>`).join(''); }
   }
@@ -272,7 +273,7 @@
     if (R.type === 'sort') {
       tg.have++; node.querySelector('.cnt b').textContent = tg.have; if (tg.have >= tg.need) node.classList.add('full');
       const line = R.order.find((o) => o.target === tg.id); line.have++; P.placed++;
-      ride(node, node.style.getPropertyValue('--c')); renderOrder(); fillBelt();
+      ride(node, CRATE[node.dataset.c]); renderOrder(); fillBelt();
       if (P.placed >= R.total) finish();
       return;
     }
@@ -344,7 +345,7 @@
   /* A little crate rides the bottom belt into the truck. */
   function ride(node, color) {
     const lane = $('#lane'), c = center(node), l = center(lane), tr = center($('#truck'));
-    const cr = el('span', 'cr'); cr.style.setProperty('--c', color || '#f0b973'); cr.style.left = c.x - (l.x - l.w / 2) + 'px';
+    const cr = el('span', 'cr', MF.Art.fimg('crate-' + (color || 'tan'))); cr.style.left = c.x - (l.x - l.w / 2) + 'px';
     lane.appendChild(cr); lane.classList.add('run');
     requestAnimationFrame(() => { cr.style.transform = `translateX(${tr.x - tr.w * 0.2 - c.x}px)`; });
     setTimeout(() => { cr.remove(); const n = $('#truckN'); n.textContent = +n.textContent + 1; const k = $('#truck'); k.classList.remove('bump'); void k.offsetWidth; k.classList.add('bump'); if (!lane.querySelector('.cr')) lane.classList.remove('run'); }, 900);
@@ -359,7 +360,7 @@
     if (P.done) return; P.done = true; P.busy = true; clearHint(); clearTimeout(idleT); select(null);
     const R = P.round, box = $('.tgt.bigbox'), tray = $('.tgt.tray');
     const src = box || tray;
-    P.timers.push(setTimeout(() => { if (!P) return; if (box) { box.classList.add('closed'); A().sfx.pack(); } if (src) P.timers.push(setTimeout(() => P && ride(src, '#f0b973'), 350)); }, 300));
+    P.timers.push(setTimeout(() => { if (!P) return; if (box) { box.classList.add('closed'); A().sfx.pack(); } if (src) P.timers.push(setTimeout(() => P && ride(src), 350)); }, 300));
     P.timers.push(setTimeout(() => { if (!P) return; $('#truck').classList.add('go'); A().sfx.truck(); mo('jump'); }, src ? 1650 : 1100));
     P.timers.push(setTimeout(() => {
       if (!P) return;
