@@ -40,7 +40,7 @@
       if (!snap) { s.run = null; }
       const L = (G.L = new MJ.Level(id, snap)), x = snap ? L.flag.x : L.d.start;
       G.heroes = [new MJ.Hero('mo', x, GY), new MJ.Hero('ais', x - 60, GY)];
-      G.active = G.heroes[0]; G.two = !!s.settings.two && !MJ.touch;
+      G.two = !!s.settings.two && !MJ.touch; G.active = G.heroes[s.hero === 'ais' && !G.two ? 1 : 0]; document.body.classList.remove('powhint');
       G.won = false; G.paused = false; G.fx = []; G.flies = []; G.floats = []; G.news = { badges: [], grew: [] }; G.talkQ = []; G.talkT = 0; $('#talk').classList.remove('on');
       G.cam = MJ.clamp(x - G.vw / 2, 0, Math.max(0, L.w - G.vw)); G.time = 0;
       s.stats.plays++; MJ.Save.save(); MJ.Input.clear();
@@ -63,7 +63,6 @@
 
     step(dt) {
       const L = G.L, I = MJ.Input;
-      if (I.take('sw') && !G.two && !G.won) G.switchHero();
       if (G.two) { G.heroes[0].update(dt, I.pad('p1'), L); G.heroes[1].update(dt, I.pad('p2'), L); }
       else {
         const other = G.heroes.find((h) => h !== G.active);
@@ -84,19 +83,10 @@
       for (const f of G.floats) { f.life -= dt; f.y -= 38 * dt; } G.floats = G.floats.filter((f) => f.life > 0);
     },
 
-    switchHero() {
-      const other = G.heroes.find((h) => h !== G.active), L = G.L;
-      const pl = L.plates.find((p) => p.kind === G.active.kind);
-      G.active.hold = !L.f.gate && !!(pl && pl.down);          // a hero on the right plate stays there
-      other.hold = false; other.stuck = 0; G.active = other;
-      MJ.Audio.sfx.sw(); G.puff(other.cx, other.y + 20, other.kind === 'mo' ? '#ffe066' : '#dcd0ff', 10); G.who();
-      MJ.Save.data.stats.switches++;
-    },
     who() {
       const k = G.active.kind, w = $('#hWho');
       w.dataset.k = k; $('#hWhoPic').src = k === 'mo' ? 'art/mo/mo.webp' : MJ.Art.aisFace; $('#hWhoSym').src = k === 'mo' ? 'art/w/star.webp' : 'art/w/crescent.webp';
       $('#cPowPic').src = k === 'mo' ? 'art/w/star.webp' : 'art/w/crescent.webp'; $('#cPow').dataset.k = k;
-      $('#cSwPic').src = k === 'mo' ? MJ.Art.aisFace : 'art/mo/mo.webp';
     },
 
     /* ---------- things that happen ---------- */
@@ -222,7 +212,7 @@
         if (h.kind === 'ais' && h.gliding) { c.globalAlpha = 0.85; c.drawImage(im.crescent, h.cx - 34, h.y - 46 + Math.sin(time * 9) * 2, 68, 68); c.globalAlpha = 1; }
         A.hero(c, { kind: h.kind, x: h.cx, y: h.feet + 3, face: h.face, pose: h.pose, t: h.t, squash: h.squash }, 96);
         if (h.bub) { c.fillStyle = 'rgba(190,235,255,.35)'; c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 3; c.beginPath(); c.arc(h.cx, h.y + 22, 62, 0, 7); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(h.cx - 26, h.y - 6, 14, 7, -0.7, 0, 7); c.fill(); }
-        if (h === G.active && !G.two && !h.bub && !G.won) { const ay = h.y - 52 + Math.sin(time * 5) * 3; c.drawImage(h.kind === 'mo' ? im.star : im.crescent, h.cx - 13, ay - 13, 26, 26); }
+        if (h === G.active && !G.two && !h.bub && !G.won && h.t < 6) { const ay = h.y - 52 + Math.sin(time * 5) * 3; c.drawImage(h.kind === 'mo' ? im.star : im.crescent, h.cx - 13, ay - 13, 26, 26); }
         if (h.hold) { c.globalAlpha = 0.9; c.drawImage(im.sparkle, h.cx - 8, h.y - 50, 16, 20); c.globalAlpha = 1; }
       }
       for (const p of G.fx) {

@@ -59,13 +59,42 @@
     }
     bumped(h, s) {
       if (h !== MJ.Game.active || (this._bump || 0) > this.t) return; this._bump = this.t + 6;
-      if (s.block) MJ.Game.tip('tBlocks', 'mo'); else if (s.gate) MJ.Game.tip('tBoth');
+      if (s.gate) MJ.Game.tip('tBoth'); else if (s.block && h.kind === 'mo') MJ.Game.tip('useStar', 'mo');
+    }
+    /* the nearest hidden group (moon steps, hidden things, a Moon Bridge) close to a hero */
+    hiddenNear(h, R) {
+      const near = (x, y) => Math.abs(x - h.cx) < R && Math.abs(y - (h.y + 30)) < 330;
+      for (const i of this.items) if (i.hid && !this.f[i.hid] && near(i.x, i.y)) return i.hid;
+      for (const s of this.solids) if (s.hid && !this.f[s.hid] && near(s.x + s.w / 2, s.y)) return s.hid;
+      for (const p of this.posts) if (!this.f[p.id] && near(p.x, GY - 60)) return p.id;
+      return null;
+    }
+    /* One player: the friend uses their own power when it is needed, so the child never has to
+       switch heroes. Baby Ais lights hidden things for Baby Mo; Baby Mo breaks star blocks for
+       Baby Ais. The child's own power stays in the child's hands (the button glows as a hint). */
+    friendHelps(dt, heroes, active) {
+      const G = MJ.Game, other = heroes.find((h) => h !== active), w = this.wall;
+      const hid = this.hiddenNear(active, 230), atWall = !w.off && Math.abs(active.cx - (w.x + 30)) < 130 && active.feet > GY - 320;
+      let hint = false;
+      this.helpT = (this.helpT || 0) - dt;
+      if (active.kind === 'mo') {
+        hint = atWall;
+        if (hid && !other.bub && this.helpT <= 0 && Math.abs(other.cx - active.cx) < 260) { this.helpT = 1.2; this.moon(other, hid); G.tip('helpAis', 'ais'); }
+      } else {
+        hint = !!hid;
+        if (hid && this.helpT <= 0) { this.helpT = 12; G.tip('useMoon', 'ais'); }
+        if (atWall && !other.bub && other.onGround && Math.abs(other.cx - active.cx) < 260 && this.helpT2 !== 1) {
+          this.helpT2 = 1; other.face = Math.sign(w.x + 30 - other.cx) || 1; other.dashT = 0.45; other.dashCd = 1; MJ.Audio.sfx.dash(); G.tip('helpMo', 'mo');
+        }
+        if (w.off) this.helpT2 = 0; else if (!atWall) this.helpT2 = 0;
+      }
+      if (hint !== this._hint) { this._hint = hint; document.body.classList.toggle('powhint', hint); }
     }
     /* Moon Light: shows hidden things near Baby Ais and lights Moon Bridge lanterns */
-    moon(h) {
+    moon(h, force) {
       const R = MJ.TUNE.moonReach; MJ.Audio.sfx.moon(); this.rings.push({ x: h.cx, y: h.y + 20, r: 10, R });
       const near = (x, y) => Math.hypot(x - h.cx, y - (h.y + 30)) < R;
-      const groups = {};
+      const groups = {}; if (force) groups[force] = 1;
       this.items.forEach((i) => { if (i.hid && !this.f[i.hid] && near(i.x, i.y)) groups[i.hid] = 1; });
       this.solids.forEach((s) => { if (s.hid && !this.f[s.hid] && near(s.x + s.w / 2, s.y)) groups[s.hid] = 1; });
       this.posts.forEach((p) => { if (!this.f[p.id] && near(p.x, GY - 60)) groups[p.id] = 1; });
@@ -97,7 +126,7 @@
         for (const p of this.pads) {
           if (h.vy >= 0 && Math.abs(h.cx - p.x) < 44 && h.feet >= GY - 16 && h.feet <= GY + 2) {
             if (h.kind === 'mo') { h.vy = -MJ.TUNE.padBounce; h.bounced = true; h.jumps = 1; h.onGround = false; h.coyote = 0; h.buffer = 0; p.t = 0; MJ.Audio.sfx.boing(); G.puff(p.x, GY - 10, '#ffe066', 8); }
-            else if (h.onGround && p.t > 1.2) { h.vy = -300; p.t = 0.5; MJ.Audio.sfx.bump(); if (h === active) G.tip('needMo', 'mo'); }
+            else if (h.onGround && p.t > 1.2 && h === active) { h.vy = -300; p.t = 0.5; MJ.Audio.sfx.bump(); G.tip('needMo', 'ais'); }
           }
         }
         /* falling in the water is never the end: a bubble carries the hero back */
@@ -116,12 +145,12 @@
       if (!f.gate) {
         const some = this.plates.some((p) => p.down);
         this.plateWait = some && !all ? this.plateWait + dt : 0;
-        /* a hero who is standing on the right plate keeps standing there */
-        heroes.forEach((h) => { if (h !== active && !G.two) { const pl = this.plates.find((p) => p.kind === h.kind); if (pl && pl.down) h.hold = true; } });
-        if (some && !all && !G.two) {
-          const other = heroes.find((h) => h !== active), pl = this.plates.find((p) => p.kind === other.kind);
-          if (MJ.Save.data.settings.easy && !pl.down && !other.bub && this.plateWait > 0.8) { other.hold = true; other.bubbleTo(pl.x, pl.y); }
-          else if (this.plateWait > 4 && !pl.down) { this.plateWait = -8; G.tip(active.kind === pl.kind ? 'tBoth' : 'tSwitch', pl.kind, true); }
+        /* one player: while the child's hero stands on its plate, the friend floats to the other
+           plate and waits there; step off and the friend comes back */
+        if (!G.two) {
+          const other = heroes.find((h) => h !== active), mine = this.plates.find((p) => p.kind === active.kind), pl = this.plates.find((p) => p.kind === other.kind);
+          if (mine.down) { other.hold = true; if (!pl.down && !other.bub && this.plateWait > 0.5 && (Math.abs(other.cx - pl.x) > 30 || Math.abs(other.feet - pl.y) > 40)) other.bubbleTo(pl.x, pl.y); }
+          else if (other.hold) { other.hold = false; other.stuck = 0; }
         }
         if (all) {
           f.gate = 1; this.gate.door.off = true; heroes.forEach((h) => (h.hold = false)); MJ.Audio.sfx.gate(); G.shake(0.3);
@@ -135,6 +164,7 @@
       /* signs teach one thing each, once */
       for (const s of this.signs) if (!s.seen && Math.abs(active.cx - s.x) < 120) { s.seen = true; G.tip(s.t, s.who); }
 
+      if (!G.two) this.friendHelps(dt, heroes, active);
       this.updateKiki(dt, heroes, active); this.updateBloop(dt, heroes, active);
       if (active.cx > this.exit - 6 && !active.bub) G.finish();
     }

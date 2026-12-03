@@ -15,9 +15,10 @@
     deeds: {},                 // good-deed mission id -> times completed
     badges: {},                // badge id -> 1
     garden: { decor: {} },     // decorations bought with tokens (what grows comes from `deeds`)
+    hero: 'mo',                // the hero the child chose to play (the other one follows and helps)
     run: null,                 // checkpoint snapshot of an unfinished level
     seen: {},                  // one-time hints already shown
-    settings: { sound: true, music: true, voice: true, calm: false, hints: true, easy: false, two: false },
+    settings: { sound: true, music: true, voice: true, calm: false, hints: true, two: false },
     stats: { plays: 0, secs: 0, switches: 0 },
   });
 
@@ -39,6 +40,7 @@
       const l = raw.levels[k]; if (!isObj(l)) continue;
       s.levels[k] = { done: int(l.done, 0, 0, 9999), stars: int(l.stars, 0, 0, 9), cres: int(l.cres, 0, 0, 9), tokens: int(l.tokens, 0, 0, 9999) };
     }
+    if (raw.hero === 'ais') s.hero = 'ais';
     flags(raw.deeds, s.deeds, 9999); flags(raw.badges, s.badges); flags(raw.seen, s.seen);
     if (isObj(raw.garden)) flags(raw.garden.decor, s.garden.decor, 2);
     if (isObj(raw.run) && typeof raw.run.level === 'string') {
@@ -74,7 +76,7 @@
     save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); } catch (e) {} },
     reload() { this.data = load(); return this.data; },
     /* Reset progress but keep the grown-ups' settings. */
-    reset() { const keep = { settings: this.data.settings }; this.data = Object.assign(fresh(), keep); this.save(); MJ.emit('save:reset'); },
+    reset() { const keep = { settings: this.data.settings, hero: this.data.hero }; this.data = Object.assign(fresh(), keep); this.save(); MJ.emit('save:reset'); },
     count(k) { return Object.keys(this.data[k]).length; },
     _fresh: fresh, _sanitize: sanitize,
   };

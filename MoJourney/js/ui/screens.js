@@ -33,7 +33,12 @@
       $('#inBtns').innerHTML = run
         ? `<button class="bigbtn" data-go="cont"><img src="art/w/flag-3.webp" alt=""><span>${t('cont')}</span></button><button class="pill" data-go="new">${t('fresh')}</button>`
         : `<button class="bigbtn" data-go="new"><img src="ui/play.webp" alt=""><span>${t('bismB')}</span></button>`;
-      MJ.UI.show('intro'); MJ.Audio.say(t('bismS'));
+      Screens.pick(); MJ.UI.show('intro'); MJ.Audio.say(t('pickS'));
+    },
+    /* choose who to play; the other hero comes along and helps */
+    pick() {
+      const h = S().hero, card = (k, pic, sym) => `<button class="pk ${k}${h === k ? ' on' : ''}" data-h="${k}" aria-pressed="${h === k}"><img class="pp" src="${pic}" alt=""><b><img src="${sym}" alt="">${t(k === 'mo' ? 'hMo' : 'hAis')}</b><small>${t(k === 'mo' ? 'pkMo' : 'pkAis')}</small></button>`;
+      $('#inPick').innerHTML = `<p>${t('pickS')}</p><div>${card('mo', 'art/mo/mo.webp', 'art/w/star.webp')}${card('ais', MJ.Art.aisFace, 'art/w/crescent.webp')}</div>`;
     },
     begin(cont) {
       MJ.Audio.sfx.bism(); MJ.Audio.say(t('bism'));
@@ -104,11 +109,12 @@
         const b = e.target.closest('[data-lv]'); if (b) { tap(); Screens.intro(b.dataset.lv); return; }
         if (e.target.closest('.wcard.locked, .lv:not(.go)')) { MJ.Audio.sfx.oops(); MJ.UI.toast(t('soon')); }
       });
+      $('#inPick').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; S().hero = b.dataset.h; MJ.Save.save(); MJ.Audio.sfx.sw(); MJ.Audio.say(t(S().hero === 'mo' ? 'hMo' : 'hAis')); Screens.pick(); });
       $('#inBtns').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) Screens.begin(b.dataset.go === 'cont'); });
       $('#pzResume').onclick = () => { tap(); Screens.resume(); };
       $('#pzRestart').onclick = () => { tap(); MJ.UI.ov('pause', false); S().run = null; MJ.Game.start(MJ.Game.L.id, false); };
       $('#pzQuit').onclick = () => { tap(); MJ.UI.ov('pause', false); MJ.Game.paused = false; MJ.UI.show('home', false); };
-      $('#togTwo').addEventListener('click', () => { const st = S().settings; st.two = !st.two; MJ.Save.save(); tap(); Screens.renderPause(); MJ.Game.two = st.two && !MJ.touch; document.body.classList.toggle('two', MJ.Game.two); MJ.Game.heroes.forEach((h) => (h.hold = false)); });
+      $('#togTwo').addEventListener('click', () => { const st = S().settings; st.two = !st.two; MJ.Save.save(); tap(); Screens.renderPause(); MJ.Game.two = st.two && !MJ.touch; document.body.classList.toggle('two', MJ.Game.two); MJ.Game.heroes.forEach((h) => (h.hold = false)); MJ.Game.active = MJ.Game.heroes[S().hero === 'ais' && !MJ.Game.two ? 1 : 0]; MJ.Game.who(); });
       $('#dGarden').onclick = () => { tap(); MJ.UI.ov('done', false); Screens.garden(); MJ.UI.show('garden'); };
       $('#dAgain').onclick = () => { tap(); MJ.UI.ov('done', false); MJ.Game.start(MJ.Game.L.id, false); };
       $('#dMap').onclick = () => { tap(); MJ.UI.ov('done', false); Screens.map(); MJ.UI.show('map'); };
@@ -117,7 +123,7 @@
         if (r === 'need') { MJ.Audio.sfx.oops(); MJ.UI.toast(t('gNeed')); return; }
         MJ.Audio.sfx[r === 'put' ? 'grow' : 'place'](); MJ.UI.toast(t(r === 'put' ? 'gPut' : 'gAway')); Screens.garden(); MJ.UI.renderTop();
       });
-      MJ.on('lang', () => { const s = MJ.scene; if (s === 'map') Screens.map(); if (s === 'garden') Screens.garden(); if (s === 'badges') Screens.badges(); if (s === 'heroes') Screens.heroes(); if (s === 'play') MJ.Game.objective(); });
+      MJ.on('lang', () => { const s = MJ.scene; if (s === 'map') Screens.map(); if (s === 'garden') Screens.garden(); if (s === 'badges') Screens.badges(); if (s === 'heroes') Screens.heroes(); if (s === 'play') MJ.Game.objective(); if (s === 'intro') Screens.pick(); });
       MJ.on('save:reset', () => { Screens.newGrown = []; });
     },
   };

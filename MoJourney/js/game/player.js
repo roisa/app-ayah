@@ -30,7 +30,7 @@
     get feet() { return this.y + this.h; }
 
     /* float to a place inside a bubble (after a splash, or to catch up) */
-    bubbleTo(x, y) { this.bub = { x: x - this.w / 2, y: y - this.h }; this.vx = this.vy = 0; this.dashT = 0; this.hold = false; MJ.Audio.sfx.bubble(); }
+    bubbleTo(x, y) { this.bub = { x: x - this.w / 2, y: y - this.h }; this.vx = this.vy = 0; this.dashT = 0; MJ.Audio.sfx.bubble(); }
 
     update(dt, pad, L) {
       this.t += dt; this.squash *= Math.pow(0.001, dt); this.dashCd -= dt; this.moonCd -= dt;
@@ -106,7 +106,7 @@
      never fall behind (a bubble carries the companion when the way is too hard), never block. */
   function companionPad(me, lead, L, dt) {
     const pad = { left: false, right: false, jump: false, jumpP: false, powerP: false };
-    if (me.bub || me.cheer) return pad;
+    if (me.bub || me.cheer || me.dashT > 0) return pad;
     if (me.hold) { me.stuck = 0; return pad; }
     const dx = lead.cx - me.cx, dist = Math.abs(dx), dy = lead.feet - me.feet, dir = Math.sign(dx) || 1;
     /* far away, fallen, or the leader is somewhere this hero cannot walk to: float over */
