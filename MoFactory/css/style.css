@@ -101,15 +101,16 @@ svg{display:block}
 .node{position:absolute;width:84px;height:84px;margin-left:-42px;display:grid;place-items:center;transition:transform .15s}
 .node:active{transform:scale(.92)}
 .node .nart{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(74,44,20,.25))}
-.node b{position:relative;font-size:30px;color:#fff;-webkit-text-stroke:5px var(--brown);paint-order:stroke fill;margin-top:-10px}
-.node.boss b{margin-top:8px;font-size:26px}
+.node b{position:relative;font-size:30px;color:#fff;-webkit-text-stroke:5px var(--brown);paint-order:stroke fill;margin-top:-2px}
+.node.boss:not(.lock) b{margin-top:14px;font-size:28px}
+.node.boss:not(.lock) .nart{left:-7px;top:-24px;width:98px;height:118px}
 .node.lock .nart{filter:grayscale(.3) drop-shadow(0 5px 0 rgba(74,44,20,.2));opacity:.85}
-.nlock{position:absolute;width:42px;height:42px;top:14px}
+.nlock{position:absolute;width:40px;height:44px;top:18px;object-fit:contain}
 .node.cur{animation:pulse 1.2s ease-in-out infinite}
 .node.cur::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:5px dashed #fff;animation:spin 6s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .nst{position:absolute;bottom:-12px;display:flex;gap:1px}
-.nst i{width:22px;height:22px;background:url(../ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.5);opacity:.5}
+.nst i{width:22px;height:22px;background:url(../art/f/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.5);opacity:.5}
 .nst i.on{filter:none;opacity:1}
 .node.lock .nst{display:none}
 
@@ -177,7 +178,7 @@ svg{display:block}
 .gi b{position:absolute;right:-8px;bottom:-6px;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;border:3px solid var(--brown);font:400 16px/22px "Lilita One",sans-serif}
 .goalT{margin-top:8px}
 .stars3{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
-.stars3 i{width:58px;height:58px;background:url(../ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.6);opacity:.4;transform:scale(.8)}
+.stars3 i{width:58px;height:58px;background:url(../art/f/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.6);opacity:.4;transform:scale(.8)}
 .stars3 i.on{filter:none;opacity:1;animation:starIn .5s cubic-bezier(.3,1.8,.5,1) forwards}
 .stars3 i:nth-child(2){margin-top:-10px}
 @keyframes starIn{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1.05) rotate(0)}}
@@ -255,3 +256,19 @@ svg{display:block}
   #home .bar{padding-bottom:0}.rb{width:48px;height:48px}
   .box{padding:14px 18px}.box .mo{height:64px}.box .arb{font-size:26px}.box h3{font-size:26px}.stars3 i{width:44px;height:44px}.fact{margin-top:8px;padding:6px 12px}.bigbtn{margin-top:8px;padding:9px 22px}.goal{margin-top:6px}
 }
+
+/* Mo Factory art set (art/f): pictures that stack two states or carry a label */
+.stn-img,.box-img{position:relative;display:block;width:100%;height:100%}
+.stn-img img,.box-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transition:opacity .12s}
+.stn-img .on,.box-img .shut{opacity:0}
+.btl{position:relative;display:block;height:100%;aspect-ratio:141/250;margin:0 auto}
+.btl.cap{aspect-ratio:144/274}.btl.cupw{aspect-ratio:284/300}
+.btl>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+.btl>img.lbl{left:23%;top:42%;width:54%;height:auto;aspect-ratio:1}
+.btl.cap>img.lbl{top:46%}
+.btl.cupw>img.lbl{left:30%;top:50%;width:40%}
+.wbadge img.badge-img{width:100%;height:100%;object-fit:contain}
+.wlock{object-fit:contain}
+.cico{display:block}.cico img,.mi img,.sprev img{width:100%;height:100%;object-fit:contain}
+.mi .stn-img,.stk .stn-img,.stk .box-img{width:100%;height:100%}
+.scene .deco img,.fp-truck img{width:100%;height:100%;object-fit:contain}

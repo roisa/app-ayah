@@ -11,7 +11,7 @@
   MF.Prayer.init();
   $('#truckArt').innerHTML = MF.Art.truck();
   $('#hop').innerHTML = MF.Art.hopper();
-  $('#pSetIco').innerHTML = MF.Art.gear('#fff'); $('#pGear').innerHTML = MF.Art.gear('#ffa51f');
+  $('#pGear').innerHTML = MF.Art.gear('#ffa51f');
 
   /* Quietly fetch the first world's levels once the menu is showing, so Play opens at once. */
   setTimeout(() => MF.Game.ensureWorld('w1').catch(() => {}), 600);

@@ -33,9 +33,9 @@
         const sv = MF.Save.world(w.id), done = Object.keys(sv.stars).length, stars = MF.Save.totalStars(w.id);
         const open = w.ready && total >= w.need;
         const status = !w.ready ? `<span class="wsoon">${t('soon')}</span>` : !open ? `<span class="wsoon">${t('needStars', { n: w.need })}</span>`
-          : `<span class="wprog"><i style="width:${Math.round((done / w.levels) * 100)}%"></i></span><span class="wnum">${t('levelsDone', { a: done, b: w.levels })} · <img src="ui/star.webp" alt=""> ${stars}</span>`;
+          : `<span class="wprog"><i style="width:${Math.round((done / w.levels) * 100)}%"></i></span><span class="wnum">${t('levelsDone', { a: done, b: w.levels })} · <img src="art/f/star.webp" alt=""> ${stars}</span>`;
         return `<button class="wcard${open ? '' : ' locked'}" data-w="${w.id}" style="--a:${w.colors[0]};--b:${w.colors[1]}">
-          <span class="wbadge">${MF.Art.badge(w.badge)}${open ? '' : '<img class="wlock" src="art/ui/padlock.webp" alt="">'}</span>
+          <span class="wbadge">${MF.Art.badge(w.badge)}${open ? '' : '<img class="wlock" src="art/f/padlock.webp" alt="">'}</span>
           <span class="winfo"><small>${i + 1}</small><b class="fun">${L(w.name)}</b>${status}</span>
           ${open ? '<img class="wgo" src="ui/play.webp" alt="">' : ''}</button>`;
       }).join('');
@@ -62,8 +62,8 @@
         const art = locked ? 'node-silver' : lv.boss ? 'node-boss' : st ? 'node-gold' : 'node-green';
         pts.push([x, y + 40]);
         html += `<button class="node${locked ? ' lock' : ''}${cur ? ' cur' : ''}${lv.boss ? ' boss' : ''}" data-n="${lv.id}" style="left:${x}%;top:${y}px" aria-label="Level ${lv.id}">
-          <img class="nart" src="art/ui/${art}.webp" alt="" draggable="false"><b class="fun">${locked ? '' : lv.id}</b>
-          ${locked ? '<img class="nlock" src="art/ui/padlock.webp" alt="">' : ''}
+          <img class="nart" src="art/f/${art}.webp" alt="" draggable="false"><b class="fun">${locked ? '' : lv.id}</b>
+          ${locked ? '<img class="nlock" src="art/f/padlock.webp" alt="">' : ''}
           <span class="nst">${[1, 2, 3].map((k) => `<i class="${k <= st ? 'on' : ''}"></i>`).join('')}</span></button>`;
         y += ROW;
       });
