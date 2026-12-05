@@ -1,5 +1,5 @@
 // Journey to Jannah: offline support. Bump VERSION when files change.
-const VERSION = 'mojj-v10';
+const VERSION = 'mojj-v11';
 const FILES = [
   './',
   'art/ais-aim.webp',

@@ -82,6 +82,13 @@
     65, 0, 69, 0, 72, 0, 69, 0,   77, 0, 0, 72, 0, 0, 69, 0,
     67, 0, 71, 0, 74, 0, 71, 0,   79, 0, 0, 74, 76, 0, 74, 0];
   const MCH = [[48, [60, 64, 67]], [45, [57, 60, 64]], [41, [57, 60, 65]], [43, [55, 59, 62]]];
+  /* "Rainbow Rush": the tune that plays while the rainbow shield lasts. E major, 176 bpm, E – B – C#m – A. */
+  const RMEL = [
+    76, 0, 76, 80, 83, 0, 80, 76,   75, 0, 75, 78, 83, 0, 78, 75,
+    73, 0, 73, 76, 80, 0, 76, 73,   73, 76, 81, 0, 80, 0, 78, 0,
+    83, 0, 80, 83, 88, 0, 83, 80,   87, 0, 83, 87, 90, 0, 87, 83,
+    85, 0, 80, 85, 88, 0, 85, 80,   81, 85, 88, 0, 87, 83, 78, 75];
+  const RCH = [[40, [64, 68, 71]], [35, [63, 66, 71]], [37, [64, 68, 73]], [33, [64, 69, 73]]];
   function mOsc(f, t, d, v, type) {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
@@ -105,17 +112,18 @@
   }
   function schedule() {
     if (!AC || AC.state !== 'running' || !MUS.on) return;
-    const e = 60 / (MUS.rush ? 158 : MUS.bpm) / 2;
+    const e = 60 / (MUS.rush ? 176 : MUS.bpm) / 2;
     if (MUS.t0 < AC.currentTime) MUS.t0 = AC.currentTime + 0.05;
     while (MUS.t0 < AC.currentTime + 0.35) {
       const s = MUS.step % 64, tt = MUS.t0, bar = Math.floor(s / 8), beat = s % 8;
-      if (MUS.rush) {                                   // the rainbow-shield tune: the same chords, fast and bright, with a running beat
-        const [rb, rc] = MCH[bar % 4], up = [rc[0], rc[1], rc[2], rc[0] + 12, rc[2], rc[0] + 12, rc[1] + 12, rc[2]];
-        const n = MN(up[beat] + 14); mOsc(n, tt, 0.16, 0.05, 'square'); mOsc(n * 2, tt, 0.1, 0.012, 'sine');
-        if (beat % 2 === 0) mOsc(MN(rb + 2 + (beat % 4 ? 12 : 0)), tt, 0.16, 0.13, 'triangle');
-        if (beat === 0 || beat === 4) mOsc(95, tt, 0.12, 0.2, 'sine');
-        if (beat === 2 || beat === 6) mHit(tt, 1800, 0.035, 0.12);
-        mHit(tt, 7000, beat % 2 ? 0.006 : 0.012, 0.05);
+      if (MUS.rush) {                                   // the rainbow-shield tune: its own fast melody in a new key, with drums
+        const [rb, rc] = RCH[bar % 4];
+        if (RMEL[s]) { const n = MN(RMEL[s]); mOsc(n, tt, 0.2, 0.075, 'square'); mOsc(n * 2, tt, 0.12, 0.02, 'triangle'); }
+        mOsc(MN(rb + (beat % 2 ? 12 : 0)), tt, 0.13, 0.16, 'sawtooth');                  // bouncing bass on every step
+        if (beat === 2 || beat === 6) rc.forEach((c2) => mOsc(MN(c2), tt, 0.1, 0.022, 'square'));   // chord stabs off the beat
+        if (beat % 4 === 0) { mOsc(120, tt, 0.05, 0.3, 'sine'); mOsc(60, tt + 0.03, 0.12, 0.28, 'sine'); }   // kick
+        if (beat === 2 || beat === 6) mHit(tt, 1500, 0.06, 0.14);                      // snare
+        mHit(tt, 8000, beat % 2 ? 0.01 : 0.018, 0.04);                                  // hi-hat
         MUS.t0 += e; MUS.step++; continue;
       }
       if (MEL[s]) mMarimba(MEL[s], tt);
@@ -173,6 +181,11 @@
   const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
 
   /* switch the hurry-up tune on or off (while the rainbow shield lasts) */
-  function rush(on) { on = !!on; if (MUS.rush === on) return; MUS.rush = on; MUS.step = 0; if (AC) MUS.t0 = AC.currentTime + 0.06; }
+  function rush(on) {
+    on = !!on; if (MUS.rush === on) return; MUS.rush = on; MUS.step = 0; if (!AC) return;
+    if (on && MUS.on) { [64, 68, 71, 76, 80, 83, 88].forEach((n, i) => mOsc(MN(n), AC.currentTime + i * 0.035, 0.18, 0.07, 'square')); MUS.t0 = AC.currentTime + 0.3; }   // a quick run up, then the tune
+    else MUS.t0 = AC.currentTime + 0.06;
+    if (MUS.gain) MUS.gain.gain.setTargetAtTime(on ? Math.max(0.2, musVol() * 1.7) : musVol(), AC.currentTime, 0.08);
+  }
   MJ.Audio = { sfx, tone, say, hush, musicOn, musicOff, musicLevel, rush };
 })();
