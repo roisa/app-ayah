@@ -114,6 +114,7 @@
   function build(world, n, seed, base, extra) {
     const R = rng(seed), d = world + (n - 1) * 0.4;                    // difficulty grows a little with every level
     const L = base || { world, gaps: [], hills: [], stumps: [], blocks: [[4, 4, 'A']], plats: [], tokens: [[3, 5, 1]], stars: [], foes: [], chunks: [] };
+    L.rainbows = []; let gangs = 0;
     L.flags = base ? [base.flag] : []; L.chunks = L.chunks || [];
     const pick = (a) => a[Math.floor(R() * a.length)], chance = (p) => R() < p;
     const foe = (x) => L.foes.push([x, chance(Math.min(0.5, 0.12 + d * 0.05)) ? 'o' : 'b']);
@@ -122,14 +123,15 @@
     const C = {
       run(star) { L.tokens.push([x + 1, x + 4, 1]); if (!star && chance(foeP)) { foe(x + 5); if (chance(foeP * 0.6)) { foe(x + 8); return 10; } } return 7; },
       /* a little crowd of Mischief Makers on open ground: the best place for arrows */
-      gang() { const k = d >= 4 && chance(0.5) ? 4 : 3; for (let i = 0; i < k; i++) foe(x + 6 + i * 3); L.tokens.push([x + 1, x + 3, 1]); L.blocks.push([x + 2, 4, chance(0.5) ? 'A' : '?']); return 8 + k * 3; },
+      /* every second crowd comes with a rainbow star (a shield for a few seconds); from world 2 a Grumble walks at the back */
+      gang() { const k = 3 + (d >= 3 ? 1 : 0) + (d >= 6 ? 1 : 0); for (let i = 0; i < k; i++) { if (i === k - 1 && d >= 2) L.foes.push([x + 7 + i * 3, 'g']); else foe(x + 6 + i * 3); } L.tokens.push([x + 1, x + 2, 1]); if (gangs++ % 2 === 0) L.rainbows.push([x + 3, 1.5]); else L.blocks.push([x + 2, 4, 'A']); return 9 + k * 3; },
       blocks(star) {
         const len = pick([3, 3, 5]); let s = ''; for (let i = 0; i < len; i++) s += i % 2 ? '?' : 'B';
         L.blocks.push([x + 2, 4, s]); if (star) L.blocks.push([x + 2 + (len >> 1), 8, 'S']); else if (chance(0.4)) L.blocks.push([x + 2 + (len >> 1), 8, '?']);
-        if (chance(foeP)) foe(x + 3 + len); return len + 5;
+        if (chance(foeP)) foe(x + 3 + len); if (d >= 3 && chance(0.6)) { foe(x + 6 + len); return len + 8; } return len + 5;
       },
       stump() { const h = 1 + Math.floor(R() * Math.min(3, 1 + d / 2.5)); L.stumps.push([x + 3, h]); L.tokens.push([x + 2, x + 4, h + 2.6, 'arc']); if (d >= 5 && chance(0.5)) { L.stumps.push([x + 7, Math.max(1, h - 1)]); return 10; } if (chance(foeP * 0.8)) { foe(x + 7); return 9; } return 6; },
-      gap() { const g = d >= 3 && chance(0.5) ? 3 : 2; L.gaps.push([x + 4, x + 3 + g]); L.tokens.push([x + 3, x + 4 + g, 3, 'arc']); return 6 + g; },
+      gap() { const g = d >= 2 && chance(0.65) ? 3 : 2; L.gaps.push([x + 4, x + 3 + g]); L.tokens.push([x + 3, x + 4 + g, 3, 'arc']); return 6 + g; },
       gapPlat(star) { L.gaps.push([x + 4, x + 6]); L.plats.push([x + 4, 3, 3]); L.tokens.push([x + 4, x + 6, 4]); if (star) L.stars.push([x + 5.5, 6]); return 9; },
       stairs(star) { const h = 3 + Math.floor(R() * (tall - 2)); stairs(x + 2, h, 1).forEach((p) => L.hills.push(p)); L.hills.push([x + 2 + h, h]); stairs(x + 3 + h, h, -1).forEach((p) => L.hills.push(p)); L.tokens.push([x + 2, x + 2 + 2 * h, h + 2, 'arc']); if (star) L.stars.push([x + 3 + h, h + 4]); return 2 * h + 5; },
       stairGap() { const h = d >= 4 ? 4 : 3, t0 = x + 2 + h; stairs(x + 2, h, 1).forEach((p) => L.hills.push(p)); for (let i = 0; i < 4; i++) L.hills.push([t0 + i, h]); L.gaps.push([t0 + 4, t0 + 5]); for (let i = 6; i < 9; i++) L.hills.push([t0 + i, h]); stairs(t0 + 9, h, -1).forEach((p) => L.hills.push(p)); L.tokens.push([t0 + 3, t0 + 6, h + 3, 'arc']); return 2 * h + 13; },
@@ -138,16 +140,18 @@
     };
     const plain = ['run', 'run', 'gang', 'gang', 'blocks', 'blocks', 'stump', 'stairs', 'plats', 'gap', 'gapPlat'].concat(d >= 2 ? ['gap', 'stairGap'] : [], d >= 3 ? ['islands', 'stump'] : [], d >= 5 ? ['islands', 'stairGap', 'gap'] : []);
     const afterGap = ['stump', 'stairs', 'plats'], isGap = { gap: 1, gapPlat: 1, stairGap: 1, islands: 1 }, starry = ['blocks', 'stairs', 'plats', 'gapPlat'];
-    const count = extra || Math.round((8 + Math.ceil(world / 2) + n) * 1.7), starAt = base ? [] : [Math.floor(count * 0.2), Math.floor(count * 0.5), Math.floor(count * 0.8)];
-    const flagAt = base ? [0, Math.floor(count / 2)] : [Math.floor(count / 3), Math.floor(count * 2 / 3)];      // a flag every third of the way, each with a bow block beside it
+    const count = extra || Math.round((8 + Math.ceil(world / 2) + n) * 2.5), starAt = base ? [] : [Math.floor(count * 0.2), Math.floor(count * 0.5), Math.floor(count * 0.8)];
+    const flagAt = base ? [0, Math.floor(count / 3), Math.floor(count * 2 / 3)] : [Math.floor(count / 4), Math.floor(count / 2), Math.floor(count * 3 / 4)];      // a flag every quarter of the way, each with a bow block beside it and a crowd to shoot right after
+    let afterFlag = false;
     let prev = 'run';
     for (let i = 0; i < count; i++) {
-      if (flagAt.includes(i)) { L.flags.push(x + 1); L.blocks.push([x + 4, 4, 'A']); x += 8; prev = 'run'; }
+      if (flagAt.includes(i)) { L.flags.push(x + 1); L.blocks.push([x + 4, 4, 'A']); x += 8; prev = 'run'; afterFlag = true; }
       const star = starAt.includes(i);
       let k = star ? starry[(seed + i) % starry.length] : pick(isGap[prev] ? afterGap : plain);
       if (isGap[prev] && k === 'gapPlat') k = 'plats';
       if (k === prev && !star) k = isGap[k] ? 'stump' : k === 'run' ? 'blocks' : 'run';
-      if (isGap[prev] && (k === 'run' || k === 'blocks')) k = star ? 'plats' : 'stump';
+      if (isGap[prev] && (k === 'run' || k === 'blocks' || k === 'gang')) k = star ? 'plats' : 'stump';
+      if (afterFlag && !star) k = 'gang'; afterFlag = false;
       L.chunks.push([x, k]); x += C[k](star); prev = k;
     }
     L.tokens.push([x + 1, x + 4, 1]); L.goal = x + 8; L.w = x + 14; L.flag = L.flags[0];
@@ -177,11 +181,11 @@
   function buildSwim(world, n, seed) {
     const R = rng(seed), PL = 5, L = { world, gaps: [], hills: [], stumps: [], blocks: [], plats: [], tokens: [[3, 6, PL + 1]], stars: [], foes: [], horses: [], tips: [[6, 'tSwim']], chunks: [] };
     for (let c = 0; c < 10; c++) L.hills.push([c, PL]);
-    const pick = (a) => a[Math.floor(R() * a.length)], count = 15 + n, kinds = ['coral', 'rocks', 'jelly', 'puffer', 'jelly', 'wave'];
+    const pick = (a) => a[Math.floor(R() * a.length)], count = 23 + n, kinds = ['coral', 'rocks', 'jelly', 'puffer', 'jelly', 'wave'];
     L.flags = [];
     let x = 12, prev = '';
     for (let i = 0; i < count; i++) {
-      if (i === Math.floor(count / 3) || i === Math.floor(count * 2 / 3)) { L.flags.push(x + 1); x += 3; }
+      if (i === Math.floor(count / 4) || i === Math.floor(count / 2) || i === Math.floor(count * 3 / 4)) { L.flags.push(x + 1); x += 3; }
       const forced = i === 0 ? 'wave' : i === 2 ? 'coral' : i === Math.floor(count * 0.55) ? 'rocks' : i === count - 2 ? 'wave' : null;
       let k = forced || pick(kinds); if (!forced && k === prev) k = kinds[(kinds.indexOf(k) + 1) % kinds.length];
       L.chunks.push([x, k]);
@@ -205,7 +209,7 @@
   MJ.SEEDS = SEEDS; MJ.buildLevel = build;
   MJ.buildAny = (id, seed) => { const [w, n] = id.split('-').map(Number); return SWIM[id] ? buildSwim(w, n, seed) : powerUps(build(w, n, seed), id, seed); };
   /* the hand-made garden levels get a second half built from the same pieces */
-  const TAIL = { '1-1': [8, 11], '1-2': [8, 12], '1-3': [10, 13] };
+  const TAIL = { '1-1': [14, 11], '1-2': [16, 12], '1-3': [18, 13] };
   MJ.TAIL = TAIL; MJ.HAND = {}; for (const id in TAIL) MJ.HAND[id] = JSON.stringify(MJ.LEVELS[id]);
   MJ.buildAny = ((old) => (id, seed) => (TAIL[id] ? build(1, +id.split('-')[1], seed, JSON.parse(MJ.HAND[id]), TAIL[id][0]) : old(id, seed)))(MJ.buildAny);
   for (const id in TAIL) MJ.LEVELS[id] = MJ.buildAny(id, TAIL[id][1]);

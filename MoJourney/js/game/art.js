@@ -5,7 +5,7 @@
 (function () {
   const MJ = window.MJ;
   const POSES = ['idle', 'run1', 'run2', 'jump', 'swim', 'sit', 'aim', 'cheer'];
-  const NAMES = ['bloop1', 'bloop2', 'bloop-flat', 'momo1', 'momo2', 'momo-flat', 'pony', 'pony-run', 'jelly', 'puffer', 'coral',
+  const NAMES = ['bloop1', 'bloop2', 'bloop-flat', 'momo1', 'momo2', 'momo-flat', 'pony', 'pony-run', 'jelly', 'puffer', 'coral', 'grumble',
     'token', 'token-edge', 'star', 'bow', 'arrow', 'peci', 'flag-down', 'flag-up', 'bubble', 'stump', 'masjid',
     'b-token', 'b-plain', 'b-used', 'b-bow', 'b-hat', 'plat-grass', 'plat-cloud'];
   const FILES = {};
@@ -36,6 +36,30 @@
   /* a small four-point twinkle */
   Art.sparkle = (c, x, y, s) => { c.fillStyle = '#fffbe0'; c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s * 0.7, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s * 0.7, y); c.quadraticCurveTo(x, y, x, y - s); c.fill(); };
 
+  const RB = ['#ff4d6d', '#ff9f1c', '#ffe14d', '#3ddc5a', '#35b8ff', '#9b6bff'];
+  /* the rainbow star: the star with a turning ring of rainbow light */
+  Art.rainbowStar = (c, x, y, t) => {
+    c.save(); c.translate(x, y);
+    c.lineCap = 'round'; c.lineWidth = 13; c.strokeStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(0, 0, 34, 0, 7); c.stroke(); c.lineWidth = 8;
+    for (let i = 0; i < 6; i++) { c.strokeStyle = RB[i]; c.beginPath(); c.arc(0, 0, 34 + Math.sin(t * 5) * 2, t * 2.4 + i * 1.047, t * 2.4 + i * 1.047 + 0.8); c.stroke(); }
+    c.globalAlpha = 0.35; c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 27, 0, 7); c.fill(); c.globalAlpha = 1;
+    const im = IMG.star, s = 1 + Math.sin(t * 6) * 0.06; if (im) c.drawImage(im, -27 * s, -25 * s, 54 * s, 50 * s);
+    for (let i = 0; i < 3; i++) { const a = t * 3 + i * 2.1; Art.sparkle(c, Math.cos(a) * 38, Math.sin(a) * 38, 6); }
+    c.restore();
+  };
+  /* the rainbow shield the hero holds after catching a rainbow star */
+  Art.shield = (c, x, y, t, face) => {
+    c.save(); c.translate(x, y); c.scale(face < 0 ? -1 : 1, 1); c.rotate(Math.sin(t * 7) * 0.05);
+    const path = () => { c.beginPath(); c.moveTo(-17, -24); c.quadraticCurveTo(0, -31, 17, -24); c.quadraticCurveTo(21, 6, 0, 28); c.quadraticCurveTo(-21, 6, -17, -24); c.closePath(); };
+    c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 14; path(); c.fillStyle = '#fff'; c.fill(); c.shadowBlur = 0;
+    c.save(); path(); c.clip(); for (let i = 0; i < 6; i++) { c.fillStyle = RB[i]; c.fillRect(-22, -32 + i * 10.2, 44, 11); }
+    c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-8, -16, 6, 12, 0.5, 0, 7); c.fill(); c.restore();
+    path(); c.lineWidth = 4; c.strokeStyle = '#fff'; c.stroke(); c.lineWidth = 1.5; c.strokeStyle = '#c98a1a'; c.stroke();
+    const im = IMG.star; if (im) c.drawImage(im, -11, -13, 22, 20.5);
+    c.restore();
+    for (let i = 0; i < 4; i++) { const a = t * 4 + i * 1.57; Art.sparkle(c, x - (face < 0 ? -1 : 1) * 20 + Math.cos(a) * 46, y - 6 + Math.sin(a) * 50, 5); }
+  };
+
   /* a Hasanat Token turning round: the face, then its edge */
   Art.token = (c, x, y, r, spin) => {
     const k = Math.abs(Math.cos(spin));
@@ -46,6 +70,7 @@
 
   /* A Mischief Maker walking. kind 'b' Bloop, 'o' Momoop. h is the height of the first frame. */
   Art.foe = (c, kind, x, y, h, t, face, flat) => {
+    if (kind === 'g') { const gi = IMG.grumble; if (flat) { c.save(); c.translate(x, y); c.scale(1.25, 0.38); Art.stand(c, gi, 0, 0, h); c.restore(); } else Art.stand(c, gi, x, y, h, face < 0, 0, 1 + Math.sin(t * 6) * 0.03, 1 - Math.sin(t * 6) * 0.03); return; }
     const n = kind === 'o' ? 'momo' : 'bloop', ref = IMG[n + '1']; if (!ref) return;
     const im = flat ? IMG[n + '-flat'] : IMG[n + (Math.floor(t * 5) % 2 ? '2' : '1')] || ref;
     Art.stand(c, im, x, y, h * im.height / ref.height, face < 0);
