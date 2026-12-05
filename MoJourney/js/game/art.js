@@ -12,7 +12,8 @@
   const INK = '#4a2c14';
   const FILES = {
     mo: 'art/mo/mo.webp', moJump: 'art/mo/mo-jump.webp', moCheer: 'art/mo/mo-cheer.webp', moDua: 'art/mo/mo-dua.webp',
-    masjid: 'art/w/masjid.webp', plat: 'art/w/ped-grass.webp', cloud: 'art/w/ped-cloud.webp',
+    masjid: 'art/w/masjid.webp', horse: 'art/w/horse.webp', peci: 'art/w/peci.webp', bow: 'art/w/bow.webp', arrow: 'art/w/arrow.webp',
+    coral: 'art/w/coral.webp', jelly: 'art/w/jellyfish.webp', puffer: 'art/w/pufferfish.webp', plat: 'art/w/ped-grass.webp', cloud: 'art/w/ped-cloud.webp',
     flag0: 'art/w/flag-0.webp', flag1: 'art/w/flag-1.webp', flag2: 'art/w/flag-2.webp', flag3: 'art/w/flag-3.webp',
     starItem: 'art/w/star-item.webp', star: 'art/w/star.webp', crescent: 'art/w/crescent.webp', sparkle: 'art/w/sparkle.webp', heart: 'art/w/heart.webp',
     tile: 'art/w/tile.webp', lantern: 'art/w/lantern.webp', rabbit: 'art/w/rabbit.webp', apple: 'art/w/apple.webp', strawberry: 'art/w/strawberry.webp',
@@ -126,9 +127,9 @@
 
   /* A hero. p: { kind, x (centre), y (feet), face, pose, t, squash, lean } */
   Art.hero = (c, p, h) => {
-    const up = p.pose === 'jump', cheer = p.pose === 'cheer';
+    const swim = p.pose === 'swim', up = p.pose === 'jump' || swim, cheer = p.pose === 'cheer';
     const bob = p.pose === 'run' ? Math.abs(Math.sin(p.t * 11)) * 5 : p.pose === 'stand' ? Math.sin(p.t * 2.4) * 1.2 : 0;
-    const rot = p.pose === 'run' ? Math.sin(p.t * 11) * 0.07 + p.face * 0.05 : p.pose === 'dash' ? p.face * 0.3 : p.pose === 'jump' ? p.face * 0.06 : 0;
+    const rot = p.pose === 'run' ? Math.sin(p.t * 11) * 0.07 + p.face * 0.05 : p.pose === 'dash' ? p.face * 0.3 : swim ? p.face * (0.55 + Math.sin(p.t * 6) * 0.08) : p.pose === 'jump' ? p.face * 0.06 : 0;
     const sy = 1 + (p.squash || 0), sx = 1 - (p.squash || 0) * 0.6;
     if (p.kind === 'mo') {
       const im = cheer ? IMG.moCheer : up || p.pose === 'dash' ? IMG.moJump : IMG.mo;
@@ -139,17 +140,21 @@
     }
   };
 
-  /* Blocks. kind: 'B' plain garden block, '?' or 'S' golden token block, 'U' a block already used. */
+  /* Blocks. kind: 'B' plain garden block, '?' or 'S' golden token block, 'A' bow block, 'C' hat block,
+     'U' a block already used. */
   Art.block = (c, kind, x, y, s) => {
     if (kind === 'B') { c.drawImage(IMG.tile, x - 1, y - 1, s + 2, s + 2); return; }
     const used = kind === 'U', r = 9;
     const rr = (px, py, w, h, q) => { c.beginPath(); c.moveTo(px + q, py); c.arcTo(px + w, py, px + w, py + h, q); c.arcTo(px + w, py + h, px, py + h, q); c.arcTo(px, py + h, px, py, q); c.arcTo(px, py, px + w, py, q); c.closePath(); };
     c.fillStyle = INK; rr(x, y, s, s, r); c.fill();
-    const g = c.createLinearGradient(0, y, 0, y + s); g.addColorStop(0, used ? '#d9b38a' : '#ffe35a'); g.addColorStop(1, used ? '#b98755' : '#ff9d14');
+    const power = kind === 'A' || kind === 'C';
+    const g = c.createLinearGradient(0, y, 0, y + s); g.addColorStop(0, used ? '#d9b38a' : power ? '#b8f5e0' : '#ffe35a'); g.addColorStop(1, used ? '#b98755' : power ? '#22c08d' : '#ff9d14');
     c.fillStyle = g; rr(x + 3, y + 3, s - 6, s - 6, r - 2); c.fill();
     c.fillStyle = used ? 'rgba(255,255,255,.25)' : 'rgba(255,255,255,.6)'; rr(x + 7, y + 6, s - 22, 6, 3); c.fill();
-    c.fillStyle = used ? '#9a6b3c' : '#c96a00'; [[9, 9], [s - 9, 9], [9, s - 9], [s - 9, s - 9]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx, y + dy, 2.2, 0, 7); c.fill(); });
-    if (!used) c.drawImage(Art.tokenImg, x + s / 2 - 13, y + s / 2 - 12, 26, 26);
+    c.fillStyle = used ? '#9a6b3c' : power ? '#0e7a58' : '#c96a00'; [[9, 9], [s - 9, 9], [9, s - 9], [s - 9, s - 9]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx, y + dy, 2.2, 0, 7); c.fill(); });
+    if (kind === 'A') c.drawImage(IMG.bow, x + s / 2 - 7, y + 7, 14, 34);
+    else if (kind === 'C') c.drawImage(IMG.peci, x + s / 2 - 16, y + s / 2 - 15, 32, 32);
+    else if (!used) c.drawImage(Art.tokenImg, x + s / 2 - 13, y + s / 2 - 12, 26, 26);
   };
   /* a tree stump to jump over, `n` tiles tall */
   Art.stump = (c, x, y, w, h) => {
