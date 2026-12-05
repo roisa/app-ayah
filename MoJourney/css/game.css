@@ -223,3 +223,14 @@ body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 .dstars img.on{filter:none;animation:starIn .5s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes starIn{from{transform:scale(0) rotate(-40deg)}}
 @media (orientation:landscape) and (max-height:520px){#cJump{width:92px;height:92px}}
+
+/* the road to the masjid: how far the hero has come */
+.hprog{position:absolute;left:50%;top:calc(70px + var(--safeT));transform:translateX(-50%);width:min(64vw,330px);height:14px;border-radius:999px;background:rgba(255,255,255,.85);border:3px solid var(--brown);z-index:5;pointer-events:none;--p:0%}
+.hprog i{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:999px;background:linear-gradient(#5fe6c0,#16a97a)}
+.hprog .me{position:absolute;left:var(--p);top:50%;width:30px;height:34px;object-fit:contain;object-position:top;transform:translate(-50%,-62%);filter:drop-shadow(0 2px 0 rgba(74,44,20,.4))}
+.hprog .goal{position:absolute;right:-20px;top:50%;width:38px;height:38px;transform:translateY(-58%);filter:drop-shadow(0 2px 0 rgba(74,44,20,.4))}
+#talk{top:calc(112px + var(--safeT))}
+#inStory{font-weight:800;font-size:15px;color:var(--ink2);line-height:1.3;margin-top:4px}
+.iport img{width:86%}
+.wcard.locked .lvrow{display:none}
+@media (orientation:landscape) and (max-height:520px){.hprog{top:calc(22px + var(--safeT));width:min(34vw,300px)}#talk{top:calc(60px + var(--safeT))}}

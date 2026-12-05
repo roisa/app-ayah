@@ -28,8 +28,8 @@
     /* ---------- world map ---------- */
     map() {
       $('#worlds').innerHTML = MJ.WORLDS.map((w) => {
-        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color}"><img src="${w.icon}" alt=""></span><div><b>${t('W.' + w.id)}</b><span>${w.levels ? '' : t('soon')}</span></div>`;
-        if (!w.levels) return `<div class="wcard locked">${head}<img class="wlk" src="art/ui/padlock.webp" alt="${t('soon')}"></div>`;
+        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color}"><img src="${w.icon}" alt=""></span><div><b>${t('W.' + w.id)}</b><span></span></div>`;
+        if (!Screens.open(w.levels[0])) return `<div class="wcard locked">${head}<img class="wlk" src="art/ui/padlock.webp" alt="${t('locked')}"></div>`;
         const lv = w.levels.map((id, i) => {
           const rec = S().levels[id];
           if (!Screens.open(id)) return `<span class="lv" aria-label="${t('locked')}"><img class="lk" src="art/ui/padlock.webp" alt=""></span>`;
@@ -43,7 +43,7 @@
     /* ---------- level introduction: choose a hero, then Bismillah ---------- */
     intro(id) {
       Screens.level = id; const d = MJ.LEVELS[id], L = new MJ.Level(id);
-      $('#inWorld').textContent = `${t('W.' + d.world)} · ${t('level')} ${id.split('-')[1]}`; $('#inName').textContent = t('L.' + id);
+      $('#inWorld').textContent = `${t('W.' + d.world)} · ${t('level')} ${id.split('-')[1]}`; $('#inName').textContent = MJ.TEXT.en['L.' + id] ? t('L.' + id) : t('roadN', { n: id.split('-')[1] });
       $('#inFind').innerHTML = `<span><img src="${MJ.Art.tokenURL}" alt="">${L.total.tokens}</span><span><img src="art/w/star-item.webp" alt="">${L.total.stars}</span>`;
       $('#inBtns').innerHTML = `<button class="bigbtn" data-go="new"><img src="ui/play.webp" alt=""><span>${t('bismB')}</span></button>`;
       Screens.pick(); MJ.UI.show('intro'); MJ.Audio.say(t('pickS'));
@@ -68,7 +68,7 @@
       $('#dHero').src = hero === 'mo' ? 'art/mo/mo-cheer.webp' : MJ.Art.ais.cheer.toDataURL();
       $('#dCount').innerHTML = `<div><img src="${MJ.Art.tokenURL}" alt=""><b>${r.tokens}</b>${t('rTok')}</div>`;
       $('#dStars').innerHTML = [0, 1, 2].map((k) => `<img src="art/w/star-item.webp" class="${k < r.stars ? 'on' : ''}" style="animation-delay:${0.3 + k * 0.25}s" alt="">`).join('');
-      $('#dFactP').textContent = MJ.L(MJ.FACTS[r.id] || MJ.FACTS['1-1']);
+      $('#dFactP').textContent = MJ.L(MJ.FACTS[MJ.ORDER.indexOf(r.id) % MJ.FACTS.length]);
       const nx = Screens.after(r.id); $('#dNext').style.display = nx ? '' : 'none'; $('#dNext').dataset.lv = nx || '';
       MJ.UI.ov('done', true); MJ.UI.confetti($('#doneFx')); MJ.Audio.sfx.unlock();
       MJ.Audio.say(`${t('alham')} ${t('done')}`);
@@ -82,8 +82,7 @@
       $('#parBtn').onclick = () => { tap(); MJ.UI.gate(MJ.Parents.open); };
       $('#worlds').addEventListener('click', (e) => {
         const b = e.target.closest('[data-lv]'); if (b) { tap(); Screens.intro(b.dataset.lv); return; }
-        if (e.target.closest('.wcard.locked')) { MJ.Audio.sfx.oops(); MJ.UI.toast(t('soon')); }
-        else if (e.target.closest('.lv')) { MJ.Audio.sfx.oops(); MJ.UI.toast(t('lockedS')); }
+        if (e.target.closest('.wcard.locked, .lv')) { MJ.Audio.sfx.oops(); MJ.UI.toast(t('lockedS')); }
       });
       $('#inPick').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (!b) return; S().hero = b.dataset.h; MJ.Save.save(); MJ.Audio.sfx.sw(); MJ.Audio.say(t(S().hero === 'mo' ? 'hMo' : 'hAis')); Screens.pick(); });
       $('#inBtns').addEventListener('click', (e) => { if (e.target.closest('[data-go]')) Screens.begin(); });

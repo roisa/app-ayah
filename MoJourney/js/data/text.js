@@ -6,24 +6,24 @@
   const MJ = window.MJ;
   MJ.TEXT = {
     en: {
-      by: 'A Mo Games adventure', tapStart: 'Tap to start', tag: 'Two Little Heroes, One Beautiful Journey',
+      by: 'A Mo Games adventure', tapStart: 'Tap to start', tag: 'Help Baby Mo and Baby Ais walk to the masjid',
       legal: 'No ads · No data collected · Works offline',
       play: 'Play', map: 'World Map', settings: 'Settings', setT: 'For parents', ok: 'OK', back: 'Back', soon: 'Coming soon', locked: 'Locked',
       lockedS: 'Finish the level before this one first', level: 'Level', tokens: 'Hasanat Tokens',
       /* level intro */
-      pickS: 'Who do you want to play?', hMo: 'Baby Mo', hAis: 'Baby Ais', bismS: 'Say Bismillah before we start', bismB: 'Bismillah!', bism: 'Bismillah',
+      story: 'It is time to go to the masjid! Jump over every challenge on the way.', pickS: 'Who is walking to the masjid?', hMo: 'Baby Mo', hAis: 'Baby Ais', bismS: 'Say Bismillah before we start', bismB: 'Bismillah!', bism: 'Bismillah',
       /* hints in the first level */
       tMove: 'Hold the arrows to walk', tJump: 'Tap the big button to jump. Hold it longer to jump higher!', tBlock: 'Jump up under a gold block to get a token',
       tStomp: 'A Mischief Maker! Jump and land on top of it',
       oops: 'Oops! Let us try again', checkpoint: 'Checkpoint!', masya: 'MasyaAllah!', alham: 'Alhamdulillah!',
       /* finish */
-      done: 'Level complete!', rewards: 'Game Rewards', rTok: 'Tokens', rStar: 'Stars', next: 'Next level', again: 'Play again', toMap: 'World map', dyk: 'Did you know?',
+      done: 'You reached the masjid!', rewards: 'Game Rewards', rTok: 'Tokens', rStar: 'Stars', next: 'Next level', again: 'Play again', toMap: 'World map', dyk: 'Did you know?',
       /* pause */
       paused: 'Paused', resume: 'Keep playing', restart: 'Start level again', quit: 'Back to menu',
       /* worlds and levels */
-      'W.1': 'Garden of Kindness', 'W.2': 'Village of Sharing', 'W.3': 'River of Patience', 'W.4': 'Mountain of Gratitude',
-      'W.5': 'Forest of Compassion', 'W.6': 'Desert of Honesty', 'W.7': 'Sky of Courage', 'W.8': 'Garden of Peace',
-      'L.1-1': 'The Welcome Garden', 'L.1-2': 'Stepping Stones', 'L.1-3': 'The Long Garden Walk',
+      'W.1': 'Garden of Kindness', 'W.2': 'Village of Sharing', 'W.3': 'Shore of Patience', 'W.4': 'Mountain of Gratitude',
+      'W.5': 'Forest of Compassion', 'W.6': 'Desert of Honesty', 'W.7': 'Sky of Courage', 'W.8': 'Night of Peace',
+      'L.1-1': 'The Welcome Garden', 'L.1-2': 'Stepping Stones', 'L.1-3': 'The Long Garden Walk', roadN: 'Road {n}',
       /* settings + parents */
       tSound: 'Sound effects', tMusic: 'Music', tVoice: 'Voice', pLang: 'Language',
       gateT: 'For grown-ups', gateS: 'Hold the button for 3 seconds', pProgress: 'Progress', tCalm: 'Calm mode (less movement)', tHints: 'Show hints',
@@ -43,19 +43,19 @@
       'P.fajr': 'Fajr', 'P.dhuhr': 'Dhuhr', 'P.asr': 'Asr', 'P.maghrib': 'Maghrib', 'P.isha': 'Isha',
     },
     id: {
-      by: 'Petualangan dari Mo Games', tapStart: 'Ketuk untuk mulai', tag: 'Dua Pahlawan Kecil, Satu Perjalanan Indah',
+      by: 'Petualangan dari Mo Games', tapStart: 'Ketuk untuk mulai', tag: 'Bantu Baby Mo dan Baby Ais berjalan ke masjid',
       legal: 'Tanpa iklan · Tanpa pengumpulan data · Bisa offline',
       play: 'Main', map: 'Peta Dunia', settings: 'Pengaturan', setT: 'Untuk orang tua', ok: 'OK', back: 'Kembali', soon: 'Segera hadir', locked: 'Terkunci',
       lockedS: 'Selesaikan dulu level sebelumnya', level: 'Level', tokens: 'Koin Hasanat',
-      pickS: 'Kamu mau main jadi siapa?', hMo: 'Baby Mo', hAis: 'Baby Ais', bismS: 'Ucapkan Bismillah sebelum mulai', bismB: 'Bismillah!', bism: 'Bismillah',
+      story: 'Waktunya ke masjid! Lompati semua tantangan di jalan.', pickS: 'Siapa yang berjalan ke masjid?', hMo: 'Baby Mo', hAis: 'Baby Ais', bismS: 'Ucapkan Bismillah sebelum mulai', bismB: 'Bismillah!', bism: 'Bismillah',
       tMove: 'Tahan panah untuk berjalan', tJump: 'Ketuk tombol besar untuk melompat. Tahan lebih lama untuk melompat lebih tinggi!', tBlock: 'Lompat dari bawah balok emas untuk mendapat koin',
       tStomp: 'Ada Si Usil! Lompat dan mendarat di atasnya',
       oops: 'Ups! Ayo coba lagi', checkpoint: 'Titik simpan!', masya: 'MasyaAllah!', alham: 'Alhamdulillah!',
-      done: 'Level selesai!', rewards: 'Hadiah Permainan', rTok: 'Koin', rStar: 'Bintang', next: 'Level berikutnya', again: 'Main lagi', toMap: 'Peta dunia', dyk: 'Tahukah kamu?',
+      done: 'Sampai di masjid!', rewards: 'Hadiah Permainan', rTok: 'Koin', rStar: 'Bintang', next: 'Level berikutnya', again: 'Main lagi', toMap: 'Peta dunia', dyk: 'Tahukah kamu?',
       paused: 'Jeda', resume: 'Lanjut main', restart: 'Ulangi level', quit: 'Kembali ke menu',
-      'W.1': 'Taman Kebaikan', 'W.2': 'Desa Berbagi', 'W.3': 'Sungai Kesabaran', 'W.4': 'Gunung Syukur',
-      'W.5': 'Hutan Kasih Sayang', 'W.6': 'Gurun Kejujuran', 'W.7': 'Langit Keberanian', 'W.8': 'Taman Kedamaian',
-      'L.1-1': 'Taman Selamat Datang', 'L.1-2': 'Batu Loncatan', 'L.1-3': 'Jalan Taman yang Panjang',
+      'W.1': 'Taman Kebaikan', 'W.2': 'Desa Berbagi', 'W.3': 'Pantai Kesabaran', 'W.4': 'Gunung Syukur',
+      'W.5': 'Hutan Kasih Sayang', 'W.6': 'Gurun Kejujuran', 'W.7': 'Langit Keberanian', 'W.8': 'Malam Kedamaian',
+      'L.1-1': 'Taman Selamat Datang', 'L.1-2': 'Batu Loncatan', 'L.1-3': 'Jalan Taman yang Panjang', roadN: 'Jalan {n}',
       tSound: 'Efek suara', tMusic: 'Musik', tVoice: 'Suara', pLang: 'Bahasa',
       gateT: 'Untuk orang dewasa', gateS: 'Tahan tombol selama 3 detik', pProgress: 'Kemajuan', tCalm: 'Mode tenang (gerakan lebih sedikit)', tHints: 'Tampilkan petunjuk',
       rLevels: 'Level selesai', rTime: 'Waktu bermain', min: 'mnt',

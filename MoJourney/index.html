@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Baby Mo &amp; Baby Ais: Journey to Jannah | Islamic Platformer for Kids | Mo Games</title>
-<meta name="description" content="Baby Mo &amp; Baby Ais: Journey to Jannah is a gentle Islamic platformer adventure for children aged 3–7. Run, jump, collect Hasanat Tokens and reach the garden arch. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
+<meta name="description" content="Baby Mo &amp; Baby Ais: Journey to Jannah is a gentle Islamic platformer adventure for children aged 3–7. Baby Mo is walking to the masjid: run, jump and collect Hasanat Tokens on the way. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
 <meta name="keywords" content="Islamic kids game, Muslim kids platformer, Baby Mo, game anak muslim, game edukasi islami, akhlak anak">
 <link rel="canonical" href="https://roisa.github.io/app-ayah/MoJourney/">
 <meta name="theme-color" content="#1db2fd">
@@ -79,9 +79,10 @@
   <div class="bar"><button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button></div>
   <div class="scroll">
     <div class="icard">
-      <div class="iport"><img src="art/garden/v-garden.webp" alt=""></div>
+      <div class="iport"><img src="ui/masjid.webp" alt=""></div>
       <span class="iworld" id="inWorld"></span>
       <h3 id="inName"></h3>
+      <p id="inStory" data-t="story"></p>
       <div class="ifind" id="inFind"></div>
       <div class="pick" id="inPick"></div>
       <div class="ibism"><img src="art/mo/mo-dua.webp" alt=""><div><div class="arb ar">بِسْمِ اللَّهِ</div><p data-t="bismS">Say Bismillah before we start</p></div></div>
@@ -100,6 +101,7 @@
     <span class="sp"></span>
     <span id="hWho"><img id="hWhoPic" src="art/mo/mo.webp" alt=""></span>
   </div>
+  <div class="hprog" id="hProg" aria-hidden="true"><i></i><img id="hProgPic" class="me" alt=""><img class="goal" src="ui/masjid.webp" alt=""></div>
   <div id="talk"><img id="talkPic" alt=""><p id="talkP"></p></div>
   <div id="pad">
     <div id="dpad" aria-label="Walk"><i class="l"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="r"><svg viewBox="0 0 24 24"><path d="m9 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
@@ -124,7 +126,7 @@
 <div class="ov" id="done"><div class="ovfx" id="doneFx"></div><div class="box">
   <div class="dduo"><img id="dHero" alt=""></div>
   <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
-  <h3 data-t="done">Level complete!</h3>
+  <h3 data-t="done">You reached the masjid!</h3>
   <h5 data-t="rewards">Game Rewards</h5>
   <div class="ncount" id="dCount"></div>
   <div class="dstars" id="dStars"></div>

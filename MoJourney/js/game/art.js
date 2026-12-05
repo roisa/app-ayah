@@ -12,7 +12,7 @@
   const INK = '#4a2c14';
   const FILES = {
     mo: 'art/mo/mo.webp', moJump: 'art/mo/mo-jump.webp', moCheer: 'art/mo/mo-cheer.webp', moDua: 'art/mo/mo-dua.webp',
-    sky: 'art/w/sky.webp', ground: 'art/w/ground.webp', plat: 'art/w/ped-grass.webp', cloud: 'art/w/ped-cloud.webp',
+    masjid: 'art/w/masjid.webp', plat: 'art/w/ped-grass.webp', cloud: 'art/w/ped-cloud.webp',
     flag0: 'art/w/flag-0.webp', flag1: 'art/w/flag-1.webp', flag2: 'art/w/flag-2.webp', flag3: 'art/w/flag-3.webp',
     starItem: 'art/w/star-item.webp', star: 'art/w/star.webp', crescent: 'art/w/crescent.webp', sparkle: 'art/w/sparkle.webp', heart: 'art/w/heart.webp',
     tile: 'art/w/tile.webp', lantern: 'art/w/lantern.webp', rabbit: 'art/w/rabbit.webp', apple: 'art/w/apple.webp', strawberry: 'art/w/strawberry.webp',
@@ -20,6 +20,7 @@
     'v-house': 'art/garden/v-house.webp', 'v-palms': 'art/garden/v-palms.webp', 'v-garden': 'art/garden/v-garden.webp', 'v-well': 'art/garden/v-well.webp',
     'v-swing': 'art/garden/v-swing.webp', 'v-fountain': 'art/garden/v-fountain.webp',
   };
+  for (let w = 1; w <= 8; w++) { FILES['sky' + w] = `art/w/sky${w}.webp`; FILES['ground' + w] = `art/w/ground${w}.webp`; }   // one backdrop per world
   const IMG = {};
   const Art = { AIS_OFFICIAL: false, IMG, ready: false };
 

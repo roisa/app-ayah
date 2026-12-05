@@ -2,21 +2,21 @@
    One level runs at a time (MJ.Game.L). Physics runs in fixed 1/60 s steps so the game feels
    the same on every screen.
    Rules of this simple version: collect Hasanat Tokens, bump blocks, bop Mischief Makers by
-   landing on them, reach the garden arch. An "oops" (touching a Mischief Maker from the side or
+   landing on them, reach the masjid at the end of the road. An "oops" (touching a Mischief Maker from the side or
    falling in a gap) costs a few tokens and carries the hero back to the last flag. There are no
    lives and no game over. */
 (function () {
   const MJ = window.MJ, $ = MJ.$, GY = MJ.GY;
   const t = (k, v) => MJ.i18n.t(k, v);
-  const STEP = 1 / 60, SKY = '#1db2fd', OOPS_COST = 5;
-  let cv, c, raf = 0, last = 0, acc = 0, cssW = 0, cssH = 0, scale = 1, dpr = 1;
+  const STEP = 1 / 60, OOPS_COST = 5;
+  let PROG, cv, c, raf = 0, last = 0, acc = 0, cssW = 0, cssH = 0, scale = 1, dpr = 1;
 
   const G = {
     L: null, hero: null, cam: 0, vw: 800, vh: 540, lift: 0, won: false, paused: false, time: 0,
     fx: [], flies: [], floats: [], shakeT: 0, combo: 0, comboT: 0,
 
     init() {
-      cv = $('#cv'); c = cv.getContext('2d');
+      cv = $('#cv'); c = cv.getContext('2d'); PROG = $('#hProg');
       const ro = () => G.resize(); window.addEventListener('resize', ro); window.addEventListener('orientationchange', () => setTimeout(ro, 200));
       if (window.ResizeObserver) new ResizeObserver(ro).observe($('#stage'));
       $('#hPause').onclick = () => G.pause();
@@ -43,7 +43,8 @@
       G.hero = new MJ.Hero(s.hero, L.start.x, L.start.feet);
       G.won = false; G.paused = false; G.fx = []; G.flies = []; G.floats = []; G.talkQ = []; G.talkT = 0; G.talkNow = null; $('#talk').classList.remove('on');
       G.cam = 0; G.time = 0; s.stats.plays++; MJ.Save.save(); MJ.Input.clear();
-      $('#hWhoPic').src = s.hero === 'mo' ? 'art/mo/mo.webp' : MJ.Art.aisFace; $('#hWho').dataset.k = s.hero;
+      $('#hWhoPic').src = $('#hProgPic').src = s.hero === 'mo' ? 'art/mo/mo.webp' : MJ.Art.aisFace; $('#hWho').dataset.k = s.hero; G.prog = -1;
+      $('#play').style.background = L.world.sky;
       G.hud();
     },
     run() { if (raf) return; last = performance.now(); acc = 0; raf = requestAnimationFrame(G.frame); },
@@ -72,6 +73,8 @@
       G.fx = G.fx.filter((p) => p.life > 0);
       for (const f of G.flies) f.k += dt * 1.9; G.flies = G.flies.filter((f) => f.k < 1 || (f.done && f.done(), false));
       for (const f of G.floats) { f.life -= dt; f.y -= 38 * dt; } G.floats = G.floats.filter((f) => f.life > 0);
+      /* how far along the road to the masjid */
+      const pr = Math.round(MJ.clamp((h.cx - L.start.x) / (L.goal.x - L.start.x), 0, 1) * 200) / 2; if (pr !== G.prog) { G.prog = pr; PROG.style.setProperty('--p', pr + '%'); }
     },
 
     /* ---------- things that happen ---------- */
@@ -120,7 +123,7 @@
     /* ---------- drawing ---------- */
     draw() {
       const L = G.L; if (!L || !MJ.Art.ready) return;
-      const im = MJ.Art.IMG, vw = G.vw, vh = G.vh, oy = G.oy(), A = MJ.Art, time = L.t, h = G.hero;
+      const im = MJ.Art.IMG, vw = G.vw, vh = G.vh, oy = G.oy(), A = MJ.Art, time = L.t, h = G.hero, W = L.world, SKY = W.sky, sky = im['sky' + W.id];
       c.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
       c.fillStyle = SKY; c.fillRect(0, 0, vw, vh);
       const sh = G.shakeT > 0 ? Math.sin(time * 90) * 5 * (G.shakeT / 0.3) : 0;
@@ -128,22 +131,23 @@
       const top = -oy - sh;                                           // world y of the top of the screen
 
       /* far away: sky, clouds and hills from the Mo Games garden backdrop (slides slowly) */
-      if (im.sky) {
-        let hh = 600, w = hh * im.sky.width / im.sky.height; if (w < vw + 160) { w = vw + 160; hh = w * im.sky.height / im.sky.width; }
+      if (sky) {
+        let hh = 600, w = hh * sky.width / sky.height; if (w < vw + 160) { w = vw + 160; hh = w * sky.height / sky.width; }
         const y = GY + 12 - hh * 0.985, span = Math.max(1, L.w - vw), x = -(G.cam / span) * (w - vw);
-        c.drawImage(im.sky, x, y, w, hh);
-        const fade = c.createLinearGradient(0, y, 0, y + 90); fade.addColorStop(0, SKY); fade.addColorStop(1, 'rgba(29,178,253,0)'); c.fillStyle = fade; c.fillRect(0, y - 2, vw, 92);
-        c.fillStyle = 'rgba(255,255,255,.9)';
+        c.drawImage(sky, x, y, w, hh);
+        const fade = c.createLinearGradient(0, y, 0, y + 90); fade.addColorStop(0, SKY); fade.addColorStop(1, SKY + '00'); c.fillStyle = fade; c.fillRect(0, y - 2, vw, 92);
+        c.fillStyle = W.id === 8 ? 'rgba(120,130,220,.35)' : W.id === 6 ? 'rgba(255,240,220,.7)' : 'rgba(255,255,255,.9)';
         for (let i = 0; i < 6; i++) { const cx = ((i * 397 - G.cam * 0.12) % (vw + 300) + vw + 300) % (vw + 300) - 150, cy = y - 60 - i * 95; if (cy < top - 60) break; cloud(c, cx, cy, 34 + (i % 3) * 8); }
       }
       /* middle distance: village and garden things, pale */
       c.globalAlpha = 0.6;
-      for (const s of L.d.scenery || []) {
+      for (const s of W.scenery ? SCN : []) {
+        if (s[1] > L.cols - 12) continue;
         const sx = (s[1] * MJ.TILE - (G.cam + vw / 2)) * 0.8 + vw / 2, pic = im[s[0]]; if (!pic || sx < -200 || sx > vw + 200) continue;
         const w = 200, ph = w * pic.height / pic.width; c.drawImage(pic, sx - w / 2, GY + 8 - ph, w, ph);
       }
       c.globalAlpha = 1;
-      c.fillStyle = 'rgba(190,240,255,.16)'; c.fillRect(0, top, vw, GY + 10 - top);
+      if (W.id !== 8 && W.id !== 6) { c.fillStyle = 'rgba(190,240,255,.16)'; c.fillRect(0, top, vw, GY + 10 - top); }
 
       /* the play layer */
       c.save(); c.translate(-G.cam, 0);
@@ -166,7 +170,7 @@
       c.restore();
 
       /* very near: leaves and flowers at the bottom edge, moving a little faster than the floor */
-      for (let i = Math.floor((G.cam * 1.25 - 200) / 430); i * 430 < G.cam * 1.25 + vw + 200; i++) bush(c, i * 430 - G.cam * 1.25 + ((i * 97) % 120), 540 + G.lift + 30 + ((i * 53) % 18), 54 + ((i * 31) % 22), i);
+      if (W.id === 1 || W.id === 2 || W.id === 5 || W.id === 8) for (let i = Math.floor((G.cam * 1.25 - 200) / 430); i * 430 < G.cam * 1.25 + vw + 200; i++) bush(c, i * 430 - G.cam * 1.25 + ((i * 97) % 120), 540 + G.lift + 30 + ((i * 53) % 18), 54 + ((i * 31) % 22), i);
       c.restore();
 
       /* tokens flying to the counter (screen space) */
@@ -174,6 +178,8 @@
     },
   };
 
+  /* village things in the distance (worlds with scenery: true): [picture, column] */
+  const SCN = [['v-house', 5], ['v-palms', 21], ['v-garden', 36], ['v-well', 53], ['v-swing', 68], ['v-palms', 77], ['v-garden', 95], ['v-fountain', 107], ['v-palms', 121], ['v-house', 134], ['v-well', 150], ['v-garden', 166]];
   function cloud(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.arc(x + r * 1.1, y + r * 0.2, r * 0.8, 0, 7); c.arc(x - r * 1.1, y + r * 0.25, r * 0.7, 0, 7); c.arc(x + r * 0.2, y + r * 0.45, r * 0.9, 0, 7); c.fill(); }
   function bush(c, x, y, r, i) {
     c.fillStyle = '#128a2e'; c.beginPath(); c.arc(x - r * 0.9, y + 8, r * 0.75, 0, 7); c.arc(x, y, r, 0, 7); c.arc(x + r * 0.95, y + 10, r * 0.7, 0, 7); c.fill();
