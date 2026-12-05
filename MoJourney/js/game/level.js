@@ -37,7 +37,7 @@
       this.run = { tokens: 0, stars: 0, bops: 0, oops: 0 };
       this.start = { x: 2.5 * S, feet: this.topAt(2) };
       this.cp = this.start;
-      this.flag = { c: d.flag, x: (d.flag + 0.5) * S, feet: this.topAt(d.flag), up: 0, hit: false };
+      this.flags = (d.flags || [d.flag]).map((fc) => ({ c: fc, x: (fc + 0.5) * S, feet: this.topAt(fc), up: 0, hit: false })); this.flag = this.flags[0];
       this.goal = { x: (d.goal + 0.5) * S, feet: this.topAt(d.goal) };
       this.tips = (d.tips || []).map(([c, k]) => ({ x: c * S, k, seen: false }));
       this.bumps = []; this.pops = [];
@@ -55,7 +55,7 @@
     /* the second button: shoot an arrow (bow) or throw the special hat, which comes back */
     fire(h) {
       const T = MJ.TUNE;
-      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 2) return; h.fireCd = T.arrowWait; h.aimT = 0.32; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? -14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
+      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 3) return; h.fireCd = T.arrowWait; h.aimT = 0.32; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? -14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
       else if (h.weapon === 'hat') { if (h.hatOut) return; h.hatOut = true; this.shots.push({ type: 'hat', x: h.cx + h.face * 18, y: h.y + (h.riding ? -20 : 18), dir: h.face, t: 0 }); MJ.Audio.sfx.sw(); }
     }
     updateShots(dt, hero) {
@@ -93,7 +93,7 @@
     update(dt, hero, pad) {
       this.t += dt; const G = MJ.Game;
       this.bumps = this.bumps.filter((b) => (b.t += dt) < 0.18); this.pops = this.pops.filter((p) => (p.t += dt) < 0.5);
-      if (this.flag.hit && this.flag.up < 1) this.flag.up = Math.min(1, this.flag.up + dt * 2);
+      for (const fl of this.flags) if (fl.hit && fl.up < 1) fl.up = Math.min(1, fl.up + dt * 2);
 
       if (!hero.bub) {
         for (const it of this.items) {
@@ -104,7 +104,7 @@
           else { this.run.stars++; MJ.Audio.sfx.star(); G.burst(it.x, it.y, '#ffe066'); G.cheer('masya'); }
           G.hud();
         }
-        if (!this.flag.hit && Math.abs(hero.cx - this.flag.x) < 40) { this.flag.hit = true; this.cp = { x: this.flag.x, feet: this.flag.feet }; MJ.Audio.sfx.check(); G.toast('checkpoint'); G.puff(this.flag.x, this.flag.feet - 90, '#ffe066', 12); }
+        for (const fl of this.flags) if (!fl.hit && Math.abs(hero.cx - fl.x) < 40) { fl.hit = true; this.cp = { x: fl.x, feet: fl.feet }; MJ.Audio.sfx.check(); G.toast('checkpoint'); G.puff(fl.x, fl.feet - 90, '#ffe066', 12); }
         for (const tp of this.tips) if (!tp.seen && hero.cx > tp.x) { tp.seen = true; G.tip(tp.k); }
         if (hero.y > ROWS * S + 40) G.oops('pit');                                   // fell in a gap
         if (hero.cx > this.goal.x + 50 && hero.onGround) G.finish();                // at the masjid door
@@ -177,7 +177,7 @@
       for (const p of this.pops) { const k = p.t / 0.5, y = p.y - 18 - Math.sin(k * Math.PI) * 60; c.globalAlpha = 1 - k * k; if (p.pic) A().stand(c, im[p.pic], p.x, y + 22, 44); else if (p.star) c.drawImage(im.star, p.x - 23, y - 22, 46, 43); else A().token(c, p.x, y, 16, k * 14); c.globalAlpha = 1; }
 
       /* checkpoint flag and the garden arch at the end */
-      const f = this.flag; if (f.x > cam - 100 && f.x < cam + vw + 100) { const fi = im[f.up > 0.5 ? 'flag-up' : 'flag-down'], fk = 118 / fi.height; c.drawImage(fi, f.x - 6, f.feet + 6 - 118, fi.width * fk, 118); }
+      for (const f of this.flags) if (f.x > cam - 100 && f.x < cam + vw + 100) { const fi = im[f.up > 0.5 ? 'flag-up' : 'flag-down'], fk = 118 / fi.height; c.drawImage(fi, f.x - 6, f.feet + 6 - 118, fi.width * fk, 118); }
       /* the masjid at the end of the road: light glows from it and the door is where the level ends */
       const ex = this.goal.x + 70, ey = this.goal.feet;
       if (ex > cam - 260 && ex < cam + vw + 260) {

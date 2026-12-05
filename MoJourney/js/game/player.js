@@ -17,7 +17,7 @@
     bubble: 620,
     ride: { run: 335, jump: 1060 },                       // on the horse: faster and higher
     swim: { run: 185, gravity: 520, sink: 150, stroke: 320, wait: 0.16 },   // under water: slow, floaty, jump = a stroke up
-    arrow: 640, arrowLife: 0.85, arrowWait: 0.35, hatOut: 0.38, hatSpeed: 560,
+    arrow: 640, arrowLife: 0.85, arrowWait: 0.24, hatOut: 0.38, hatSpeed: 560,
   };
   MJ.TUNE = TUNE;
 

@@ -131,3 +131,4 @@ body,.scr,#play{background:#0088fd}
 .lockov .box{border:28px solid transparent;border-image:url(../art/panel.webp) 52 fill/28px}
 .pill>span{width:auto;height:auto}
 .rnums b{color:var(--moO)}
+#talk,#talk[data-who=tip]{border-width:13px;border-image-width:13px}
