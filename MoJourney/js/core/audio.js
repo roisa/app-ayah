@@ -105,10 +105,19 @@
   }
   function schedule() {
     if (!AC || AC.state !== 'running' || !MUS.on) return;
-    const e = 60 / MUS.bpm / 2;
+    const e = 60 / (MUS.rush ? 158 : MUS.bpm) / 2;
     if (MUS.t0 < AC.currentTime) MUS.t0 = AC.currentTime + 0.05;
     while (MUS.t0 < AC.currentTime + 0.35) {
       const s = MUS.step % 64, tt = MUS.t0, bar = Math.floor(s / 8), beat = s % 8;
+      if (MUS.rush) {                                   // the rainbow-shield tune: the same chords, fast and bright, with a running beat
+        const [rb, rc] = MCH[bar % 4], up = [rc[0], rc[1], rc[2], rc[0] + 12, rc[2], rc[0] + 12, rc[1] + 12, rc[2]];
+        const n = MN(up[beat] + 14); mOsc(n, tt, 0.16, 0.05, 'square'); mOsc(n * 2, tt, 0.1, 0.012, 'sine');
+        if (beat % 2 === 0) mOsc(MN(rb + 2 + (beat % 4 ? 12 : 0)), tt, 0.16, 0.13, 'triangle');
+        if (beat === 0 || beat === 4) mOsc(95, tt, 0.12, 0.2, 'sine');
+        if (beat === 2 || beat === 6) mHit(tt, 1800, 0.035, 0.12);
+        mHit(tt, 7000, beat % 2 ? 0.006 : 0.012, 0.05);
+        MUS.t0 += e; MUS.step++; continue;
+      }
       if (MEL[s]) mMarimba(MEL[s], tt);
       const [bass, ch] = MCH[Math.floor(bar / 2) % 4];
       if (beat === 0 || beat === 4) mOsc(MN(beat === 4 ? bass + 7 : bass), tt, 0.3, 0.1, 'triangle');
@@ -163,5 +172,7 @@
   }
   const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
 
-  MJ.Audio = { sfx, tone, say, hush, musicOn, musicOff, musicLevel };
+  /* switch the hurry-up tune on or off (while the rainbow shield lasts) */
+  function rush(on) { on = !!on; if (MUS.rush === on) return; MUS.rush = on; MUS.step = 0; if (AC) MUS.t0 = AC.currentTime + 0.06; }
+  MJ.Audio = { sfx, tone, say, hush, musicOn, musicOff, musicLevel, rush };
 })();

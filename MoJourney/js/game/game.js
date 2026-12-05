@@ -48,7 +48,7 @@
       G.hud();
     },
     run() { if (raf) return; last = performance.now(); acc = 0; raf = requestAnimationFrame(G.frame); },
-    stop() { cancelAnimationFrame(raf); raf = 0; G.saveTime(); },
+    stop() { cancelAnimationFrame(raf); raf = 0; G.saveTime(); MJ.Audio.rush(false); },
     saveTime() { if (G.time > 1) { MJ.Save.data.stats.secs += Math.round(G.time); G.time = 0; MJ.Save.save(); } },
     pause() { if (G.won || MJ.scene !== 'play') return; MJ.Audio.sfx.tap(); G.saveTime(); MJ.Screens.pause(); },
     frozen() { return G.paused || G.won === 'done' || MJ.UI.anyOv() || window.praying; },
@@ -56,6 +56,7 @@
     frame(now) {
       raf = requestAnimationFrame(G.frame);
       const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      MJ.Audio.rush(MJ.scene === 'play' && G.hero && G.hero.shield > 0 && !G.won);      // the hurry-up tune plays while the rainbow shield lasts
       if (MJ.Input.take('pause')) { if ($('#pause').classList.contains('on')) MJ.Screens.resume(); else G.pause(); }
       if (!G.frozen()) { acc += dt; G.time += dt; while (acc >= STEP) { G.step(STEP); acc -= STEP; } G.talkTick(dt); }
       G.draw();
