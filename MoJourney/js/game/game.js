@@ -167,7 +167,7 @@
         if (h.weapon === 'bow' && !aim) { c.save(); c.translate(h.cx + h.face * (ride ? 22 : 24), hy + 8); if (h.face < 0) c.scale(-1, 1); c.drawImage(im.bow, -11, -20, 22, 40); c.restore(); }
         if (h.weapon === 'hat' && !h.hatOut) c.drawImage(im.peci, h.cx - (ride ? h.face * 8 : 0) + h.face * 3 - 19, h.feet - lift - (ride ? 78 : h.pose === 'jump' ? 86 : 101), 38, 26);
       }
-      if (h.shield > 0 && !h.bub && (h.shield > 2.5 || Math.floor(time * 8) % 2)) A.shield(c, h.cx + h.face * (h.riding ? 24 : 22), h.feet - (h.riding ? 74 : 40), time, h.face);
+      if (h.shield > 0 && !h.bub && (h.shield > 3 || Math.floor(time * 8) % 2)) A.shield(c, h.cx + h.face * (h.riding ? 24 : 22), h.feet - (h.riding ? 74 : 40), time, h.face);
       if (h.bub) { c.globalAlpha = 0.82; c.drawImage(im.bubble, h.cx - 66, h.y + 22 - 66, 132, 132); c.globalAlpha = 1; }
       for (const p of G.fx) {
         const k = p.life / p.max; c.globalAlpha = Math.min(1, k * 1.6);
