@@ -64,11 +64,12 @@
     /* 1-1: the gentle first level. Every idea appears once, with room to try it. */
     '1-1': {
       world: 1, w: 122,
-      tips: [[4, 'tMove'], [9, 'tJump'], [13, 'tBlock'], [17, 'tBow'], [23, 'tStomp']],
+      tips: [[4, 'tMove'], [9, 'tJump'], [13, 'tBlock'], [23, 'tStomp']],
+      bows: [[18, 1.5]],
       gaps: [[41, 42], [91, 93]],
       hills: [].concat(stairs(64, 4, 1), stairs(68, 4, -1), stairs(104, 4, 1), stairs(108, 4, -1)),
       stumps: [[29, 1], [35, 2]],
-      blocks: [[15, 4, 'A'], [19, 4, 'B?B?B'], [21, 8, 'S'], [51, 4, 'B?B'], [82, 4, '?B?B?']],
+      blocks: [[15, 4, '?'], [19, 4, 'B?B?B'], [21, 8, 'S'], [51, 4, 'B?B'], [82, 4, '?B?B?']],
       plats: [[45, 3, 3], [95, 3, 4], [99, 6, 3]],
       tokens: [[9, 12, 1], [31, 33, 1], [40, 43, 3, 'arc'], [45, 47, 4], [56, 59, 1], [65, 70, 6, 'arc'], [74, 78, 1], [90, 94, 3, 'arc'], [95, 98, 4], [105, 110, 6, 'arc']],
       stars: [[67.5, 8], [100, 7]],
@@ -113,8 +114,11 @@
      more pieces after the old masjid place instead, so the hand-made levels grow longer too. */
   function build(world, n, seed, base, extra) {
     const R = rng(seed), d = world + (n - 1) * 0.4;                    // difficulty grows a little with every level
-    const L = base || { world, gaps: [], hills: [], stumps: [], blocks: [[4, 4, 'A']], plats: [], tokens: [[3, 5, 1]], stars: [], foes: [], chunks: [] };
-    L.rainbows = []; let gangs = 0;
+    const L = base || { world, gaps: [], hills: [], stumps: [], blocks: [], plats: [], tokens: [[3, 5, 1]], stars: [], foes: [], chunks: [] };
+    L.rainbows = []; L.bows = L.bows || []; let gangs = 0, bowN = seed;
+    /* the bow: sometimes lying in the open (walk into it), sometimes inside a green block */
+    const bow = (c) => { if (bowN++ % 3 === 1) L.blocks.push([c, 4, 'A']); else L.bows.push([c, 1.5]); };
+    if (!base) bow(8);
     L.flags = base ? [base.flag] : []; L.chunks = L.chunks || [];
     const pick = (a) => a[Math.floor(R() * a.length)], chance = (p) => R() < p;
     const foe = (x) => L.foes.push([x, chance(Math.min(0.5, 0.12 + d * 0.05)) ? 'o' : 'b']);
@@ -124,7 +128,7 @@
       run(star) { L.tokens.push([x + 1, x + 4, 1]); if (!star && chance(foeP)) { foe(x + 5); if (chance(foeP * 0.6)) { foe(x + 8); return 10; } } return 7; },
       /* a little crowd of Mischief Makers on open ground: the best place for arrows */
       /* every second crowd comes with a rainbow star (a shield for a few seconds); from world 2 a Grumble walks at the back */
-      gang() { const k = 3 + (d >= 3 ? 1 : 0) + (d >= 6 ? 1 : 0); for (let i = 0; i < k; i++) { if (i === k - 1 && d >= 2) L.foes.push([x + 7 + i * 3, 'g']); else foe(x + 6 + i * 3); } L.tokens.push([x + 1, x + 2, 1]); if (gangs++ % 2 === 0) L.rainbows.push([x + 3, 1.5]); else L.blocks.push([x + 2, 4, 'A']); return 9 + k * 3; },
+      gang() { const k = 3 + (d >= 3 ? 1 : 0) + (d >= 6 ? 1 : 0); for (let i = 0; i < k; i++) { if (i === k - 1 && d >= 2) L.foes.push([x + 7 + i * 3, 'g']); else foe(x + 6 + i * 3); } L.tokens.push([x + 1, x + 2, 1]); if (gangs++ % 2 === 0) L.rainbows.push([x + 3, 1.5]); else L.bows.push([x + 3, 1.5]); return 9 + k * 3; },
       blocks(star) {
         const len = pick([3, 3, 5]); let s = ''; for (let i = 0; i < len; i++) s += i % 2 ? '?' : 'B';
         L.blocks.push([x + 2, 4, s]); if (star) L.blocks.push([x + 2 + (len >> 1), 8, 'S']); else if (chance(0.4)) L.blocks.push([x + 2 + (len >> 1), 8, '?']);
@@ -145,7 +149,7 @@
     let afterFlag = false;
     let prev = 'run';
     for (let i = 0; i < count; i++) {
-      if (flagAt.includes(i)) { L.flags.push(x + 1); L.blocks.push([x + 4, 4, 'A']); x += 8; prev = 'run'; afterFlag = true; }
+      if (flagAt.includes(i)) { L.flags.push(x + 1); bow(x + 4); x += 8; prev = 'run'; afterFlag = true; }
       const star = starAt.includes(i);
       let k = star ? starry[(seed + i) % starry.length] : pick(isGap[prev] ? afterGap : plain);
       if (isGap[prev] && k === 'gapPlat') k = 'plats';
@@ -167,7 +171,6 @@
     const runs = L.chunks.filter((c) => c[1] === 'run' || c[1] === 'stump');
     if (id === '2-1') { L.horses.push(5); L.tips.push([2, 'tHorse']); }
     else if (runs.length && R() < 0.85) L.horses.push(runs[Math.floor(R() * runs.length)][0] + 1);
-    if (id === '2-1') L.tips.push([9, 'tBow']);
     if (world >= 3 && world % 2) {                       // the special hat: one surprise block in the odd worlds
       const rows = L.blocks.filter((b) => b[1] === 4 && b[2].includes('?') && b[2].length > 1), row = rows[Math.floor(rows.length / 2)];
       if (row) { row[2] = row[2].replace('?', 'C'); if (n === 1 && world === 3) L.tips.push([row[0] - 3, 'tHat']); }

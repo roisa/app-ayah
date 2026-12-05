@@ -26,6 +26,7 @@
       (d.tokens || []).forEach(([a, b, y, arc]) => { for (let c = a; c <= b; c++) put('token', c, arc ? y + Math.sin((c - a) / Math.max(1, b - a) * Math.PI) * 1.2 : y); });
       (d.stars || []).forEach(([c, y]) => put('star', c - 0.5, y));
       (d.rainbows || []).forEach(([c, y]) => put('rainbow', c, y));
+      (d.bows || []).forEach(([c, y]) => put('bow', c, y));          // a bow lying in the open: just walk into it
       (d.horses || []).forEach((c) => this.items.push({ type: 'horse', x: (c + 0.5) * S, y: this.topAt(c) - 36, got: false, ph: c }));
       /* water (swimming levels): everything between two columns, below the surface */
       this.water = d.swim ? { x0: d.swim.from * S, x1: (d.swim.to + 1) * S, y0: (FLOOR - d.swim.top) * S } : null;
@@ -57,7 +58,7 @@
     /* the second button: shoot an arrow (bow) or throw the special hat, which comes back */
     fire(h) {
       const T = MJ.TUNE;
-      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 3) return; h.fireCd = T.arrowWait; h.aimT = 0.32; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? -14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
+      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 3) return; h.fireCd = T.arrowWait; h.aimT = 0.32; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? 14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
       else if (h.weapon === 'hat') { if (h.hatOut) return; h.hatOut = true; this.shots.push({ type: 'hat', x: h.cx + h.face * 18, y: h.y + (h.riding ? -20 : 18), dir: h.face, t: 0 }); MJ.Audio.sfx.sw(); }
     }
     updateShots(dt, hero) {
@@ -67,7 +68,7 @@
         if (q.type === 'arrow') { q.x += q.dir * T.arrow * dt; if (q.t > T.arrowLife || this.solid(Math.floor(q.x / S), Math.floor(q.y / S))) { q.dead = true; G.puff(q.x, q.y, '#fff', 3); } }
         else if (q.t < T.hatOut) q.x += q.dir * T.hatSpeed * dt;
         else { const dx = hero.cx - q.x, dy = hero.y + 20 - q.y, d = Math.hypot(dx, dy), st = (T.hatSpeed + 120) * dt; if (d < Math.max(24, st) || hero.bub) { q.dead = true; hero.hatOut = false; } else { q.x += dx / d * st; q.y += dy / d * st; } }
-        for (const f of this.foes) if (f.on && !f.wet && !f.squash && q.x > f.x - 10 && q.x < f.x + f.w + 10 && q.y > f.y - 14 && q.y < f.y + f.h + 8) { this.bop(f, null); if (q.type === 'arrow') { q.dead = true; break; } }
+        for (const f of this.foes) if (f.on && !f.wet && !f.squash && q.x > f.x - 10 && q.x < f.x + f.w + 10 && q.y > f.y - 30 && q.y < f.y + f.h + 8) { this.bop(f, null); if (q.type === 'arrow') { q.dead = true; break; } }
         /* the hat also picks up tokens on its way */
         if (q.type === 'hat') for (const it of this.items) if (!it.got && it.type === 'token' && Math.abs(it.x - q.x) < 28 && Math.abs(it.y - q.y) < 30) { it.got = true; this.run.tokens++; G.tokenSound(); G.fly(it.x, it.y, '#hTok'); G.hud(); }
       }
@@ -104,6 +105,7 @@
           if (it.got || Math.abs(hero.cx - it.x) > 32 || Math.abs(hero.y + hero.h / 2 - it.y) > 44) continue;
           it.got = true;
           if (it.type === 'horse') { if (hero.riding || hero.inWater) { it.got = false; continue; } hero.riding = true; MJ.Audio.sfx.hello(); G.burst(it.x, it.y, '#ffe9a8'); G.tip('gotHorse'); continue; }
+          if (it.type === 'bow') { if (hero.weapon === 'bow') { it.got = false; continue; } hero.weapon = 'bow'; hero.hatOut = false; this.shots = this.shots.filter((q) => q.type !== 'hat'); MJ.Audio.sfx.unlock(); G.burst(it.x, it.y, '#b8f5e0'); G.tip('gotBow'); G.armed(); continue; }
           if (it.type === 'rainbow') { hero.shield = MJ.TUNE.shieldTime; MJ.Audio.sfx.unlock(); G.burst(it.x, it.y, '#ff8ad8'); G.burst(it.x, it.y, '#7fe0ff'); G.tip('gotShield'); continue; }
           if (it.type === 'token') { this.run.tokens++; G.tokenSound(); G.fly(it.x, it.y, '#hTok'); }
           else { this.run.stars++; MJ.Audio.sfx.star(); G.burst(it.x, it.y, '#ffe066'); G.cheer('masya'); }
@@ -199,6 +201,7 @@
         const by = it.y + Math.sin(t * 3 + it.ph) * 3;
         if (it.type === 'horse') { A().shadow(c, it.x, it.y + 40, 30, 0.18); A().stand(c, im.pony, it.x, it.y + 42 - Math.abs(Math.sin(t * 3)) * 5, 84); const by2 = it.y - 62 + Math.sin(t * 3) * 3; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(it.x, by2, 17, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#00aa0c'; c.beginPath(); c.moveTo(it.x - 8, by2 - 3); c.lineTo(it.x + 8, by2 - 3); c.lineTo(it.x, by2 + 9); c.closePath(); c.fill(); continue; }
         if (it.type === 'rainbow') { A().rainbowStar(c, it.x, by, t); continue; }
+        if (it.type === 'bow') { if (MJ.Game.hero && MJ.Game.hero.weapon === 'bow') c.globalAlpha = 0.45; c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(it.x, by, 30 + Math.sin(t * 4) * 3, 0, 7); c.fill(); c.drawImage(im.bow, it.x - 14, by - 26, 28, 52); A().sparkle(c, it.x + 22, by - 22 + Math.sin(t * 5) * 3, 6); c.globalAlpha = 1; continue; }
         if (it.type === 'token') A().token(c, it.x, by, 16, t * 3 + it.ph);
         else { c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(it.x, by, 30 + Math.sin(t * 4 + it.ph) * 3, 0, 7); c.fill(); c.drawImage(im.star, it.x - 25, by - 23, 50, 47); }
       }
