@@ -17,7 +17,7 @@
     bubble: 620,
     ride: { run: 335, jump: 1060 },                       // on the horse: faster and higher
     swim: { run: 185, gravity: 520, sink: 150, stroke: 320, wait: 0.16 },   // under water: slow, floaty, jump = a stroke up
-    arrow: 640, arrowLife: 0.85, arrowWait: 0.24, hatOut: 0.38, hatSpeed: 560,
+    arrow: 640, arrowLife: 0.85, arrowWait: 0.24, shieldTime: 10, hatOut: 0.38, hatSpeed: 560,
   };
   MJ.TUNE = TUNE;
 
@@ -35,7 +35,7 @@
     bubbleTo(x, feet) { this.bub = { x: x - this.w / 2, y: feet - this.h }; this.vx = this.vy = 0; MJ.Audio.sfx.bubble(); }
 
     update(dt, pad, L) {
-      this.t += dt; this.aimT = Math.max(0, (this.aimT || 0) - dt); this.squash *= Math.pow(0.001, dt); this.safe = Math.max(0, this.safe - dt);
+      this.t += dt; this.aimT = Math.max(0, (this.aimT || 0) - dt); this.shield = Math.max(0, (this.shield || 0) - dt); this.squash *= Math.pow(0.001, dt); this.safe = Math.max(0, this.safe - dt);
       if (this.bub) {
         const dx = this.bub.x - this.x, dy = this.bub.y - 10 - this.y, d = Math.hypot(dx, dy), step = Math.max(TUNE.bubble, d * 2.4) * dt;
         if (d <= step) { this.x = this.bub.x; this.y = this.bub.y - 10; this.bub = null; this.safe = TUNE.safeTime; MJ.Audio.sfx.pop(); MJ.Game.puff(this.cx, this.y + 30, '#bfe9ff', 8); }

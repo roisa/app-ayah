@@ -75,10 +75,15 @@ explains every field.
 
 - **World 1 is written by hand** (`MJ.LEVELS['1-1']` …).
 - **Swimming levels are built by `buildSwim()`** (coral, rocks, jellyfish, pufferfish, token waves).
-- **Length, flags and the bow:** every level is about twice as long as the first version and has
-  flags a third and two thirds of the way. A bow block stands at the start of every level and
-  beside every flag, and some "gang" pieces (three or four Mischief Makers on open ground) have
-  one too. The hand-made World 1 levels get a built second half (`TAIL` in `js/data/levels.js`).
+- **Length, flags and the bow:** levels are about three times as long as the first version, with
+  flags a quarter, half and three quarters of the way. A bow block stands at the start of every
+  level and beside every flag, and a "gang" (three to five Mischief Makers on open ground)
+  follows every flag. The hand-made World 1 levels get a built second half (`TAIL`).
+- **Rainbow star:** every second gang has one. It gives a rainbow shield for `TUNE.shieldTime`
+  seconds (10): running into Mischief Makers pops them, and sea animals cannot bump the hero.
+  The star ring and the shield are drawn in code (`Art.rainbowStar`, `Art.shield`).
+- **Grumble** (purple, with a crown) walks at the back of gangs from World 2. It needs two hits
+  (arrows, hat or stomps); the shield pops it at once.
 - **Worlds 2–8 are built by `build(world, level, seed)`** from nine small tested pieces (flat run,
   block row, stump, gap, gap with platform, stairs, stairs with a gap, platforms, islands). Later
   worlds are longer, with taller stairs, wider gaps and more Mischief Makers. Each level has a fixed

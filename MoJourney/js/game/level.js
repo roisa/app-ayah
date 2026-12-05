@@ -25,13 +25,15 @@
       const put = (type, c, y) => this.items.push({ type, x: (c + 0.5) * S, y: (FLOOR - y + 0.5) * S, got: false, ph: this.items.length * 0.7 });
       (d.tokens || []).forEach(([a, b, y, arc]) => { for (let c = a; c <= b; c++) put('token', c, arc ? y + Math.sin((c - a) / Math.max(1, b - a) * Math.PI) * 1.2 : y); });
       (d.stars || []).forEach(([c, y]) => put('star', c - 0.5, y));
+      (d.rainbows || []).forEach(([c, y]) => put('rainbow', c, y));
       (d.horses || []).forEach((c) => this.items.push({ type: 'horse', x: (c + 0.5) * S, y: this.topAt(c) - 36, got: false, ph: c }));
       /* water (swimming levels): everything between two columns, below the surface */
       this.water = d.swim ? { x0: d.swim.from * S, x1: (d.swim.to + 1) * S, y0: (FLOOR - d.swim.top) * S } : null;
       this.shots = [];
       this.foes = (d.foes || []).map(([c, kind, hgt]) => WET.includes(kind)
         ? { kind, wet: true, x: c * S + 4, y: (FLOOR - hgt) * S - 20, hx: c * S + 4, hy: (FLOOR - hgt) * S - 20, w: 40, h: 40, vx: -1, t: c * 1.3, on: true, squash: 0 }
-        : { kind, x: c * S + 5, y: this.topAt(c) - 36, w: 38, h: 36, vx: kind === 'o' ? -34 : -52, vy: 0, t: c, on: true, squash: 0, hop: 1 + (c % 3) * 0.4 });
+        : kind === 'g' ? { kind, x: c * S + 1, y: this.topAt(c) - 44, w: 46, h: 44, vx: -(36 + d.world * 2), vy: 0, t: c, on: true, squash: 0, hop: 9, hp: 2, hurt: 0 }
+        : { kind, x: c * S + 5, y: this.topAt(c) - 36, w: 38, h: 36, vx: -(kind === 'o' ? 34 : 50) - d.world * 4, vy: 0, t: c, on: true, squash: 0, hop: 1 + (c % 3) * 0.4 });
       let blockTokens = 0, blockStars = 0; g.forEach((row) => row.forEach((ch) => { if (ch === '?') blockTokens++; if (ch === 'S') blockStars++; }));
       this.total = { tokens: this.items.filter((i) => i.type === 'token').length + blockTokens, stars: this.items.filter((i) => i.type === 'star').length + blockStars };
       this.run = { tokens: 0, stars: 0, bops: 0, oops: 0 };
@@ -85,7 +87,9 @@
       for (const f of this.foes) if (f.on && !f.squash && Math.abs(f.x + f.w / 2 - x) < S * 0.7 && Math.abs(f.y + f.h - y) < 6) this.bop(f, null);
       G.hud();
     }
-    bop(f, hero) {
+    /* a Mischief Maker is hit. Grumble (the one with the crown) needs two hits, unless the rainbow shield does it. */
+    bop(f, hero, strong) {
+      if (f.hp > 1 && !strong) { f.hp--; f.hurt = 0.35; f.vx = -f.vx * 1.25; MJ.Audio.sfx.boing(); MJ.Game.puff(f.x + f.w / 2, f.y, '#e8d0ff', 6); return; }
       f.squash = 0.001; this.run.bops++; this.run.tokens++; MJ.Audio.sfx.boing();
       MJ.Game.fly(f.x + f.w / 2, f.y, '#hTok'); MJ.Game.float('+1', f.x + f.w / 2, f.y - 16); MJ.Game.puff(f.x + f.w / 2, f.y + f.h, '#fff', 6); MJ.Game.hud();
     }
@@ -100,6 +104,7 @@
           if (it.got || Math.abs(hero.cx - it.x) > 32 || Math.abs(hero.y + hero.h / 2 - it.y) > 44) continue;
           it.got = true;
           if (it.type === 'horse') { if (hero.riding || hero.inWater) { it.got = false; continue; } hero.riding = true; MJ.Audio.sfx.hello(); G.burst(it.x, it.y, '#ffe9a8'); G.tip('gotHorse'); continue; }
+          if (it.type === 'rainbow') { hero.shield = MJ.TUNE.shieldTime; MJ.Audio.sfx.unlock(); G.burst(it.x, it.y, '#ff8ad8'); G.burst(it.x, it.y, '#7fe0ff'); G.tip('gotShield'); continue; }
           if (it.type === 'token') { this.run.tokens++; G.tokenSound(); G.fly(it.x, it.y, '#hTok'); }
           else { this.run.stars++; MJ.Audio.sfx.star(); G.burst(it.x, it.y, '#ffe066'); G.cheer('masya'); }
           G.hud();
@@ -118,10 +123,10 @@
         if (f.x > G.cam + G.vw + 150 || f.x + f.w < G.cam - 300) continue;      // asleep until they are near the screen
         if (f.wet) {                                                            // sea animals: only to swim around, never bopped
           f.t += dt; if (f.kind === 'j') f.y = f.hy + Math.sin(f.t * 1.6) * 30; else { const nx = f.hx + Math.sin(f.t * 0.9) * S * 2; f.vx = nx - f.x; f.x = nx; }
-          if (!hero.bub && hero.safe <= 0 && !hero.cheer && hero.x < f.x + f.w - 8 && hero.x + hero.w > f.x + 8 && hero.y < f.y + f.h - 8 && hero.feet > f.y + 8) G.oops('foe');
+          if (!hero.bub && hero.safe <= 0 && !(hero.shield > 0) && !hero.cheer && hero.x < f.x + f.w - 8 && hero.x + hero.w > f.x + 8 && hero.y < f.y + f.h - 8 && hero.feet > f.y + 8) G.oops('foe');
           continue;
         }
-        f.t += dt; f.vy = Math.min(900, f.vy + 2200 * dt);
+        f.t += dt; f.vy = Math.min(900, f.vy + 2200 * dt); if (f.hurt > 0) f.hurt -= dt;
         const dir = Math.sign(f.vx), mid = Math.floor((f.y + f.h / 2) / S), feetR = Math.floor((f.y + f.h + 2) / S);
         const front = Math.floor((f.x + f.w / 2 + dir * (f.w / 2 + 3)) / S), ground = this.solid(Math.floor((f.x + f.w / 2) / S), feetR) || this.ledge(Math.floor((f.x + f.w / 2) / S), feetR);
         if (this.solid(front, mid) || f.x <= 0 || f.x + f.w >= this.w || (ground && !this.solid(front, feetR) && !this.ledge(front, feetR))) f.vx = -f.vx;
@@ -130,7 +135,9 @@
         if (f.vy >= 0 && (this.solid(c, r) || this.ledge(c, r)) && f.y + f.h - f.vy * dt <= r * S + 1) { f.y = r * S - f.h; f.vy = 0; if (f.kind === 'o' && (f.hop -= dt) <= 0) { f.hop = 1.7; f.vy = -560; } }
         if (f.y > ROWS * S + 80) f.on = false;
         /* meeting the hero: land on top = bop and bounce; touch from the side = oops */
-        if (hero.bub || hero.safe > 0 || hero.cheer) continue;
+        if (hero.bub || hero.cheer) continue;
+        if (hero.shield > 0) { if (hero.x < f.x + f.w + 14 && hero.x + hero.w > f.x - 14 && hero.y < f.y + f.h + 6 && hero.feet > f.y - 10) { this.bop(f, hero, true); G.burst(f.x + f.w / 2, f.y + f.h / 2, '#fff3a0'); } continue; }   // the rainbow shield: just run into them
+        if (hero.safe > 0 || f.hurt > 0) continue;
         if (hero.x < f.x + f.w - 4 && hero.x + hero.w > f.x + 4 && hero.y < f.y + f.h && hero.feet > f.y + 4) {
           if (hero.vy > 60 && hero.feet - f.y < 26) { this.bop(f, hero); hero.y = f.y - hero.h; hero.vy = -(pad.jump ? MJ.TUNE.stompHold : MJ.TUNE.stomp); hero.jumping = false; hero.squash = 0.15; }
           else G.oops('foe');
@@ -191,6 +198,7 @@
         if (it.got || it.x < cam - 40 || it.x > cam + vw + 40) continue;
         const by = it.y + Math.sin(t * 3 + it.ph) * 3;
         if (it.type === 'horse') { A().shadow(c, it.x, it.y + 40, 30, 0.18); A().stand(c, im.pony, it.x, it.y + 42 - Math.abs(Math.sin(t * 3)) * 5, 84); const by2 = it.y - 62 + Math.sin(t * 3) * 3; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(it.x, by2, 17, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#00aa0c'; c.beginPath(); c.moveTo(it.x - 8, by2 - 3); c.lineTo(it.x + 8, by2 - 3); c.lineTo(it.x, by2 + 9); c.closePath(); c.fill(); continue; }
+        if (it.type === 'rainbow') { A().rainbowStar(c, it.x, by, t); continue; }
         if (it.type === 'token') A().token(c, it.x, by, 16, t * 3 + it.ph);
         else { c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(it.x, by, 30 + Math.sin(t * 4 + it.ph) * 3, 0, 7); c.fill(); c.drawImage(im.star, it.x - 25, by - 23, 50, 47); }
       }
@@ -200,7 +208,8 @@
         if (!m.on || m.x > cam + vw + 60 || m.x + m.w < cam - 60) continue;
         if (m.wet) { const wi = m.kind === 'j' ? im.jelly : im.puffer, pw = m.kind === 'j' ? 56 : 68, ph = pw * wi.height / wi.width; c.save(); c.translate(m.x + m.w / 2, m.y + m.h / 2 + (m.kind === 'j' ? Math.sin(m.t * 4) * 2 : 0)); if (m.kind === 'p' && m.vx < 0) c.scale(-1, 1); c.drawImage(wi, -pw / 2, -ph / 2, pw, ph); c.restore(); continue; }
         const x = m.x + m.w / 2, y = m.y + m.h + 3;
-        if (m.squash) { A().foe(c, m.kind, x, y, 56, 0, 1, true); continue; }
+        if (m.squash) { A().foe(c, m.kind, x, y, m.kind === 'g' ? 70 : 56, 0, 1, true); continue; }
+        if (m.kind === 'g') { A().shadow(c, x, this.topAt(Math.floor(x / S)) + 4, 26, 0.2); if (!(m.hurt > 0 && Math.floor(t * 20) % 2)) A().foe(c, 'g', x, y - Math.abs(Math.sin(m.t * 6)) * 2, 70, m.t, Math.sign(m.vx) || 1); continue; }
         A().shadow(c, x, this.topAt(Math.floor(x / S)) + 4, 20, 0.18);
         A().foe(c, m.kind, x, y - Math.abs(Math.sin(m.t * 8)) * 3, 56, m.t, Math.sign(m.vx) || 1);
       }
