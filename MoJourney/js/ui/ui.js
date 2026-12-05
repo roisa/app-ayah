@@ -52,7 +52,6 @@
     renderTop() {
       const s = MJ.Save.data, st = s.settings;
       $$('.tokN').forEach((n) => (n.textContent = s.tokens));
-      $('#bdCount').textContent = `${MJ.Save.count('badges')}/${MJ.BADGES.length}`;
       $('#sndIco').src = st.sound ? 'ui/sound-on.webp' : 'ui/sound-off.webp';
       $('#langIco').src = `ui/lang-${MJ.i18n.lang}.webp`;
       document.body.classList.toggle('calm', !!st.calm);
@@ -61,7 +60,6 @@
     init() {
       $$('[data-token]').forEach((n) => (n.src = MJ.Art.tokenURL));
       $$('[data-ais]').forEach((n) => (n.src = MJ.Art.AIS_OFFICIAL ? 'art/ais/ais-jump.webp' : MJ.Art.ais.jump.toDataURL()));
-      $$('[data-aischeer]').forEach((n) => (n.src = MJ.Art.AIS_OFFICIAL ? 'art/ais/ais-cheer.webp' : MJ.Art.ais.cheer.toDataURL()));
       try { history.replaceState({ s: 'home', i: 0 }, ''); } catch (e) {}
       window.addEventListener('popstate', (e) => {
         let s = (e.state && e.state.s) || 'home';

@@ -15,11 +15,10 @@
     },
     open() { Parents.render(); MJ.UI.ov('parents', true); },
     render() {
-      const s = MJ.Save.data, st = s.settings, P = MJ.Progress;
+      const s = MJ.Save.data, st = s.settings;
       $('#togAccess').innerHTML = tog(st.sound, 'sound', 'tSound') + tog(st.music, 'music', 'tMusic') + tog(st.voice, 'voice', 'tVoice') + tog(st.calm, 'calm', 'tCalm') + tog(st.hints, 'hints', 'tHints');
-      const vals = P.values();
-      $('#report').innerHTML = `<div class="rnums"><div><b>${P.levelsDone()}</b>${t('rLevels')}</div><div><b>${P.deedCount()}</b>${t('rDeeds')}</div><div><b>${MJ.Save.count('badges')} / ${MJ.BADGES.length}</b>${t('rBadges')}</div><div><b>${Math.round(s.stats.secs / 60)} ${t('min')}</b>${t('rTime')}</div></div>
-        <label style="margin-top:10px">${t('rValues')}</label><div class="rlist">${vals.length ? vals.map((v) => `<span class="on">✓ ${t(v)}</span>`).join('') : '<span>—</span>'}</div>`;
+      const lv = Object.keys(s.levels).filter((k) => s.levels[k].done), stars = lv.reduce((n, k) => n + s.levels[k].stars, 0);
+      $('#report').innerHTML = `<div class="rnums"><div><b>${lv.length} / ${MJ.ORDER.filter((id) => MJ.LEVELS[id]).length}</b>${t('rLevels')}</div><div><b>${stars}</b>${t('rStar')}</div><div><b>${s.tokens}</b>${t('rTok')}</div><div><b>${Math.round(s.stats.secs / 60)} ${t('min')}</b>${t('rTime')}</div></div>`;
       MJ.Prayer.renderSettings();
     },
     init() {

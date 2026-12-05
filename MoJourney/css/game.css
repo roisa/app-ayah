@@ -119,7 +119,7 @@ body{background:#1db2fd}
 #keys kbd{display:inline-block;min-width:24px;text-align:center;background:#fff;border:2px solid var(--brown);border-bottom-width:4px;border-radius:7px;padding:0 5px;margin:0 1px;font:inherit;font-size:13px}
 #keys img{width:18px;height:18px;vertical-align:-3px}
 #keys .k2{display:none}.two #keys .k1{display:none}.two #keys .k2{display:inline}
-body[data-scene=play] #toast{bottom:auto;top:calc(150px + var(--safeT));transform:translate(-50%,-20px)}
+body[data-scene=play] #toast{bottom:auto;top:calc(176px + var(--safeT));transform:translate(-50%,-20px)}
 body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 
 /* ---------- pause and level complete ---------- */
@@ -210,3 +210,16 @@ body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 .pk.on::after{content:"✓";position:absolute;right:-8px;top:-10px;width:32px;height:32px;border-radius:50%;background:var(--grn);border:3px solid var(--brown);color:#fff;font:400 19px/26px "Lilita One",sans-serif}
 .calm .pk.on .pp,.calm .powhint .cb.pow{animation:none}
 @media (orientation:landscape) and (max-height:520px){.cb.pow{width:68px;height:68px;margin-bottom:0}}
+
+/* ---------- simple classic version ---------- */
+.mapbtn{margin-top:10px}
+#hWho{width:56px;height:56px}
+#cJump{width:112px;height:112px}
+#pad{align-items:center}
+.pk .pp{height:118px}.pk b{font-size:22px}
+.dduo img{height:100%!important;margin:0!important}
+.dstars{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dstars img{width:58px;height:58px;object-fit:contain;filter:grayscale(1) opacity(.35)}
+.dstars img.on{filter:none;animation:starIn .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes starIn{from{transform:scale(0) rotate(-40deg)}}
+@media (orientation:landscape) and (max-height:520px){#cJump{width:92px;height:92px}}
