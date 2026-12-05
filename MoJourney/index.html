@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Baby Mo &amp; Baby Ais: Journey to Jannah | Islamic Platformer for Kids | Mo Games</title>
-<meta name="description" content="Baby Mo &amp; Baby Ais: Journey to Jannah is a gentle Islamic platformer adventure for children aged 3–7. Jump, explore, help others, share and work together. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
+<meta name="description" content="Baby Mo &amp; Baby Ais: Journey to Jannah is a gentle Islamic platformer adventure for children aged 3–7. Run, jump, collect Hasanat Tokens and reach the garden arch. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
 <meta name="keywords" content="Islamic kids game, Muslim kids platformer, Baby Mo, game anak muslim, game edukasi islami, akhlak anak">
 <link rel="canonical" href="https://roisa.github.io/app-ayah/MoJourney/">
 <meta name="theme-color" content="#1db2fd">
@@ -55,12 +55,7 @@
     </div>
     <div class="menu">
       <button class="playbtn" id="goPlay"><img src="ui/play.webp" alt=""><span class="fun" data-t="play">Play</span></button>
-      <div class="menu3 m4">
-        <button class="mbtn a" id="goMap"><span class="mi"><img src="art/w/signpost.webp" alt=""></span><span class="fun" data-t="map">World Map</span></button>
-        <button class="mbtn b" id="goGarden"><span class="mi"><img src="art/garden/v-garden.webp" alt=""></span><span class="fun" data-t="gardenS">My Garden</span></button>
-        <button class="mbtn c" id="goHeroes"><span class="mi"><img src="art/w/star-item.webp" alt=""></span><span class="fun" data-t="heroes">Heroes</span></button>
-        <button class="mbtn d" id="goBadges"><span class="mi"><img src="art/ui/trophy.webp" alt=""></span><span class="fun" data-t="badges">Badges</span><small id="bdCount"></small></button>
-      </div>
+      <button class="bigbtn alt mapbtn" id="goMap"><img src="art/w/signpost.webp" alt=""><span data-t="map">World Map</span></button>
     </div>
     <p class="legal" data-t="legal">No ads · No data collected · Works offline</p>
   </div>
@@ -87,8 +82,6 @@
       <div class="iport"><img src="art/garden/v-garden.webp" alt=""></div>
       <span class="iworld" id="inWorld"></span>
       <h3 id="inName"></h3>
-      <p id="inDesc"></p>
-      <div class="ilearn"><b data-t="learn">We learn</b><span id="inLearn"></span></div>
       <div class="ifind" id="inFind"></div>
       <div class="pick" id="inPick"></div>
       <div class="ibism"><img src="art/mo/mo-dua.webp" alt=""><div><div class="arb ar">بِسْمِ اللَّهِ</div><p data-t="bismS">Say Bismillah before we start</p></div></div>
@@ -104,63 +97,15 @@
     <button class="rb" id="hPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" fill="#ffa51f" stroke="#4a2c14" stroke-width="1.6"/><rect x="14" y="4" width="5" height="16" rx="2" fill="#ffa51f" stroke="#4a2c14" stroke-width="1.6"/></svg></button>
     <span class="chip" id="hTok"><img data-token alt=""><b id="hTokN">0</b></span>
     <span class="chip" id="hStar"><img src="art/w/star-item.webp" alt=""><b id="hStarN">0/3</b></span>
-    <span class="chip" id="hCres"><img src="art/w/crescent.webp" alt=""><b id="hCresN">0/3</b></span>
-    <span class="chip" id="hBerry" style="display:none"><img src="art/w/strawberry.webp" alt=""></span>
     <span class="sp"></span>
-    <span id="hWho"><img id="hWhoPic" src="art/mo/mo.webp" alt=""><img id="hWhoSym" src="art/w/star.webp" alt=""></span>
+    <span id="hWho"><img id="hWhoPic" src="art/mo/mo.webp" alt=""></span>
   </div>
-  <div class="hobj"><span id="hObj"></span></div>
   <div id="talk"><img id="talkPic" alt=""><p id="talkP"></p></div>
-  <div id="banner"><img id="bnPic" alt=""><div><b id="bnT"></b><span id="bnS"></span></div></div>
   <div id="pad">
     <div id="dpad" aria-label="Walk"><i class="l"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="r"><svg viewBox="0 0 24 24"><path d="m9 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-    <div class="acts">
-      <button class="cb pow" id="cPow" aria-label="Power"><img id="cPowPic" src="art/w/star.webp" alt=""></button>
-      <button class="cb jump" id="cJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 20V6m-7 6 7-7 7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
+    <button class="cb jump" id="cJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 20V6m-7 6 7-7 7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div id="keys"><span class="k1"><kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd> · <kbd>X</kbd> <img src="art/w/star.webp" alt=""><img src="art/w/crescent.webp" alt=""> · <kbd>P</kbd> ❚❚</span><span class="k2"><b>Mo</b> <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>/</kbd> · <b>Ais</b> <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>E</kbd></span></div>
-</section>
-
-<!-- GARDEN OF GOOD DEEDS -->
-<section id="garden" class="scr">
-  <div class="sea gbg soft"></div>
-  <div class="bar">
-    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
-    <h2 class="fun" data-t="garden">Garden of Good Deeds</h2>
-    <span class="sp"></span>
-    <span class="chip tokchip" id="gTok"><img data-token alt=""><b class="tokN">0</b></span>
-  </div>
-  <div class="scroll">
-    <div class="gwrap"><div class="gstage" id="gStage"></div><p class="gempty" id="gEmpty" data-t="gEmpty"></p></div>
-    <div class="shelf">
-      <h4 data-t="gGrown">Grown from good deeds</h4><div class="grow" id="gGrown"></div>
-      <h4 data-t="gDecor">Decorate with tokens</h4><div class="gshop" id="gShop"></div>
-      <p class="gnote" data-t="gNote"></p>
-    </div>
-  </div>
-</section>
-
-<!-- BADGES -->
-<section id="badges" class="scr">
-  <div class="sea gbg soft"></div>
-  <div class="bar">
-    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
-    <h2 class="fun" data-t="badges">Badges</h2>
-    <span class="sp"></span>
-    <span class="chip"><img src="art/ui/trophy.webp" alt=""><b id="bdN">0/8</b></span>
-  </div>
-  <div class="scroll"><div class="shelf"><div class="trow" id="bdGrid"></div><p class="gnote" data-t="badgeNote"></p></div></div>
-</section>
-
-<!-- HEROES -->
-<section id="heroes" class="scr">
-  <div class="sea gbg soft"></div>
-  <div class="bar">
-    <button class="rb back" aria-label="Back"><img class="ico" src="ui/back.webp" alt="" draggable="false"></button>
-    <h2 class="fun" data-t="heroes">Heroes</h2>
-  </div>
-  <div class="scroll"><div class="hcards" id="hCards"></div></div>
+  <div id="keys"><kbd>←</kbd><kbd>→</kbd> · <kbd>↑</kbd> / <kbd>Space</kbd> · <kbd>P</kbd> ❚❚</div>
 </section>
 
 <div id="fx" aria-hidden="true"></div>
@@ -173,23 +118,19 @@
     <button class="bigbtn alt sm" id="pzRestart" data-t="restart">Start level again</button>
     <button class="bigbtn alt sm" id="pzQuit" data-t="quit">Back to menu</button>
   </div>
-  <div class="fld toggles" id="togTwo"></div>
-  <small class="small twoS" data-t="twoS"></small>
 </div></div>
 
 <!-- LEVEL COMPLETE -->
 <div class="ov" id="done"><div class="ovfx" id="doneFx"></div><div class="box">
-  <div class="dduo"><img data-aischeer alt=""><img src="art/mo/mo-cheer.webp" alt=""></div>
+  <div class="dduo"><img id="dHero" alt=""></div>
   <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
   <h3 data-t="done">Level complete!</h3>
   <h5 data-t="rewards">Game Rewards</h5>
   <div class="ncount" id="dCount"></div>
-  <h5 data-t="deedsDone">Good Deeds Completed</h5>
-  <div class="dlist" id="dDeeds"></div>
-  <div id="dNews"></div>
+  <div class="dstars" id="dStars"></div>
   <div class="fact" id="dFact"><b data-t="dyk">Did you know?</b><p id="dFactP"></p></div>
   <div class="btns">
-    <button class="bigbtn" id="dGarden"><img src="art/garden/v-garden.webp" alt=""><span data-t="seeGarden">See my garden</span></button>
+    <button class="bigbtn" id="dNext"><img src="ui/play.webp" alt=""><span data-t="next">Next level</span></button>
     <button class="pill" id="dAgain" data-t="again">Play again</button>
     <button class="pill" id="dMap" data-t="toMap">World map</button>
   </div>
@@ -240,6 +181,7 @@
   <button class="bigbtn sm" id="bPreview" data-t="preview">Preview the prayer pause</button>
   <h4 data-t="pAbout">About this game</h4>
   <p class="small" data-t="aboutTok"></p>
+  <p class="small" data-t="aboutFoes"></p>
   <p class="small" data-t="aboutJannah"></p>
   <p class="small" data-t="aboutFacts"></p>
   <p class="small" data-t="tempArt"></p>
@@ -273,7 +215,6 @@
 <script src="js/game/input.js"></script>
 <script src="js/game/player.js"></script>
 <script src="js/game/level.js"></script>
-<script src="js/game/progress.js"></script>
 <script src="js/game/game.js"></script>
 <!-- screens -->
 <script src="js/ui/ui.js"></script>

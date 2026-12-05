@@ -1,132 +1,77 @@
-/* Journey to Jannah – the two heroes.
-   Hero: player controller with forgiving platform physics (coyote time, jump buffering,
-   adjustable jump height, smooth acceleration) and each hero's own powers.
-   companionPad(): the simple AI that makes the other hero follow in one-player mode.
-   All numbers are pixels and seconds; tune them in TUNE below. */
+/* Journey to Jannah – the hero: a simple, classic run-and-jump controller.
+   Walk left and right, jump (hold the button longer to jump higher), land on platforms, bump
+   blocks from below. Forgiving on purpose: a jump still works a moment after walking off an
+   edge (coyote time) and a moment before landing (jump buffering).
+   Baby Mo and Baby Ais move exactly the same for now; give them their own numbers in TUNE to
+   make them differ later. All numbers are pixels and seconds. */
 (function () {
   const MJ = window.MJ;
   const TUNE = {
-    run: 250, accG: 2300, accA: 1500, fricG: 2600, fricA: 700, gravity: 2000, maxFall: 900,
-    coyote: 0.13, buffer: 0.15, cut: 280,
-    mo: { jump: 800, djump: 660 },          // Star Jump: Baby Mo jumps higher
-    ais: { jump: 700, djump: 600 },
-    glideFall: 115,                          // Crescent Glide: Baby Ais floats down while jump is held
-    dash: 640, dashTime: 0.24, dashWait: 0.55,   // Star Dash
-    moonWait: 0.9, moonReach: 340,           // Moon Light
-    padBounce: 1060,                         // Star Bounce
-    bubble: 560,
+    run: 255, accG: 2200, accA: 1500, fricG: 2400, fricA: 600,
+    gravity: 2200, maxFall: 900, jump: 980, cut: 300,      // full jump: about 4 tiles high
+    coyote: 0.12, buffer: 0.15,
+    stomp: 520, stompHold: 800,                            // bounce after landing on a Mischief Maker
+    safeTime: 1.6,                                         // seconds of blinking safety after an "oops"
+    bubble: 620,
   };
   MJ.TUNE = TUNE;
 
   class Hero {
-    constructor(kind, x, y) {
-      this.kind = kind; this.w = 36; this.h = 62; this.x = x; this.y = y - this.h;
-      this.vx = 0; this.vy = 0; this.face = 1; this.onGround = false; this.coyote = 0; this.buffer = 0; this.jumps = 0;
-      this.dashT = 0; this.dashCd = 0; this.airDash = false; this.moonCd = 0; this.bounced = false; this.gliding = false;
-      this.t = Math.random() * 3; this.squash = 0; this.hold = false; this.bub = null; this.blocked = false; this.pose = 'stand';
-      this.safe = { x, y: this.y }; this.stuck = 0; this.cheer = false;
+    constructor(kind, x, feet) {
+      this.kind = kind; this.w = 32; this.h = 60; this.x = x - 16; this.y = feet - this.h;
+      this.vx = 0; this.vy = 0; this.face = 1; this.onGround = false; this.coyote = 0; this.buffer = 0;
+      this.t = 0; this.squash = 0; this.pose = 'stand'; this.bub = null; this.safe = 0; this.cheer = false; this.jumping = false;
     }
     get cx() { return this.x + this.w / 2; }
     get feet() { return this.y + this.h; }
 
-    /* float to a place inside a bubble (after a splash, or to catch up) */
-    bubbleTo(x, y) { this.bub = { x: x - this.w / 2, y: y - this.h }; this.vx = this.vy = 0; this.dashT = 0; MJ.Audio.sfx.bubble(); }
+    /* float back to a place inside a bubble (after an "oops") */
+    bubbleTo(x, feet) { this.bub = { x: x - this.w / 2, y: feet - this.h }; this.vx = this.vy = 0; MJ.Audio.sfx.bubble(); }
 
     update(dt, pad, L) {
-      this.t += dt; this.squash *= Math.pow(0.001, dt); this.dashCd -= dt; this.moonCd -= dt;
+      this.t += dt; this.squash *= Math.pow(0.001, dt); this.safe = Math.max(0, this.safe - dt);
       if (this.bub) {
-        const dx = this.bub.x - this.x, dy = this.bub.y - 14 - this.y, d = Math.hypot(dx, dy), step = Math.max(TUNE.bubble, d * 2.2) * dt;
-        if (d <= step) { this.x = this.bub.x; this.y = this.bub.y - 14; this.bub = null; this.vy = 0; MJ.Audio.sfx.pop(); MJ.Game.puff(this.cx, this.y + 30, '#bfe9ff', 8); }
+        const dx = this.bub.x - this.x, dy = this.bub.y - 10 - this.y, d = Math.hypot(dx, dy), step = Math.max(TUNE.bubble, d * 2.4) * dt;
+        if (d <= step) { this.x = this.bub.x; this.y = this.bub.y - 10; this.bub = null; this.safe = TUNE.safeTime; MJ.Audio.sfx.pop(); MJ.Game.puff(this.cx, this.y + 30, '#bfe9ff', 8); }
         else { this.x += dx / d * step; this.y += dy / d * step; }
         this.pose = 'jump'; return;
       }
-      if (this.cheer) pad = { left: false, right: false, jump: false, jumpP: false, powerP: false };
-      const K = TUNE[this.kind], want = (pad.right ? 1 : 0) - (pad.left ? 1 : 0);
+      if (this.cheer) pad = { left: false, right: false, jump: false, jumpP: false };
+      const want = (pad.right ? 1 : 0) - (pad.left ? 1 : 0);
+      if (want) { this.face = want; const a = (this.onGround ? TUNE.accG : TUNE.accA) * dt, tv = want * TUNE.run; this.vx += MJ.clamp(tv - this.vx, -a, a); }
+      else { const f = (this.onGround ? TUNE.fricG : TUNE.fricA) * dt; this.vx = Math.abs(this.vx) <= f ? 0 : this.vx - Math.sign(this.vx) * f; }
+      this.vy = Math.min(TUNE.maxFall, this.vy + TUNE.gravity * dt);
 
-      if (pad.powerP) this.power(L);
-      if (this.dashT > 0) { this.dashT -= dt; this.vx = this.face * TUNE.dash; this.vy = 0; if (Math.random() < 0.6) MJ.Game.spark(this.cx - this.face * 20, this.y + 20 + Math.random() * 30, '#ffe066'); }
-      else {
-        if (want) { this.face = want; const a = (this.onGround ? TUNE.accG : TUNE.accA) * dt, tv = want * TUNE.run; this.vx += MJ.clamp(tv - this.vx, -a, a); }
-        else { const f = (this.onGround ? TUNE.fricG : TUNE.fricA) * dt; this.vx = Math.abs(this.vx) <= f ? 0 : this.vx - Math.sign(this.vx) * f; }
-        this.vy = Math.min(TUNE.maxFall, this.vy + TUNE.gravity * dt);
-        this.gliding = this.kind === 'ais' && pad.jump && !this.onGround && this.vy > TUNE.glideFall;
-        if (this.gliding) { this.vy = TUNE.glideFall; if (Math.random() < 0.25) MJ.Game.spark(this.cx + MJ.rand(-18, 18), this.feet, '#dcd0ff'); }
-      }
-
-      /* jumping: a press is remembered for a moment, and the ground is too */
+      /* jumping: a press is remembered for a moment, and so is the ground */
       if (pad.jumpP) this.buffer = TUNE.buffer; else this.buffer -= dt;
       this.coyote = this.onGround ? TUNE.coyote : this.coyote - dt;
-      if (this.buffer > 0) {
-        if (this.coyote > 0) { this.vy = -K.jump; this.jumps = 1; this.coyote = 0; this.buffer = 0; this.bounced = false; this.squash = 0.18; MJ.Audio.sfx.jump(); MJ.Game.puff(this.cx, this.feet, '#fff', 4); }
-        else if (this.jumps < 2 && this.dashT <= 0) { this.vy = -K.djump; this.jumps = 2; this.buffer = 0; this.bounced = false; this.squash = 0.14; MJ.Audio.sfx.djump(); MJ.Game.puff(this.cx, this.feet, this.kind === 'mo' ? '#ffe066' : '#dcd0ff', 7); }
-      }
-      if (!pad.jump && !this.bounced && this.vy < -TUNE.cut) this.vy = -TUNE.cut;      // let go early = lower jump
+      if (this.buffer > 0 && this.coyote > 0) { this.vy = -TUNE.jump; this.coyote = 0; this.buffer = 0; this.jumping = true; this.squash = 0.18; MJ.Audio.sfx.jump(); MJ.Game.puff(this.cx, this.feet, '#fff', 4); }
+      if (this.jumping && !pad.jump && this.vy < -TUNE.cut) this.vy = -TUNE.cut;        // let go early = lower jump
+      if (this.vy >= 0) this.jumping = false;
 
-      /* move sideways, then up/down, stopping at solid things */
-      this.blocked = false;
+      /* move sideways, then up/down, stopping at solid tiles */
+      const S = MJ.TILE;
       this.x += this.vx * dt;
-      for (const s of L.solids) {
-        if (s.off || s.oneway || !this.hits(s)) continue;
-        if (s.block && this.dashT > 0 && this.kind === 'mo') { L.smash(s); continue; }
-        if (s.block || s.gate) L.bumped(this, s);
-        if (this.vx > 0) this.x = s.x - this.w; else if (this.vx < 0) this.x = s.x + s.w; else this.x = this.cx < s.x + s.w / 2 ? s.x - this.w : s.x + s.w;
-        this.vx = 0; this.blocked = true; this.dashT = 0;
+      if (this.x < 0) { this.x = 0; this.vx = 0; } if (this.x > L.w - this.w) { this.x = L.w - this.w; this.vx = 0; }
+      for (let r = Math.floor(this.y / S); r <= Math.floor((this.feet - 0.01) / S); r++) for (let c = Math.floor(this.x / S); c <= Math.floor((this.x + this.w - 0.01) / S); c++) {
+        if (!L.solid(c, r)) continue;
+        if (this.vx > 0) this.x = c * S - this.w; else if (this.vx < 0) this.x = (c + 1) * S; else continue;
+        this.vx = 0;
       }
       const was = this.onGround, prevFeet = this.feet, fall = this.vy;
       this.y += this.vy * dt; this.onGround = false;
-      for (const s of L.solids) {
-        if (s.off || !this.hits(s)) continue;
-        if (s.oneway) { if (this.vy < 0 || prevFeet > s.y + 1) continue; }
-        if (this.vy >= 0) { this.y = s.y - this.h; this.onGround = true; this.ground = s; } else this.y = s.y + s.h;
-        this.vy = 0;
-      }
-      if (this.onGround) {
-        this.jumps = 0; this.airDash = false; this.bounced = false;
-        if (!was && fall > 300) { this.squash = -Math.min(0.22, fall / 3600); MJ.Audio.sfx.land(); MJ.Game.puff(this.cx, this.feet, '#e8f7c8', 3); }
-        if (!this.ground.temp) this.safe = { x: MJ.clamp(this.x, this.ground.x + 20, this.ground.x + this.ground.w - this.w - 20), y: this.y };
-      } else if (was && this.jumps === 0 && this.vy >= 0) this.jumps = 1;                // walked off an edge: one air jump left
-
-      this.pose = this.cheer ? 'cheer' : this.dashT > 0 ? 'dash' : !this.onGround ? 'jump' : Math.abs(this.vx) > 30 ? 'run' : 'stand';
-    }
-
-    hits(s) { return this.x < s.x + s.w && this.x + this.w > s.x && this.y < s.y + s.h && this.y + this.h > s.y; }
-
-    power(L) {
-      if (this.kind === 'mo') {
-        if (this.dashCd > 0 || (this.airDash && !this.onGround)) return;
-        this.dashT = TUNE.dashTime; this.dashCd = TUNE.dashWait; this.airDash = true; MJ.Audio.sfx.dash();
+      const c0 = Math.floor(this.x / S), c1 = Math.floor((this.x + this.w - 0.01) / S);
+      if (this.vy >= 0) {
+        const r = Math.floor(this.feet / S);
+        for (let c = c0; c <= c1; c++) if (L.solid(c, r) || (L.ledge(c, r) && prevFeet <= r * S + 1)) { this.y = r * S - this.h; this.vy = 0; this.onGround = true; }
       } else {
-        if (this.moonCd > 0) return;
-        this.moonCd = TUNE.moonWait; L.moon(this);
+        const r = Math.floor(this.y / S); let hit = null;
+        for (let c = c0; c <= c1; c++) if (L.solid(c, r)) { if (!hit || Math.abs((c + 0.5) * S - this.cx) < Math.abs((hit + 0.5) * S - this.cx)) hit = c; }
+        if (hit != null) { this.y = (r + 1) * S; this.vy = 60; this.jumping = false; L.bump(hit, r, this); }
       }
+      if (this.onGround && !was && fall > 300) { this.squash = -Math.min(0.22, fall / 3600); MJ.Audio.sfx.land(); MJ.Game.puff(this.cx, this.feet, '#e8f7c8', 3); }
+      this.pose = this.cheer ? 'cheer' : !this.onGround ? 'jump' : Math.abs(this.vx) > 30 ? 'run' : 'stand';
     }
   }
-
-  /* The other hero, in one-player mode: follow, hop over small gaps and steps, wait nearby,
-     never fall behind (a bubble carries the companion when the way is too hard), never block. */
-  function companionPad(me, lead, L, dt) {
-    const pad = { left: false, right: false, jump: false, jumpP: false, powerP: false };
-    if (me.bub || me.cheer || me.dashT > 0) return pad;
-    if (me.hold) { me.stuck = 0; return pad; }
-    const dx = lead.cx - me.cx, dist = Math.abs(dx), dy = lead.feet - me.feet, dir = Math.sign(dx) || 1;
-    /* far away, fallen, or the leader is somewhere this hero cannot walk to: float over */
-    const hard = lead.onGround && !lead.bub && (dist > 330 || Math.abs(dy) > 100);
-    me.stuck = hard ? me.stuck + dt : Math.max(0, me.stuck - dt * 2);
-    if (me.y > 640 || dist > 800 || me.stuck > 1.6) {
-      if (lead.onGround && !lead.bub) { me.stuck = 0; me.bubbleTo(lead.cx - lead.face * 58, lead.feet); }
-      return pad;
-    }
-    if (dist > 86) { if (dir > 0) pad.right = true; else pad.left = true; }
-    if (me.onGround) {
-      const gapAhead = dist > 86 && !L.floorAt(me.cx + dir * 34, me.feet);
-      if (dist > 86 && (me.blocked || gapAhead || (dy < -46 && dist < 230 && lead.onGround))) pad.jumpP = true;
-    } else {
-      pad.jump = true;                                               // full-height jumps; Ais floats over gaps
-      const noFloor = !L.floorAt(me.cx, me.feet, 260);
-      if (me.vy > 60 && me.jumps < 2 && (noFloor || dy < -40) && dist > 40) pad.jumpP = true;
-    }
-    return pad;
-  }
-
-  MJ.Hero = Hero; MJ.companionPad = companionPad;
+  MJ.Hero = Hero;
 })();

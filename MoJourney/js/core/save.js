@@ -6,48 +6,39 @@
    Hasanat Tokens here are game points only; nothing in this file is a record of real deeds. */
 (function () {
   const MJ = window.MJ;
-  const KEY = 'mojj.save', VERSION = 1;
+  const KEY = 'mojj.save', VERSION = 2;
 
   const fresh = () => ({
     v: VERSION,
-    tokens: 0,                 // Hasanat Tokens in the wallet (game points)
-    levels: {},                // level id -> { done, stars, cres, tokens (best run) }
-    deeds: {},                 // good-deed mission id -> times completed
-    badges: {},                // badge id -> 1
-    garden: { decor: {} },     // decorations bought with tokens (what grows comes from `deeds`)
-    hero: 'mo',                // the hero the child chose to play (the other one follows and helps)
-    run: null,                 // checkpoint snapshot of an unfinished level
+    tokens: 0,                 // Hasanat Tokens collected so far (game points; kept for later features)
+    hero: 'mo',                // the hero the child chose to play
+    levels: {},                // level id -> { done, stars (best), tokens (best run) }
     seen: {},                  // one-time hints already shown
-    settings: { sound: true, music: true, voice: true, calm: false, hints: true, two: false },
-    stats: { plays: 0, secs: 0, switches: 0 },
+    settings: { sound: true, music: true, voice: true, calm: false, hints: true },
+    stats: { plays: 0, secs: 0 },
   });
 
-  /* Upgrade steps for older saves: raise VERSION and add an entry keyed by the OLD version, e.g.
-       1: (s) => { s.newField = 0; s.v = 2; return s; }                                        */
-  const MIGRATIONS = {};
+  /* Upgrade steps for older saves, keyed by the OLD version.
+     1 -> 2: the game was rebuilt as a simple classic platformer with new levels, so level
+     progress starts again; the grown-ups' settings and the chosen hero are kept. */
+  const MIGRATIONS = {
+    1: (s) => ({ v: 2, hero: s.hero, settings: s.settings, stats: s.stats }),
+  };
 
   const isObj = (o) => o && typeof o === 'object' && !Array.isArray(o);
   const int = (v, d, lo, hi) => (typeof v === 'number' && isFinite(v) ? Math.floor(MJ.clamp(v, lo, hi)) : d);
-  const flags = (raw, out, max) => { if (isObj(raw)) for (const k in raw) { const n = int(raw[k], 0, 0, max || 1); if (n) out[k] = n; } };
-  const ids = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' || typeof x === 'number').slice(0, 500) : []);
 
   /* Copy only what we understand, with safe types, on top of a clean save. */
   function sanitize(raw) {
     const s = fresh();
     if (!isObj(raw)) return s;
     s.tokens = int(raw.tokens, 0, 0, 999999);
+    if (raw.hero === 'ais') s.hero = 'ais';
     if (isObj(raw.levels)) for (const k in raw.levels) {
       const l = raw.levels[k]; if (!isObj(l)) continue;
-      s.levels[k] = { done: int(l.done, 0, 0, 9999), stars: int(l.stars, 0, 0, 9), cres: int(l.cres, 0, 0, 9), tokens: int(l.tokens, 0, 0, 9999) };
+      s.levels[k] = { done: int(l.done, 0, 0, 9999), stars: int(l.stars, 0, 0, 9), tokens: int(l.tokens, 0, 0, 9999) };
     }
-    if (raw.hero === 'ais') s.hero = 'ais';
-    flags(raw.deeds, s.deeds, 9999); flags(raw.badges, s.badges); flags(raw.seen, s.seen);
-    if (isObj(raw.garden)) flags(raw.garden.decor, s.garden.decor, 2);
-    if (isObj(raw.run) && typeof raw.run.level === 'string') {
-      const r = raw.run;
-      s.run = { level: r.level, got: ids(r.got), flags: {}, tokens: int(r.tokens, 0, 0, 9999), apples: int(r.apples, 0, 0, 99) };
-      flags(r.flags, s.run.flags);
-    }
+    if (isObj(raw.seen)) for (const k in raw.seen) if (raw.seen[k]) s.seen[k] = 1;
     if (isObj(raw.settings)) for (const k in s.settings) if (typeof raw.settings[k] === 'boolean') s.settings[k] = raw.settings[k];
     if (isObj(raw.stats)) for (const k in s.stats) s.stats[k] = int(raw.stats[k], 0, 0, 1e9);
     return s;
@@ -77,7 +68,6 @@
     reload() { this.data = load(); return this.data; },
     /* Reset progress but keep the grown-ups' settings. */
     reset() { const keep = { settings: this.data.settings, hero: this.data.hero }; this.data = Object.assign(fresh(), keep); this.save(); MJ.emit('save:reset'); },
-    count(k) { return Object.keys(this.data[k]).length; },
     _fresh: fresh, _sanitize: sanitize,
   };
 })();

@@ -16,7 +16,7 @@
     flag0: 'art/w/flag-0.webp', flag1: 'art/w/flag-1.webp', flag2: 'art/w/flag-2.webp', flag3: 'art/w/flag-3.webp',
     starItem: 'art/w/star-item.webp', star: 'art/w/star.webp', crescent: 'art/w/crescent.webp', sparkle: 'art/w/sparkle.webp', heart: 'art/w/heart.webp',
     tile: 'art/w/tile.webp', lantern: 'art/w/lantern.webp', rabbit: 'art/w/rabbit.webp', apple: 'art/w/apple.webp', strawberry: 'art/w/strawberry.webp',
-    sign: 'art/w/signpost.webp', bloop: 'art/w/blob-blue.webp', basket: 'art/w/basket.webp', ribbon: 'art/w/ribbon-green.webp',
+    sign: 'art/w/signpost.webp', bloop: 'art/w/blob-blue.webp', momo: 'art/w/blob-orange.webp', basket: 'art/w/basket.webp', ribbon: 'art/w/ribbon-green.webp',
     'v-house': 'art/garden/v-house.webp', 'v-palms': 'art/garden/v-palms.webp', 'v-garden': 'art/garden/v-garden.webp', 'v-well': 'art/garden/v-well.webp',
     'v-swing': 'art/garden/v-swing.webp', 'v-fountain': 'art/garden/v-fountain.webp',
   };
@@ -108,8 +108,8 @@
   };
 
   /* Bloop: jelly shape + face. mood: false = grumpy, true = happy friend. */
-  Art.bloop = (c, x, y, h, t, happy, face) => {
-    const im = IMG.bloop, sq = 1 + Math.sin(t * 6) * 0.04;
+  Art.bloop = (c, x, y, h, t, happy, face, pic) => {
+    const im = pic || IMG.bloop, sq = 1 + Math.sin(t * 6) * 0.04;
     Art.stand(c, im, x, y, h, false, 0, 1 / sq, sq);
     const ey = y - h * 0.56, dx = h * 0.16, look = (face || 0) * h * 0.035;
     c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = Math.max(2, h * 0.035);
@@ -136,6 +136,29 @@
       const im = Art.ais[cheer ? 'cheer' : up ? 'jump' : 'stand'];
       Art.stand(c, im, p.x, p.y - bob + 2, h * 0.98, p.face < 0, rot, sx, sy);
     }
+  };
+
+  /* Blocks. kind: 'B' plain garden block, '?' or 'S' golden token block, 'U' a block already used. */
+  Art.block = (c, kind, x, y, s) => {
+    if (kind === 'B') { c.drawImage(IMG.tile, x - 1, y - 1, s + 2, s + 2); return; }
+    const used = kind === 'U', r = 9;
+    const rr = (px, py, w, h, q) => { c.beginPath(); c.moveTo(px + q, py); c.arcTo(px + w, py, px + w, py + h, q); c.arcTo(px + w, py + h, px, py + h, q); c.arcTo(px, py + h, px, py, q); c.arcTo(px, py, px + w, py, q); c.closePath(); };
+    c.fillStyle = INK; rr(x, y, s, s, r); c.fill();
+    const g = c.createLinearGradient(0, y, 0, y + s); g.addColorStop(0, used ? '#d9b38a' : '#ffe35a'); g.addColorStop(1, used ? '#b98755' : '#ff9d14');
+    c.fillStyle = g; rr(x + 3, y + 3, s - 6, s - 6, r - 2); c.fill();
+    c.fillStyle = used ? 'rgba(255,255,255,.25)' : 'rgba(255,255,255,.6)'; rr(x + 7, y + 6, s - 22, 6, 3); c.fill();
+    c.fillStyle = used ? '#9a6b3c' : '#c96a00'; [[9, 9], [s - 9, 9], [9, s - 9], [s - 9, s - 9]].forEach(([dx, dy]) => { c.beginPath(); c.arc(x + dx, y + dy, 2.2, 0, 7); c.fill(); });
+    if (!used) c.drawImage(Art.tokenImg, x + s / 2 - 13, y + s / 2 - 12, 26, 26);
+  };
+  /* a tree stump to jump over, `n` tiles tall */
+  Art.stump = (c, x, y, w, h) => {
+    c.fillStyle = INK; c.beginPath(); c.moveTo(x - 2, y + 8); c.lineTo(x + w + 2, y + 8); c.lineTo(x + w - 1, y + h + 3); c.lineTo(x + 1, y + h + 3); c.closePath(); c.fill();
+    const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#c98a4b'); g.addColorStop(0.5, '#b06f33'); g.addColorStop(1, '#8a5122');
+    c.fillStyle = g; c.fillRect(x + 3, y + 8, w - 6, h - 6);
+    c.strokeStyle = 'rgba(74,44,20,.35)'; c.lineWidth = 2; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(x + i * w / 4, y + 18); c.lineTo(x + i * w / 4 + (i % 2 ? 2 : -2), y + h - 4); c.stroke(); }
+    c.fillStyle = INK; c.beginPath(); c.ellipse(x + w / 2, y + 9, w / 2 + 5, 11, 0, 0, 7); c.fill();
+    c.fillStyle = '#f3d7a2'; c.beginPath(); c.ellipse(x + w / 2, y + 8, w / 2 + 1, 8, 0, 0, 7); c.fill();
+    c.strokeStyle = '#c99a58'; c.lineWidth = 2; c.beginPath(); c.ellipse(x + w / 2, y + 8, w / 4, 3.5, 0, 0, 7); c.stroke();
   };
 
   MJ.Art = Art;
