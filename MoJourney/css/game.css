@@ -234,3 +234,13 @@ body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 .iport img{width:86%}
 .wcard.locked .lvrow{display:none}
 @media (orientation:landscape) and (max-height:520px){.hprog{top:calc(22px + var(--safeT));width:min(34vw,300px)}#talk{top:calc(60px + var(--safeT))}}
+
+/* the second button: only there while the hero holds the bow or the hat */
+.acts{display:flex;align-items:flex-end;gap:12px}
+.cb.fire{display:none;width:74px;height:74px;background:linear-gradient(#b8f5e0,#22c08d);margin-bottom:24px}
+.cb.fire img{width:62%;height:70%;object-fit:contain;pointer-events:none}
+body[data-weapon=bow] .cb.fire,body[data-weapon=hat] .cb.fire{display:grid;animation:pulse 1.4s ease-in-out 3}
+.kfire{display:none}body[data-weapon=bow] .kfire,body[data-weapon=hat] .kfire{display:inline}
+#keys img{height:18px;width:auto}
+@media (orientation:landscape) and (max-height:520px){.cb.fire{width:64px;height:64px;margin-bottom:0}}
+.skillsnote:empty{display:none}

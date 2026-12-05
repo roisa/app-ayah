@@ -2,6 +2,8 @@
    Walk left and right, jump (hold the button longer to jump higher), land on platforms, bump
    blocks from below. Forgiving on purpose: a jump still works a moment after walking off an
    edge (coyote time) and a moment before landing (jump buffering).
+   Three skills change how the hero moves: riding a horse (faster, higher), swimming (the jump
+   button becomes a stroke) and archery / the special hat (a second button, see Level.fire).
    Baby Mo and Baby Ais move exactly the same for now; give them their own numbers in TUNE to
    make them differ later. All numbers are pixels and seconds. */
 (function () {
@@ -13,6 +15,9 @@
     stomp: 520, stompHold: 800,                            // bounce after landing on a Mischief Maker
     safeTime: 1.6,                                         // seconds of blinking safety after an "oops"
     bubble: 620,
+    ride: { run: 335, jump: 1060 },                       // on the horse: faster and higher
+    swim: { run: 185, gravity: 520, sink: 150, stroke: 320, wait: 0.16 },   // under water: slow, floaty, jump = a stroke up
+    arrow: 640, arrowLife: 0.85, arrowWait: 0.35, hatOut: 0.38, hatSpeed: 560,
   };
   MJ.TUNE = TUNE;
 
@@ -21,6 +26,7 @@
       this.kind = kind; this.w = 32; this.h = 60; this.x = x - 16; this.y = feet - this.h;
       this.vx = 0; this.vy = 0; this.face = 1; this.onGround = false; this.coyote = 0; this.buffer = 0;
       this.t = 0; this.squash = 0; this.pose = 'stand'; this.bub = null; this.safe = 0; this.cheer = false; this.jumping = false;
+      this.riding = false; this.weapon = null; this.hatOut = false; this.fireCd = 0; this.inWater = false; this.strokeCd = 0;
     }
     get cx() { return this.x + this.w / 2; }
     get feet() { return this.y + this.h; }
@@ -36,16 +42,24 @@
         else { this.x += dx / d * step; this.y += dy / d * step; }
         this.pose = 'jump'; return;
       }
-      if (this.cheer) pad = { left: false, right: false, jump: false, jumpP: false };
+      if (this.cheer) pad = { left: false, right: false, jump: false, jumpP: false, fireP: false };
+      this.fireCd -= dt; this.strokeCd -= dt;
+      const wet = L.inWater(this); if (wet && !this.inWater) { MJ.Game.splash(this.cx, L.water.y0); if (this.riding) L.leaveHorse(this); this.vy = Math.min(this.vy, TUNE.swim.sink); }
+      this.inWater = wet;
+      if (pad.fireP && !wet) L.fire(this);
+      const run = wet ? TUNE.swim.run : this.riding ? TUNE.ride.run : TUNE.run, jumpV = this.riding ? TUNE.ride.jump : TUNE.jump;
       const want = (pad.right ? 1 : 0) - (pad.left ? 1 : 0);
-      if (want) { this.face = want; const a = (this.onGround ? TUNE.accG : TUNE.accA) * dt, tv = want * TUNE.run; this.vx += MJ.clamp(tv - this.vx, -a, a); }
+      if (want) { this.face = want; const a = (this.onGround ? TUNE.accG : TUNE.accA) * dt, tv = want * run; this.vx += MJ.clamp(tv - this.vx, -a, a); }
       else { const f = (this.onGround ? TUNE.fricG : TUNE.fricA) * dt; this.vx = Math.abs(this.vx) <= f ? 0 : this.vx - Math.sign(this.vx) * f; }
-      this.vy = Math.min(TUNE.maxFall, this.vy + TUNE.gravity * dt);
+      this.vy = wet ? Math.min(TUNE.swim.sink, this.vy + TUNE.swim.gravity * dt) : Math.min(TUNE.maxFall, this.vy + TUNE.gravity * dt);
 
       /* jumping: a press is remembered for a moment, and so is the ground */
       if (pad.jumpP) this.buffer = TUNE.buffer; else this.buffer -= dt;
       this.coyote = this.onGround ? TUNE.coyote : this.coyote - dt;
-      if (this.buffer > 0 && this.coyote > 0) { this.vy = -TUNE.jump; this.coyote = 0; this.buffer = 0; this.jumping = true; this.squash = 0.18; MJ.Audio.sfx.jump(); MJ.Game.puff(this.cx, this.feet, '#fff', 4); }
+      if (wet) {                                                        // swimming: every press is a stroke upwards
+        if (pad.jumpP && this.strokeCd <= 0) { this.vy = -TUNE.swim.stroke; this.strokeCd = TUNE.swim.wait; this.squash = 0.12; MJ.Audio.sfx.bubble(); MJ.Game.puff(this.cx, this.feet, '#dff6ff', 3); }
+        this.buffer = 0; this.jumping = false;
+      } else if (this.buffer > 0 && this.coyote > 0) { this.vy = -jumpV; this.coyote = 0; this.buffer = 0; this.jumping = true; this.squash = 0.18; MJ.Audio.sfx.jump(); MJ.Game.puff(this.cx, this.feet, '#fff', 4); }
       if (this.jumping && !pad.jump && this.vy < -TUNE.cut) this.vy = -TUNE.cut;        // let go early = lower jump
       if (this.vy >= 0) this.jumping = false;
 
@@ -70,7 +84,7 @@
         if (hit != null) { this.y = (r + 1) * S; this.vy = 60; this.jumping = false; L.bump(hit, r, this); }
       }
       if (this.onGround && !was && fall > 300) { this.squash = -Math.min(0.22, fall / 3600); MJ.Audio.sfx.land(); MJ.Game.puff(this.cx, this.feet, '#e8f7c8', 3); }
-      this.pose = this.cheer ? 'cheer' : !this.onGround ? 'jump' : Math.abs(this.vx) > 30 ? 'run' : 'stand';
+      this.pose = this.cheer ? 'cheer' : wet ? 'swim' : !this.onGround ? 'jump' : Math.abs(this.vx) > 30 ? 'run' : 'stand';
     }
   }
   MJ.Hero = Hero;

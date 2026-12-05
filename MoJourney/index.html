@@ -105,9 +105,10 @@
   <div id="talk"><img id="talkPic" alt=""><p id="talkP"></p></div>
   <div id="pad">
     <div id="dpad" aria-label="Walk"><i class="l"><svg viewBox="0 0 24 24"><path d="M15 4 6 12l9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="r"><svg viewBox="0 0 24 24"><path d="m9 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-    <button class="cb jump" id="cJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 20V6m-7 6 7-7 7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="acts"><button class="cb fire" id="cFire" aria-label="Use"><img id="cFirePic" alt=""></button>
+    <button class="cb jump" id="cJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 20V6m-7 6 7-7 7 7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
-  <div id="keys"><kbd>←</kbd><kbd>→</kbd> · <kbd>↑</kbd> / <kbd>Space</kbd> · <kbd>P</kbd> ❚❚</div>
+  <div id="keys"><kbd>←</kbd><kbd>→</kbd> · <kbd>↑</kbd> / <kbd>Space</kbd><span class="kfire"> · <kbd>X</kbd> <img src="art/w/bow.webp" alt=""><img src="art/w/peci.webp" alt=""></span> · <kbd>P</kbd> ❚❚</div>
 </section>
 
 <div id="fx" aria-hidden="true"></div>
@@ -184,6 +185,7 @@
   <h4 data-t="pAbout">About this game</h4>
   <p class="small" data-t="aboutTok"></p>
   <p class="small" data-t="aboutFoes"></p>
+  <p class="small skillsnote" data-t="skillsNote"></p>
   <p class="small" data-t="aboutJannah"></p>
   <p class="small" data-t="aboutFacts"></p>
   <p class="small" data-t="tempArt"></p>

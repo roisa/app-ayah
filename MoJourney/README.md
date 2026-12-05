@@ -14,12 +14,16 @@ the simple base game; more features and new challenges are meant to be added on 
 | | |
 |---|---|
 | Hero | Choose Baby Mo or Baby Ais before each level. Both move the same for now |
-| Controls | Touch: a walk strip and one big jump button. Keyboard: arrows or A/D, Up/W/Space to jump, P to pause. Hold jump longer to jump higher |
+| Controls | Touch: a walk strip, one big jump button, and a second button that appears only while holding the bow or the hat. Keyboard: arrows or A/D, Up/W/Space to jump, X or F for the bow or hat, P to pause. Hold jump longer to jump higher |
 | Levels | 8 worlds with 3 levels each (24 levels). Each level opens when the one before it is finished. Every world has its own backdrop: garden, village, shore, snow, forest, desert, sky and night |
 | Collect | Hasanat Tokens (floating, and inside gold blocks) and 3 stars per level |
 | Blocks | Jump up under a gold block for a token or a star; plain blocks just bump |
 | Mischief Makers | Bloop walks, Momoop hops. Land on top: it pops and disappears, +1 token, and the hero bounces. Touch from the side: "oops" |
-| Oops | Touching a Mischief Maker from the side or falling in a gap costs up to 5 tokens and a bubble carries the hero back to the last flag (or the start). No lives, no game over |
+| Horse | Walk into a waiting horse to ride it: faster and a higher jump. The first one is at the start of 2-1 |
+| Bow and arrows | Jump under a green block with a bow on it (worlds 4, 6, 8). The second button shoots; an arrow pops the first Mischief Maker it meets. Works on the horse too |
+| Special hat | Jump under a green block with the hat on it (worlds 3, 5, 7). The second button throws it; it pops Mischief Makers, picks up tokens and flies back |
+| Swimming | Levels 3-2 (the sea) and 5-2 (the river). In the water the jump button is a swimming stroke. Jellyfish and pufferfish are sea animals, not Mischief Makers: they cannot be bopped or shot, only swum around. Horses wait on the shore, and the bow and hat do not work under water |
+| Oops | Touching a Mischief Maker or sea animal from the side costs, in order: the horse (it trots off), then the bow or hat, and only then up to 5 tokens and a bubble back to the last flag. Falling in a gap leaves the horse behind and goes back to the flag. No lives, no game over |
 | Finish | Reach the masjid at the end of the road; a bar at the top shows how far it is. The finish screen shows tokens, stars and a "Did you know?" card |
 
 ## Islamic habits and guidelines
@@ -70,6 +74,7 @@ Levels are small lists of numbers on a grid of 48-pixel tiles; the top of `js/da
 explains every field.
 
 - **World 1 is written by hand** (`MJ.LEVELS['1-1']` …).
+- **Swimming levels are built by `buildSwim()`** (coral, rocks, jellyfish, pufferfish, token waves).
 - **Worlds 2–8 are built by `build(world, level, seed)`** from nine small tested pieces (flat run,
   block row, stump, gap, gap with platform, stairs, stairs with a gap, platforms, islands). Later
   worlds are longer, with taller stairs, wider gaps and more Mischief Makers. Each level has a fixed
@@ -84,10 +89,18 @@ Rules that keep levels fair (found by playtesting with a bot):
 - no blocks in the 2 columns before a gap, and none above a stump;
 - no Mischief Makers in the 4 tiles before a gap or squeezed between two stumps.
 
+## The three skills text
+
+Riding, archery and swimming are in the game as play. The game shows **no** saying or source for
+them yet: the owner will supply the exact wording. Put it in `skillsNote` in `js/data/text.js` (EN
+and ID); it then appears in the parent area. (The well-known saying is recorded from Umar ibn
+al-Khattab; versions attributed to the Prophet are graded weak, so check the wording with a reviewer.)
+
 ## Adding features later
 
 - **Different moves for Mo and Ais:** give each their own numbers in `TUNE` (`js/game/player.js`).
-- **Power-ups:** add a block letter in `Level.bump` and an item type in `Level.update`.
+- **More power-ups:** follow the bow (`'A'`) and hat (`'C'`) in `Level.bump`, `Level.fire` and `Level.updateShots`; follow the horse in `Level.update` and `TUNE.ride`.
+- **More swimming levels:** add the level id to `SWIM` in `js/data/levels.js`, or give a hand-made level a `swim: { from, to, top }`.
 - **New Mischief Makers:** add a letter to `foes` and its movement in `Level.update`.
 - **Spending tokens:** the total is `MJ.Save.data.tokens`.
 - An earlier, larger prototype (good-deed missions, hero powers, a helper friend, the Garden of Good
@@ -100,6 +113,7 @@ Rules that keep levels fair (found by playtesting with a bot):
 | **Baby Ais** | A temporary drawing (`drawAis` in `js/game/art.js`). **It is not her official design.** The parent area says so | Add `art/ais/ais.webp`, `ais-jump.webp`, `ais-cheer.webp` and use them in `Art.hero` like Mo's |
 | Baby Mo | Approved artwork (`art/mo/`); walking is the standing pose with a bob | Add run frames in `Art.hero` |
 | Mischief Makers | Mo Factory jelly shapes with a drawn face (`Art.bloop`) | Return an image in `Art.bloop` |
+| Horse, hat, bow, arrow, coral, jellyfish, pufferfish | Nur Connect and Mo Archery icons (`art/w/`). The hero sits on the horse in the standing pose; there is no riding, shooting or swimming pose yet | Swap the files; add poses in `Game.draw` / `Art.hero` |
 | Token, gold blocks, stumps | Drawn in code (`art.js`) | Draw images instead |
 | Masjid, world backdrops | Mo Archery art (`art/w/masjid.webp`, `sky1–8.webp`, `ground1–8.webp`) | Swap the files; set each world's `sky` and `dirt` colours in `MJ.WORLDS` |
 

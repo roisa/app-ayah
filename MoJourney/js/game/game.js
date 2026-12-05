@@ -42,7 +42,7 @@
       const s = MJ.Save.data, L = (G.L = new MJ.Level(id));
       G.hero = new MJ.Hero(s.hero, L.start.x, L.start.feet);
       G.won = false; G.paused = false; G.fx = []; G.flies = []; G.floats = []; G.talkQ = []; G.talkT = 0; G.talkNow = null; $('#talk').classList.remove('on');
-      G.cam = 0; G.time = 0; s.stats.plays++; MJ.Save.save(); MJ.Input.clear();
+      G.cam = 0; G.time = 0; G.armed(); s.stats.plays++; MJ.Save.save(); MJ.Input.clear();
       $('#hWhoPic').src = $('#hProgPic').src = s.hero === 'mo' ? 'art/mo/mo.webp' : MJ.Art.aisFace; $('#hWho').dataset.k = s.hero; G.prog = -1;
       $('#play').style.background = L.world.sky;
       G.hud();
@@ -79,16 +79,29 @@
 
     /* ---------- things that happen ---------- */
     tokenSound() { G.combo = G.comboT > 0 ? G.combo + 1 : 0; G.comboT = 0.7; MJ.Audio.sfx.token(G.combo); },
-    /* touched a Mischief Maker from the side, or fell in a gap: lose a few tokens, float back
-       to the last flag, blink safely for a moment. Never a game over. */
-    oops() {
+    /* Touched a Mischief Maker (or a sea animal) from the side, or fell in a gap.
+       What is lost, in order: the horse (it trots away), then the bow or hat; only a hero with
+       neither loses a few tokens and floats back to the last flag. A fall always goes back to
+       the flag. There is never a game over. */
+    oops(kind) {
       const h = G.hero, L = G.L; if (h.bub || G.won) return;
+      MJ.Audio.sfx.oops(); G.shake(0.25);
+      if (kind !== 'pit' && (h.riding || h.weapon)) {
+        const pic = h.riding ? 'horse' : h.weapon === 'bow' ? 'bow' : 'peci';
+        if (h.riding) h.riding = false; else { h.weapon = null; h.hatOut = false; L.shots = []; G.armed(); }
+        G.part({ x: h.cx, y: h.y + 20, vx: -h.face * 260, vy: -420, g: 1300, life: 1.1, max: 1.1, size: pic === 'horse' ? 70 : 40, pic });
+        h.safe = MJ.TUNE.safeTime; h.vy = -480; h.vx = -h.face * 200; h.onGround = false; h.jumping = false; G.toast('oops'); return;
+      }
+      h.riding = false;                                              // a fall leaves the horse behind
       const lost = Math.min(OOPS_COST, L.run.tokens); L.run.tokens -= lost; L.run.oops++;
       const px = MJ.clamp(h.cx, G.cam + 40, G.cam + G.vw - 40), py = Math.min(h.y, GY - 40);
       for (let i = 0; i < lost; i++) G.part({ x: px, y: py, vx: MJ.rand(-220, 220), vy: MJ.rand(-520, -260), g: 1500, life: 1, max: 1, size: 26, token: true });
-      MJ.Audio.sfx.oops(); G.shake(0.25); G.toast('oops'); G.hud();
+      G.toast('oops'); G.hud();
       h.x = px - h.w / 2; h.y = py; h.bubbleTo(L.cp.x, L.cp.feet);
     },
+    /* show or hide the second button, with a picture of what the hero is holding */
+    armed() { const w = G.hero && G.hero.weapon; document.body.dataset.weapon = w || ''; if (w) $('#cFirePic').src = w === 'bow' ? 'art/w/bow.webp' : 'art/w/peci.webp'; },
+    splash(x, y) { MJ.Audio.sfx.bubble(); for (let i = 0; i < 9; i++) G.part({ x: x + MJ.rand(-20, 20), y, vx: MJ.rand(-130, 130), vy: MJ.rand(-300, -120), g: 900, life: 0.6, max: 0.6, size: MJ.rand(6, 11), col: '#dff6ff' }); },
     finish() {
       if (G.won) return; G.won = true; G.hero.cheer = true; MJ.Audio.sfx.win(); MJ.UI.confetti(); G.saveTime();
       setTimeout(() => { G.won = 'done'; MJ.Screens.done(MJ.Screens.bank(G.L)); }, 1600);
@@ -153,11 +166,19 @@
       c.save(); c.translate(-G.cam, 0);
       L.draw(c, G.cam, vw, top);
       if (!h.bub && h.onGround) A.shadow(c, h.cx, h.feet + 4, 22);
-      if (!(h.safe > 0 && Math.floor(time * 14) % 2)) A.hero(c, { kind: h.kind, x: h.cx, y: h.feet + 3, face: h.face, pose: h.pose, t: h.t, squash: h.squash }, 92);
+      if (!(h.safe > 0 && Math.floor(time * 14) % 2)) {
+        const ride = h.riding && !h.bub, lift = ride ? 46 : 0, moving = Math.abs(h.vx) > 30;
+        if (ride) A.stand(c, im.horse, h.cx + h.face * 6, h.feet + 5 - (moving && h.onGround ? Math.abs(Math.sin(h.t * 13)) * 6 : 0), 92, h.face < 0, !h.onGround ? -h.face * 0.12 : 0);
+        A.hero(c, { kind: h.kind, x: h.cx - (ride ? h.face * 8 : 0), y: h.feet + 3 - lift, face: h.face, pose: ride ? 'stand' : h.pose, t: ride ? 0 : h.t, squash: h.squash }, ride ? 78 : 92);
+        const hy = h.feet - lift - (ride ? 40 : 46);
+        if (h.weapon === 'bow') { c.save(); c.translate(h.cx + h.face * (ride ? 20 : 26), hy + 6); if (h.face < 0) c.scale(-1, 1); c.drawImage(im.bow, -9, -24, 18, 48); c.restore(); }
+        if (h.weapon === 'hat' && !h.hatOut) c.drawImage(im.peci, h.cx - (ride ? h.face * 8 : 0) - 20, h.feet - lift - (ride ? 92 : 104), 40, 40);
+      }
       if (h.bub) { c.fillStyle = 'rgba(190,235,255,.35)'; c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 3; c.beginPath(); c.arc(h.cx, h.y + 22, 60, 0, 7); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(h.cx - 26, h.y - 6, 14, 7, -0.7, 0, 7); c.fill(); }
       for (const p of G.fx) {
         const k = p.life / p.max; c.globalAlpha = Math.min(1, k * 1.6);
         if (p.token) A.token(c, p.x, p.y, p.size / 2, p.life * 12);
+        else if (p.pic) A.stand(c, im[p.pic], p.x, p.y + p.size / 2, p.size, p.vx < 0);
         else if (p.star) c.drawImage(im.sparkle, p.x - p.size / 2, p.y - p.size * 0.6, p.size, p.size * 1.2);
         else { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.size * (0.5 + (1 - k) * 0.5), 0, 7); c.fill(); }
       }
@@ -170,7 +191,7 @@
       c.restore();
 
       /* very near: leaves and flowers at the bottom edge, moving a little faster than the floor */
-      if (W.id === 1 || W.id === 2 || W.id === 5 || W.id === 8) for (let i = Math.floor((G.cam * 1.25 - 200) / 430); i * 430 < G.cam * 1.25 + vw + 200; i++) bush(c, i * 430 - G.cam * 1.25 + ((i * 97) % 120), 540 + G.lift + 30 + ((i * 53) % 18), 54 + ((i * 31) % 22), i);
+      if ((W.id === 1 || W.id === 2 || W.id === 5 || W.id === 8) && !L.water) for (let i = Math.floor((G.cam * 1.25 - 200) / 430); i * 430 < G.cam * 1.25 + vw + 200; i++) bush(c, i * 430 - G.cam * 1.25 + ((i * 97) % 120), 540 + G.lift + 30 + ((i * 53) % 18), 54 + ((i * 31) % 22), i);
       c.restore();
 
       /* tokens flying to the counter (screen space) */

@@ -1,5 +1,5 @@
 // Journey to Jannah: offline support. Bump VERSION when files change.
-const VERSION = 'mojj-v4';
+const VERSION = 'mojj-v5';
 const FILES = [
   './',
   'art/garden/bee.webp',
@@ -24,10 +24,13 @@ const FILES = [
   'art/ui/padlock.webp',
   'art/ui/trophy.webp',
   'art/w/apple.webp',
+  'art/w/arrow.webp',
   'art/w/basket.webp',
   'art/w/blob-blue.webp',
   'art/w/blob-orange.webp',
   'art/w/blob-purple.webp',
+  'art/w/bow.webp',
+  'art/w/coral.webp',
   'art/w/crescent.webp',
   'art/w/flag-0.webp',
   'art/w/flag-1.webp',
@@ -42,10 +45,14 @@ const FILES = [
   'art/w/ground7.webp',
   'art/w/ground8.webp',
   'art/w/heart.webp',
+  'art/w/horse.webp',
+  'art/w/jellyfish.webp',
   'art/w/lantern.webp',
   'art/w/masjid.webp',
+  'art/w/peci.webp',
   'art/w/ped-cloud.webp',
   'art/w/ped-grass.webp',
+  'art/w/pufferfish.webp',
   'art/w/rabbit.webp',
   'art/w/ribbon-green.webp',
   'art/w/signpost.webp',

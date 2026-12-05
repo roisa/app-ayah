@@ -17,6 +17,10 @@
      stars    [column, height]      free-floating stars (each level has 3 stars in total)
      foes     [column, 'b' | 'o']   Mischief Makers: b = Bloop walks, o = Momoop hops
      flag     column of the checkpoint flag;  goal  column of the masjid door
+     horses   [column]              a horse waiting to be ridden
+     blocks can also hold 'A' (a bow and arrows) or 'C' (the special hat) instead of a token
+     swim     { from, to, top }     columns that are under water and the height of the surface
+     foes in water: [column, 'j' | 'p', height]   j = jellyfish bobs, p = pufferfish swims to and fro
 
    World 1 is written by hand below. Worlds 2–8 are BUILT by `build()` from small tested pieces
    ("chunks"), so that all 24 levels exist now; replace any of them with a hand-made level by
@@ -124,7 +128,7 @@
       stairs(star) { const h = 3 + Math.floor(R() * (tall - 2)); stairs(x + 2, h, 1).forEach((p) => L.hills.push(p)); L.hills.push([x + 2 + h, h]); stairs(x + 3 + h, h, -1).forEach((p) => L.hills.push(p)); L.tokens.push([x + 2, x + 2 + 2 * h, h + 2, 'arc']); if (star) L.stars.push([x + 3 + h, h + 4]); return 2 * h + 5; },
       stairGap() { const h = d >= 4 ? 4 : 3, t0 = x + 2 + h; stairs(x + 2, h, 1).forEach((p) => L.hills.push(p)); for (let i = 0; i < 4; i++) L.hills.push([t0 + i, h]); L.gaps.push([t0 + 4, t0 + 5]); for (let i = 6; i < 9; i++) L.hills.push([t0 + i, h]); stairs(t0 + 9, h, -1).forEach((p) => L.hills.push(p)); L.tokens.push([t0 + 3, t0 + 6, h + 3, 'arc']); return 2 * h + 13; },
       plats(star) { L.plats.push([x + 2, 3, 3], [x + 6, 6, 3]); L.tokens.push([x + 2, x + 4, 4], [x + 6, x + 8, 7]); if (star) L.stars.push([x + 8, 8.4]); if (chance(foeP * 0.6)) foe(x + 9); return 11; },
-      islands() { L.gaps.push([x + 4, x + 5], [x + 10, x + 11]); L.tokens.push([x + 3, x + 6, 3, 'arc'], [x + 9, x + 12, 3, 'arc']); return 14; },
+      islands() { L.gaps.push([x + 4, x + 5], [x + 12, x + 13]); L.tokens.push([x + 3, x + 6, 3, 'arc'], [x + 7, x + 10, 1], [x + 11, x + 14, 3, 'arc']); return 16; },   // the island is 6 tiles: safe to land on even from a horse's long jump
     };
     const plain = ['run', 'run', 'blocks', 'blocks', 'stump', 'stairs', 'plats', 'gap', 'gapPlat'].concat(d >= 2 ? ['gap', 'stairGap'] : [], d >= 3 ? ['islands', 'stump'] : [], d >= 5 ? ['islands', 'stairGap', 'gap'] : []);
     const afterGap = ['stump', 'stairs', 'plats'], isGap = { gap: 1, gapPlat: 1, stairGap: 1, islands: 1 }, starry = ['blocks', 'stairs', 'plats', 'gapPlat'];
@@ -143,9 +147,55 @@
     return L;
   }
 
+  /* ---------- the three skills: riding, archery (and the hat), swimming ----------
+     powerUps() adds a horse and a weapon block to a built level WITHOUT changing its layout
+     (it uses its own random numbers), so the tested layouts stay as they are. */
+  function powerUps(L, id, seed) {
+    const R = rng(seed * 7 + 1), [world, n] = id.split('-').map(Number);
+    L.horses = []; L.tips = L.tips || [];
+    const runs = L.chunks.filter((c) => c[1] === 'run' || c[1] === 'stump');
+    if (id === '2-1') { L.horses.push(5); L.tips.push([2, 'tHorse']); }
+    else if (runs.length && R() < 0.85) L.horses.push(runs[Math.floor(R() * runs.length)][0] + 1);
+    if (world >= 3) {
+      const kind = world % 2 ? 'C' : 'A', row = L.blocks.find((b) => b[1] === 4 && b[2].includes('?'));
+      if (n === 1 || !row) { L.blocks.push([4, 4, kind]); if (n === 1 && world <= 4) L.tips.push([1, kind === 'C' ? 'tHat' : 'tBow']); }
+      else row[2] = row[2].replace('?', kind);
+      if (world === 8) { const r2 = L.blocks.filter((b) => b[1] === 4 && b[2].includes('?'))[1]; if (r2) r2[2] = r2[2].replace('?', 'C'); }
+    }
+    return L;
+  }
+
+  /* A swimming level: a shore, a stretch of sea or river to swim across, and the far shore with
+     the masjid. Under water the jump button is a swimming stroke. Sea animals are not Mischief
+     Makers: they cannot be bopped or shot, only swum around. Every obstacle leaves a free lane. */
+  function buildSwim(world, n, seed) {
+    const R = rng(seed), PL = 5, L = { world, gaps: [], hills: [], stumps: [], blocks: [], plats: [], tokens: [[3, 6, PL + 1]], stars: [], foes: [], horses: [], tips: [[6, 'tSwim']], chunks: [] };
+    for (let c = 0; c < 10; c++) L.hills.push([c, PL]);
+    const pick = (a) => a[Math.floor(R() * a.length)], count = 9 + n, kinds = ['coral', 'rocks', 'jelly', 'puffer', 'wave'];
+    let x = 12, prev = '';
+    for (let i = 0; i < count; i++) {
+      if (i === Math.floor(count / 2)) { L.flag = x + 1; x += 3; }
+      const forced = i === 0 ? 'wave' : i === 2 ? 'coral' : i === Math.floor(count * 0.55) ? 'rocks' : i === count - 2 ? 'wave' : null;
+      let k = forced || pick(kinds); if (!forced && k === prev) k = kinds[(kinds.indexOf(k) + 1) % kinds.length];
+      L.chunks.push([x, k]);
+      if (k === 'coral') { const h = 1 + Math.floor(R() * 2); L.stumps.push([x + 3, h]); L.tokens.push([x + 1, x + 5, h + 1.6, 'arc']); if (i === 2) L.stars.push([x + 6, 1]); }
+      else if (k === 'rocks') { const star = i === Math.floor(count * 0.55); L.blocks.push([x + 2, 4, star ? 'BSB' : pick(['BB', 'B?B', '?B?'])]); L.tokens.push([x + 2, x + 4, 2]); }
+      else if (k === 'jelly') { L.foes.push([x + 3, 'j', 1.6]); L.tokens.push([x + 2, x + 4, 4]); }
+      else if (k === 'puffer') { L.foes.push([x + 3, 'p', 3.6]); L.tokens.push([x + 1, x + 5, 1]); }
+      else { for (let j = 0; j < 6; j++) L.tokens.push([x + j, x + j, 2.4 + Math.sin(j * 1.1) * 1.2]); if (i === count - 2) L.stars.push([x + 4, 4.1]); }
+      x += 7; prev = k;
+    }
+    const E = x + 1; stairs(E, PL, 1).forEach((p) => L.hills.push(p));
+    for (let c = E + PL; c < E + PL + 16; c++) L.hills.push([c, PL]);
+    L.swim = { from: 10, to: E + PL - 1, top: PL - 0.45 }; L.goal = E + PL + 8; L.w = E + PL + 15;
+    return L;
+  }
+  const SWIM = { '3-2': 1, '5-2': 1 };          // the sea in the Shore world, the river in the Forest world
+
   /* one fixed seed per level, so a level is the same every time it is played (change a seed to
      get a different level; every seed below was played through by the test bot) */
   const SEEDS = { '2-1': 21, '2-2': 122, '2-3': 23, '3-1': 31, '3-2': 132, '3-3': 33, '4-1': 41, '4-2': 42, '4-3': 43, '5-1': 51, '5-2': 52, '5-3': 53, '6-1': 61, '6-2': 62, '6-3': 63, '7-1': 71, '7-2': 72, '7-3': 73, '8-1': 81, '8-2': 82, '8-3': 83 };
   MJ.SEEDS = SEEDS; MJ.buildLevel = build;
-  for (const id in SEEDS) if (!MJ.LEVELS[id]) { const [w, n] = id.split('-').map(Number); MJ.LEVELS[id] = build(w, n, SEEDS[id]); }
+  MJ.buildAny = (id, seed) => { const [w, n] = id.split('-').map(Number); return SWIM[id] ? buildSwim(w, n, seed) : powerUps(build(w, n, seed), id, seed); };
+  for (const id in SEEDS) if (!MJ.LEVELS[id]) MJ.LEVELS[id] = MJ.buildAny(id, SEEDS[id]);
 })();
