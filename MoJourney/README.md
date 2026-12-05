@@ -3,8 +3,11 @@
 A simple, classic side-scrolling platformer for Muslim children aged 3–7, in English and Bahasa
 Indonesia. Play: https://roisa.github.io/app-ayah/MoJourney/
 
-Run, jump, bump blocks, land on the Mischief Makers, collect Hasanat Tokens and reach the garden
-arch. This is the simple base game; more features are meant to be added on top of it later.
+**The story:** Baby Mo (or Baby Ais) is walking to the masjid. Every level is one stretch of the
+road, with challenges on the way, and ends at the masjid door.
+
+Run, jump, bump blocks, land on the Mischief Makers and collect Hasanat Tokens on the way. This is
+the simple base game; more features and new challenges are meant to be added on top of it later.
 
 ## How it plays
 
@@ -12,12 +15,12 @@ arch. This is the simple base game; more features are meant to be added on top o
 |---|---|
 | Hero | Choose Baby Mo or Baby Ais before each level. Both move the same for now |
 | Controls | Touch: a walk strip and one big jump button. Keyboard: arrows or A/D, Up/W/Space to jump, P to pause. Hold jump longer to jump higher |
-| Levels | World 1 has 3 levels (1-1, 1-2, 1-3); each opens when the one before it is finished. Worlds 2–8 are on the map, locked |
+| Levels | 8 worlds with 3 levels each (24 levels). Each level opens when the one before it is finished. Every world has its own backdrop: garden, village, shore, snow, forest, desert, sky and night |
 | Collect | Hasanat Tokens (floating, and inside gold blocks) and 3 stars per level |
 | Blocks | Jump up under a gold block for a token or a star; plain blocks just bump |
 | Mischief Makers | Bloop walks, Momoop hops. Land on top: it pops and disappears, +1 token, and the hero bounces. Touch from the side: "oops" |
 | Oops | Touching a Mischief Maker from the side or falling in a gap costs up to 5 tokens and a bubble carries the hero back to the last flag (or the start). No lives, no game over |
-| Finish | Reach the garden arch. The finished level shows tokens, stars and a "Did you know?" card |
+| Finish | Reach the masjid at the end of the road; a bar at the top shows how far it is. The finish screen shows tokens, stars and a "Did you know?" card |
 
 ## Islamic habits and guidelines
 
@@ -46,7 +49,7 @@ MoJourney/
   js/core/audio.js       AudioManager (everything synthesised: effects, music, voice)
   js/core/prayer.js      prayer pause
   js/data/text.js        all text, EN and ID
-  js/data/levels.js      worlds, the levels, fact cards
+  js/data/levels.js      worlds, hand-made levels, the level builder, fact cards
   js/game/art.js         loads artwork; draws the token, blocks, stumps, temporary Baby Ais, faces
   js/game/input.js       keyboard + touch -> one small pad object
   js/game/player.js      Hero: run-and-jump controller (numbers in TUNE)
@@ -61,11 +64,20 @@ MoJourney/
 
 No build step and no libraries: the folder is served as it is (fonts come from `../NurConnect/fonts`).
 
-## Adding a level
+## Levels: hand-made and built
 
 Levels are small lists of numbers on a grid of 48-pixel tiles; the top of `js/data/levels.js`
-explains every field. Copy a level, change the numbers, add its name to `js/data/text.js`
-(`L.1-4`) and its id to its world's `levels`. The map unlocks it by itself.
+explains every field.
+
+- **World 1 is written by hand** (`MJ.LEVELS['1-1']` …).
+- **Worlds 2–8 are built by `build(world, level, seed)`** from nine small tested pieces (flat run,
+  block row, stump, gap, gap with platform, stairs, stairs with a gap, platforms, islands). Later
+  worlds are longer, with taller stairs, wider gaps and more Mischief Makers. Each level has a fixed
+  seed in `SEEDS`, so it is the same every time; every seed was played through by the test bot.
+- **To replace a built level with your own challenges,** write `MJ.LEVELS['3-2'] = { world: 3, w: …,
+  … }` like the World 1 levels; a hand-made level always wins over the built one. To get a
+  different built level, change its seed. To change levels per world, change `PER_WORLD`.
+- Level names: add `L.3-2` to `js/data/text.js`; unnamed levels are shown as "Road 2".
 
 Rules that keep levels fair (found by playtesting with a bot):
 - gaps are at most 3 tiles wide;
@@ -88,7 +100,8 @@ Rules that keep levels fair (found by playtesting with a bot):
 | **Baby Ais** | A temporary drawing (`drawAis` in `js/game/art.js`). **It is not her official design.** The parent area says so | Add `art/ais/ais.webp`, `ais-jump.webp`, `ais-cheer.webp` and use them in `Art.hero` like Mo's |
 | Baby Mo | Approved artwork (`art/mo/`); walking is the standing pose with a bob | Add run frames in `Art.hero` |
 | Mischief Makers | Mo Factory jelly shapes with a drawn face (`Art.bloop`) | Return an image in `Art.bloop` |
-| Token, gold blocks, stumps, garden arch | Drawn in code (`art.js`, `level.js`) | Draw images instead |
+| Token, gold blocks, stumps | Drawn in code (`art.js`) | Draw images instead |
+| Masjid, world backdrops | Mo Archery art (`art/w/masjid.webp`, `sky1–8.webp`, `ground1–8.webp`) | Swap the files; set each world's `sky` and `dirt` colours in `MJ.WORLDS` |
 
 ## Save data
 
