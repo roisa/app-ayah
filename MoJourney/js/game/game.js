@@ -43,7 +43,7 @@
       G.hero = new MJ.Hero(s.hero, L.start.x, L.start.feet);
       G.won = false; G.paused = false; G.fx = []; G.flies = []; G.floats = []; G.talkQ = []; G.talkT = 0; G.talkNow = null; $('#talk').classList.remove('on');
       G.cam = 0; G.time = 0; G.armed(); s.stats.plays++; MJ.Save.save(); MJ.Input.clear();
-      $('#hWhoPic').src = $('#hProgPic').src = s.hero === 'mo' ? 'art/mo/mo.webp' : MJ.Art.aisFace; $('#hWho').dataset.k = s.hero; G.prog = -1;
+      $('#hWhoPic').src = $('#hProgPic').src = MJ.Art.heroURL(s.hero); $('#hWho').dataset.k = s.hero; G.prog = -1;
       $('#play').style.background = L.world.sky;
       G.hud();
     },
@@ -100,7 +100,7 @@
       h.x = px - h.w / 2; h.y = py; h.bubbleTo(L.cp.x, L.cp.feet);
     },
     /* show or hide the second button, with a picture of what the hero is holding */
-    armed() { const w = G.hero && G.hero.weapon; document.body.dataset.weapon = w || ''; if (w) $('#cFirePic').src = w === 'bow' ? 'art/w/bow.webp' : 'art/w/peci.webp'; },
+    armed() { const w = G.hero && G.hero.weapon; document.body.dataset.weapon = w || ''; if (w) $('#cFirePic').src = w === 'bow' ? 'art/bow.webp' : 'art/peci.webp'; },
     splash(x, y) { MJ.Audio.sfx.bubble(); for (let i = 0; i < 9; i++) G.part({ x: x + MJ.rand(-20, 20), y, vx: MJ.rand(-130, 130), vy: MJ.rand(-300, -120), g: 900, life: 0.6, max: 0.6, size: MJ.rand(6, 11), col: '#dff6ff' }); },
     finish() {
       if (G.won) return; G.won = true; G.hero.cheer = true; MJ.Audio.sfx.win(); MJ.UI.confetti(); G.saveTime();
@@ -113,7 +113,7 @@
     tip(key) { if (!MJ.Save.data.settings.hints) return; G.talkQ.push({ key, text: t(key) }); if (G.talkT <= 0) G.nextTalk(); },
     nextTalk() {
       const o = (G.talkNow = G.talkQ.shift()), el = $('#talk'); if (!o) { el.classList.remove('on'); return; }
-      $('#talkPic').src = 'art/w/signpost.webp'; $('#talkP').textContent = o.text; el.dataset.who = 'tip'; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+      $('#talkPic').src = 'art/star.webp'; $('#talkP').textContent = o.text; el.dataset.who = 'tip'; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       G.talkT = Math.max(2.6, o.text.length * 0.07); MJ.Audio.say(o.text);
     },
     talkTick(dt) { if (G.talkT > 0) { G.talkT -= dt; if (G.talkT <= 0) G.nextTalk(); } },
@@ -143,43 +143,33 @@
       c.save(); c.translate(0, oy + sh);
       const top = -oy - sh;                                           // world y of the top of the screen
 
-      /* far away: sky, clouds and hills from the Mo Games garden backdrop (slides slowly) */
+      /* far away: the world's own painted backdrop (slides slowly) */
       if (sky) {
-        let hh = 600, w = hh * sky.width / sky.height; if (w < vw + 160) { w = vw + 160; hh = w * sky.height / sky.width; }
-        const y = GY + 12 - hh * 0.985, span = Math.max(1, L.w - vw), x = -(G.cam / span) * (w - vw);
+        let hh = Math.max(600, Math.min(880, (GY + 12 - top) / 0.985)), w = hh * sky.width / sky.height; if (w < vw + 160) { w = vw + 160; hh = w * sky.height / sky.width; }
+        const y = GY + 12 - hh * 0.985, span = Math.max(1, L.w - vw), far = w > vw * 2 ? 0.16 : 0, x = -(far + (1 - 2 * far) * (G.cam / span)) * (w - vw);   // tall screens look at the middle of the picture, away from the big trees at its edges
         c.drawImage(sky, x, y, w, hh);
         const fade = c.createLinearGradient(0, y, 0, y + 90); fade.addColorStop(0, SKY); fade.addColorStop(1, SKY + '00'); c.fillStyle = fade; c.fillRect(0, y - 2, vw, 92);
-        c.fillStyle = W.id === 8 ? 'rgba(120,130,220,.35)' : W.id === 6 ? 'rgba(255,240,220,.7)' : 'rgba(255,255,255,.9)';
-        for (let i = 0; i < 6; i++) { const cx = ((i * 397 - G.cam * 0.12) % (vw + 300) + vw + 300) % (vw + 300) - 150, cy = y - 60 - i * 95; if (cy < top - 60) break; cloud(c, cx, cy, 34 + (i % 3) * 8); }
+        /* under the road: the dark of a pit */
+        const pg = c.createLinearGradient(0, GY + 10, 0, GY + 150); pg.addColorStop(0, W.pit); pg.addColorStop(1, '#1b1020'); c.fillStyle = pg; c.fillRect(0, GY + 10, vw, 700);
       }
-      /* middle distance: village and garden things, pale */
-      c.globalAlpha = 0.6;
-      for (const s of W.scenery ? SCN : []) {
-        if (s[1] > L.cols - 12) continue;
-        const sx = (s[1] * MJ.TILE - (G.cam + vw / 2)) * 0.8 + vw / 2, pic = im[s[0]]; if (!pic || sx < -200 || sx > vw + 200) continue;
-        const w = 200, ph = w * pic.height / pic.width; c.drawImage(pic, sx - w / 2, GY + 8 - ph, w, ph);
-      }
-      c.globalAlpha = 1;
-      if (W.id !== 8 && W.id !== 6) { c.fillStyle = 'rgba(190,240,255,.16)'; c.fillRect(0, top, vw, GY + 10 - top); }
-
       /* the play layer */
       c.save(); c.translate(-G.cam, 0);
       L.draw(c, G.cam, vw, top);
       if (!h.bub && h.onGround) A.shadow(c, h.cx, h.feet + 4, 22);
       if (!(h.safe > 0 && Math.floor(time * 14) % 2)) {
-        const ride = h.riding && !h.bub, lift = ride ? 46 : 0, moving = Math.abs(h.vx) > 30;
-        if (ride) A.stand(c, im.horse, h.cx + h.face * 6, h.feet + 5 - (moving && h.onGround ? Math.abs(Math.sin(h.t * 13)) * 6 : 0), 92, h.face < 0, !h.onGround ? -h.face * 0.12 : 0);
-        A.hero(c, { kind: h.kind, x: h.cx - (ride ? h.face * 8 : 0), y: h.feet + 3 - lift, face: h.face, pose: ride ? 'stand' : h.pose, t: ride ? 0 : h.t, squash: h.squash }, ride ? 78 : 92);
+        const ride = h.riding && !h.bub, lift = ride ? 38 : 0, moving = Math.abs(h.vx) > 30, aim = !ride && h.weapon === 'bow' && h.aimT > 0 && h.pose !== 'swim' && h.pose !== 'cheer';
+        if (ride) { const gal = (moving && Math.floor(h.t * 7) % 2) || !h.onGround; A.stand(c, gal ? im['pony-run'] : im.pony, h.cx + h.face * 4, h.feet + 5 - (gal && h.onGround ? 4 : 0), gal ? 85 : 92, h.face < 0, !h.onGround ? -h.face * 0.1 : 0); }
+        A.hero(c, { kind: h.kind, x: h.cx - (ride ? h.face * 8 : 0), y: h.feet + 3 - lift, face: h.face, pose: ride ? 'sit' : aim ? 'aim' : h.pose, t: h.t, squash: h.squash }, ride ? 80 : 92);
         const hy = h.feet - lift - (ride ? 40 : 46);
-        if (h.weapon === 'bow') { c.save(); c.translate(h.cx + h.face * (ride ? 20 : 26), hy + 6); if (h.face < 0) c.scale(-1, 1); c.drawImage(im.bow, -9, -24, 18, 48); c.restore(); }
-        if (h.weapon === 'hat' && !h.hatOut) c.drawImage(im.peci, h.cx - (ride ? h.face * 8 : 0) - 20, h.feet - lift - (ride ? 92 : 104), 40, 40);
+        if (h.weapon === 'bow' && !aim) { c.save(); c.translate(h.cx + h.face * (ride ? 22 : 24), hy + 8); if (h.face < 0) c.scale(-1, 1); c.drawImage(im.bow, -11, -20, 22, 40); c.restore(); }
+        if (h.weapon === 'hat' && !h.hatOut) c.drawImage(im.peci, h.cx - (ride ? h.face * 8 : 0) + h.face * 3 - 19, h.feet - lift - (ride ? 78 : h.pose === 'jump' ? 86 : 101), 38, 26);
       }
-      if (h.bub) { c.fillStyle = 'rgba(190,235,255,.35)'; c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 3; c.beginPath(); c.arc(h.cx, h.y + 22, 60, 0, 7); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(h.cx - 26, h.y - 6, 14, 7, -0.7, 0, 7); c.fill(); }
+      if (h.bub) { c.globalAlpha = 0.82; c.drawImage(im.bubble, h.cx - 66, h.y + 22 - 66, 132, 132); c.globalAlpha = 1; }
       for (const p of G.fx) {
         const k = p.life / p.max; c.globalAlpha = Math.min(1, k * 1.6);
         if (p.token) A.token(c, p.x, p.y, p.size / 2, p.life * 12);
         else if (p.pic) A.stand(c, im[p.pic], p.x, p.y + p.size / 2, p.size, p.vx < 0);
-        else if (p.star) c.drawImage(im.sparkle, p.x - p.size / 2, p.y - p.size * 0.6, p.size, p.size * 1.2);
+        else if (p.star) A.sparkle(c, p.x, p.y, p.size * 0.6);
         else { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.size * (0.5 + (1 - k) * 0.5), 0, 7); c.fill(); }
       }
       c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
@@ -190,24 +180,12 @@
       c.globalAlpha = 1;
       c.restore();
 
-      /* very near: leaves and flowers at the bottom edge, moving a little faster than the floor */
-      if ((W.id === 1 || W.id === 2 || W.id === 5 || W.id === 8) && !L.water) for (let i = Math.floor((G.cam * 1.25 - 200) / 430); i * 430 < G.cam * 1.25 + vw + 200; i++) bush(c, i * 430 - G.cam * 1.25 + ((i * 97) % 120), 540 + G.lift + 30 + ((i * 53) % 18), 54 + ((i * 31) % 22), i);
       c.restore();
 
       /* tokens flying to the counter (screen space) */
       for (const f of G.flies) { if (f.k < 0) continue; const k = f.k * f.k * (3 - 2 * f.k), x = f.x0 + (f.x1 - f.x0) * k, y = f.y0 + (f.y1 - f.y0) * k - Math.sin(k * Math.PI) * 60; A.token(c, x, y, 15 - k * 4, k * 12); }
     },
   };
-
-  /* village things in the distance (worlds with scenery: true): [picture, column] */
-  const SCN = [['v-house', 5], ['v-palms', 21], ['v-garden', 36], ['v-well', 53], ['v-swing', 68], ['v-palms', 77], ['v-garden', 95], ['v-fountain', 107], ['v-palms', 121], ['v-house', 134], ['v-well', 150], ['v-garden', 166]];
-  function cloud(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.arc(x + r * 1.1, y + r * 0.2, r * 0.8, 0, 7); c.arc(x - r * 1.1, y + r * 0.25, r * 0.7, 0, 7); c.arc(x + r * 0.2, y + r * 0.45, r * 0.9, 0, 7); c.fill(); }
-  function bush(c, x, y, r, i) {
-    c.fillStyle = '#128a2e'; c.beginPath(); c.arc(x - r * 0.9, y + 8, r * 0.75, 0, 7); c.arc(x, y, r, 0, 7); c.arc(x + r * 0.95, y + 10, r * 0.7, 0, 7); c.fill();
-    c.fillStyle = '#2fbf3f'; c.beginPath(); c.arc(x - r * 0.85, y + 6, r * 0.6, 0, 7); c.arc(x - 4, y - 2, r * 0.84, 0, 7); c.arc(x + r * 0.9, y + 8, r * 0.56, 0, 7); c.fill();
-    const cols = ['#ff5fa8', '#ffc928', '#fff'];
-    for (let k = 0; k < 3; k++) { const fx = x + (k - 1) * r * 0.6, fy = y - r * 0.45 + (k % 2) * 12; c.fillStyle = cols[(i + k + 30) % 3]; for (let p = 0; p < 5; p++) { c.beginPath(); c.arc(fx + Math.cos(p * 1.257) * 5, fy + Math.sin(p * 1.257) * 5, 4, 0, 7); c.fill(); } c.fillStyle = '#ffa51f'; c.beginPath(); c.arc(fx, fy, 3, 0, 7); c.fill(); }
-  }
 
   MJ.Game = G;
 })();

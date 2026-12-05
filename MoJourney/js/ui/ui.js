@@ -52,14 +52,12 @@
     renderTop() {
       const s = MJ.Save.data, st = s.settings;
       $$('.tokN').forEach((n) => (n.textContent = s.tokens));
-      $('#sndIco').src = st.sound ? 'ui/sound-on.webp' : 'ui/sound-off.webp';
-      $('#langIco').src = `ui/lang-${MJ.i18n.lang}.webp`;
+      $('#sndIco').src = st.sound ? 'art/btn-sound.webp' : 'art/btn-mute.webp';
+      $('#langTxt').textContent = MJ.i18n.lang.toUpperCase();
       document.body.classList.toggle('calm', !!st.calm);
     },
 
     init() {
-      $$('[data-token]').forEach((n) => (n.src = MJ.Art.tokenURL));
-      $$('[data-ais]').forEach((n) => (n.src = MJ.Art.AIS_OFFICIAL ? 'art/ais/ais-jump.webp' : MJ.Art.ais.jump.toDataURL()));
       try { history.replaceState({ s: 'home', i: 0 }, ''); } catch (e) {}
       window.addEventListener('popstate', (e) => {
         let s = (e.state && e.state.s) || 'home';

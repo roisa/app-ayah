@@ -30,17 +30,18 @@
   MJ.TILE = 48; MJ.ROWS = 11; MJ.FLOOR = 9;          // floor row index; its top is at y = 432
   MJ.GY = MJ.FLOOR * MJ.TILE;
 
-  /* The eight worlds. sky / dirt are the colours above and below each world's backdrop;
-     plat is the platform picture; scenery says whether the village things stand in the distance. */
+  /* The eight worlds. Each has its own painted backdrop (art/sky<n>.webp) and road (art/ground<n>.webp).
+     sky is the colour above the backdrop, dirt the earth under the road, pit the dark inside a gap;
+     plat is the platform picture. */
   MJ.WORLDS = [
-    { id: 1, icon: 'art/garden/v-garden.webp', color: '#22c08d', sky: '#1db2fd', dirt: '#b4521a', plat: 'plat', scenery: true },
-    { id: 2, icon: 'art/garden/v-house.webp', color: '#ffa51f', sky: '#03a4fd', dirt: '#a8481a', plat: 'plat', scenery: true },
-    { id: 3, icon: 'art/garden/v-pond.webp', color: '#3fa8ff', sky: '#019ffb', dirt: '#fdc23c', plat: 'plat' },
-    { id: 4, icon: 'art/w/tile.webp', color: '#8fd3ff', sky: '#40a8fe', dirt: '#e6f0fe', plat: 'cloud' },
-    { id: 5, icon: 'art/garden/deco-plant.webp', color: '#18a05a', sky: '#4cd0d1', dirt: '#7a3512', plat: 'plat' },
-    { id: 6, icon: 'art/garden/v-palms.webp', color: '#f5b83a', sky: '#fc7859', dirt: '#fdb42b', plat: 'plat' },
-    { id: 7, icon: 'art/w/ped-cloud.webp', color: '#9b8cff', sky: '#3a9fff', dirt: '#f8e1f4', plat: 'cloud' },
-    { id: 8, icon: 'art/w/lantern.webp', color: '#3b3fa8', sky: '#080d6d', dirt: '#62270d', plat: 'plat' },
+    { id: 1, color: '#00aa0c', sky: '#0088fd', dirt: '#ec6607', pit: '#823804', plat: 'plat-grass' },
+    { id: 2, color: '#ff6a00', sky: '#0093fd', dirt: '#e86807', pit: '#803904', plat: 'plat-grass' },
+    { id: 3, color: '#1a97eb', sky: '#018afd', dirt: '#fdac19', pit: '#8b5f0e', plat: 'plat-grass' },
+    { id: 4, color: '#5edffc', sky: '#008bfd', dirt: '#5edffc', pit: '#347b8b', plat: 'plat-cloud' },
+    { id: 5, color: '#18a05a', sky: '#58ba39', dirt: '#ae3d0f', pit: '#602208', plat: 'plat-grass' },
+    { id: 6, color: '#f5b83a', sky: '#d26f7e', dirt: '#fb7501', pit: '#8a4001', plat: 'plat-grass' },
+    { id: 7, color: '#ba94f7', sky: '#488afc', dirt: '#ba94f7', pit: '#665188', plat: 'plat-cloud' },
+    { id: 8, color: '#3b3fa8', sky: '#0a177c', dirt: '#94300b', pit: '#511a06', plat: 'plat-grass' },
   ];
   const PER_WORLD = 3;
   MJ.WORLDS.forEach((w) => { w.levels = []; for (let i = 1; i <= PER_WORLD; i++) w.levels.push(w.id + '-' + i); });

@@ -1,0 +1,133 @@
+/* Journey to Jannah – the glossy skin. Loaded last: it dresses the shared Mo Games layout
+   (style.css, game.css) in the game's own painted buttons, panels and backdrops from art/.
+   Baby Mo colours: green #00aa0c, orange #ff6a00, yellow #ffff01, white #fff8ee.
+
+   How the pictures stretch: pills, chips and bars are drawn with border-image and a
+   border-image-width as big as the picture's round end; the browser shrinks it to fit, so the
+   ends stay round at any size. Panels and cards use a real border so their contents can scroll. */
+:root{--moG:#00aa0c;--moO:#ff6a00;--moY:#ffff01;--moW:#fff8ee;--brown:#5a2d0c;--ink:#4a2508;--ink2:#7d5230;
+  --grn:#00aa0c;--drop:0 5px 6px rgba(40,20,0,.28);--shadow:0 12px 26px rgba(30,15,0,.42);--lift:drop-shadow(0 5px 5px rgba(40,20,0,.32))}
+body,.scr,#play{background:#0088fd}
+.gbg{background:url(../art/menu-bg.webp) center 32%/cover no-repeat}
+#map .gbg::after,#intro .gbg::after{content:"";position:absolute;inset:0;background:rgba(255,248,238,.18)}
+.ov{background:rgba(34,16,58,.66)}
+
+/* ---------- title and heroes ---------- */
+.logoimg{display:block;width:min(88vw,470px);max-height:34vh;object-fit:contain;margin:0 auto;position:relative;z-index:2;filter:drop-shadow(0 8px 8px rgba(30,15,0,.35));animation:logoIn .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes logoIn{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+#splash{align-items:center;justify-content:center;gap:4px}
+#splash .logoimg{width:min(92vw,560px);max-height:40vh}
+.duo{height:clamp(120px,22vh,180px);margin:2px 0 0;gap:6px;filter:var(--lift)}
+.duo .d-ais{height:100%;margin-right:0}
+#splash .duo{height:clamp(150px,28vh,230px);margin:8px 0}
+#splash .by,#splash .tap,.tag,.legal{color:#fff;text-shadow:0 2px 0 rgba(60,30,0,.55),0 0 10px rgba(0,60,10,.35)}
+#splash .tap{font:400 clamp(20px,5.5vw,26px) "Lilita One",sans-serif;animation:pulse 1.2s ease-in-out infinite}
+.pchip{background:var(--moW);box-shadow:var(--drop)}.pchip b{color:var(--moG)}
+.bar h2{-webkit-text-stroke:6px var(--brown)}
+
+/* ---------- round picture buttons ---------- */
+.rb,.x,.hb,#dpad i,.cb{background:none!important;border:0!important;box-shadow:none!important;border-radius:50%;filter:var(--lift)}
+.rb img.ico,.x img,#dpad i img,.cb.jump img{width:100%;height:100%;object-fit:contain;filter:none;pointer-events:none;display:block}
+.rb{width:54px;height:54px}
+#langBtn b{position:absolute;inset:0;display:grid;place-items:center;font:400 20px "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,70,40,.6);pointer-events:none}
+.x{width:46px;height:46px;right:-14px;top:-14px}
+.hb{width:104px;height:104px}.hb img{width:86%}
+.resetrow .hb{background:#ffe9e4!important;box-shadow:inset 0 0 0 5px #ffb4ad!important;filter:none}
+
+/* ---------- pills ---------- */
+.bigbtn,.playbtn,.pill{background:none;border:0 solid transparent;box-shadow:none;border-radius:0;border-image:url(../art/pill-green.webp) 65 fill/65px;filter:var(--lift);color:#fff;text-shadow:0 2px 0 rgba(0,60,0,.45)}
+.bigbtn{padding:13px 34px 17px;min-height:62px;min-width:190px}
+.bigbtn.sm{padding:9px 26px 13px;min-height:52px}
+.bigbtn.alt{border-image-source:url(../art/pill-blue.webp);text-shadow:0 2px 0 rgba(0,40,120,.45)}
+.playbtn{border-image-source:url(../art/pill-orange.webp);padding:12px 24px 20px;min-height:92px}
+.playbtn span{font-size:clamp(34px,9vw,44px);-webkit-text-stroke:0;text-shadow:0 3px 0 #b84a00,0 6px 6px rgba(120,40,0,.35)}
+.pill{border-image-source:url(../art/pill-white.webp);color:var(--ink);text-shadow:none;padding:10px 24px 13px;min-height:54px;justify-content:center;font:400 18px "Lilita One",sans-serif}
+.pill img{width:26px;height:30px;object-fit:contain}
+.menu{gap:10px;margin-top:8px}.mapbtn{margin-top:0;width:86%}
+
+/* ---------- chips ---------- */
+.chip{background:none;box-shadow:none;border:0 solid transparent;border-image:url(../art/chip.webp) 68 fill/68px;padding:7px 18px 9px 9px;color:var(--ink);filter:var(--lift)}
+.hud .chip{padding:6px 15px 8px 8px;font-size:19px}
+
+/* ---------- panels ---------- */
+.box,.icard,.wcard{background:none;border:28px solid transparent;border-image:url(../art/panel.webp) 52 fill/28px;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 14px rgba(30,15,0,.4))}
+.box{padding:0 2px 2px;overflow:visible}
+.box.setbox{overflow-y:auto;overflow-x:hidden}.setbox .x{right:-6px;top:-6px;position:sticky;float:right;margin:-8px -8px -40px 0}
+.icard{padding:0 0 2px;margin-top:74px}
+.box h3,.icard h3{color:var(--moO)}
+.box .arb,.ibism .arb{color:var(--moG)}
+.box p,.icard p{color:var(--ink2)}
+.setbox h4{color:var(--moG);border-top-color:#f1d9a8}
+#done h5,.lcount{color:var(--moG)}
+.fact,.ncount div,.ifind span,#inFind span,.tog,.seg button,.fld select,.fld input,.ptimes div,.report .rnums div{background:#fff1cf;box-shadow:inset 0 0 0 3px #f3d79b;border-color:#f3d79b;color:var(--ink)}
+.fact b{color:var(--moG)}.ncount b,.ifind span,#inFind span{color:var(--moO)}
+.seg button.on{background:#ffe23d;box-shadow:inset 0 0 0 3px var(--moO)}
+.ptimes .now{background:#d6f7c8;box-shadow:inset 0 0 0 3px var(--moG)}
+.iworld{background:#d6f7c8;color:#087a10}
+.iport{width:138px;height:138px;margin:-104px auto 2px;border:0;background:none;box-shadow:none;filter:var(--lift)}.iport img{width:100%}
+.ibism{margin-top:12px}
+.lrib{background:url(../art/ribbon.webp) center/100% 100% no-repeat;border-radius:0;padding:12px 50px 24px;font-size:19px;text-shadow:0 2px 0 rgba(0,70,0,.5);min-width:230px}
+.lmasjid{height:120px}
+.tog i{width:56px;height:32px;border-radius:0;background:url(../art/tog-off.webp) center/100% 100% no-repeat}
+.tog.on i{background:url(../art/tog-on.webp) center/100% 100% no-repeat}.tog i::after{display:none}
+#toast{background:var(--brown);border:3px solid #ffd76a}
+
+/* ---------- world map ---------- */
+.worlds{gap:14px}
+.wcard{padding:0}
+.wcard b{color:var(--moO)}
+.wcard .wi{border:4px solid #fff;box-shadow:0 0 0 3px var(--wc),0 4px 6px rgba(40,20,0,.3);background-size:cover;background-position:center 62%}
+.wcard .wn{background:#ffd93b;border-color:var(--brown);left:-26px;top:-28px}
+.wcard.locked{filter:grayscale(.75) opacity(.82)}
+.wcard .wlk{width:36px;opacity:1}
+.lvrow{justify-content:space-around;margin:6px 0 12px}
+.lv,.lv.go,.lv.go.done{border:0;box-shadow:none;border-radius:0;background:url(../art/node-open.webp) center/contain no-repeat;max-width:88px;font-size:28px;-webkit-text-stroke:5px #0a6a10;filter:var(--lift)}
+.lv.go.done{background-image:url(../art/node-done.webp);-webkit-text-stroke-color:#b85a00}
+.lv.lock{background-image:url(../art/node-lock.webp);filter:none}
+.lv .lvs{bottom:-14px;filter:drop-shadow(0 2px 1px rgba(40,20,0,.4))}.lv .lvs img{width:22px;height:21px}
+
+/* ---------- choose your hero ---------- */
+.pick p{color:var(--moO)}
+.pk,.pk.on{border:22px solid transparent;border-image:url(../art/card-off.webp) 58 fill/22px;background:none!important;border-radius:0;box-shadow:none;padding:0 0 2px}
+.pk.on{border-image-source:url(../art/card-on.webp);filter:var(--lift)}
+.pk .pp{height:128px;filter:grayscale(.5);opacity:.85}
+.pk b{color:#62708a}.pk.on b{color:var(--ink)}
+.pk.on::after{content:"";right:-28px;top:-30px;width:38px;height:38px;border:0;background:url(../art/btn-ok.webp) center/contain no-repeat}
+
+/* ---------- playing ---------- */
+.hud .rb{width:52px;height:52px}
+#hWho{width:54px;height:54px;background:var(--moW);border:4px solid #fff;box-shadow:0 0 0 3px var(--moO),0 5px 6px rgba(40,20,0,.3);overflow:hidden;border-radius:50%}
+#hWho[data-k=ais]{background:var(--moW);box-shadow:0 0 0 3px #ff5fb0,0 5px 6px rgba(40,20,0,.3)}
+#hWhoPic{position:static;display:block;width:116%;max-width:none;height:auto;margin:4% 0 0 -8%;clip-path:none;object-fit:initial}
+.hprog{height:24px;border:0 solid transparent;border-radius:0;background:none;border-image:url(../art/track.webp) 37 fill/37px;filter:var(--lift)}
+.hprog i{left:5px;top:5px;bottom:6px;width:calc(var(--p) - 10px);min-width:13px;background:none;border-radius:0;border:0 solid transparent;border-image:url(../art/fill.webp) 37 fill/37px}
+.hprog .me{width:32px;height:44px;transform:translate(-50%,-66%)}
+.hprog .goal{width:44px;height:44px;right:-26px;transform:translateY(-54%)}
+#talk,#talk[data-who=tip]{background:none;border:18px solid transparent;border-image:url(../art/hintbar.webp) 40 fill/18px;border-radius:0;box-shadow:none;padding:0 6px 2px 0;filter:var(--lift)}
+#talk img,#talk[data-who=tip] img{width:40px;height:40px}
+#pad{background:linear-gradient(180deg,#7a3206 0,#c8560a 9px,#9a3f06 100%);border-top:0;box-shadow:inset 0 5px 0 rgba(255,220,150,.25)}
+#dpad i{width:88px;height:88px}
+#dpad[data-on=l] i.l,#dpad[data-on=r] i.r,.cb.on{transform:scale(.9);filter:brightness(1.12) var(--lift)}
+#cJump{width:112px;height:112px}
+.cb.fire{width:80px;height:80px;background:url(../art/btn-blank.webp) center/contain no-repeat!important}
+.cb.fire img{width:54%;height:54%}
+#keys{background:var(--moW);border-color:var(--brown)}
+@media (orientation:landscape){#pad{background:none;box-shadow:none}#dpad i,.cb{opacity:.95}}
+@media (orientation:landscape) and (max-height:520px){
+  .hud .rb{width:46px;height:46px}#hWho{width:48px;height:48px}
+  #dpad i{width:76px;height:76px}#cJump{width:92px;height:92px}.cb.fire{width:68px;height:68px}
+  .hprog{height:20px}
+  .logoimg{max-height:38vh}.duo{display:none}#splash .duo{display:flex;height:26vh}
+}
+
+/* ---------- level complete ---------- */
+.dduo{height:128px;margin-top:-4px}
+.dstars img,.dstars img.on{filter:none;width:62px;height:58px}
+.box{max-height:none}
+.ov{overflow-y:auto;align-items:safe center}
+.setbox{max-height:calc(100dvh - 40px)}
+.bigbtn.alt,.bigbtn,.playbtn,.pill{background:none}
+#splash .tap{background:none;box-shadow:none;border:0;padding:0}
+.lockov .box{border:28px solid transparent;border-image:url(../art/panel.webp) 52 fill/28px}
+.pill>span{width:auto;height:auto}
+.rnums b{color:var(--moO)}

@@ -28,12 +28,12 @@
     /* ---------- world map ---------- */
     map() {
       $('#worlds').innerHTML = MJ.WORLDS.map((w) => {
-        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color}"><img src="${w.icon}" alt=""></span><div><b>${t('W.' + w.id)}</b><span></span></div>`;
-        if (!Screens.open(w.levels[0])) return `<div class="wcard locked">${head}<img class="wlk" src="art/ui/padlock.webp" alt="${t('locked')}"></div>`;
+        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color};background-image:url(art/sky${w.id}.webp)"></span><div><b>${t('W.' + w.id)}</b><span></span></div>`;
+        if (!Screens.open(w.levels[0])) return `<div class="wcard locked">${head}<img class="wlk" src="art/btn-lock.webp" alt="${t('locked')}"></div>`;
         const lv = w.levels.map((id, i) => {
           const rec = S().levels[id];
-          if (!Screens.open(id)) return `<span class="lv" aria-label="${t('locked')}"><img class="lk" src="art/ui/padlock.webp" alt=""></span>`;
-          const st = `<i class="lvs">${[0, 1, 2].map((k) => `<img src="art/w/star.webp" class="${rec && k < rec.stars ? '' : 'off'}" alt="">`).join('')}</i>`;
+          if (!Screens.open(id)) return `<span class="lv lock" aria-label="${t('locked')}"></span>`;
+          const st = `<i class="lvs">${[0, 1, 2].map((k) => `<img src="art/${rec && k < rec.stars ? 'star' : 'star-empty'}.webp" alt="">`).join('')}</i>`;
           return `<button class="lv go${rec && rec.done ? ' done' : ''}" data-lv="${id}" aria-label="${t('level')} ${i + 1}">${i + 1}${st}</button>`;
         }).join('');
         return `<div class="wcard open"><div class="whead">${head}</div><div class="lvrow">${lv}</div></div>`;
@@ -44,13 +44,13 @@
     intro(id) {
       Screens.level = id; const d = MJ.LEVELS[id], L = new MJ.Level(id);
       $('#inWorld').textContent = `${t('W.' + d.world)} · ${t('level')} ${id.split('-')[1]}`; $('#inName').textContent = MJ.TEXT.en['L.' + id] ? t('L.' + id) : t('roadN', { n: id.split('-')[1] });
-      $('#inFind').innerHTML = `<span><img src="${MJ.Art.tokenURL}" alt="">${L.total.tokens}</span><span><img src="art/w/star-item.webp" alt="">${L.total.stars}</span>`;
-      $('#inBtns').innerHTML = `<button class="bigbtn" data-go="new"><img src="ui/play.webp" alt=""><span>${t('bismB')}</span></button>`;
+      $('#inFind').innerHTML = `<span><img src="${MJ.Art.tokenURL}" alt="">${L.total.tokens}</span><span><img src="art/star.webp" alt="">${L.total.stars}</span>`;
+      $('#inBtns').innerHTML = `<button class="bigbtn" data-go="new"><span>${t('bismB')}</span></button>`;
       Screens.pick(); MJ.UI.show('intro'); MJ.Audio.say(t('pickS'));
     },
     pick() {
-      const h = S().hero, card = (k, pic, sym) => `<button class="pk ${k}${h === k ? ' on' : ''}" data-h="${k}" aria-pressed="${h === k}"><img class="pp" src="${pic}" alt=""><b><img src="${sym}" alt="">${t(k === 'mo' ? 'hMo' : 'hAis')}</b></button>`;
-      $('#inPick').innerHTML = `<p>${t('pickS')}</p><div>${card('mo', 'art/mo/mo.webp', 'art/w/star.webp')}${card('ais', MJ.Art.aisFace, 'art/w/crescent.webp')}</div>`;
+      const h = S().hero, card = (k) => `<button class="pk ${k}${h === k ? ' on' : ''}" data-h="${k}" aria-pressed="${h === k}"><img class="pp" src="art/${k}-${h === k ? 'cheer' : 'idle'}.webp" alt=""><b>${t(k === 'mo' ? 'hMo' : 'hAis')}</b></button>`;
+      $('#inPick').innerHTML = `<p>${t('pickS')}</p><div>${card('mo')}${card('ais')}</div>`;
     },
     begin(id) {
       MJ.Audio.sfx.bism(); MJ.Audio.say(t('bism'));
@@ -65,9 +65,9 @@
     /* ---------- level complete: Alhamdulillah, then the rewards ---------- */
     done(r) {
       const hero = S().hero;
-      $('#dHero').src = hero === 'mo' ? 'art/mo/mo-cheer.webp' : MJ.Art.ais.cheer.toDataURL();
+      $('#dHero').src = MJ.Art.heroURL(hero, 'cheer');
       $('#dCount').innerHTML = `<div><img src="${MJ.Art.tokenURL}" alt=""><b>${r.tokens}</b>${t('rTok')}</div>`;
-      $('#dStars').innerHTML = [0, 1, 2].map((k) => `<img src="art/w/star-item.webp" class="${k < r.stars ? 'on' : ''}" style="animation-delay:${0.3 + k * 0.25}s" alt="">`).join('');
+      $('#dStars').innerHTML = [0, 1, 2].map((k) => `<img src="art/${k < r.stars ? 'star' : 'star-empty'}.webp" class="${k < r.stars ? 'on' : ''}" style="animation-delay:${0.3 + k * 0.25}s" alt="">`).join('');
       $('#dFactP').textContent = MJ.L(MJ.FACTS[MJ.ORDER.indexOf(r.id) % MJ.FACTS.length]);
       const nx = Screens.after(r.id); $('#dNext').style.display = nx ? '' : 'none'; $('#dNext').dataset.lv = nx || '';
       MJ.UI.ov('done', true); MJ.UI.confetti($('#doneFx')); MJ.Audio.sfx.unlock();
