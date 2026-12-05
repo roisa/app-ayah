@@ -50,6 +50,9 @@
     moon() { [659, 880, 1175, 1568].forEach((f, i) => { tone(f, 0.7, 'sine', 0.08, i * 0.09); tone(f * 2, 0.4, 'sine', 0.02, i * 0.09); }); },
     glide() { noise(900, 0.3, 0.02, 0, 'bandpass', 0.6); },
     token(k) { const f = pnote(Math.min(k || 0, 9)); tone(f, 0.16, 'triangle', 0.11); tone(f * 2, 0.22, 'sine', 0.05, 0.04); },
+    /* the rainbow shield is running out (a tick that climbs as time gets short), then it is gone (a soft slide down) */
+    shieldTick(k) { tone(880 + k * 180, 0.09, 'square', 0.09); tone(1760 + k * 360, 0.06, 'sine', 0.05, 0.02); },
+    shieldEnd() { [988, 784, 659, 523, 392].forEach((f, i) => tone(f, 0.16, 'triangle', 0.13, i * 0.07)); noise(900, 0.35, 0.05, 0.05, 'lowpass'); },
     star() { [988, 1319, 1976].forEach((f, i) => tone(f, 0.3, 'triangle', 0.11, i * 0.07)); },
     cres() { [880, 1109, 1661].forEach((f, i) => tone(f, 0.45, 'sine', 0.11, i * 0.08)); },
     fruit() { tone(520, 0.1, 'triangle', 0.12, 0, 700); tone(784, 0.14, 'sine', 0.07, 0.07); },
