@@ -37,7 +37,6 @@
       aboutFoes: 'The Mischief Makers are silly pretend creatures. Landing on one, or hitting it with an arrow or the special hat, makes it pop and disappear. Sea animals in the swimming levels cannot be hit, only swum around. Touching one from the side first costs the horse, then the bow or hat, and only then a few tokens and a trip back to the last flag. There are no lives and no game over.',
       aboutJannah: 'The worlds are a pretend adventure land. The game does not show Jannah, and finishing it promises nothing about the hereafter. Only Allah knows our rewards.',
       aboutFacts: 'The "Did you know?" cards give their source. Please have them reviewed by someone you trust before relying on them.',
-      tempArt: 'Baby Ais is shown with a temporary drawing until her official artwork is added.',
       /* The three skills (riding, archery, swimming): the owner will supply the exact wording and its
          source. Leave '' to show nothing; text put here appears in the parent area under "About this game". */
       skillsNote: '',
@@ -75,7 +74,6 @@
       aboutFoes: 'Si Usil adalah makhluk pura-pura yang lucu. Jika diinjak dari atas, atau terkena panah atau peci istimewa, ia meletup dan hilang. Hewan laut di level berenang tidak bisa dikenai, hanya dihindari. Menyentuhnya dari samping pertama-tama menghilangkan kuda, lalu busur atau peci, dan baru setelah itu beberapa koin serta kembali ke bendera terakhir. Tidak ada nyawa dan tidak ada game over.',
       aboutJannah: 'Dunia dalam permainan ini adalah negeri petualangan pura-pura. Permainan ini tidak menggambarkan Jannah, dan menamatkannya tidak menjanjikan apa pun tentang akhirat. Hanya Allah yang mengetahui pahala kita.',
       aboutFacts: 'Kartu "Tahukah kamu?" mencantumkan sumbernya. Mohon diperiksa oleh orang yang Anda percaya sebelum dijadikan rujukan.',
-      tempArt: 'Baby Ais ditampilkan dengan gambar sementara sampai gambar resminya ditambahkan.',
       skillsNote: '',
       pReset: 'Mulai dari awal', resetS: 'Ini menghapus level yang selesai, bintang, dan koin di perangkat ini. Tidak bisa dibatalkan.', resetH: 'Tahan 3 detik untuk menghapus kemajuan', resetDone: 'Kemajuan sudah dihapus',
       about: 'Journey to Jannah tanpa iklan, tanpa akun, tanpa obrolan, dan tanpa pembelian. Apa pun yang dilakukan anak Anda tidak keluar dari perangkat ini.',

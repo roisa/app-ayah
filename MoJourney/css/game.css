@@ -2,7 +2,6 @@
    the garden backdrop, the play screen (HUD, talk bar, touch buttons), the garden, heroes, map. */
 body{background:#1db2fd}
 .scr{background:linear-gradient(180deg,#1db2fd 0%,#7fdcff 46%,#bdf07a 70%,#5ec92f 100%)}
-.gbg{background:url(../art/garden/bg.webp) center bottom/cover no-repeat}
 .gbg.soft::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,150,235,.25),rgba(20,120,60,.45))}
 :root{--drop:0 6px 0 rgba(20,70,30,.3);--shadow:0 6px 0 rgba(20,70,30,.3),0 14px 30px rgba(10,50,20,.3)}
 .ov{background:rgba(10,60,40,.6)}
@@ -148,7 +147,7 @@ body[data-scene=play] #toast.on{transform:translate(-50%,0)}
 
 /* ---------- garden ---------- */
 .gwrap{max-width:720px;margin:0 auto;padding:0 12px;position:relative}
-.gstage{position:relative;width:100%;aspect-ratio:3/2;border:5px solid var(--brown);border-radius:26px;overflow:hidden;background:url(../art/garden/bg.webp) center/cover;box-shadow:var(--shadow)}
+.gstage{position:relative;width:100%;aspect-ratio:3/2;border:5px solid var(--brown);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
 .gstage img{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 4px 3px rgba(10,50,20,.3));animation:gIn .6s cubic-bezier(.3,1.7,.5,1) both}
 .gstage img.hop{animation:gIn .6s cubic-bezier(.3,1.7,.5,1) both,ghop 1.2s ease-in-out .6s infinite}
 .gstage img.new{animation:gNew 1.2s cubic-bezier(.3,1.7,.5,1) both}

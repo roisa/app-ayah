@@ -55,7 +55,7 @@
     /* the second button: shoot an arrow (bow) or throw the special hat, which comes back */
     fire(h) {
       const T = MJ.TUNE;
-      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 2) return; h.fireCd = T.arrowWait; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? -14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
+      if (h.weapon === 'bow') { if (h.fireCd > 0 || this.shots.filter((q) => q.type === 'arrow').length >= 2) return; h.fireCd = T.arrowWait; h.aimT = 0.32; this.shots.push({ type: 'arrow', x: h.cx + h.face * 22, y: h.y + (h.riding ? -14 : 26), dir: h.face, t: 0 }); MJ.Audio.sfx.dash(); }
       else if (h.weapon === 'hat') { if (h.hatOut) return; h.hatOut = true; this.shots.push({ type: 'hat', x: h.cx + h.face * 18, y: h.y + (h.riding ? -20 : 18), dir: h.face, t: 0 }); MJ.Audio.sfx.sw(); }
     }
     updateShots(dt, hero) {
@@ -159,7 +159,7 @@
         let e = x; while (e + 1 <= c1 && g[r][e + 1] === '#' && this.at(e + 1, r - 1) !== '#') e++;
         const x0 = x * S, wd = (e - x + 1) * S, lEdge = this.at(x - 1, r) !== '#', rEdge = this.at(e + 1, r) !== '#';
         c.save(); c.beginPath(); MJ.rr(c, x0 - (lEdge ? 0 : 30), r * S - 7, wd + (lEdge ? 0 : 30) + (rEdge ? 0 : 30), S + 60, 20); c.rect(x0, r * S + 30, wd, 30); c.clip();
-        c.beginPath(); c.rect(x0, r * S - 7, wd, th * 0.47); c.clip();
+        c.beginPath(); c.rect(x0, r * S - 7, wd, th + 4); c.clip();
         for (let i = Math.floor(x0 / tw); i * tw < x0 + wd; i++) {
           if (i % 2) { c.save(); c.translate(i * tw + tw, r * S - 5); c.scale(-1, 1); c.drawImage(gi, 0, 0, tw + 1, th); c.restore(); } else c.drawImage(gi, i * tw, r * S - 5, tw + 1, th);
         }
@@ -167,49 +167,49 @@
       }
 
       /* stumps, platforms, blocks */
-      for (let x = c0; x <= c1; x++) for (let r = 0; r < ROWS; r++) if (g[r][x] === 'T' && this.at(x, r - 1) !== 'T') { let n = 1; while (this.at(x, r + n) === 'T') n++; if (this.water) { c.drawImage(im.coral, x * S - 14, r * S - 8, S + 28, n * S + 10); } else A().stump(c, x * S + 2, r * S, S - 4, n * S); }
+      for (let x = c0; x <= c1; x++) for (let r = 0; r < ROWS; r++) if (g[r][x] === 'T' && this.at(x, r - 1) !== 'T') { let n = 1; while (this.at(x, r + n) === 'T') n++; if (this.water) { const ch = n * S + 14, cw = Math.min(S + 36, ch * im.coral.width / im.coral.height); c.drawImage(im.coral, x * S + S / 2 - cw / 2, r * S - 10, cw, ch); } else A().stump(c, x * S + 2, r * S, S - 4, n * S); }
       for (let r = 0; r < ROWS; r++) for (let x = c0; x <= c1; x++) {
         const ch = g[r][x];
-        if (ch === '=') { let s0 = x; while (this.at(s0 - 1, r) === '=') s0--; let e = x; while (this.at(e + 1, r) === '=') e++; A().shadow(c, (s0 + e + 1) / 2 * S, this.topAt(Math.min(this.cols - 1, x)) + 6, (e - s0 + 1) * S * 0.36, 0.1); A().slice3(c, im[this.world.plat], s0 * S - 8, r * S - 12, (e - s0 + 1) * S + 16, 62); x = e; }
+        if (ch === '=') { let s0 = x; while (this.at(s0 - 1, r) === '=') s0--; let e = x; while (this.at(e + 1, r) === '=') e++; A().shadow(c, (s0 + e + 1) / 2 * S, this.topAt(Math.min(this.cols - 1, x)) + 6, (e - s0 + 1) * S * 0.36, 0.1); A().slice3(c, im[this.world.plat], s0 * S - 10, r * S - (this.world.plat === 'plat-cloud' ? 8 : 9), (e - s0 + 1) * S + 20, 58); x = e; }
         else if ('B?SU'.includes(ch)) { const b = this.bumps.find((q) => q.c === x && q.r === r), oy = b ? -Math.sin(b.t / 0.18 * Math.PI) * 10 : 0; A().block(c, ch, x * S, r * S + oy, S); }
       }
       /* a token or star popping out of a block */
-      for (const p of this.pops) { const k = p.t / 0.5, y = p.y - 18 - Math.sin(k * Math.PI) * 60; c.globalAlpha = 1 - k * k; if (p.pic) A().stand(c, im[p.pic], p.x, y + 22, 44); else if (p.star) c.drawImage(im.starItem, p.x - 22, y - 22, 44, 44); else A().token(c, p.x, y, 16, k * 14); c.globalAlpha = 1; }
+      for (const p of this.pops) { const k = p.t / 0.5, y = p.y - 18 - Math.sin(k * Math.PI) * 60; c.globalAlpha = 1 - k * k; if (p.pic) A().stand(c, im[p.pic], p.x, y + 22, 44); else if (p.star) c.drawImage(im.star, p.x - 23, y - 22, 46, 43); else A().token(c, p.x, y, 16, k * 14); c.globalAlpha = 1; }
 
       /* checkpoint flag and the garden arch at the end */
-      const f = this.flag; if (f.x > cam - 100 && f.x < cam + vw + 100) A().stand(c, im['flag' + Math.round(f.up * 3)], f.x + 14, f.feet + 6, 120);
+      const f = this.flag; if (f.x > cam - 100 && f.x < cam + vw + 100) { const fi = im[f.up > 0.5 ? 'flag-up' : 'flag-down'], fk = 118 / fi.height; c.drawImage(fi, f.x - 6, f.feet + 6 - 118, fi.width * fk, 118); }
       /* the masjid at the end of the road: light glows from it and the door is where the level ends */
       const ex = this.goal.x + 70, ey = this.goal.feet;
       if (ex > cam - 260 && ex < cam + vw + 260) {
         const gl = c.createRadialGradient(ex, ey - 130, 20, ex, ey - 130, 230); gl.addColorStop(0, 'rgba(255,250,200,.8)'); gl.addColorStop(1, 'rgba(255,250,200,0)'); c.fillStyle = gl; c.fillRect(ex - 240, ey - 370, 480, 380);
         A().shadow(c, ex, ey + 6, 150, 0.16); A().stand(c, im.masjid, ex, ey + 10, 300);
-        for (let i = 0; i < 4; i++) { const a = (Math.sin(t * 2 + i * 1.7) + 1) / 2; c.globalAlpha = a; c.drawImage(im.sparkle, ex - 150 + i * 95, ey - 300 + (i % 2) * 50, 16, 20); } c.globalAlpha = 1;
+        for (let i = 0; i < 4; i++) { const a = (Math.sin(t * 2 + i * 1.7) + 1) / 2; c.globalAlpha = a; A().sparkle(c, ex - 142 + i * 95, ey - 290 + (i % 2) * 50, 11); } c.globalAlpha = 1;
       }
 
       /* tokens and stars */
       for (const it of this.items) {
         if (it.got || it.x < cam - 40 || it.x > cam + vw + 40) continue;
         const by = it.y + Math.sin(t * 3 + it.ph) * 3;
-        if (it.type === 'horse') { A().shadow(c, it.x, it.y + 40, 30, 0.18); A().stand(c, im.horse, it.x, it.y + 42 - Math.abs(Math.sin(t * 3)) * 5, 84); const by2 = it.y - 62 + Math.sin(t * 3) * 3; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(it.x, by2, 17, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#22c08d'; c.beginPath(); c.moveTo(it.x - 8, by2 - 3); c.lineTo(it.x + 8, by2 - 3); c.lineTo(it.x, by2 + 9); c.closePath(); c.fill(); continue; }
+        if (it.type === 'horse') { A().shadow(c, it.x, it.y + 40, 30, 0.18); A().stand(c, im.pony, it.x, it.y + 42 - Math.abs(Math.sin(t * 3)) * 5, 84); const by2 = it.y - 62 + Math.sin(t * 3) * 3; c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(it.x, by2, 17, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#00aa0c'; c.beginPath(); c.moveTo(it.x - 8, by2 - 3); c.lineTo(it.x + 8, by2 - 3); c.lineTo(it.x, by2 + 9); c.closePath(); c.fill(); continue; }
         if (it.type === 'token') A().token(c, it.x, by, 16, t * 3 + it.ph);
-        else { c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(it.x, by, 30 + Math.sin(t * 4 + it.ph) * 3, 0, 7); c.fill(); c.drawImage(im.starItem, it.x - 24, by - 24, 48, 48); }
+        else { c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(it.x, by, 30 + Math.sin(t * 4 + it.ph) * 3, 0, 7); c.fill(); c.drawImage(im.star, it.x - 25, by - 23, 50, 47); }
       }
 
       /* Mischief Makers */
       for (const m of this.foes) {
         if (!m.on || m.x > cam + vw + 60 || m.x + m.w < cam - 60) continue;
-        if (m.wet) { const pw = m.kind === 'j' ? 58 : 62; c.save(); c.translate(m.x + m.w / 2, m.y + m.h / 2); if (m.kind === 'p' && m.vx < 0) c.scale(-1, 1); c.drawImage(m.kind === 'j' ? im.jelly : im.puffer, -pw / 2, -pw / 2, pw, pw); c.restore(); continue; }
-        const x = m.x + m.w / 2, y = m.y + m.h + 3, pic = m.kind === 'o' ? im.momo : im.bloop;
-        if (m.squash) { c.save(); c.translate(x, y); c.scale(1.35, 0.3); A().bloop(c, 0, 0, 54, 0, true, 0, pic); c.restore(); continue; }
+        if (m.wet) { const wi = m.kind === 'j' ? im.jelly : im.puffer, pw = m.kind === 'j' ? 56 : 68, ph = pw * wi.height / wi.width; c.save(); c.translate(m.x + m.w / 2, m.y + m.h / 2 + (m.kind === 'j' ? Math.sin(m.t * 4) * 2 : 0)); if (m.kind === 'p' && m.vx < 0) c.scale(-1, 1); c.drawImage(wi, -pw / 2, -ph / 2, pw, ph); c.restore(); continue; }
+        const x = m.x + m.w / 2, y = m.y + m.h + 3;
+        if (m.squash) { A().foe(c, m.kind, x, y, 56, 0, 1, true); continue; }
         A().shadow(c, x, this.topAt(Math.floor(x / S)) + 4, 20, 0.18);
-        A().bloop(c, x, y - Math.abs(Math.sin(m.t * 8)) * 3, 54, m.t, false, Math.sign(m.vx), pic);
+        A().foe(c, m.kind, x, y - Math.abs(Math.sin(m.t * 8)) * 3, 56, m.t, Math.sign(m.vx) || 1);
       }
 
       /* arrows and the flying hat */
       for (const q of this.shots) {
         c.save(); c.translate(q.x, q.y);
-        if (q.type === 'arrow') { if (q.dir < 0) c.scale(-1, 1); c.rotate(Math.PI / 4); c.drawImage(im.arrow, -17, -17, 34, 34); }
-        else { c.rotate(q.t * 16 * q.dir); c.drawImage(im.peci, -19, -19, 38, 38); }
+        if (q.type === 'arrow') { if (q.dir < 0) c.scale(-1, 1); c.drawImage(im.arrow, -21, -7.5, 42, 15); }
+        else { c.rotate(q.t * 16 * q.dir); c.drawImage(im.peci, -20, -13.5, 40, 27); }
         c.restore();
       }
 

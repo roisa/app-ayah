@@ -54,7 +54,7 @@ MoJourney/
   js/core/prayer.js      prayer pause
   js/data/text.js        all text, EN and ID
   js/data/levels.js      worlds, hand-made levels, the level builder, fact cards
-  js/game/art.js         loads artwork; draws the token, blocks, stumps, temporary Baby Ais, faces
+  js/game/art.js         loads the artwork in art/ and draws heroes, creatures, blocks, tokens
   js/game/input.js       keyboard + touch -> one small pad object
   js/game/player.js      Hero: run-and-jump controller (numbers in TUNE)
   js/game/level.js       Level: tile grid, tokens, blocks, Mischief Makers, flag, goal, drawing
@@ -106,16 +106,23 @@ al-Khattab; versions attributed to the Prophet are graded weak, so check the wor
 - An earlier, larger prototype (good-deed missions, hero powers, a helper friend, the Garden of Good
   Deeds, badges) is in the git history before the commit "rebuild as a simple classic platformer".
 
-## Placeholder art
+## Artwork
 
-| What | Now | To replace |
+All pictures are the game's own glossy set in `art/` (heroes, creatures, items, blocks, buttons,
+panels, logo, menu backdrop and one painted backdrop per world). No shared Mo Games library
+images are used. To change a picture, replace the file and keep its name and rough proportions.
+
+| What | Files | Notes |
 |---|---|---|
-| **Baby Ais** | A temporary drawing (`drawAis` in `js/game/art.js`). **It is not her official design.** The parent area says so | Add `art/ais/ais.webp`, `ais-jump.webp`, `ais-cheer.webp` and use them in `Art.hero` like Mo's |
-| Baby Mo | Approved artwork (`art/mo/`); walking is the standing pose with a bob | Add run frames in `Art.hero` |
-| Mischief Makers | Mo Factory jelly shapes with a drawn face (`Art.bloop`) | Return an image in `Art.bloop` |
-| Horse, hat, bow, arrow, coral, jellyfish, pufferfish | Nur Connect and Mo Archery icons (`art/w/`). The hero sits on the horse in the standing pose; there is no riding, shooting or swimming pose yet | Swap the files; add poses in `Game.draw` / `Art.hero` |
-| Token, gold blocks, stumps | Drawn in code (`art.js`) | Draw images instead |
-| Masjid, world backdrops | Mo Archery art (`art/w/masjid.webp`, `sky1–8.webp`, `ground1–8.webp`) | Swap the files; set each world's `sky` and `dirt` colours in `MJ.WORLDS` |
+| Baby Mo, Baby Ais | `mo-*.webp`, `ais-*.webp` | 8 poses each: `idle run1 run2 jump swim sit aim cheer`, all at one scale. Drawn by `Art.hero` |
+| Mischief Makers | `bloop1/2/-flat`, `momo1/2/-flat` | Two walk frames and a squashed one. `grumble.webp` is ready for a future boss and is not used yet |
+| Pony, sea animals | `pony`, `pony-run`, `jelly`, `puffer`, `coral` | |
+| Items | `token`, `token-edge`, `star`, `star-empty`, `bow`, `arrow`, `peci`, `flag-down`, `flag-up`, `bubble`, `stump`, `masjid`, `masjid-icon` | |
+| Blocks and platforms | `b-token b-plain b-used b-bow b-hat`, `plat-grass`, `plat-cloud` | |
+| Worlds | `sky1–8.webp`, `ground1–8.webp` | Cut from one 1536×1024 picture per world: everything above the road is the sky, the road strip fades into the `dirt` colour set in `MJ.WORLDS` (`js/data/levels.js`) |
+| Menus | `logo`, `menu-bg`, `pill-*`, `btn-*`, `panel`, `chip`, `ribbon`, `track`, `fill`, `node-*`, `tog-*`, `card-*`, `hintbar` | Applied in `css/skin.css` with `border-image`, so they stretch without losing their round ends |
+
+Brand colours (Baby Mo): green `#00aa0c`, orange `#ff6a00`, yellow `#ffff01`, white `#fff8ee`.
 
 ## Save data
 

@@ -112,7 +112,7 @@
   function renderChip(now) {
     try {
       const a = activePrayer(now), nx = nextPrayer(now), c = cityInfo(), el = $('#pchip'); if (!el) return;
-      el.innerHTML = (a && prayedNow()[a.key] ? '✓ ' + pn(a.p) + ' · ' : '') + `<img src="ui/masjid.webp" alt=""> ${t('nextP')}: <b>${pn(nx.p)}</b> ${nx.at ? fmtT(nx.at, c.tz) : '—'} · ${nx.at ? dur(nx.at - now) : ''} · ${c.name}`;
+      el.innerHTML = (a && prayedNow()[a.key] ? '✓ ' + pn(a.p) + ' · ' : '') + `<img src="art/masjid-icon.webp" alt=""> ${t('nextP')}: <b>${pn(nx.p)}</b> ${nx.at ? fmtT(nx.at, c.tz) : '—'} · ${nx.at ? dur(nx.at - now) : ''} · ${c.name}`;
     } catch (e) {}
   }
   function renderSettings() {
