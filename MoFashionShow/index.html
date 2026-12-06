@@ -118,6 +118,10 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 #homeRoom{bottom:var(--hn,0px)}
 .htitle h1{-webkit-text-stroke:2px #8f6fe0!important;text-shadow:0 4px 0 #8f6fe0,0 8px 18px rgba(110,70,200,.35)!important;font-size:clamp(32px,7.4vw,54px)!important}
 .htitle .tag{color:#7a5fd6!important}
+.htitle h1.logo{margin:0;line-height:0}
+.htitle h1.logo img{width:min(54vw,300px);filter:drop-shadow(0 6px 10px rgba(110,70,200,.3));animation:hop 3s ease-in-out infinite}
+@media (orientation:landscape){.htitle h1.logo img{width:min(40vw,380px)}}
+@media (orientation:landscape) and (max-height:560px){.htitle h1.logo img{width:150px}.htitle{display:flex;align-items:center;justify-content:center;gap:10px}.htitle br{display:none}.htitle .pchip{margin:0}}
 .hkid{max-height:560px}
 .hkid::before{content:"";position:absolute;left:18%;right:18%;bottom:-1%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(150,80,90,.28),transparent)}
 .hnav{background:#fff;margin:0 -12px calc(-10px - var(--safeB));padding:14px 12px calc(12px + var(--safeB));border-radius:28px 28px 0 0;box-shadow:0 -6px 18px rgba(120,80,160,.15);border-top:3px solid #c8b6f4;z-index:3}
@@ -159,12 +163,13 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 .tc{border-radius:30px;padding:7px;background:#fff;box-shadow:0 6px 0 rgba(60,20,120,.3);text-align:center;transition:transform .15s;position:relative}
 .tc:active{transform:scale(.95)}
 .tc .ti{border-radius:24px;aspect-ratio:1.25;display:grid;place-items:center;position:relative;overflow:hidden}
-.tc .ti em{font-style:normal;font-size:clamp(34px,8vw,46px);filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.tc .ti em{font-style:normal;height:80%;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.thb{width:100%;height:100%;object-fit:contain;display:block}
 .tc .ti b{position:absolute;left:8px;top:6px;background:rgba(255,255,255,.9);border-radius:12px;padding:0 8px;font:400 14px "Lilita One",sans-serif;color:var(--pur)}
 .tc .tn{font:400 clamp(16px,3.6vw,19px)/1.15 "Lilita One",sans-serif;color:var(--ink);padding:6px 4px 0;min-height:2.3em;display:flex;align-items:center;justify-content:center}
 .tc .st{display:flex;gap:2px;justify-content:center;padding-bottom:2px}
-.tc .st i{width:22px;height:22px;background:url(ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.6) opacity(.5)}
-.tc .st i.on{filter:none}
+.tc .st i{width:22px;height:22px;background:url(ui/star-empty.webp) center/contain no-repeat}
+.tc .st i.on{background-image:url(ui/star.webp)}
 .tc.lock .ti{filter:grayscale(.8) brightness(1.1)}
 .tc.lock .ti::after{content:"";position:absolute;inset:0;background:url(ui/lock.webp) center/40% no-repeat,rgba(255,255,255,.35)}
 .tc.cur{animation:pulse 1.6s ease-in-out infinite}
@@ -219,19 +224,18 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 .cat .dot{position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:#ff5fa8;border:2px solid #fff}
 .cat.star{color:#f0a800}.cat.star.on{color:#fff}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px;padding:10px 10px calc(14px + var(--safeB));align-content:start;overflow-y:auto}
-.card{aspect-ratio:.8;border-radius:16px;padding:3px;background:linear-gradient(160deg,#ff9cc8,#f7b9dd 55%,#c9b0ff);position:relative;transition:transform .12s;box-shadow:0 3px 8px rgba(200,90,150,.15)}
+.card{aspect-ratio:.8;border-radius:16px;padding:7%;background:url(ui/card.webp) center/100% 100% no-repeat;position:relative;transition:transform .12s}
 .card:active{transform:scale(.93)}
-.card>.ci{display:block;width:100%;height:100%;border-radius:13px;background:linear-gradient(180deg,#fff 40%,#fdebf4);position:relative;overflow:hidden;padding:12% 18% 6% 6%}
+.card>.ci{display:block;width:100%;height:100%;border-radius:10px;background:none;position:relative;overflow:hidden;padding:12% 18% 6% 6%}
 .card>.ci>svg{width:100%;height:100%}
 .card.plain>.ci{padding:8%}
-.card .tg{position:absolute;right:4px;top:4px;display:flex;flex-direction:column;gap:3px;z-index:2}
+.card .tg{position:absolute;right:9%;bottom:8%;display:flex;flex-direction:column;gap:3px;z-index:2}
 .card .tg i{width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #ffb0d0;display:grid;place-items:center}
 .card .tg i img{width:84%;height:84%;object-fit:contain}
 .card .tg i.hit{box-shadow:0 0 0 2.5px #9d82f0;background:#f1ebff}
-.card .bd{position:absolute;left:0;top:0;z-index:2;background:linear-gradient(180deg,#ff8ac0,#ff5fa8);color:#fff;font:800 11px/1 "Baloo 2",sans-serif;padding:4px 7px 3px;border-radius:13px 0 10px 0}
-.card.on{background:linear-gradient(160deg,#9d82f0,#b49bf6)}
-.card.on::after{content:"";position:absolute;right:-5px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#9d82f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;border:2px solid #fff;z-index:3}
-.card.lock{background:linear-gradient(160deg,#ddd5e6,#e9e3ef)}
+.card .bd{position:absolute;left:5%;top:5%;z-index:2;background:linear-gradient(180deg,#ff8ac0,#ff5fa8);color:#fff;font:800 11px/1 "Baloo 2",sans-serif;padding:4px 7px 3px;border-radius:13px 0 10px 0}
+.card.on{background-image:url(ui/card-on.webp);background-size:108% 104%;background-position:30% 100%}
+.card.lock{filter:saturate(.6)}
 .card.lock .ci>svg{filter:grayscale(1) opacity(.35)}
 .card.lock .lk{position:absolute;left:50%;top:50%;width:42%;transform:translate(-50%,-50%);z-index:2}
 .card .none{width:100%;height:100%;display:grid;place-items:center}
@@ -265,8 +269,9 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 /* ---------- runway show ---------- */
 #show{background:#c9a8f0 url(bg/runway.webp) 50% 100%/cover no-repeat}
 #show .runway{display:none}
-.sback{position:absolute;left:6%;right:6%;top:calc(66px + var(--safeT));height:28%;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15),0 0 0 6px rgba(255,255,255,.15);overflow:hidden}
-.sback .em{font-size:clamp(30px,8vw,52px);letter-spacing:.3em;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.sback{position:absolute;left:6%;right:6%;top:calc(66px + var(--safeT));height:28%;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;background:none!important;height:auto;top:calc(70px + var(--safeT))}
+.sback::before{display:none}
+.sback .em{width:clamp(56px,16vw,96px);aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 .sback h3{font:400 clamp(24px,6vw,42px)/1.05 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 3px 0 var(--brown);text-align:center;padding:0 10px}
 .sback::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 18px,transparent 18px 36px)}
 .runway{position:absolute;left:0;right:0;bottom:0;height:60%;clip-path:polygon(38% 0,62% 0,98% 100%,2% 100%);background:linear-gradient(180deg,#8a4ae0,#c45bea 60%,#ff7cc8)}
@@ -309,9 +314,9 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 .jcard p{font:400 clamp(17px,4vw,22px)/1.15 "Lilita One",sans-serif;color:var(--pur)}
 .jcard .tip2{font:800 14px "Baloo 2",sans-serif;color:var(--ink2);margin-top:2px}
 .stars3{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
-.stars3 i{width:52px;height:52px;background:url(ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.5) opacity(.35);transform:scale(.8)}
+.stars3 i{width:52px;height:52px;background:url(ui/star-empty.webp) center/contain no-repeat;transform:scale(.8)}
 .stars3 i:nth-child(2){margin-top:-12px;width:62px;height:62px}
-.stars3 i.on{filter:none;animation:starIn .5s cubic-bezier(.3,1.6,.5,1) both}
+.stars3 i.on{background-image:url(ui/star.webp);animation:starIn .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes starIn{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1)}}
 #showNext{position:absolute;right:16px;bottom:calc(16px + var(--safeB));z-index:11;display:none}
 #showNext.on{display:inline-flex}
@@ -319,7 +324,7 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 .mcHost{position:absolute;left:3%;top:calc(60px + var(--safeT));z-index:9;display:flex;align-items:flex-start;gap:4px;transition:opacity .3s}
 .mcHost img{width:clamp(54px,12vw,80px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .mcHost span{background:#fff;border-radius:16px;padding:4px 12px;font:400 clamp(14px,3.4vw,18px) "Lilita One",sans-serif;color:var(--pur);box-shadow:0 4px 0 rgba(60,20,120,.3);max-width:60vw}
-@media (orientation:landscape) and (max-height:560px){.sback{height:30%;top:calc(52px + var(--safeT));left:24%;right:24%}.sback .em{font-size:26px}.sback h3{font-size:24px}.walker{height:66%}.cont{height:44%;bottom:10%}.cont.l{left:6%}.cont.r{right:6%}}
+@media (orientation:landscape) and (max-height:560px){.sback{height:30%;top:calc(52px + var(--safeT));left:24%;right:24%}.sback .em{width:48px}.sback h3{font-size:24px}.walker{height:66%}.cont{height:44%;bottom:10%}.cont.l{left:6%}.cont.r{right:6%}}
 
 /* ---------- tap effect, cursor ---------- */
 @media (pointer:fine){html,body,html *{cursor:url(icons/cursor-hand.png) 18 1,pointer;cursor:-webkit-image-set(url(icons/cursor-hand.png) 1x,url(icons/cursor-hand@2x.png) 2x) 18 1,pointer}}
@@ -361,7 +366,7 @@ svg.kid{display:block;width:100%;height:100%;overflow:visible}
 .tagrow span{background:#fff1f7;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;color:var(--ink2);box-shadow:inset 0 0 0 2px #ffd1e5}
 .tagrow span.ok{background:#e3f9ef;color:#0e9a6f;box-shadow:inset 0 0 0 2px #9fe8c8}
 .need{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#ffe066,#ffc928);border-radius:999px;padding:3px 16px;font:400 18px "Lilita One",sans-serif;color:var(--brown)}
-.bthemeEm{font-size:46px;line-height:1.1}
+.bthemeEm{width:96px;height:96px;margin:0 auto}
 .newc{margin-top:10px;background:linear-gradient(180deg,#fff6d6,#ffe9a8);border-radius:22px;padding:8px 10px}
 .newc b{font:400 18px "Lilita One",sans-serif;color:#c06a00;display:flex;align-items:center;justify-content:center;gap:6px}
 .newc b img{width:26px;height:26px}
@@ -425,13 +430,13 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
   </div>
   <div class="hmain">
     <div class="htitle">
-      <h1 class="fun"><span>Mo</span> <span>Fashion</span> <span>Show</span></h1>
+      <h1 class="fun logo"><img src="ui/logo.webp" alt="Mo Fashion Show" draggable="false"></h1>
       <p class="tag" data-t="tag">Play Games the Islamic Way</p><br>
       <p class="pchip" id="pchip"></p>
     </div>
     <div class="hstage">
       <div class="hkid" id="homeKid" role="img" aria-label="Your friend"></div>
-      <div class="hmo"><span class="bub" id="homeBub"></span><img src="../home/mo.webp" alt="Mo"></div>
+      <div class="hmo"><span class="bub" id="homeBub"></span><img src="ui/mo-host.webp" alt="Mo"></div>
     </div>
     <div class="hnav">
       <div class="navrow">
@@ -511,8 +516,8 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
   <div class="cont l" id="contL"></div>
   <div class="cont r" id="contR"></div>
   <div class="walker" id="walker"></div>
-  <div class="mcHost" id="mcHost"><img src="../home/mo.webp" alt=""><span id="mcTxt"></span></div>
-  <div class="judge" id="judge"><img src="../home/mo.webp" alt=""><div class="jcard"><small data-t="judgeT">Mo the judge says</small><div class="stars3" id="jStars"><i></i><i></i><i></i></div><p id="jWords"></p><div class="tip2" id="jTip"></div></div></div>
+  <div class="mcHost" id="mcHost"><img src="ui/mo-host.webp" alt=""><span id="mcTxt"></span></div>
+  <div class="judge" id="judge"><img src="ui/mo-judge.webp" alt=""><div class="jcard"><small data-t="judgeT">Mo the judge says</small><div class="stars3" id="jStars"><i></i><i></i><i></i></div><p id="jWords"></p><div class="tip2" id="jTip"></div></div></div>
   <div class="cheers" id="cheers"></div>
   <div class="flash" id="flash"></div>
   <div class="bar">
@@ -538,7 +543,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 
 <!-- SHOW DONE -->
 <div class="ov" id="win"><div class="box">
-  <img class="mo" src="../home/mo.webp" alt="">
+  <img class="mo" id="winMo" src="ui/mo-cheer.webp" alt="">
   <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
   <h3 data-t="alh">Alhamdulillah!</h3>
   <p id="winSub"></p>
@@ -556,6 +561,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 <!-- HOW TO PLAY -->
 <div class="ov" id="howOv"><div class="box">
   <button class="x" id="howClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <img class="mo" src="ui/mo-think.webp" alt="">
   <h3 data-t="how">How to play</h3>
   <div class="how">
     <div><em>⭐</em><p data-t="how1">Tap Show! and pick a theme, like Eid or a rainy day.</p></div>
@@ -953,10 +959,11 @@ function pickChar(){selId=CH0[carI].id;store.set('sel',selId);sfx.bonus();say(CH
 $('#carOk').onclick=pickChar;
 
 /* ---------- themes ---------- */
+const thBadge=th=>`<img class="thb" src="ui/th-${th.k}.webp" alt="" draggable="false">`;
 function renderThemes(){$('#tsum').innerHTML=`<img src="ui/star.webp" alt=""> ${totalStars()} / ${THEMES.length*3}`;
   let firstNew=-1;THEMES.forEach((th,i)=>{if(firstNew<0&&themeOpen(i)&&stars[th.k]==null)firstNew=i});
   $('#tgrid').innerHTML=THEMES.map((th,i)=>{const op=themeOpen(i),st=stars[th.k]||0;
-    return`<button class="tc${op?'':' lock'}${i===firstNew?' cur':''}" data-i="${i}">${i===firstNew?`<span class="nw">${t('show')}</span>`:''}<span class="ti" style="background:linear-gradient(160deg,${th.g[0]},${th.g[1]})"><b>${i+1}</b><em>${th.em}</em></span><span class="tn">${L2(th.n)}</span><span class="st">${[0,1,2].map(k=>`<i class="${k<st?'on':''}"></i>`).join('')}</span></button>`}).join('')}
+    return`<button class="tc${op?'':' lock'}${i===firstNew?' cur':''}" data-i="${i}">${i===firstNew?`<span class="nw">${t('show')}</span>`:''}<span class="ti" style="background:linear-gradient(160deg,${th.g[0]},${th.g[1]})"><b>${i+1}</b><em>${thBadge(th)}</em></span><span class="tn">${L2(th.n)}</span><span class="st">${[0,1,2].map(k=>`<i class="${k<st?'on':''}"></i>`).join('')}</span></button>`}).join('')}
 $('#tgrid').addEventListener('click',e=>{const b=e.target.closest('.tc');if(!b)return;const i=+b.dataset.i;
   if(!themeOpen(i)){sfx.bad();toast(t('lockedTheme'));b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}
   sfx.tap();startMission(i)});
@@ -977,10 +984,10 @@ function openDress(){const sc=$('#dress');sc.classList.toggle('mission',D.mode==
   if(cur==='dress')show('dress',false);else show('dress');
   renderModel();renderCats();renderGrid();if(D.mode==='mission')renderMission(true);else renderSave()}
 function showBism(){
-  if(D.mode==='mission'){const th=D.th;$('#bismEm').textContent=th.em;$('#bismTitle').textContent=L2(th.n);
+  if(D.mode==='mission'){const th=D.th;$('#bismEm').innerHTML=thBadge(th);$('#bismTitle').textContent=L2(th.n);
     $('#bismGoal').innerHTML=`<span class="need">${tf('needN',{n:needN()})}</span><div class="tagrow">${tagsOf(th).map(k=>`<span>${TIMG(k)} ${bName(k,D.ch.kind)}</span>`).join('')}</div>`;
     $('#bismFact').textContent=L2(th.f);$('#bismFactBox').style.display=''}
-  else{$('#bismEm').textContent='👗🧕🎀';$('#bismTitle').textContent=t('free');$('#bismGoal').innerHTML=`<p>${t('goalFree')}</p>`;$('#bismFactBox').style.display='none'}
+  else{$('#bismEm').innerHTML='<img class="thb" src="ui/c-dress.webp" alt="">';$('#bismTitle').textContent=t('free');$('#bismGoal').innerHTML=`<p>${t('goalFree')}</p>`;$('#bismFactBox').style.display='none'}
   ov('bism',true)}
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));const r=$('#model').getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height*.4,20);fxOn()};
 function renderModel(pop){const m=$('#model');m.innerHTML=avatar(D.ch,D.look,{face:D.face||'smile'});if(pop){m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')}}
@@ -1081,7 +1088,7 @@ function startShow(){const th=D.th,w=worn(D.look),tags=tagsOf(th),met=tags.filte
   const st=age==='big'?(met.length===0?1:met.length<3?2:3):Math.min(3,1+met.length);
   result={ti:D.ti,stars:st,met,tags,miss:tags.filter(k=>!met.includes(k))};
   show('show');stopShow();
-  $('#sback').style.background=`linear-gradient(160deg,${th.g[0]},${th.g[1]})`;$('#sEm').textContent=th.em;$('#sTitle').textContent=L2(th.n);
+  $('#sEm').innerHTML=thBadge(th);$('#sTitle').textContent=L2(th.n);
   const others=CH0.filter(c=>c.id!==D.ch.id).sort(()=>Math.random()-.5).slice(0,2).map(c=>{const o=charOf(c.id);return{...o,look:autoLook(o,th,false)}});
   $('#contL').innerHTML=avatar(others[0],others[0].look,{});$('#contR').innerHTML=avatar(others[1],others[1].look,{});
   $$('.cont').forEach(e=>e.classList.remove('clap'));
@@ -1108,6 +1115,7 @@ function finishShow(){if(!result)return;const th=THEMES[result.ti],st=result.sta
   const mine=fresh.filter(i=>fits(i,kind));
   $('#winSub').textContent=L2(th.n);
   const iz=$('#winStars').querySelectorAll('i');iz.forEach((e,k)=>{e.classList.remove('on');e.style.animationDelay=(k*.2)+'s';if(k<st)e.classList.add('on')});
+  $('#winMo').src=result.stars>=3?'ui/mo-jump.webp':'ui/mo-cheer.webp';
   $('#winTags').innerHTML=result.tags.map(k=>`<span class="${result.met.includes(k)?'ok':''}">${TIMG(k)} ${bName(k,kind)}${result.met.includes(k)?' ✓':''}</span>`).join('');
   $('#winNew').innerHTML=mine.length?`<div class="newc"><b><img src="ui/gift.webp" alt="">${t('newC')}</b><div>${mine.slice(0,6).map((it,k)=>`<span style="animation-delay:${.3+k*.12}s">${thumb(it,D.ch)}</span>`).join('')}</div></div>`:'';
   const fi=store.get('fact',0);$('#winFact').textContent=fact(fi);store.set('fact',fi+1);
