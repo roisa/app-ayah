@@ -213,6 +213,29 @@ img{-webkit-user-drag:none}
   transition:transform .15s cubic-bezier(.3,1.6,.5,1);font-variant-numeric:tabular-nums}
 #score.bump{transform:scale(1.12)}
 #game.land #score{min-width:130px;font-size:clamp(32px,6vh,48px)}
+/* progress toward the best score: a gold bar inside the score panel; green and shining once it is beaten */
+#score{position:relative;padding-bottom:14px}
+#score::after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,#ffe14a var(--pr,0%),rgba(255,255,255,.2) var(--pr,0%));box-shadow:0 0 0 1.5px rgba(74,44,20,.6)}
+#score.nobar::after{display:none}#score.nobar{padding-bottom:8px}
+#score.beat::after{background:linear-gradient(90deg,#4fe0ad,#ffe14a,#4fe0ad);background-size:200% 100%;animation:shine 1.2s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+/* New Best! moment */
+.nbm{position:absolute;left:50%;top:20%;transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;white-space:nowrap}
+.nbm img{display:block;width:clamp(80px,22vw,120px);margin:0 auto -6px;animation:nbTrophy 2.4s cubic-bezier(.3,1.6,.5,1) forwards;filter:drop-shadow(0 6px 10px rgba(20,0,60,.5))}
+.nbm em,.nbm b{display:block;font-style:normal;font-family:"Lilita One",sans-serif;-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 var(--brown);animation:nbText 2.4s ease forwards}
+.nbm em{font-size:clamp(20px,5vw,30px);color:#ffd84a}
+.nbm b{font-size:clamp(36px,9vw,56px);color:#fff;background:url(art/ribbon.webp) center/100% 100% no-repeat;padding:6px 30px 16px;-webkit-text-stroke:2px #4a1a6e;text-shadow:0 4px 0 #4a1a6e}
+@keyframes nbTrophy{0%{transform:scale(0) rotate(-30deg);opacity:1}20%{transform:scale(1.2) rotate(8deg);opacity:1}30%,80%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.8) translateY(-20px);opacity:0}}
+@keyframes nbText{0%,10%{opacity:0;transform:scale(.4)}25%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20px)}}
+/* New place banner (Endless background changes every 300 points) */
+#place{position:fixed;left:50%;top:calc(70px + var(--safeT));z-index:13;transform:translate(-50%,-140%);pointer-events:none;text-align:center;
+  background:linear-gradient(180deg,rgba(60,42,150,.95),rgba(30,18,88,.97));border-radius:22px;padding:6px 20px 8px;box-shadow:0 0 0 3px #ffc23a,0 0 0 5.5px #4a2c14,0 8px 16px rgba(20,0,60,.45);opacity:0}
+#place small{display:block;font:800 12px "Baloo 2",sans-serif;color:#ffe14a;text-transform:uppercase;letter-spacing:.06em}
+#place b{display:block;font:400 clamp(18px,4.6vw,24px)/1.1 "Lilita One",sans-serif;color:#fff}
+#place.on{animation:place 2.8s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes place{0%{transform:translate(-50%,-140%);opacity:0}15%,82%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nbm img,.nbm em,.nbm b{animation-duration:.01s}}
 #goals:empty{display:none}
 #goals{display:flex;gap:clamp(14px,4vw,22px);flex-wrap:wrap;justify-content:center;padding:4px 10px 8px}
 /* treasure counters: the tile itself, with a round badge on its corner (night blue with the board's gold rim) */
@@ -319,6 +342,7 @@ img{-webkit-user-drag:none}
 .bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;background:linear-gradient(180deg,#38d39f,#13a876);color:#fff;border-radius:999px;padding:14px 28px;font:400 clamp(20px,5vw,26px) "Lilita One",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,90,60,.3);transition:transform .15s;animation:pulse 1.8s ease-in-out infinite}
 .bigbtn:active{transform:scale(.94)}
 .bigbtn img{width:30px;height:30px}
+.beatgoal{display:inline-flex;align-items:center;gap:6px;font:400 22px "Lilita One",sans-serif;color:#d07a00}.beatgoal img{width:42px;height:42px}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .bigbtn[disabled]{filter:grayscale(.7);opacity:.6;animation:none}
 .bigbtn.sm{font-size:18px;padding:10px 20px;margin-top:10px;animation:none}
@@ -488,6 +512,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 <canvas id="fx"></canvas>
 <img id="hint" src="ui/hand.webp" alt="">
 <div id="flash"></div>
+<div id="place"><small data-t="newPlace">New place!</small><b id="placeName"></b></div>
 
 <!-- BISMILLAH -->
 <div class="ov" id="bism"><div class="box">
@@ -605,7 +630,9 @@ adv:'Adventure',advS:'Collect the treasures',end:'Endless',endS:'Pop as many as 
  alh:'Alhamdulillah!',dyk:'Did you know?',next:'Next',again:'Play again',space:'Make space',retry:'Try again',
  lvlDone:'Level {n} complete!',allDone:'You finished every level, MasyaAllah!',
  overT:'No more room!',tryP:"There is no space left. Let's try this level again!",overP:'Great game! There is no space left for these blocks.',stuckP:'There is no space for these blocks. Let\'s make some room!',
- score:'Score',newBest:'New best!',best:'Best: {n}',cleanT:'All clean!',makeSpace:"Let's make space!",
+ score:'Score',beat:'Beat your best: {n}!',firstBest:'Make your first high score!',newPlace:'New place!',
+ places:{night:'Starry Night','01-green-dome':'Green Dome Sunrise','02-desert':'Desert Sunset','03-coral-reef':'Coral Reef','04-space':'Outer Space','05-lantern-bazaar':'Lantern Bazaar','06-palm-oasis':'Palm Oasis','07-rainbow':'Rainbow Hills','08-snowy-mountain':'Snowy Mountains','09-spring-garden':'Spring Garden','10-eid-night':'Eid Night','11-mosaic-courtyard':'Mosaic Courtyard','12-indonesian-village':'Indonesian Village','13-beach-sunset':'Beach Sunset','14-firefly-forest':'Firefly Forest','15-bee-garden':'Bee Garden','16-ant-meadow':'Ant Meadow','17-ark-rainbow':'Ark and Rainbow','18-cotton-candy':'Cotton Candy Sky','19-northern-lights':'Northern Lights','20-reading-room':'Reading Room'},
+ newBest:'New best!',best:'Best: {n}',cleanT:'All clean!',makeSpace:"Let's make space!",
  unlocked:'New block style: {s}!',stars:'{n} stars',
  sk:{jelly:'Jelly',candy:'Candy',mosaic:'Mosaic',gem:'Jewel',bubble:'Bubble'},
  /* cheers: the dzikir grows with the lines, then a praise word (level 1, 3 and 4 pick one at random) */
@@ -632,7 +659,9 @@ adv:'Petualangan',advS:'Kumpulkan hartanya',end:'Tanpa Batas',endS:'Letuskan seb
  alh:'Alhamdulillah!',dyk:'Tahukah kamu?',next:'Lanjut',again:'Main lagi',space:'Buat ruang',retry:'Coba lagi',
  lvlDone:'Level {n} selesai!',allDone:'Semua level sudah selesai, MasyaAllah!',
  overT:'Papan penuh!',tryP:'Tidak ada tempat lagi. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Tidak ada tempat lagi untuk balok ini.',stuckP:'Tidak ada tempat untuk balok ini. Ayo buat ruang!',
- score:'Skor',newBest:'Rekor baru!',best:'Rekor: {n}',cleanT:'Bersih semua!',makeSpace:'Ayo buat ruang!',
+ score:'Skor',beat:'Kalahkan rekormu: {n}!',firstBest:'Buat rekor pertamamu!',newPlace:'Tempat baru!',
+ places:{night:'Malam Berbintang','01-green-dome':'Fajar Kubah Hijau','02-desert':'Senja di Gurun','03-coral-reef':'Terumbu Karang','04-space':'Luar Angkasa','05-lantern-bazaar':'Pasar Lentera','06-palm-oasis':'Oasis Kurma','07-rainbow':'Bukit Pelangi','08-snowy-mountain':'Gunung Bersalju','09-spring-garden':'Taman Musim Semi','10-eid-night':'Malam Lebaran','11-mosaic-courtyard':'Halaman Mozaik','12-indonesian-village':'Desa Indonesia','13-beach-sunset':'Senja di Pantai','14-firefly-forest':'Hutan Kunang-kunang','15-bee-garden':'Taman Lebah','16-ant-meadow':'Padang Semut','17-ark-rainbow':'Bahtera dan Pelangi','18-cotton-candy':'Langit Gulali','19-northern-lights':'Cahaya Utara','20-reading-room':'Ruang Baca'},
+ newBest:'Rekor baru!',best:'Rekor: {n}',cleanT:'Bersih semua!',makeSpace:'Ayo buat ruang!',
  unlocked:'Gaya balok baru: {s}!',stars:'{n} bintang',
  sk:{jelly:'Jeli',candy:'Permen',mosaic:'Mozaik',gem:'Permata',bubble:'Gelembung'},
  dz:['MasyaAllah,','SubhanAllah,','Allahu Akbar,','Allahu Akbar,','Alhamdulillah,'],
@@ -1150,11 +1179,22 @@ function placePiece(i,gx,gy){
 /* the score counts up quickly instead of jumping */
 let shownScore=0,scoreRaf=0;
 function rollScore(){const el=$('#score');cancelAnimationFrame(scoreRaf);const from=shownScore,to=G.score,t0=performance.now(),d=Math.min(700,150+(to-from)*6);
-  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);shownScore=Math.round(from+(to-from)*e);el.textContent=shownScore;if(k<1)scoreRaf=requestAnimationFrame(step)};scoreRaf=requestAnimationFrame(step)}
+  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);shownScore=Math.round(from+(to-from)*e);el.textContent=shownScore;scoreBar();if(k<1)scoreRaf=requestAnimationFrame(step)};scoreRaf=requestAnimationFrame(step)}
+function scoreBar(){const el=$('#score');if(!G||!isScore(G))return;const b=best[bestKey(G)]||0;el.classList.toggle('nobar',!b);el.classList.toggle('beat',!!b&&shownScore>b);
+  el.style.setProperty('--pr',(b?Math.min(100,shownScore/b*100):0).toFixed(1)+'%')}
 function addScore(v,at){G.score+=v;if(isScore(G)){const el=$('#score');rollScore();el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),180);
-  const bk=bestKey(G);if(G.score>(best[bk]||0)&&!G.beat&&best[bk]>0){G.beat=true;bubble(t('newBest'))}}
+  const bk=bestKey(G);if(G.score>(best[bk]||0)&&!G.beat&&best[bk]>0){G.beat=true;setTimeout(bestMoment,900)}
+  const step=Math.floor(G.score/300);if(step>(G.bgStep||0)){G.bgStep=step;setTimeout(newPlace,1300)}}
   if(at&&v>0){const [sx,sy]=boardToScreen(at[0]-.5,at[1]-.5);const e=document.createElement('div');e.className='pts';e.textContent='+'+v;e.style.left=sx+'px';e.style.top=sy+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
 let cheerN=0;
+/* passing the best score in the middle of a game */
+function bestMoment(){if(!G||cur!=='game')return;const e=document.createElement('div');e.className='nbm';
+  e.innerHTML=`<img src="art/trophy.webp" alt=""><em>MasyaAllah,</em><b>${t('newBest')}</b>`;$('#bwrap').appendChild(e);setTimeout(()=>e.remove(),2500);
+  sfx.win();confetti();fxDirty=true;const m=$('#gmo');m.classList.remove('yay','mega');void m.offsetWidth;m.classList.add('mega');setTimeout(()=>m.classList.remove('mega'),1200);
+  say('MasyaAllah! '+t('newBest'));try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(_){}}
+/* Endless / Squares: a new place (background) every 300 points */
+function newPlace(){if(!G||cur!=='game'||!isScore(G))return;nextBg();$('#placeName').textContent=t('places')[bgNow]||'';
+  const p=$('#place');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');[784,988,1175].forEach((f,i)=>tone(f,.3,'triangle',.08,i*.1))}
 /* cheers grow with the lines popped in one move:
    1 line  MasyaAllah, Great!            (dancing rainbow letters)
    2 lines SubhanAllah, Excellent!       + light rays, board shake, longer fanfare
@@ -1263,7 +1303,7 @@ function startGame(mode,level,resume){
     rng=seeded(d.seed*31+(age==='big'?7:3))}     // same pieces for everyone playing this day
   else if(resume){nextBg();G=resume;G.ended=false;G.busy=false;G.pending=0}
   else{nextBg();G={...base,mode,grid:emptyGrid()}}
-  G.boxes=G.mode==='sq';
+  G.boxes=G.mode==='sq';G.bgStep=Math.floor((G.score||0)/300);
   anims=[];parts=[];flys=[];backs=[];G.beat=false;
   const chip=$('#lvlChip');chip.style.display=G.mode==='end'?'none':'';
   chip.textContent=G.mode==='adv'?tf('level',{n:level}):G.mode==='daily'?(G.fri?'★ ':'')+fmtDay(G.day):t('sq');
@@ -1272,7 +1312,8 @@ function startGame(mode,level,resume){
   show('game');layout();renderGoals();
   if(resume&&G.tray&&G.tray.length)renderTray(true);else{trayEl.innerHTML=''}
   // Bismillah first
-  $('#bismGoal').innerHTML=isGoal(G)?(G.fri?`<b style="color:#d07a00">${t('fri')}</b><br>`:'')+`${t('collect')} `+Object.keys(G.goals).map(id=>`<img src="art/t-${id}.webp" alt="" style="width:38px;height:38px;vertical-align:-12px"> ${G.goals[id]}`).join(' &nbsp;')+(G.limit?`<br>${t('movesL')}: <b>${G.limit}</b>`:''):'';
+  $('#bismGoal').innerHTML=isGoal(G)?(G.fri?`<b style="color:#d07a00">${t('fri')}</b><br>`:'')+`${t('collect')} `+Object.keys(G.goals).map(id=>`<img src="art/t-${id}.webp" alt="" style="width:38px;height:38px;vertical-align:-12px"> ${G.goals[id]}`).join(' &nbsp;')+(G.limit?`<br>${t('movesL')}: <b>${G.limit}</b>`:''):(best[bestKey(G)]?`<span class="beatgoal"><img src="art/trophy.webp" alt=""> ${tf('beat',{n:best[bestKey(G)]})}</span>`:t('firstBest'));
+  scoreBar();
   G.busy=true;ov('bism',true);
 }
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));G.busy=false;if(!G.tray.length||G.tray.every(v=>!v))setTimeout(deal,250);else afterMove();boardDirty=true;
