@@ -314,7 +314,7 @@ addEventListener('keydown',e=>{if(scr!=='play'||!cur||e.repeat||document.querySe
   PT.set(id,{el:null,hd:null,t:0});press(id,el,r.left+r.width/2,r.top+r.height/2);const up=ev=>{if(ev.key!==e.key)return;removeEventListener('keyup',up);unpress(id);PT.delete(id);if(cur&&INST[cur].up)INST[cur].up()};addEventListener('keyup',up)});
 
 /* ---------- after every note: a flying note, Baby Mo dances, the song moves on ---------- */
-let noteCount=0,lastCheer=0,burst=[],moT=0,moBase='art/mo-dance.webp';
+let burst=[],moT=0,moBase='art/mo-dance.webp';
 function afterNote(el,x,y){
   flyNote(x,y,el.dataset.c||'#ffd400');
   const d=$('#dancer');d.classList.remove('bop');void d.offsetWidth;d.classList.add('bop');
@@ -322,12 +322,11 @@ function afterNote(el,x,y){
   if(burst.length>=7&&!d.src.includes('mo-cheer'))d.src='art/mo-cheer.webp';
   clearTimeout(moT);moT=setTimeout(()=>{d.src=moBase},1300);
   if(fall.on){if(el.dataset.i!=null)fallHit(+el.dataset.i);return}
-  if(song&&!song.demo&&el.dataset.i!=null&&+el.dataset.i===song.notes[song.pos][0])songStep();
-  else if(!song&&cur!=='balloons'){noteCount++;if(noteCount>=60&&n-lastCheer>60000){noteCount=0;lastCheer=n;cheer()}}}
+  if(song&&!song.demo&&el.dataset.i!=null&&+el.dataset.i===song.notes[song.pos][0])songStep();}
 function flyNote(x,y,c){const L=$('#notes');if(L.childElementCount>26)L.firstElementChild.remove();const w=mk('div','',L,noteSvg(c)),s=w.firstChild;w.remove();
   s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',rnd(-50,50)+'px');L.appendChild(s);setTimeout(()=>s.remove(),1150)}
 let cheerN=0;
-function cheer(){const i=cheerN++%4,c=mk('div','cheer',document.body,`<b>${t('cheer')[i]}</b><small>${t('cheerM')[i]}</small>`);voice(['masya1','subhan','akbar','barak'][i],t('cheer')[i]);setTimeout(()=>c.remove(),1700)}
+function cheer(){const i=cheerN++%4,c=mk('div','cheer',document.body,`<b>${t('cheer')[i]}</b><small>${t('cheerM')[i]}</small>`);setTimeout(()=>c.remove(),1700)}
 
 /* =================================================================
    Song mode: the key to play shines, with a star above it
@@ -444,7 +443,7 @@ function popBalloon(el){const b=bal.list.find(v=>v.el===el);if(!b)return;const r
   for(let i=0;i<12;i++){const a=i/12*6.283,d=rnd(40,80);h+=`<i style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px"></i>`}fx.innerHTML=h;setTimeout(()=>fx.remove(),700);
   if(b.star){SND.sparkle();confetti(.35)}
   const [i]=bal.notes[bal.pos];setTimeout(()=>SND.kalimba(midiOf(72,i)),30);bal.pos++;renderSongBar();
-  if(bal.pos>=bal.notes.length){const k=SONGS[bal.si].k;done[k]=1;store.set('done',done);setTimeout(()=>{SND.fanfare();confetti();cheer();toast(tf('songDone',{s:t('S')[k]}))},500);
+  if(bal.pos>=bal.notes.length){const k=SONGS[bal.si].k;done[k]=1;store.set('done',done);setTimeout(()=>{confetti(.5);cheer();toast(tf('songDone',{s:t('S')[k]}))},500);
     const nx=(bal.si+1)%SONGS.length;store.set('balSong',nx);setTimeout(()=>balSong(nx),900)}}
 
 /* =================================================================
