@@ -9,6 +9,7 @@
 | `MoFactory/` | https://roisa.github.io/app-ayah/MoFactory/ | Mo Factory – Build & Sort!: factory and sorting game for kids 3+ (see `MoFactory/README.md`) |
 | `MoOceanExplorer/` | https://roisa.github.io/app-ayah/MoOceanExplorer/ | Mo Ocean Explorer: underwater exploration, sea animals and aquarium for kids 3–9 (see `MoOceanExplorer/README.md`) |
 | `MoJourney/` | https://roisa.github.io/app-ayah/MoJourney/ | Baby Mo & Baby Ais: Journey to Jannah: simple classic platformer for kids 3–7 (see `MoJourney/README.md`) |
+| `MoFishing/` | https://roisa.github.io/app-ayah/MoFishing/ | Mo Fishing: 3D fishing game for kids 5+ (see `MoFishing/README.md`) |
 
 The old links (`/v1/`, `/about/`, `/store-kit/`, `/privacy/`, `/support/`) redirect to their new place under `NurConnect/`. Paths inside the Nur Connect README below are relative to `NurConnect/`.
 

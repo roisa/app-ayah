@@ -1,0 +1,15 @@
+{
+  "name": "Mo Fishing",
+  "short_name": "Mo Fishing",
+  "description": "3D fishing game for Muslim kids with Baby Mo. No ads, no shop, no data collected.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B5E86",
+  "theme_color": "#0B5E86",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
