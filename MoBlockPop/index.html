@@ -410,6 +410,31 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #gate .hb .ring{inset:-8px}
 #toast{position:fixed;left:50%;bottom:calc(40px + var(--safeB));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* big screens (desktop, TV, large tablets): the board fills the screen and everything around it grows with it.
+   Each size is max(phone size, part of the board), so phones look exactly as before. */
+#game .rb{width:max(clamp(44px,11vw,56px),min(calc(var(--bs,400px)*.085),96px));height:max(clamp(44px,11vw,56px),min(calc(var(--bs,400px)*.085),96px))}
+.chipL,.best{font-size:max(clamp(17px,4vw,22px),min(calc(var(--bs,400px)*.042),44px))}
+.best img{width:max(30px,calc(var(--bs,400px)*.06));height:max(30px,calc(var(--bs,400px)*.06))}
+#score{font-size:max(clamp(38px,10vw,56px),min(calc(var(--bs,400px)*.1),120px));min-width:max(clamp(120px,34vw,190px),calc(var(--bs,400px)*.3))}
+#game.land #score{font-size:max(clamp(32px,6vh,48px),min(calc(var(--bs,400px)*.09),120px));min-width:max(130px,calc(var(--bs,400px)*.26))}
+.gmo{height:max(clamp(58px,9vh,84px),min(calc(var(--bs,400px)*.17),200px))}
+#game.land .gmo{height:max(clamp(70px,22vh,150px),min(calc(var(--bs,400px)*.3),340px))}
+#game.land #hud{min-width:max(150px,calc(var(--bs,400px)*.28));max-width:30vw}
+.goal img{width:max(clamp(48px,12vw,58px),min(calc(var(--bs,400px)*.1),120px));height:max(clamp(48px,12vw,58px),min(calc(var(--bs,400px)*.1),120px))}
+.goal b{transform:scale(max(1,calc(var(--bs,400px) / 520px)));transform-origin:100% 100%}
+.movesc{transform:scale(max(1,calc(var(--bs,400px) / 520px)))}
+.cheer .dz{font-size:max(clamp(22px,5.6vw,34px),min(calc(var(--bs,400px)*.07),90px))}
+.cheer b{font-size:max(clamp(40px,10.5vw,70px),min(calc(var(--bs,400px)*.12),170px))}
+.cheer.lv3 b{font-size:max(clamp(38px,10vw,66px),min(calc(var(--bs,400px)*.11),150px))}
+.cheer.lv4 b{font-size:max(clamp(30px,7.8vw,54px),min(calc(var(--bs,400px)*.09),130px))}
+.cheer small{font-size:max(clamp(14px,3.4vw,18px),min(calc(var(--bs,400px)*.035),40px))}
+.cheer .combo{font-size:max(clamp(16px,4vw,22px),min(calc(var(--bs,400px)*.045),48px))}
+.pts{font-size:max(26px,calc(var(--bs,400px)*.06))}
+.nbm img{width:max(clamp(80px,22vw,120px),calc(var(--bs,400px)*.26))}
+.nbm em{font-size:max(clamp(20px,5vw,30px),calc(var(--bs,400px)*.065))}
+.nbm b{font-size:max(clamp(36px,9vw,56px),calc(var(--bs,400px)*.12))}
+#hint{width:max(64px,calc(var(--bs,400px)*.14));height:max(64px,calc(var(--bs,400px)*.14))}
+#game .rb svg{width:54%;height:54%}
 </style>
 </head>
 <body>
@@ -1010,9 +1035,9 @@ let BS=300,GX=10,GY=10,CELL=35,land=false,slotS=100,trayH=100;
 function layout(){
   const W=innerWidth,H=innerHeight,area=$('#playArea'),aw=area.clientWidth-20,ah=area.clientHeight-10;
   land=W>H*1.12;$('#game').classList.toggle('land',land);
-  if(!land){const hudH=Math.max(64,Math.min(90,H*.09));BS=Math.floor(Math.min(aw-8,(ah-hudH-44)/1.34,720));slotS=Math.floor(BS/3)}
-  else{BS=Math.floor(Math.min(ah,(aw-28)/1.62,720));slotS=Math.floor(Math.min(BS/3,(aw-BS-28)*.38))}
-  BS=Math.max(180,BS);
+  if(!land){const hudH=Math.max(64,Math.min(90,H*.09));BS=Math.floor(Math.min(aw-8,(ah-hudH-44)/1.34,1400));slotS=Math.floor(BS/3)}
+  else{BS=Math.floor(Math.min(ah-16,(aw-28)/1.62,1600));slotS=Math.floor(Math.min(BS/3,(aw-BS-28)*.38))}
+  BS=Math.max(180,BS);document.documentElement.style.setProperty('--bs',BS+'px');   // everything around the board grows with it
   const d=DPR();bc.width=bc.height=Math.round(BS*d);bc.style.width=bc.style.height=BS+'px';
   // inside of the frame art (measured from art/board-frame.webp): x .0855-.9145, y .0947-.9251 of the board
   const ins=BS*.014,side=Math.min(.829,.8304)*BS-2*ins;CELL=side/N;GX=BS*.0855+ins+(.829*BS-2*ins-side)/2;GY=BS*.0947+ins+(.8304*BS-2*ins-side)/2;
@@ -1020,6 +1045,8 @@ function layout(){
   $('#hud').style.width=land?'':BS+'px';
   fx.width=Math.round(W*d);fx.height=Math.round(H*d);fx.style.width=W+'px';fx.style.height=H+'px';
   sprites.clear();boardDirty=true;if(G)renderTray(false);
+  // the top buttons grow with the board, which makes the top bar taller: measure once more so everything fits
+  if(!layout.again){const ah2=$('#playArea').clientHeight-10;if(Math.abs(ah2-ah)>2){layout.again=true;try{layout()}finally{layout.again=false}}}
 }
 addEventListener('resize',()=>{if(cur==='game')layout()});
 addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='game')layout()},250));
