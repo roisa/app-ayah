@@ -475,6 +475,52 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 .ftag i{display:block;width:max(90px,calc(var(--bs,400px)*.25));height:7px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;box-shadow:0 0 0 2px #4a2c14}
 .ftag i b{display:block;height:100%;background:linear-gradient(90deg,#ff5fa8,#ffe14a);animation:ftime 15s linear forwards}
 @keyframes ftime{from{width:100%}to{width:0}}
+/* ---------- Block Drop / Block Crush ---------- */
+.modes{max-width:760px;margin:0 auto}
+.mode.d .in{background:radial-gradient(circle at 50% 40%,#9fdcff,#1f7fd6 75%)}
+.mode.c .in{background:radial-gradient(circle at 50% 40%,#ffb3d6,#e0457f 75%)}
+.mode.d{animation:bob 2.8s ease-in-out -.7s infinite}.mode.c{animation:bob 2.8s ease-in-out -2.1s infinite}
+.mode .badge:empty{display:none}
+#arc{background:transparent}
+#arc .bar{padding:calc(8px + var(--safeT)) 12px 4px;gap:clamp(6px,1.6vw,12px)}
+#arc .rb{width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px)}
+#aArea{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px calc(8px + var(--safeB))}
+#aIn{display:flex;flex-direction:column;align-items:center;gap:12px}
+#aHud{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;position:relative;min-height:64px}
+.amo .gmo{height:max(clamp(52px,8vh,84px),min(calc(var(--abs,400px)*.17),150px,10vh))}
+#arc.land .amo .gmo{height:max(clamp(60px,18vh,130px),min(calc(var(--abs,400px)*.22),200px))}
+.acol{display:flex;flex-direction:column;align-items:center;gap:8px}
+#aScore{min-width:max(clamp(110px,30vw,170px),calc(var(--abs,400px)*.3));text-align:center;padding:4px 20px 8px;border-radius:24px;
+  font:400 max(clamp(32px,8.5vw,50px),min(calc(var(--abs,400px)*.09),100px))/1 "Lilita One",sans-serif;color:#ffe14a;-webkit-text-stroke:2px #4a2c14;paint-order:stroke fill;text-shadow:0 4px 0 #4a2c14;
+  background:linear-gradient(180deg,rgba(60,42,150,.94),rgba(30,18,88,.96));box-shadow:0 0 0 3.5px #ffc23a,0 0 0 6.5px #4a2c14,inset 0 3px 0 rgba(255,255,255,.16),0 8px 16px rgba(20,0,60,.45);
+  transition:transform .15s cubic-bezier(.3,1.6,.5,1);font-variant-numeric:tabular-nums}
+#aScore.bump{transform:scale(1.1)}
+#aGoal{display:none;position:relative;width:100%;min-width:150px;height:22px;border-radius:11px;background:rgba(30,18,88,.85);box-shadow:0 0 0 2px #ffc23a,0 0 0 4px #4a2c14;overflow:hidden}
+#aGoal i{position:absolute;inset:0 auto 0 0;width:var(--k,0%);background:linear-gradient(90deg,#4fe0ad,#ffe14a);transition:width .4s}
+#aGoal span{position:relative;display:block;text-align:center;font:400 15px/22px "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:1px #4a2c14;paint-order:stroke fill}
+#arc:not(.drop) #aGoal{display:block}
+#aSide{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:18px;min-width:84px;
+  background:linear-gradient(180deg,rgba(60,42,150,.94),rgba(30,18,88,.96));box-shadow:0 0 0 2.5px #ffc23a,0 0 0 4.5px #4a2c14,0 6px 12px rgba(20,0,60,.35);color:#fff}
+#aSide small{font:400 14px "Lilita One",sans-serif;color:#ffe14a}
+#aSide b{font:400 max(16px,calc(var(--abs,400px)*.04)) "Lilita One",sans-serif}
+#aNext{width:max(62px,calc(var(--abs,400px)*.15));height:max(62px,calc(var(--abs,400px)*.15))}
+#arc:not(.drop) #aNext{display:none}
+#arc:not(.drop) #aSide b{font-size:max(30px,calc(var(--abs,400px)*.08));color:#ffe14a;-webkit-text-stroke:1.5px #4a2c14;paint-order:stroke fill}
+#arc:not(.drop) #aSide b:empty{display:none}
+#awrap{position:relative;isolation:isolate}
+#ac{display:block;touch-action:none;filter:drop-shadow(0 10px 18px rgba(20,0,60,.45))}
+#aCtl{display:flex;gap:clamp(10px,3vw,22px);justify-content:center}
+#aCtl button{width:clamp(62px,19vw,92px);height:clamp(62px,19vw,92px);border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8ee,#ffd84a 70%,#f0a800);
+  box-shadow:0 0 0 3px #4a2c14,0 6px 0 #4a2c14,0 10px 14px rgba(20,0,60,.35);display:grid;place-items:center;touch-action:none;transition:transform .08s}
+#aCtl button svg{width:52%;height:52%}
+#aCtl button.on{transform:translateY(4px) scale(.95);box-shadow:0 0 0 3px #4a2c14,0 2px 0 #4a2c14}
+#aCtl button[data-k="H"]{background:radial-gradient(circle at 40% 30%,#fff8ee,#7df0c2 70%,#14a873)}
+#arc.land #aIn{flex-direction:row;gap:22px}
+#arc.land #aHud{flex-direction:column;width:auto;min-width:140px}
+#arc.land #aCtl{display:grid;grid-template-columns:repeat(2,auto);gap:14px}
+#arc.land #aCtl button{width:clamp(60px,11vh,96px);height:clamp(60px,11vh,96px)}
+#arc:not(.drop) #aCtl{display:none!important}
+.aoScore .bigscore{margin-top:4px}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
 </head>
@@ -506,6 +552,14 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
       <button class="mode e" id="goEnd">
         <span class="in"><img class="mart" src="art/menu-endless.webp" alt=""><span class="badge" id="endBadge"></span></span>
         <span class="lbl"><span data-t="end">Endless</span><small data-t="endS">Pop as many as you can</small></span>
+      </button>
+      <button class="mode d" id="goDrop">
+        <span class="in"><img class="mart" src="art/menu-drop.webp" alt=""><span class="badge" id="dropBadge"></span></span>
+        <span class="lbl"><span data-t="drop">Block Drop</span><small data-t="dropS">Fill a row as blocks fall</small></span>
+      </button>
+      <button class="mode c" id="goCrush">
+        <span class="in"><img class="mart" src="art/menu-crush.webp" alt=""><span class="badge" id="crushBadge"></span></span>
+        <span class="lbl"><span data-t="crush">Block Crush</span><small data-t="crushS">Match 3 of one colour</small></span>
       </button>
     </div>
     <div class="extras">
@@ -575,6 +629,31 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
   </div>
 </section>
 
+<!-- BLOCK DROP / BLOCK CRUSH -->
+<section id="arc" class="scr">
+  <div class="bar" id="abar">
+    <button class="rb" id="aHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <span class="chipL" id="aChip"></span>
+    <span class="best" id="aBestBox"><img src="art/trophy.webp" alt=""><span id="aBestN">0</span></span>
+    <span class="sp"></span>
+    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+  </div>
+  <div id="aArea"><div id="aIn">
+    <div id="aHud">
+      <div class="amo"><img class="gmo" id="amo" src="../home/mo.webp" alt=""></div>
+      <div class="acol"><div id="aScore">0</div><div id="aGoal"><i></i><span id="aGoalN"></span></div></div>
+      <div id="aSide"><small id="aSideL"></small><canvas id="aNext"></canvas><b id="aSideN"></b></div>
+    </div>
+    <div id="awrap"><canvas id="ac"></canvas></div>
+    <div id="aCtl">
+      <button data-k="L" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button data-k="T" aria-label="Turn"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#4a2c14"/></svg></button>
+      <button data-k="H" aria-label="Drop"><svg viewBox="0 0 24 24"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="#4a2c14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button data-k="R" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div></div>
+</section>
+
 <div class="bgl" id="bgA"></div>
 <canvas id="fx"></canvas>
 <img id="hint" src="ui/hand.webp" alt="">
@@ -634,6 +713,21 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
   <p data-t="restP" style="font-size:19px">Time to rest your eyes and drink some water 💧</p>
   <div class="btns"><button class="bigbtn" id="restOk"><span data-t="restOk">Okay, I will rest</span></button></div>
   <button class="bigbtn sm y" id="restMore" style="margin-top:12px"><span data-t="restMore">Keep playing</span></button>
+</div></div>
+
+<!-- BLOCK DROP / CRUSH END -->
+<div class="ov" id="arcOv"><div class="box">
+  <div class="moglow"><img class="rbw" src="art/rainbow.webp" alt=""><img class="mo" src="../home/mo.webp" alt=""></div>
+  <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
+  <h3 id="aoT"></h3>
+  <p id="aoP"></p>
+  <div class="stars3" id="aoStars"><i></i><i></i><i></i></div>
+  <div id="aoScore" class="aoScore"></div>
+  <div class="btns">
+    <button class="rb" id="aoHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <button class="bigbtn y" id="aoAlt"><span></span></button>
+    <button class="bigbtn" id="aoGo"><span></span></button>
+  </div>
 </div></div>
 
 <!-- STUCK / GAME OVER -->
@@ -714,7 +808,10 @@ adv:'Adventure',advS:'Collect the treasures',end:'Endless',endS:'Pop as many as 
  alh:'Alhamdulillah!',dyk:'Did you know?',next:'Next',again:'Play again',space:'Make space',retry:'Try again',
  lvlDone:'Level {n} complete!',allDone:'You finished every level, MasyaAllah!',
  overT:'No more room!',tryP:"There is no space left. Let's try this level again!",overP:'Great game! There is no space left for these blocks.',stuckP:'There is no space for these blocks. Let\'s make some room!',
- score:'Score',nextL:'Next',medalBook:'Medal Book',medalBookS:'Win medals in Endless and 9×9 Squares',medalsGame:'Medals this game:',
+ score:'Score',drop:'Block Drop',dropS:'Fill a row as blocks fall',crush:'Block Crush',crushS:'Match 3 of one colour',
+ dropHow:'Tap to turn · Slide to move · Swipe down to drop',crushHow:'Slide a block to swap it. Match 3 or more of one colour!',
+ lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Goal',shuffle:'Shuffle!',crushWin:'Level {n} complete!',
+ nextL:'Next',medalBook:'Medal Book',medalBookS:'Win medals in Endless and 9×9 Squares',medalsGame:'Medals this game:',
  md:{moon:'Bronze Crescent',star:'Silver Star',lantern:'Gold Lantern',palm:'Date Palm',masjid:'Masjid Medal',camel:'Caravan',champion:'Champion',diamond:'Golden Star'},
  fever:'Fever!',feverS:'Double points!',restT:'MasyaAllah, great playing!',restP:'Time to rest your eyes and drink some water 💧',restOk:'Okay, I will rest',restMore:'Keep playing',
  beat:'Beat your best: {n}!',firstBest:'Make your first high score!',newPlace:'New place!',
@@ -746,7 +843,10 @@ adv:'Petualangan',advS:'Kumpulkan hartanya',end:'Tanpa Batas',endS:'Letuskan seb
  alh:'Alhamdulillah!',dyk:'Tahukah kamu?',next:'Lanjut',again:'Main lagi',space:'Buat ruang',retry:'Coba lagi',
  lvlDone:'Level {n} selesai!',allDone:'Semua level sudah selesai, MasyaAllah!',
  overT:'Papan penuh!',tryP:'Tidak ada tempat lagi. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Tidak ada tempat lagi untuk balok ini.',stuckP:'Tidak ada tempat untuk balok ini. Ayo buat ruang!',
- score:'Skor',nextL:'Berikutnya',medalBook:'Buku Medali',medalBookS:'Menangkan medali di Tanpa Batas dan Kotak 9×9',medalsGame:'Medali permainan ini:',
+ score:'Skor',drop:'Blok Jatuh',dropS:'Penuhi baris saat balok jatuh',crush:'Blok Ledak',crushS:'Cocokkan 3 warna sama',
+ dropHow:'Ketuk untuk putar · Geser untuk pindah · Usap ke bawah untuk jatuhkan',crushHow:'Geser balok untuk menukar. Cocokkan 3 atau lebih warna yang sama!',
+ lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Target',shuffle:'Diacak!',crushWin:'Level {n} selesai!',
+ nextL:'Berikutnya',medalBook:'Buku Medali',medalBookS:'Menangkan medali di Tanpa Batas dan Kotak 9×9',medalsGame:'Medali permainan ini:',
  md:{moon:'Bulan Sabit Perunggu',star:'Bintang Perak',lantern:'Lentera Emas',palm:'Pohon Kurma',masjid:'Medali Masjid',camel:'Kafilah',champion:'Juara',diamond:'Bintang Emas'},
  fever:'Fever!',feverS:'Poin dobel!',restT:'MasyaAllah, hebat sekali mainnya!',restP:'Waktunya istirahatkan mata dan minum air 💧',restOk:'Oke, aku istirahat',restMore:'Lanjut main',
  beat:'Kalahkan rekormu: {n}!',firstBest:'Buat rekor pertamamu!',newPlace:'Tempat baru!',
@@ -870,7 +970,7 @@ function mSchedule(){if(!AC||AC.state!=='running'||!MUS.on)return;const e=60/MUS
     if(beat===0&&bar%2===0)mPad(ch,tt,e*16);
     mHit(tt,7000,beat%2?.035:.018,.04);
     MUS.t0+=e;MUS.step++}}
-const musVol=()=>cur==='game'?.17:.3;
+const musVol=()=>cur==='game'||cur==='arc'?.17:.3;
 function musicOn(){const a=ac();if(!a||!musicPref||MUS.on||document.hidden||window.praying)return;MUS.on=true;
   MUS.gain=a.createGain();MUS.gain.gain.setValueAtTime(.0001,a.currentTime);MUS.gain.gain.exponentialRampToValueAtTime(musVol(),a.currentTime+1.2);MUS.gain.connect(a.destination);
   MUS.t0=a.currentTime+.1;MUS.step=0;mSchedule();MUS.timer=setInterval(mSchedule,90)}
@@ -1324,7 +1424,7 @@ function startFever(){if(!G||cur!=='game'||!isScore(G)||G.ended||feverOn())retur
 function endFever(quiet){clearTimeout(feverT);if(G)G.feverUntil=0;MUS.bpm=104;$('#bwrap').classList.remove('fever');const sb=$('#scoreBox');sb.classList.remove('fever');sb.querySelector('.ftag')?.remove()}
 /* ===== Healthy break: after 20 minutes of play, a gentle reminder (never a lock) ===== */
 let playSec=0;const REST_AFTER=20*60;
-setInterval(()=>{if(cur!=='game'||document.hidden||window.praying||document.querySelector('.ov.on'))return;
+setInterval(()=>{if((cur!=='game'&&cur!=='arc')||document.hidden||window.praying||document.querySelector('.ov.on'))return;
   if(++playSec>=REST_AFTER){playSec=0;ov('restOv',true);sfx.win();sayList([t('restT'),speakable(t('restP'))],null)}},1000);
 /* the score counts up quickly instead of jumping */
 let shownScore=0,scoreRaf=0;
@@ -1338,6 +1438,7 @@ function addScore(v,at){G.score+=v;if(isScore(G)){const el=$('#score');rollScore
   checkMedals()}
   if(at&&v>0){const [sx,sy]=boardToScreen(at[0]-.5,at[1]-.5);const e=document.createElement('div');e.className='pts';e.textContent='+'+v;e.style.left=sx+'px';e.style.top=sy+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
 let cheerN=0;
+const HW=()=>cur==='arc'?$('#awrap'):$('#bwrap'),HM=()=>cur==='arc'?$('#amo'):$('#gmo'),HC=()=>cur==='arc'?$('#ac'):bc;
 /* passing the best score in the middle of a game */
 function bestMoment(){celeb(bestMomentNow)}
 function bestMomentNow(){if(!G||cur!=='game')return;const e=document.createElement('div');e.className='nbm';
@@ -1362,23 +1463,23 @@ function cheer(n,streak,empty){
   const e=document.createElement('div');e.className='cheer lv'+lv;cheerN++;
   const st=Math.min(40,Math.round(520/word.length));
   e.innerHTML=`${lv>=2?'<i class="rays"></i>':''}<em class="dz">${dz}</em><b style="--st:${st}ms">${letters}</b>`+(streak>1?`<span class="combo">${tf('combo',{n:streak})}</span>`:`<small>${t('dzM')[k]}</small>`);
-  const bw=$('#bwrap');bw.appendChild(e);setTimeout(()=>e.remove(),[0,1400,1800,2300,2300][lv]);
+  const bw=HW();bw.appendChild(e);setTimeout(()=>e.remove(),[0,1400,1800,2300,2300][lv]);
   if(lv>=2){const sk='shake'+Math.min(4,lv);bw.classList.remove('shake2','shake3','shake4');void bw.offsetWidth;bw.classList.add(sk);setTimeout(()=>bw.classList.remove(sk),1400);try{navigator.vibrate&&navigator.vibrate(lv>3?[40,40,60,40,90,40,120]:lv>2?[40,40,60,40,90]:[30,40,50])}catch(_){}}
   if(lv>=3)poppers();
   if(lv>=4){fireworks();const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
-  const m=$('#gmo'),cls=lv>=4?'mega':'yay';m.classList.remove('yay','mega');void m.offsetWidth;m.classList.add(cls);setTimeout(()=>m.classList.remove(cls),1200);
+  const m=HM(),cls=lv>=4?'mega':'yay';m.classList.remove('yay','mega');void m.offsetWidth;m.classList.add(cls);setTimeout(()=>m.classList.remove(cls),1200);
   sfx.hore(Math.min(3,lv));if(lv>=4)setTimeout(()=>sfx.win(),700);
   // spoken: the dzikir, a little pause, then the praise; more excited for bigger pops
   say(dz.replace(',',''),{rate:[1,.95,.92,.88,.85][lv],pitch:[1.2,1.2,1.3,1.4,1.55][lv],then:word,thenRate:[1,1,1.05,1.1,1.1][lv],thenPitch:[1.2,1.3,1.45,1.6,1.75][lv]});
 }
 /* 4+ lines: fireworks bursting all over the screen */
-function fireworks(){const W=innerWidth,H=innerHeight,r=bc.getBoundingClientRect();
+function fireworks(){const W=innerWidth,H=innerHeight,r=HC().getBoundingClientRect();
   // around the edges of the board (above it and at the sides), never over the cheer text in the middle
   const spots=[[.1,0],[.5,-.04],[.9,0],[-.04,.4],[1.04,.4],[-.02,.92],[1.02,.92]].map(([a,b])=>[r.left+(r.width)*a,r.top-30+(r.height+30)*b]).sort(()=>Math.random()-.5);
   for(let i=0;i<7;i++)setTimeout(()=>{const [x,y]=spots[i],c=Math.floor(Math.random()*COLS.length);
-  burst(x,y,c,26);parts.push({img:FX.glow,x,y,vx:0,vy:0,g:0,s0:20,s1:CELL*3,r:0,t0:performance.now(),life:700});tone(300+Math.random()*500,.25,'triangle',.05,0,1600);noise(3000,.3,.06,0,'highpass',.6)},i*170);fxDirty=true}
+  burst(x,y,c,26);parts.push({img:FX.glow,x,y,vx:0,vy:0,g:0,s0:20,s1:(cur==='arc'?window.ACELL||40:CELL)*3,r:0,t0:performance.now(),life:700});tone(300+Math.random()*500,.25,'triangle',.05,0,1600);noise(3000,.3,.06,0,'highpass',.6)},i*170);fxDirty=true}
 /* party poppers from both bottom corners of the board */
-function poppers(){const r=bc.getBoundingClientRect(),t0=performance.now(),cols=['#ff3b30','#ffd60a','#1fa64a','#3fc6f5','#9b4bf0','#ff5fa8','#ff8a00'];
+function poppers(){const r=HC().getBoundingClientRect(),t0=performance.now(),cols=['#ff3b30','#ffd60a','#1fa64a','#3fc6f5','#9b4bf0','#ff5fa8','#ff8a00'];
   [[r.left+10,r.bottom-10,1],[r.right-10,r.bottom-10,-1]].forEach(([x,y,d])=>{for(let i=0;i<60;i++){const a=-Math.PI/2+d*(.25+Math.random()*.55),v=500+Math.random()*600;
     parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:900,s:Math.random()*7+6,c:cols[i%cols.length],conf:1,r:Math.random()*6,t0:t0+Math.random()*120,life:1800})}});fxDirty=true}
 function bubble(txt){const b=$('#bub');b.textContent=txt;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),1800)}
@@ -1469,7 +1570,7 @@ function startGame(mode,level,resume){
   scoreBar();
   G.busy=true;ov('bism',true);
 }
-$('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));G.busy=false;if(!G.tray.length||G.tray.every(v=>!v))setTimeout(deal,250);else afterMove();boardDirty=true;
+$('#bismBtn').onclick=()=>{if(window.bismHook){const f=window.bismHook;window.bismHook=null;ov('bism',false);sfx.bism();say(t('sayBism'));f();return}ov('bism',false);sfx.bism();say(t('sayBism'));G.busy=false;if(!G.tray.length||G.tray.every(v=>!v))setTimeout(deal,250);else afterMove();boardDirty=true;
   if(!store.get('hinted',0))setTimeout(showHint,600)};
 function winStars(st){const is=$('#winStars').children;[...is].forEach((i,k)=>{i.className='';if(k<st)setTimeout(()=>{i.className='on';tone(880+k*220,.25,'triangle',.12)},400+k*300)})}
 const chapterDone=c=>{for(let n=c*10+1;n<=c*10+10;n++)if(!prog.stars[n])return false;return true};
@@ -1590,8 +1691,8 @@ try{history.replaceState({s:'home',i:0},'')}catch(e){}
 let btnNav=false;
 window.addEventListener('popstate',e=>{
   if(!btnNav&&cur!=='home'){try{history.pushState({s:cur,i:((e.state&&e.state.i)||0)+1},'')}catch(_){}return}
-  btnNav=false;['bism','win','over','skinsOv','gate','chapOv'].forEach(id=>ov(id,false));
-  const s=(e.state&&e.state.s)||'home';if(s==='game'&&!G){show('home',false);return}
+  btnNav=false;['bism','win','over','skinsOv','gate','chapOv','arcOv','medalsOv'].forEach(id=>ov(id,false));if(cur==='arc'&&window.ARC)ARC.leave();
+  const s=(e.state&&e.state.s)||'home';if((s==='game'&&!G)||s==='arc'){show('home',false);renderHome();return}
   show(s,false);if(s==='home')renderHome();if(s==='map')renderMap();if(s==='cal')renderCal();
 });
 function goBack(){if(history.state&&history.state.s!=='home'){btnNav=true;history.back()}else show('home')}
@@ -1626,6 +1727,7 @@ function renderHome(){
   $('#goSq').style.display=age==='big'?'':'none';$('#sqSub').textContent=t('sqS');
   $('#advBadge').innerHTML=`<img src="art/star-gold.webp" alt=""> ${totalStars()}`;
   $('#endBadge').innerHTML=`<img src="ui/star.webp" alt=""> ${best[age]}`;
+  {const ab=store.get('abest',{});$('#dropBadge').innerHTML=`<img src="ui/star.webp" alt=""> ${ab['drop_'+age]||0}`;$('#crushBadge').textContent=tf('lvShort',{n:store.get('crush_'+age,1)})}
   document.querySelectorAll('#age button').forEach(b=>b.classList.toggle('on',b.dataset.a===age));
 }
 $('#age').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;age=b.dataset.a;store.set('age',age);sfx.tap();
@@ -1637,6 +1739,8 @@ function pickMode(btn,go){if(picking)return;picking=true;btn.classList.add('pick
 $('#goAdv').onclick=e=>pickMode(e.currentTarget,openMap);
 $('#goEnd').onclick=e=>pickMode(e.currentTarget,()=>{const sv=store.get('endless_'+age,null);startGame('end',0,sv&&sv.grid?sv:null)});
 $('#goDaily').onclick=()=>{sfx.tap();openCal()};
+$('#goDrop').onclick=e=>pickMode(e.currentTarget,()=>ARC.start('drop'));
+$('#goCrush').onclick=e=>pickMode(e.currentTarget,()=>ARC.start('crush'));
 $('#goSq').onclick=()=>{sfx.tap();const sv=store.get('endless_sq',null);startGame('sq',0,sv&&sv.grid?sv:null)};
 /* ---------- Daily Challenge calendar ---------- */
 let calY,calM;
@@ -1810,5 +1914,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 /* for automated tests only */
 window.__mbp={rest:sec=>{playSec=sec},fever:()=>startFever(),get feverOn(){return feverOn()},medals:()=>store.get('medals',{}),get N(){return N},bg:id=>{bgNow=id;store.set('bg',id);showBg(id)},get bgNow(){return bgNow},BGS,geo:()=>({GX,GY,CELL}),idle:ms=>{lastAct=performance.now()-ms},get G(){return G},SH,fits,placePiece,genLevel,deal,get ghost(){return ghost}};
 </script>
+<script src="arcade.js"></script>
 </body>
 </html>
