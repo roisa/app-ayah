@@ -435,6 +435,47 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 .nbm b{font-size:max(clamp(36px,9vw,56px),calc(var(--bs,400px)*.12))}
 #hint{width:max(64px,calc(var(--bs,400px)*.14));height:max(64px,calc(var(--bs,400px)*.14))}
 #game .rb svg{width:54%;height:54%}
+/* score + next medal */
+#scoreBox{display:flex;flex-direction:column;align-items:center;gap:8px}
+#nextMedal{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 4px;border-radius:999px;background:rgba(30,18,88,.82);box-shadow:0 0 0 2px #ffc23a,0 3px 6px rgba(20,0,60,.35);
+  font:400 max(14px,min(calc(var(--bs,400px)*.035),30px)) "Lilita One",sans-serif;color:#fff;white-space:nowrap}
+#nextMedal img{width:max(26px,calc(var(--bs,400px)*.065));height:max(26px,calc(var(--bs,400px)*.065));object-fit:contain}
+#nextMedal i{display:block;width:max(54px,calc(var(--bs,400px)*.14));height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#nextMedal i b{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ffd84a,#ff9a1f);transition:width .4s}
+#nextMedal.near{animation:near .7s ease-in-out infinite alternate;box-shadow:0 0 0 2px #ffe14a,0 0 16px 4px rgba(255,225,74,.8)}
+#nextMedal.near i b{background:linear-gradient(90deg,#4fe0ad,#ffe14a)}
+@keyframes near{to{transform:scale(1.08)}}
+/* medal moment */
+.mdl{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;white-space:nowrap}
+.mdl .ring,.mb .ring{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd84a 45%,#e8a300);box-shadow:0 0 0 5px #fff,0 0 0 9px #4a2c14,0 10px 20px rgba(20,0,60,.5)}
+.mdl .ring{width:max(110px,calc(var(--bs,400px)*.3));height:max(110px,calc(var(--bs,400px)*.3));margin:0 auto 10px;animation:nbTrophy 2.5s cubic-bezier(.3,1.6,.5,1) forwards}
+.mdl .ring img,.mb .ring img{width:72%;height:72%;object-fit:contain}
+.mdl.lv7 .ring{background:radial-gradient(circle at 35% 30%,#fff,#ffe14a 40%,#ff9a1f);box-shadow:0 0 0 5px #fff,0 0 0 9px #4a2c14,0 0 40px 14px rgba(255,225,74,.9)}
+.mdl em,.mdl b,.mdl small{display:block;font-style:normal;font-family:"Lilita One",sans-serif;-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 var(--brown);animation:nbText 2.5s ease forwards}
+.mdl em{font-size:max(22px,calc(var(--bs,400px)*.06));color:#ffd84a}
+.mdl b{font-size:max(32px,calc(var(--bs,400px)*.1));color:#fff}
+.mdl small{font-size:max(18px,calc(var(--bs,400px)*.05));color:#7df0c2}
+/* medal book */
+.mbook{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px 10px;margin-top:14px}
+.mb{position:relative;text-align:center}
+.mb .ring{width:84px;height:84px;margin:0 auto 6px}
+.mb.no .ring{filter:grayscale(1) brightness(1.3) opacity(.45)}
+.mb b{display:block;font:400 15px/1.1 "Lilita One",sans-serif;color:var(--ink)}
+.mb small{display:block;font-weight:800;color:var(--ink2);font-size:12px}
+.mb .cnt{position:absolute;right:calc(50% - 50px);top:-4px;min-width:30px;height:26px;padding:0 6px;border-radius:13px;background:#ff5a6e;color:#fff;font:400 15px/26px "Lilita One",sans-serif;box-shadow:0 0 0 2px #fff}
+.mb .crown{position:absolute;left:calc(50% - 56px);top:-14px;font-size:26px;transform:rotate(-18deg)}
+.medrow{margin-top:8px;font-weight:800;color:var(--ink2)}.medrow img{width:34px;height:34px;vertical-align:-10px;margin:0 2px}
+/* fever */
+#bwrap{isolation:isolate}
+#scoreBox.fever #nextMedal{display:none!important}
+#bwrap.fever::before{content:"";position:absolute;inset:-12px;border-radius:7%;z-index:-1;background:conic-gradient(#ff3b30,#ff9a1f,#ffe14a,#5fe36a,#3fd0ff,#6f8bff,#c07bff,#ff5fa8,#ff3b30);filter:blur(5px);animation:feverSpin 2.4s linear infinite;opacity:1}
+@keyframes feverSpin{to{filter:blur(5px) hue-rotate(360deg)}}
+.ftag{display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;
+  font:400 max(20px,calc(var(--bs,400px)*.055)) "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:1.5px #4a2c14;paint-order:stroke fill;text-shadow:0 3px 0 #4a2c14;animation:pulse .6s ease-in-out infinite}
+.ftag i{display:block;width:max(90px,calc(var(--bs,400px)*.25));height:7px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;box-shadow:0 0 0 2px #4a2c14}
+.ftag i b{display:block;height:100%;background:linear-gradient(90deg,#ff5fa8,#ffe14a);animation:ftime 15s linear forwards}
+@keyframes ftime{from{width:100%}to{width:0}}
+@media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
 </head>
 <body>
@@ -476,6 +517,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
       <button data-a="big"><span data-t="big">Big Kid</span><small data-t="bigS">Ages 6+</small></button>
     </div>
     <div class="homeFoot">
+      <button class="pill" id="goMedals"><img src="art/trophy.webp" alt=""><span data-t="medalBook">Medal Book</span></button>
       <button class="pill" id="goSkins"><img src="art/gift.webp" alt=""><span data-t="styles">Block styles</span></button>
       <p class="legal" data-t="legal">No ads · No data collected · Works offline</p>
     </div>
@@ -523,7 +565,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
     <div id="playIn">
       <div id="hud">
         <div id="hudMo"><img class="gmo" id="gmo" src="../home/mo.webp" alt=""><span class="bub" id="bub"></span></div>
-        <div id="score">0</div>
+        <div id="scoreBox"><div id="score">0</div><div id="nextMedal"><img alt=""><span></span><i><b></b></i></div></div>
         <div id="goals"></div>
         <div id="moves" class="movesc" style="display:none"><small data-t="movesL">Moves</small><b>0</b></div>
       </div>
@@ -575,6 +617,23 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
     <button class="rb" id="chapMap" aria-label="Levels"><svg viewBox="0 0 24 24"><g fill="#ffc928" stroke="#4a2c14" stroke-width="1.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></svg></button>
     <button class="bigbtn" id="chapNext"><span data-t="next">Next</span><img src="ui/play.webp" alt=""></button>
   </div>
+</div></div>
+
+<!-- MEDAL BOOK -->
+<div class="ov" id="medalsOv"><div class="box">
+  <button class="x" id="mdClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="medalBook">Medal Book</h3>
+  <p data-t="medalBookS">Win medals in Endless and 9×9 Squares</p>
+  <div class="mbook" id="mbook"></div>
+</div></div>
+
+<!-- REST REMINDER (after 20 minutes of play) -->
+<div class="ov" id="restOv"><div class="box">
+  <img class="mo" src="../home/mo.webp" alt="">
+  <h3 data-t="restT">MasyaAllah, great playing!</h3>
+  <p data-t="restP" style="font-size:19px">Time to rest your eyes and drink some water 💧</p>
+  <div class="btns"><button class="bigbtn" id="restOk"><span data-t="restOk">Okay, I will rest</span></button></div>
+  <button class="bigbtn sm y" id="restMore" style="margin-top:12px"><span data-t="restMore">Keep playing</span></button>
 </div></div>
 
 <!-- STUCK / GAME OVER -->
@@ -655,7 +714,10 @@ adv:'Adventure',advS:'Collect the treasures',end:'Endless',endS:'Pop as many as 
  alh:'Alhamdulillah!',dyk:'Did you know?',next:'Next',again:'Play again',space:'Make space',retry:'Try again',
  lvlDone:'Level {n} complete!',allDone:'You finished every level, MasyaAllah!',
  overT:'No more room!',tryP:"There is no space left. Let's try this level again!",overP:'Great game! There is no space left for these blocks.',stuckP:'There is no space for these blocks. Let\'s make some room!',
- score:'Score',beat:'Beat your best: {n}!',firstBest:'Make your first high score!',newPlace:'New place!',
+ score:'Score',nextL:'Next',medalBook:'Medal Book',medalBookS:'Win medals in Endless and 9×9 Squares',medalsGame:'Medals this game:',
+ md:{moon:'Bronze Crescent',star:'Silver Star',lantern:'Gold Lantern',palm:'Date Palm',masjid:'Masjid Medal',camel:'Caravan',champion:'Champion',diamond:'Golden Star'},
+ fever:'Fever!',feverS:'Double points!',restT:'MasyaAllah, great playing!',restP:'Time to rest your eyes and drink some water 💧',restOk:'Okay, I will rest',restMore:'Keep playing',
+ beat:'Beat your best: {n}!',firstBest:'Make your first high score!',newPlace:'New place!',
  places:{night:'Starry Night','01-green-dome':'Green Dome Sunrise','02-desert':'Desert Sunset','03-coral-reef':'Coral Reef','04-space':'Outer Space','05-lantern-bazaar':'Lantern Bazaar','06-palm-oasis':'Palm Oasis','07-rainbow':'Rainbow Hills','08-snowy-mountain':'Snowy Mountains','09-spring-garden':'Spring Garden','10-eid-night':'Eid Night','11-mosaic-courtyard':'Mosaic Courtyard','12-indonesian-village':'Indonesian Village','13-beach-sunset':'Beach Sunset','14-firefly-forest':'Firefly Forest','15-bee-garden':'Bee Garden','16-ant-meadow':'Ant Meadow','17-ark-rainbow':'Ark and Rainbow','18-cotton-candy':'Cotton Candy Sky','19-northern-lights':'Northern Lights','20-reading-room':'Reading Room'},
  newBest:'New best!',best:'Best: {n}',cleanT:'All clean!',makeSpace:"Let's make space!",
  unlocked:'New block style: {s}!',stars:'{n} stars',
@@ -684,7 +746,10 @@ adv:'Petualangan',advS:'Kumpulkan hartanya',end:'Tanpa Batas',endS:'Letuskan seb
  alh:'Alhamdulillah!',dyk:'Tahukah kamu?',next:'Lanjut',again:'Main lagi',space:'Buat ruang',retry:'Coba lagi',
  lvlDone:'Level {n} selesai!',allDone:'Semua level sudah selesai, MasyaAllah!',
  overT:'Papan penuh!',tryP:'Tidak ada tempat lagi. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Tidak ada tempat lagi untuk balok ini.',stuckP:'Tidak ada tempat untuk balok ini. Ayo buat ruang!',
- score:'Skor',beat:'Kalahkan rekormu: {n}!',firstBest:'Buat rekor pertamamu!',newPlace:'Tempat baru!',
+ score:'Skor',nextL:'Berikutnya',medalBook:'Buku Medali',medalBookS:'Menangkan medali di Tanpa Batas dan Kotak 9×9',medalsGame:'Medali permainan ini:',
+ md:{moon:'Bulan Sabit Perunggu',star:'Bintang Perak',lantern:'Lentera Emas',palm:'Pohon Kurma',masjid:'Medali Masjid',camel:'Kafilah',champion:'Juara',diamond:'Bintang Emas'},
+ fever:'Fever!',feverS:'Poin dobel!',restT:'MasyaAllah, hebat sekali mainnya!',restP:'Waktunya istirahatkan mata dan minum air 💧',restOk:'Oke, aku istirahat',restMore:'Lanjut main',
+ beat:'Kalahkan rekormu: {n}!',firstBest:'Buat rekor pertamamu!',newPlace:'Tempat baru!',
  places:{night:'Malam Berbintang','01-green-dome':'Fajar Kubah Hijau','02-desert':'Senja di Gurun','03-coral-reef':'Terumbu Karang','04-space':'Luar Angkasa','05-lantern-bazaar':'Pasar Lentera','06-palm-oasis':'Oasis Kurma','07-rainbow':'Bukit Pelangi','08-snowy-mountain':'Gunung Bersalju','09-spring-garden':'Taman Musim Semi','10-eid-night':'Malam Lebaran','11-mosaic-courtyard':'Halaman Mozaik','12-indonesian-village':'Desa Indonesia','13-beach-sunset':'Senja di Pantai','14-firefly-forest':'Hutan Kunang-kunang','15-bee-garden':'Taman Lebah','16-ant-meadow':'Padang Semut','17-ark-rainbow':'Bahtera dan Pelangi','18-cotton-candy':'Langit Gulali','19-northern-lights':'Cahaya Utara','20-reading-room':'Ruang Baca'},
  newBest:'Rekor baru!',best:'Rekor: {n}',cleanT:'Bersih semua!',makeSpace:'Ayo buat ruang!',
  unlocked:'Gaya balok baru: {s}!',stars:'{n} bintang',
@@ -1035,13 +1100,13 @@ let BS=300,GX=10,GY=10,CELL=35,land=false,slotS=100,trayH=100;
 function layout(){
   const W=innerWidth,H=innerHeight,area=$('#playArea'),aw=area.clientWidth-20,ah=area.clientHeight-10;
   land=W>H*1.12;$('#game').classList.toggle('land',land);
-  if(!land){const hudH=Math.max(64,Math.min(90,H*.09));BS=Math.floor(Math.min(aw-8,(ah-hudH-44)/1.34,1400));slotS=Math.floor(BS/3)}
+  if(!land){const hudH=Math.max(64,Math.min(150,$('#hud').offsetHeight||H*.09));BS=Math.floor(Math.min(aw-8,(ah-hudH-44)/1.34,1400));slotS=Math.floor(BS/3)}
   else{BS=Math.floor(Math.min(ah-16,(aw-28)/1.62,1600));slotS=Math.floor(Math.min(BS/3,(aw-BS-28)*.38))}
   BS=Math.max(180,BS);document.documentElement.style.setProperty('--bs',BS+'px');   // everything around the board grows with it
   const d=DPR();bc.width=bc.height=Math.round(BS*d);bc.style.width=bc.style.height=BS+'px';
   // inside of the frame art (measured from art/board-frame.webp): x .0855-.9145, y .0947-.9251 of the board
   const ins=BS*.014,side=Math.min(.829,.8304)*BS-2*ins;CELL=side/N;GX=BS*.0855+ins+(.829*BS-2*ins-side)/2;GY=BS*.0947+ins+(.8304*BS-2*ins-side)/2;
-  if(!land){const hudH=Math.max(64,Math.min(90,H*.09));trayH=Math.floor(Math.max(BS*.32,Math.min(BS*.46,ah-hudH-BS-44)));trayEl.style.width=BS+'px';trayEl.style.height=trayH+'px'}else{trayEl.style.width=slotS+'px';trayEl.style.height=BS+'px'}
+  if(!land){const hudH=Math.max(64,Math.min(150,$('#hud').offsetHeight||H*.09));trayH=Math.floor(Math.max(BS*.32,Math.min(BS*.46,ah-hudH-BS-44)));trayEl.style.width=BS+'px';trayEl.style.height=trayH+'px'}else{trayEl.style.width=slotS+'px';trayEl.style.height=BS+'px'}
   $('#hud').style.width=land?'':BS+'px';
   fx.width=Math.round(W*d);fx.height=Math.round(H*d);fx.style.width=W+'px';fx.style.height=H+'px';
   sprites.clear();boardDirty=true;if(G)renderTray(false);
@@ -1194,28 +1259,88 @@ function placePiece(i,gx,gy){
     boxes.forEach((b,i)=>{const [sx,sy]=boardToScreen(b%3*3+1,Math.floor(b/3)*3+1);lineBurst(sx,sy,n>1,80+(rows.length+cols.length+i)*60)});
     rows.forEach((r,i)=>{const [sx,sy]=boardToScreen(Math.min(N-1,Math.max(0,cx-.5)),r);lineBurst(sx,sy,n>1,80+i*60)});
     cols.forEach((c,i)=>{const [sx,sy]=boardToScreen(c,Math.min(N-1,Math.max(0,cy-.5)));lineBurst(sx,sy,n>1,80+(rows.length+i)*60)});
-    const pts=10*n*n+(G.streak>1?10*(G.streak-1):0);addScore(pts,[(gx+sh.w/2),(gy+sh.h/2)]);
+    const fev=feverOn();const pts=(10*n*n+(G.streak>1?10*(G.streak-1):0))*(fev?2:1);addScore(pts,[(gx+sh.w/2),(gy+sh.h/2)]);
+    if(isScore(G)&&!fev){G.fstreak=(G.fstreak||0)+1;if(G.fstreak>=3)setTimeout(startFever,1500)}
     sfx.clear(n,G.streak);try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(e){}
     const empty=G.grid.every(r=>r.every(v=>!v));
     cheer(n,G.streak,empty);if(empty)addScore(100,null);
-  }else G.streak=0;
+  }else{G.streak=0;G.fstreak=0}
   if(G.tray.every(v=>!v))setTimeout(()=>{if(G&&!G.ended)deal(),afterMove()},n?360:120);
   else{refreshTrayFit();afterMove(n?520:0)}
   saveEndless();
 }
+
+/* ===== Medals: a score ladder for Endless and 9×9 Squares =====
+   each medal has a bigger party than the one before; after Champion,
+   a Golden Star every +5000 */
+const MEDALS=[{id:'moon',at:500,img:'art/t-moon.webp'},{id:'star',at:1000,img:'art/t-star.webp'},{id:'lantern',at:2000,img:'art/t-lantern.webp'},
+  {id:'palm',at:3000,img:'art/t-palm.webp'},{id:'masjid',at:5000,img:'art/t-masjid.webp'},{id:'camel',at:7500,img:'art/t-camel.webp'},{id:'champion',at:10000,img:'art/trophy.webp'}];
+const DIAMOND={id:'diamond',img:'art/fx-star.webp'};
+const medalAt=i=>i<MEDALS.length?MEDALS[i]:{...DIAMOND,at:10000+5000*(i-MEDALS.length+1),k:i-MEDALS.length+1};
+function medalCount(sc){let i=0;while(medalAt(i).at<=sc)i++;return i}
+const mName=m=>t('md')[m.id]+(m.k?' ×'+m.k:'');
+const fmtN=n=>n.toLocaleString(lang==='id'?'id-ID':'en-US');
+function checkMedals(){if(!G||!isScore(G))return;const n=medalCount(G.score);if(n<=(G.medalI||0))return;
+  const book=store.get('medals',{});let top=null;
+  for(let i=G.medalI||0;i<n;i++){const m=medalAt(i);book[m.id]=(book[m.id]||0)+1;G.medalsGot.push(m.id);top={...m,i}}
+  G.medalI=n;store.set('medals',book);celeb(()=>medalMoment(top));nextMedal()}
+/* one big moment at a time */
+const celebQ=[];let celebBusy=0;
+function celeb(fn){celebQ.push(fn);if(!celebBusy)celebNext()}
+function celebNext(){const fn=celebQ.shift();if(!fn){celebBusy=0;return}celebBusy=1;setTimeout(()=>{try{fn()}catch(e){}setTimeout(celebNext,2700)},celebBusy===1?900:0)}
+function medalMoment(m){if(!G||cur!=='game')return;const lv=Math.min(7,m.i+1);
+  const e=document.createElement('div');e.className='mdl lv'+lv;
+  e.innerHTML=`<div class="ring"><img src="${m.img}" alt=""></div><em>MasyaAllah!</em><b>${mName(m)}</b><small>${fmtN(m.at)}</small>`;
+  $('#bwrap').appendChild(e);setTimeout(()=>e.remove(),2600);
+  [784,988,1175,1568].forEach((f,i)=>tone(f,.35,'triangle',.09,i*.11));setTimeout(()=>sfx.win(),450);
+  confetti();if(lv>=3)poppers();
+  if(lv>=4){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+  if(lv>=5){fireworks();setTimeout(()=>sfx.win(),1300)}
+  if(lv>=6)setTimeout(fireworks,700);
+  if(lv>=7){setTimeout(fireworks,1400);setTimeout(confetti,900);setTimeout(()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.5,'triangle',.08,i*.12))},1600)}
+  fxDirty=true;const mo=$('#gmo'),cls=lv>=5?'mega':'yay';mo.classList.remove('yay','mega');void mo.offsetWidth;mo.classList.add(cls);setTimeout(()=>mo.classList.remove(cls),1200);
+  say('MasyaAllah! '+mName(m).replace(' ×',' '));try{navigator.vibrate&&navigator.vibrate([40,40,80,40,120])}catch(_){}}
+/* the small "Next: 2,000" line under the score */
+function nextMedal(){const el=$('#nextMedal');if(!G||!isScore(G)){el.style.display='none';return}el.style.display='';
+  const i=G.medalI||0,m=medalAt(i),prev=i?medalAt(i-1).at:0,k=Math.max(0,Math.min(1,(G.score-prev)/(m.at-prev)));
+  el.querySelector('img').src=m.img;el.querySelector('span').textContent=t('nextL')+': '+fmtN(m.at);el.querySelector('b').style.width=(k*100).toFixed(1)+'%';
+  el.classList.toggle('near',k>=.9)}
+/* Medal Book on the home screen */
+function renderMedals(){const book=store.get('medals',{});let topI=-1;
+  const list=[...MEDALS,{...DIAMOND,at:15000}];list.forEach((m,i)=>{if(book[m.id])topI=i});
+  $('#mbook').innerHTML=list.map((m,i)=>{const c=book[m.id]||0;
+    return `<div class="mb${c?'':' no'}">${i===topI?'<span class="crown">👑</span>':''}<div class="ring"><img src="${m.img}" alt=""></div>${c?`<span class="cnt">×${c}</span>`:''}<b>${t('md')[m.id]}</b><small>${m.id==='diamond'?'+5,000':fmtN(m.at)}</small></div>`}).join('')}
+function medalRow(){const got=(G&&G.medalsGot)||[];if(!got.length)return '';
+  return `<div class="medrow">${t('medalsGame')} ${got.map(id=>`<img src="${(MEDALS.find(m=>m.id===id)||DIAMOND).img}" alt="">`).join('')}</div>`}
+/* ===== Fever: lines cleared in 3 moves in a row = 15 s of double points ===== */
+let feverT=0;
+const feverOn=()=>!!(G&&G.feverUntil&&Date.now()<G.feverUntil);
+function startFever(){if(!G||cur!=='game'||!isScore(G)||G.ended||feverOn())return;G.fstreak=0;G.feverUntil=Date.now()+15000;
+  const bw=$('#bwrap'),sb=$('#scoreBox');bw.classList.add('fever');sb.classList.add('fever');sb.querySelector('.ftag')?.remove();
+  const tag=document.createElement('div');tag.className='ftag';tag.innerHTML=`<span>🔥 ${t('fever')} ×2</span><i><b></b></i>`;sb.appendChild(tag);
+  MUS.bpm=138;[523,659,784,1047].forEach((f,i)=>tone(f,.18,'square',.05,i*.07));
+  setTimeout(()=>say('Allahu Akbar! Fever! '+t('feverS')),1200);
+  clearTimeout(feverT);feverT=setTimeout(()=>endFever(),15000)}
+function endFever(quiet){clearTimeout(feverT);if(G)G.feverUntil=0;MUS.bpm=104;$('#bwrap').classList.remove('fever');const sb=$('#scoreBox');sb.classList.remove('fever');sb.querySelector('.ftag')?.remove()}
+/* ===== Healthy break: after 20 minutes of play, a gentle reminder (never a lock) ===== */
+let playSec=0;const REST_AFTER=20*60;
+setInterval(()=>{if(cur!=='game'||document.hidden||window.praying||document.querySelector('.ov.on'))return;
+  if(++playSec>=REST_AFTER){playSec=0;ov('restOv',true);sfx.win();sayList([t('restT'),speakable(t('restP'))],null)}},1000);
 /* the score counts up quickly instead of jumping */
 let shownScore=0,scoreRaf=0;
 function rollScore(){const el=$('#score');cancelAnimationFrame(scoreRaf);const from=shownScore,to=G.score,t0=performance.now(),d=Math.min(700,150+(to-from)*6);
-  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);shownScore=Math.round(from+(to-from)*e);el.textContent=shownScore;scoreBar();if(k<1)scoreRaf=requestAnimationFrame(step)};scoreRaf=requestAnimationFrame(step)}
+  const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);shownScore=Math.round(from+(to-from)*e);el.textContent=shownScore;scoreBar();if(k>=1)nextMedal();if(k<1)scoreRaf=requestAnimationFrame(step)};scoreRaf=requestAnimationFrame(step)}
 function scoreBar(){const el=$('#score');if(!G||!isScore(G))return;const b=best[bestKey(G)]||0;el.classList.toggle('nobar',!b);el.classList.toggle('beat',!!b&&shownScore>b);
   el.style.setProperty('--pr',(b?Math.min(100,shownScore/b*100):0).toFixed(1)+'%')}
 function addScore(v,at){G.score+=v;if(isScore(G)){const el=$('#score');rollScore();el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),180);
-  const bk=bestKey(G);if(G.score>(best[bk]||0)&&!G.beat&&best[bk]>0){G.beat=true;setTimeout(bestMoment,900)}
-  const step=Math.floor(G.score/300);if(step>(G.bgStep||0)){G.bgStep=step;setTimeout(newPlace,1300)}}
+  const bk=bestKey(G);if(G.score>(best[bk]||0)&&!G.beat&&best[bk]>0){G.beat=true;bestMoment()}
+  const step=Math.floor(G.score/300);if(step>(G.bgStep||0)){G.bgStep=step;setTimeout(newPlace,1300)}
+  checkMedals()}
   if(at&&v>0){const [sx,sy]=boardToScreen(at[0]-.5,at[1]-.5);const e=document.createElement('div');e.className='pts';e.textContent='+'+v;e.style.left=sx+'px';e.style.top=sy+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
 let cheerN=0;
 /* passing the best score in the middle of a game */
-function bestMoment(){if(!G||cur!=='game')return;const e=document.createElement('div');e.className='nbm';
+function bestMoment(){celeb(bestMomentNow)}
+function bestMomentNow(){if(!G||cur!=='game')return;const e=document.createElement('div');e.className='nbm';
   e.innerHTML=`<img src="art/trophy.webp" alt=""><em>MasyaAllah,</em><b>${t('newBest')}</b>`;$('#bwrap').appendChild(e);setTimeout(()=>e.remove(),2500);
   sfx.win();confetti();fxDirty=true;const m=$('#gmo');m.classList.remove('yay','mega');void m.offsetWidth;m.classList.add('mega');setTimeout(()=>m.classList.remove('mega'),1200);
   say('MasyaAllah! '+t('newBest'));try{navigator.vibrate&&navigator.vibrate([40,40,80])}catch(_){}}
@@ -1335,7 +1460,8 @@ function startGame(mode,level,resume){
   const chip=$('#lvlChip');chip.style.display=G.mode==='end'?'none':'';
   chip.textContent=G.mode==='adv'?tf('level',{n:level}):G.mode==='daily'?(G.fri?'★ ':'')+fmtDay(G.day):t('sq');
   $('#bestBox').style.display=isScore(G)?'':'none';$('#bestN').textContent=best[bestKey(G)]||0;
-  $('#score').style.display=isScore(G)?'':'none';$('#score').textContent=G.score;shownScore=G.score;cancelAnimationFrame(scoreRaf);
+  $('#scoreBox').style.display=isScore(G)?'':'none';$('#score').textContent=G.score;shownScore=G.score;cancelAnimationFrame(scoreRaf);
+  G.medalI=medalCount(G.score);G.medalsGot=G.medalsGot||[];G.fstreak=0;endFever(true);celebQ.length=0;nextMedal();
   show('game');layout();renderGoals();
   if(resume&&G.tray&&G.tray.length)renderTray(true);else{trayEl.innerHTML=''}
   // Bismillah first
@@ -1398,7 +1524,7 @@ function showOver(canSave){
   $('#overSave').style.display=canSave?'':'none';
   $('#overAgain').querySelector('span').textContent=end?t('again'):t('retry');
   $('#overAgain').style.display=canSave&&end?'none':'';
-  $('#overScore').innerHTML=end&&!canSave?`${G.newBest?'<img class="trophy" src="art/trophy.webp" alt="">':''}<div class="bigscore">${G.score}</div>${G.newBest?`<div class="ribbon">${t('newBest')}</div>`:`<p>${tf('best',{n:best[bestKey(G)]||0})}</p>`}`:'';
+  $('#overScore').innerHTML=end&&!canSave?`${G.newBest?'<img class="trophy" src="art/trophy.webp" alt="">':''}<div class="bigscore">${G.score}</div>${G.newBest?`<div class="ribbon">${t('newBest')}</div>`:`<p>${tf('best',{n:best[bestKey(G)]||0})}</p>`}`+medalRow():'';
   $('#overFactBox').style.display=canSave?'none':'';$('#overFact').textContent=fact(Math.floor(Math.random()*FACTS.length));
   ov('over',true);
 }
@@ -1412,12 +1538,12 @@ function outOfMoves(){G.busy=true;G.overKind='moves';
 function replay(){if(isScore(G)){store.set(saveKey(G),null);startGame(G.mode)}else if(G.mode==='daily')startGame('daily',G.day);else startGame('adv',G.level)}
 $('#overAgain').onclick=()=>{hush();ov('over',false);replay()};
 $('#overHome').onclick=()=>{hush();ov('over',false);goHome()};
-function endEndless(){
+function endEndless(){endFever(true);
   const bk=bestKey(G);G.ended=true;G.busy=true;G.newBest=G.score>(best[bk]||0);if(G.newBest){best[bk]=G.score;store.set('best',best)}
   store.set(saveKey(G),null);
   sfx.over();setTimeout(()=>{sfx.win();if(G.newBest)confetti();fxDirty=true;showOver(false);setTimeout(()=>readFact($('#overFact').textContent,$('#overFactBox')),600)},500);
 }
-function saveEndless(){if(G&&isScore(G)&&!G.ended)store.set(saveKey(G),{mode:G.mode,grid:G.grid,tray:G.tray,score:G.score,streak:G.streak,moves:G.moves,rescued:G.rescued})}
+function saveEndless(){if(G&&isScore(G)&&!G.ended)store.set(saveKey(G),{mode:G.mode,grid:G.grid,tray:G.tray,score:G.score,streak:G.streak,moves:G.moves,rescued:G.rescued,medalsGot:G.medalsGot})}
 /* hint: a hand shows how to drag the first time */
 let hintAnim=null;
 function showHint(){if(!G||G.busy||drag||cur!=='game')return;
@@ -1469,7 +1595,7 @@ window.addEventListener('popstate',e=>{
   show(s,false);if(s==='home')renderHome();if(s==='map')renderMap();if(s==='cal')renderCal();
 });
 function goBack(){if(history.state&&history.state.s!=='home'){btnNav=true;history.back()}else show('home')}
-function goHome(){if(G&&isScore(G)&&!G.ended)saveEndless();const i=(history.state&&history.state.i)||0;if(i>0&&history.state.s!=='home'){btnNav=true;history.go(-i)}else{show('home',false);renderHome()}}
+function goHome(){try{endFever(true)}catch(e){}if(G&&isScore(G)&&!G.ended)saveEndless();const i=(history.state&&history.state.i)||0;if(i>0&&history.state.s!=='home'){btnNav=true;history.go(-i)}else{show('home',false);renderHome()}}
 document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>{sfx.tap();goBack()}));
 $('#gHome').onclick=()=>{sfx.tap();ov('bism',false);goHome()};
 document.addEventListener('touchstart',e=>{if(cur!=='game'||!e.touches.length)return;const x=e.touches[0].clientX;if((x<28||x>innerWidth-28)&&!e.target.closest('button'))e.preventDefault()},{passive:false});
@@ -1558,6 +1684,10 @@ function renderSkins(){const el=$('#skins');el.innerHTML='';const ts=totalStars(
     b.onclick=()=>{if(!open){sfx.bad();toast(tf('stars',{n:s.need}));return}skin=s.id;store.set('skin',skin);sprites.clear();sfx.pick();renderSkins();boardDirty=true};el.appendChild(b)})}
 $('#goSkins').onclick=()=>{sfx.tap();$('#stylesSub').textContent=t(age==='little'?'stylesL':'stylesS');renderSkins();ov('skinsOv',true)};
 $('#skClose').onclick=()=>ov('skinsOv',false);
+$('#goMedals').onclick=()=>{sfx.tap();renderMedals();ov('medalsOv',true)};
+$('#mdClose').onclick=()=>ov('medalsOv',false);
+$('#restOk').onclick=()=>{sfx.tap();hush();ov('restOv',false);playSec=0;goHome()};
+$('#restMore').onclick=()=>{sfx.tap();hush();ov('restOv',false);playSec=0};
 
 /* ---------- language, sound ---------- */
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});$('#langIco').src='ui/lang-'+lang+'.webp';renderHome()}
@@ -1652,7 +1782,7 @@ function openLock(){
 function renderLock(now){const p=pn(lock.p);$('#lockRib').textContent=t('pray');$('#lockTitle').textContent=tf('lockT',{p});$('#lockBody').textContent=tf('lockB',{p});
   const ready=lock.demo?lock.readyAt:lock.start+(+PS.wait||10)*60000,rem=ready-now,b=$('#bPrayed');b.textContent='✓ '+tf('prayed',{p});
   if(rem>0){b.disabled=true;const s=Math.ceil(rem/1000);$('#lockCount').textContent=tf('lockWait',{m:Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}else{b.disabled=false;$('#lockCount').textContent=t('lockReady')}}
-function closeLock(thanks){ov('lock',false);lock=null;window.praying=false;
+function closeLock(thanks){ov('lock',false);lock=null;window.praying=false;playSec=0;
   if(thanks){say(t('taq'));toast(t('taq'));confetti();fxDirty=true;sfx.win()}
   setTimeout(()=>{if(musicPref)musicOn()},1500);renderChip(Date.now())}
 $('#bPrayed').onclick=()=>{if(!lock||$('#bPrayed').disabled)return;if(!lock.demo)markPrayed(lock.key);closeLock(true);lastCheck=0};
@@ -1678,7 +1808,7 @@ renderSnd();renderMus();applyLang();setTimeout(()=>tickPrayer(Date.now()),300);
 document.fonts&&document.fonts.ready.then(()=>renderHome());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* for automated tests only */
-window.__mbp={get N(){return N},bg:id=>{bgNow=id;store.set('bg',id);showBg(id)},get bgNow(){return bgNow},BGS,geo:()=>({GX,GY,CELL}),idle:ms=>{lastAct=performance.now()-ms},get G(){return G},SH,fits,placePiece,genLevel,deal,get ghost(){return ghost}};
+window.__mbp={rest:sec=>{playSec=sec},fever:()=>startFever(),get feverOn(){return feverOn()},medals:()=>store.get('medals',{}),get N(){return N},bg:id=>{bgNow=id;store.set('bg',id);showBg(id)},get bgNow(){return bgNow},BGS,geo:()=>({GX,GY,CELL}),idle:ms=>{lastAct=performance.now()-ms},get G(){return G},SH,fits,placePiece,genLevel,deal,get ghost(){return ghost}};
 </script>
 </body>
 </html>
