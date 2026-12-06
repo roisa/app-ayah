@@ -9,7 +9,7 @@
 - Hold the reel to pull. Let go when the fish pulls hard or jumps, but do not stay loose for long. Too tight snaps the line.
 - A fresh fish barely moves; reeling gets faster as its strength bar drains. Near the boat it makes one last run.
 - Drag on the sea to steer the fish away from rocks. Lightning stuns the fish. Freeze, magnet and bomb are limited per trip.
-- Nine sea animals (eight fish and an octopus), each with a size, medal and favourite bait. The fish book keeps the biggest catch.
+- Five places (pond, river, beach, coral reef, ocean) that unlock as the fish book fills, with 29 animals (28 fish and an octopus), each with a size, medal and favourite bait. The fish book keeps the biggest catch.
 - Three rods, three lines and four baits unlock as the fish book fills. No coins are spent and there is no shop.
 - A trip ends when the basket holds 8 fish. Small fish can only be released.
 

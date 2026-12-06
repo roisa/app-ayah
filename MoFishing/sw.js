@@ -1,5 +1,5 @@
 // Mo Fishing: offline support. Bump VERSION when files change.
-const VERSION='mofi-v1';
+const VERSION='mofi-v2';
 const ASSETS=['./','index.html','three.min.js','manifest.webmanifest','icons/icon-192.png','icons/favicon-32.png',
   'wood.jpg','btn_zap.jpg','btn_bait.jpg','coin.jpg','gem.jpg','gear.jpg','star_on.jpg','star_off.jpg','chest.jpg','pu_freeze.jpg','pu_bomb.jpg','pu_magnet.jpg',
   '../NurConnect/fonts/fonts.css',
