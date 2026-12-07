@@ -27,10 +27,10 @@ function layout(){
   const land=innerWidth>innerHeight*1.1;arc.classList.toggle('land',land);arc.classList.toggle('drop',A.mode==='drop');
   const area=$('#aArea').getBoundingClientRect(),hud=$('#aHud'),ctl=$('#aCtl');
   const aw=area.width-20,ah=area.height-12;let bw,bh;
-  if(land){const side=Math.max(hud.offsetWidth,130)+(A.mode==='drop'?Math.max(ctl.offsetWidth,150):0)+40;bw=aw-side;bh=ah}
+  if(land){const dr=A.mode==='drop',side=(dr?$('#aPad').offsetWidth+Math.max(hud.offsetWidth,$('#aRot').offsetWidth,130)+56:Math.max(hud.offsetWidth,130)+24)+20;bw=aw-side;bh=ah}
   else{bw=aw;bh=ah-hud.offsetHeight-(A.mode==='drop'?ctl.offsetHeight+14:0)-14}
   CELL=Math.floor(Math.max(12,Math.min((bw-24)/CW,(bh-24)/RH,90)));PAD=Math.round(Math.max(8,CELL*.32));window.ACELL=CELL;
-  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';
+  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';document.documentElement.style.setProperty('--aw',Math.max(W,300)+'px');
   document.documentElement.style.setProperty('--abs',Math.min(W,H)+'px');cx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',()=>{if(cur==='arc')layout()});
 addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='arc')layout()},250));

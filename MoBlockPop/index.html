@@ -509,16 +509,29 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #arc:not(.drop) #aSide b:empty{display:none}
 #awrap{position:relative;isolation:isolate}
 #ac{display:block;touch-action:none;filter:drop-shadow(0 10px 18px rgba(20,0,60,.45))}
-#aCtl{display:flex;gap:clamp(10px,3vw,22px);justify-content:center}
-#aCtl button{width:clamp(62px,19vw,92px);height:clamp(62px,19vw,92px);border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8ee,#ffd84a 70%,#f0a800);
-  box-shadow:0 0 0 3px #4a2c14,0 6px 0 #4a2c14,0 10px 14px rgba(20,0,60,.35);display:grid;place-items:center;touch-action:none;transition:transform .08s}
-#aCtl button svg{width:52%;height:52%}
-#aCtl button.on{transform:translateY(4px) scale(.95);box-shadow:0 0 0 3px #4a2c14,0 2px 0 #4a2c14}
-#aCtl button[data-k="H"]{background:radial-gradient(circle at 40% 30%,#fff8ee,#7df0c2 70%,#14a873)}
-#arc.land #aIn{flex-direction:row;gap:22px}
-#arc.land #aHud{flex-direction:column;width:auto;min-width:140px}
-#arc.land #aCtl{display:grid;grid-template-columns:repeat(2,auto);gap:14px}
-#arc.land #aCtl button{width:clamp(60px,11vh,96px);height:clamp(60px,11vh,96px)}
+#aCtl{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:var(--aw,420px);padding:0 4px}
+/* round D-pad: four arrow buttons on a night-glass disc with the gold rim */
+#aPad{--p:clamp(138px,40vw,200px);position:relative;width:var(--p);height:var(--p);border-radius:50%;flex:none;
+  background:radial-gradient(circle at 50% 40%,rgba(70,52,170,.95),rgba(30,18,88,.97));box-shadow:0 0 0 4px #ffc23a,0 0 0 7px #4a2c14,inset 0 4px 0 rgba(255,255,255,.14),0 10px 18px rgba(20,0,60,.45)}
+#aPad .hub{position:absolute;left:50%;top:50%;width:15%;height:15%;transform:translate(-50%,-50%);border-radius:50%;background:#ffc23a;box-shadow:0 0 0 3px #4a2c14}
+#aCtl button{position:absolute;width:33%;height:33%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8ee,#ffd84a 70%,#f0a800);
+  box-shadow:0 0 0 3px #4a2c14,0 5px 0 #4a2c14,0 8px 12px rgba(20,0,60,.35);display:grid;place-items:center;touch-action:none;transition:transform .08s}
+#aCtl button svg{width:56%;height:56%}
+#aCtl button.on{transform:translateY(4px) scale(.94);box-shadow:0 0 0 3px #4a2c14,0 1px 0 #4a2c14}
+#aPad .u{left:33.5%;top:4%}#aPad .d{left:33.5%;bottom:6%}#aPad .l{left:4%;top:32%}#aPad .r{right:4%;top:32%}
+#aRot{flex:none}
+#aCtl .rot{position:static;width:clamp(84px,25vw,124px);height:clamp(84px,25vw,124px);background:radial-gradient(circle at 40% 30%,#fff8ee,#7df0c2 70%,#14a873)}
+#arc.land #aIn{display:grid;grid-template-columns:auto auto auto;grid-template-rows:1fr auto;grid-template-areas:"pad board hud" "pad board rot";gap:14px 28px;align-items:center}
+#arc.land #aHud{grid-area:hud;flex-direction:column;width:auto;min-width:140px}
+#arc.land #awrap{grid-area:board}
+#arc.land #aCtl{display:contents}
+#arc.land #aPad{grid-area:pad;justify-self:center;--p:clamp(130px,42vh,230px)}
+#arc.land #aRot{grid-area:rot;justify-self:center}
+#arc.land.drop #aScore{font-size:max(clamp(28px,7vh,48px),min(calc(var(--abs,400px)*.09),9vh,100px));min-width:0}
+#arc.land.drop .amo .gmo{height:min(max(clamp(60px,18vh,130px),min(calc(var(--abs,400px)*.22),200px)),16vh)}
+#arc.land #aCtl .rot{width:clamp(66px,17vh,130px);height:clamp(66px,17vh,130px)}
+#arc.land:not(.drop) #aIn{display:flex;flex-direction:row}
+@media (max-height:500px){#arc.land.drop #aIn{gap:6px 24px}#arc.land.drop .amo .gmo{height:11vh}#arc.land.drop #aHud{gap:6px}#arc.land.drop #aNext{width:52px;height:52px}#arc.land.drop #aSide{padding:3px 8px}}
 #arc:not(.drop) #aCtl{display:none!important}
 .aoScore .bigscore{margin-top:4px}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
@@ -646,10 +659,14 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
     </div>
     <div id="awrap"><canvas id="ac"></canvas></div>
     <div id="aCtl">
-      <button data-k="L" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button data-k="T" aria-label="Turn"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#4a2c14"/></svg></button>
-      <button data-k="H" aria-label="Drop"><svg viewBox="0 0 24 24"><path d="M6 5l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="#4a2c14" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button data-k="R" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="aPad" aria-label="Move">
+        <button class="u" data-k="H" aria-label="Drop"><svg viewBox="0 0 24 24"><path d="M4 15l8-8 8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="l" data-k="L" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <i class="hub"></i>
+        <button class="r" data-k="R" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="d" data-k="D" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div id="aRot"><button class="rot" data-k="T" aria-label="Turn"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#4a2c14"/></svg></button></div>
     </div>
   </div></div>
 </section>
