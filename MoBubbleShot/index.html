@@ -129,6 +129,22 @@ img{-webkit-user-drag:none}
 .htop h1{flex:1;min-width:0}
 #home .htop .logo{width:100%;max-width:420px;max-height:24vh}
 @media (orientation:landscape) and (max-height:560px){.htop .hmo{height:110px}#home .htop .logo{max-height:110px}}
+/* ===== Bubble Caravan (a chain of bubbles rolling along a track) ===== */
+.mode.z .in{background:linear-gradient(160deg,#ffc46b,#f07a2a)}
+.mode.z{animation-delay:-.7s}
+#zgame{background:none}
+#zgame .bar{padding:calc(8px + var(--safeT)) 12px 4px;gap:clamp(6px,1.6vw,12px);position:relative;z-index:2}
+#zgame .rb{width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px)}
+#zProg{flex:1;max-width:280px;display:flex;align-items:center;gap:4px;min-width:90px}
+#zProg img{width:40px;height:40px;object-fit:contain;flex:none}
+#zProg i{flex:1;height:18px;border-radius:99px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 3px #4a2c14;overflow:hidden;position:relative}
+#zProg b{position:absolute;left:3px;top:3px;bottom:3px;width:0;border-radius:99px;background:linear-gradient(#8ff07c,#28b44a);transition:width .3s}
+#zMoBox{position:relative;flex:none;height:56px}
+#zMoBox .gmo{height:100%}
+#zbub{left:auto;right:10%;bottom:auto;top:100%;transform-origin:100% 0}
+#zArea{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 6px calc(6px + var(--safeB))}
+#zwrap{position:relative;flex:none}
+#zc{display:block;touch-action:none}
 /* idle hint: the cards take turns to wiggle and a hand taps on them */
 .mode{position:relative}
 .tapHand{position:absolute;right:6%;bottom:22%;width:clamp(54px,14vw,84px);z-index:3;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
@@ -399,6 +415,12 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
         <span class="lbl"><span data-t="end">Endless</span><small data-t="endS">Pop as many as you can</small></span>
       </button>
     </div>
+    <div class="modes modes2">
+      <button class="mode z" id="goCar"><img class="tapHand" src="ui/hand.webp" alt="">
+        <span class="in"><canvas id="cvCar" width="300" height="300"></canvas><span class="badge" id="carBadge"></span></span>
+        <span class="lbl"><span data-t="car">Bubble Caravan</span><small data-t="carS">Stop the rolling bubbles!</small></span>
+      </button>
+    </div>
     <div class="age" id="age">
       <button data-a="little"><span data-t="little">Little</span><small data-t="littleS">Ages 3+</small></button>
       <button data-a="big"><span data-t="big">Big Kid</span><small data-t="bigS">Ages 6+</small></button>
@@ -439,6 +461,19 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
       <div id="bwrap"><canvas id="bc"></canvas><div id="moBox"><img class="gmo" id="gmo" src="art/mo-point.webp" alt=""><span class="bub" id="bub"></span></div></div>
     </div>
   </div>
+</section>
+
+<!-- BUBBLE CARAVAN -->
+<section id="zgame" class="scr">
+  <div class="bar" id="zbar">
+    <button class="rb" id="zHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <span class="chipL" id="zChip"></span>
+    <div id="zProg"><img src="items/camel.webp" alt=""><i><b id="zFill"></b></i></div>
+    <div id="zMoBox"><img class="gmo" id="zmo" src="art/mo-point.webp" alt=""><span class="bub" id="zbub"></span></div>
+    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+    <button class="rb hold" id="zRestart" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg><span class="ring"></span><span class="tip" data-t="holdR">Hold to start again</span></button>
+  </div>
+  <div id="zArea"><div id="zwrap"><canvas id="zc"></canvas></div></div>
 </section>
 
 <canvas id="fx"></canvas>
@@ -542,7 +577,7 @@ en:{tag:'Play Games the Islamic Way',adv:'Adventure',advS:'60 levels in 6 worlds
  newBest:'New best!',best:'Best: {n}',cleanT:'All clean!',makeSpace:"Let's make space!",
  cheer:['MasyaAllah!','SubhanAllah!','Allahu Akbar!','Barakallah!'],
  cheerM:['How wonderful!','Glory be to Allah!','Allah is the Greatest!','May Allah bless you!'],
- skins:'Bubble skins',skinsS:'Finish a world to unlock its bubbles',newSkin:'New bubble skin: {s}!',worldOpen:'{w} is now open!',lockedW:'Finish {w} first',levelsR:'Levels {a}–{b}',W:['Green Garden','Jewel Cave','Dino Valley','Fruit Orchard','Ocean Deep','Starry Space'],tip1:'Aim carefully',tip2:'Match colours',tip3:'Free the treasures',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Aim, then let go!',swapHint:'Tap to swap',rainbow:'Rainbow bubble!',newRow:'Here come more bubbles!',
+ car:'Bubble Caravan',carS:'Stop the rolling bubbles!',stage:'Stage {n}',carDone:'Stage {n} complete!',carHint:'Match 3 colours to pop!',hurry:'Hurry, hurry!',pushBack:'Push back',carOverP:'The bubbles reached the hole. Let\'s push them back!',carTryP:'The bubbles reached the hole. Let\'s try this stage again!',carBack:'Let\'s push them back!',skins:'Bubble skins',skinsS:'Finish a world to unlock its bubbles',newSkin:'New bubble skin: {s}!',worldOpen:'{w} is now open!',lockedW:'Finish {w} first',levelsR:'Levels {a}–{b}',W:['Green Garden','Jewel Cave','Dino Valley','Fruit Orchard','Ocean Deep','Starry Space'],tip1:'Aim carefully',tip2:'Match colours',tip3:'Free the treasures',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Aim, then let go!',swapHint:'Tap to swap',rainbow:'Rainbow bubble!',newRow:'Here come more bubbles!',
  pray:'Time to pray',lockT:'It is time for {p}',lockB:"Let's stop for a moment and pray {p} first, at the masjid or at home. Your game will wait for you.",lockWait:'The button opens in {m}',lockReady:'Done praying? Tap the button.',prayed:'I have prayed {p}',taq:'Taqabbalallahu minna wa minkum',sayPray:'It is time to pray {p}.',
  setT:'For parents',city:'City',customCity:'Custom location',wait:'Prayer pause lasts at least',today:'Prayer times today',preview:'Preview the prayer pause',method:'Kemenag RI method · Fajr 20° · Isha 18° · +2 min',nextP:'Next',
  P:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},gateT:'For grown-ups',gateS:'Hold the button for 3 seconds',
@@ -556,7 +591,7 @@ id:{tag:'Bermain dengan Cara Islami',adv:'Petualangan',advS:'60 level di 6 dunia
  newBest:'Rekor baru!',best:'Rekor: {n}',cleanT:'Bersih semua!',makeSpace:'Ayo buat ruang!',
  cheer:['MasyaAllah!','SubhanAllah!','Allahu Akbar!','Barakallah!'],
  cheerM:['Indah sekali!','Maha Suci Allah!','Allah Maha Besar!','Semoga Allah memberkahimu!'],
- skins:'Gaya gelembung',skinsS:'Selesaikan satu dunia untuk membuka gelembungnya',newSkin:'Gaya gelembung baru: {s}!',worldOpen:'{w} sekarang terbuka!',lockedW:'Selesaikan {w} dulu',levelsR:'Level {a}–{b}',W:['Taman Hijau','Gua Permata','Lembah Dino','Kebun Buah','Laut Dalam','Luar Angkasa'],tip1:'Bidik dengan teliti',tip2:'Cocokkan warna',tip3:'Bebaskan hartanya',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Bidik, lalu lepaskan!',swapHint:'Ketuk untuk tukar',rainbow:'Gelembung pelangi!',newRow:'Gelembung baru datang!',
+ car:'Karavan Gelembung',carS:'Hentikan gelembung yang menggelinding!',stage:'Tahap {n}',carDone:'Tahap {n} selesai!',carHint:'Cocokkan 3 warna untuk meletuskan!',hurry:'Ayo cepat!',pushBack:'Dorong mundur',carOverP:'Gelembungnya sampai ke lubang. Ayo dorong mundur!',carTryP:'Gelembungnya sampai ke lubang. Ayo coba tahap ini lagi!',carBack:'Ayo dorong mundur!',skins:'Gaya gelembung',skinsS:'Selesaikan satu dunia untuk membuka gelembungnya',newSkin:'Gaya gelembung baru: {s}!',worldOpen:'{w} sekarang terbuka!',lockedW:'Selesaikan {w} dulu',levelsR:'Level {a}–{b}',W:['Taman Hijau','Gua Permata','Lembah Dino','Kebun Buah','Laut Dalam','Luar Angkasa'],tip1:'Bidik dengan teliti',tip2:'Cocokkan warna',tip3:'Bebaskan hartanya',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Bidik, lalu lepaskan!',swapHint:'Ketuk untuk tukar',rainbow:'Gelembung pelangi!',newRow:'Gelembung baru datang!',
  pray:'Waktunya sholat',lockT:'Sudah masuk waktu {p}',lockB:'Berhenti sebentar, ayo sholat {p} dulu, di masjid atau di rumah. Permainanmu akan menunggu.',lockWait:'Tombol terbuka dalam {m}',lockReady:'Sudah sholat? Ketuk tombolnya.',prayed:'Aku sudah sholat {p}',taq:'Taqabbalallahu minna wa minkum',sayPray:'Waktunya sholat {p}.',
  setT:'Untuk orang tua',city:'Kota',customCity:'Lokasi kustom',wait:'Jeda sholat minimal',today:'Jadwal sholat hari ini',preview:'Coba jeda sholat',method:'Metode Kemenag RI · Subuh 20° · Isya 18° · ihtiyat +2 menit',nextP:'Berikutnya',
  P:{fajr:'Subuh',sunrise:'Terbit',dhuhr:'Dzuhur',asr:'Ashar',maghrib:'Maghrib',isha:'Isya'},gateT:'Untuk orang tua',gateS:'Tahan tombol selama 3 detik',
@@ -1023,6 +1058,7 @@ function confetti(){const W=innerWidth,H=innerHeight,cols=['#ff3b30','#ffd60a','
 let fxDirty=false;
 function loop(now){requestAnimationFrame(loop);
   if(cur==='game'){if(G&&G.shot&&!G.shot.done&&!shotPos(now)){G.shot.done=1;landShot()}drawGame(now)}
+  if(cur==='zgame'&&Z){zUpdate(now);zDraw(now)}else zLast=0;
   if(parts.length||flys.length||fxDirty){drawFx(now);fxDirty=!!(parts.length||flys.length)}}
 requestAnimationFrame(loop);
 
@@ -1174,7 +1210,7 @@ $('#winNext').onclick=()=>{ov('win',false);startGame('adv',G.level+1)};
 $('#winAgain').onclick=()=>{ov('win',false);startGame('adv',G.level)};
 $('#winMap').onclick=()=>{ov('win',false);G=null;openMap()};
 function showOver(canSave){
-  const end=G.mode==='end';
+  const end=G.mode==='end';$('#overSave').querySelector('span').textContent=t('space');
   $('#overAr').style.display=canSave?'none':'';
   $('#overT').textContent=canSave?t('overT'):(end?t('alh'):t('overT'));
   $('#overP').textContent=canSave?t('stuckP'):(end?t('overP'):t('tryP'));
@@ -1244,18 +1280,221 @@ function holdable(el,ms,done,onTap){
 holdable($('#restartBtn'),1000,()=>{sfx.tap();if(!G)return;if(G.mode==='end'){store.set('endless_'+age,null);startGame('end')}else startGame('adv',G.level)});
 holdable($('#restartBtn'),1000,()=>{sfx.tap();if(!G)return;ov('over',false);if(G.mode==='end'){store.set('endless_'+age,null);startGame('end')}else startGame('adv',G.level)});
 
+/* =================================================================
+   Bubble Caravan: a chain of bubbles rolls along a track towards a hole.
+   Shoot bubbles into the chain; 3 or more of one colour together pop and the chain
+   in front rolls back to close the gap (and may pop again: a combo).
+   Board is 18 x 24 bubble units (a bubble has radius 1), like the main game.
+   ================================================================= */
+let ZW=18,ZH=24;const ZD=2,ZMOUTH=2.2;   // 24 x 18 in landscape (the tracks are turned sideways)
+let Z=null,ZU=20,zTrack=null;
+const zc=$('#zc'),zx=zc.getContext('2d');
+let zProgDone=store.get('car',{open:1,best:0});
+function chaikin(pts,it){for(let k=0;k<it;k++){const o=[pts[0]];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(pts[pts.length-1]);pts=o}return pts}
+/* the tracks (they leave room around the launcher) */
+function zPath(kind,mirror,land){
+  let pts,sh;
+  if(kind==='spiral'){sh=[9,12.4];pts=[[-3,12.4]];const T=1.12;for(let i=0;i<=160;i++){const t=i/160,a=Math.PI+t*T*2*Math.PI,rx=8-3.3*t,ry=10.9-5.8*t;pts.push([9+rx*Math.cos(a),12.4+ry*Math.sin(a)])}}
+  else if(kind==='snake'){sh=[9,21.2];pts=chaikin([[-3,2.4],[15.6,2.4],[15.6,6.9],[2.4,6.9],[2.4,11.4],[15.6,11.4],[15.6,15.9],[4.2,15.9]],4)}
+  else{sh=[9,12.5];pts=chaikin([[-3,1.6],[16.4,1.6],[16.4,22.4],[1.6,22.4],[1.6,5.4],[13.6,5.4],[13.6,19.4],[4.6,19.4],[4.6,10.2]],4)}
+  if(mirror){pts=pts.map(([x,y])=>[18-x,y]);sh=[18-sh[0],sh[1]]}
+  if(land){pts=pts.map(([x,y])=>[y,x]);sh=[sh[1],sh[0]]}   // same track, turned sideways: lengths stay the same
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  return{pts,cum,L:cum[cum.length-1],sh,kind,mirror,land}}
+function zPos(s){const P=Z.path,c=P.cum;if(s<=0)return P.pts[0];if(s>=P.L)return P.pts[P.pts.length-1];
+  let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<=s)lo=m;else hi=m}
+  const k=(s-c[lo])/((c[hi]-c[lo])||1),a=P.pts[lo],b=P.pts[hi];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+const zVisible=b=>b.ds>-.5;
+/* ---------- start a stage ---------- */
+function zStart(stage){
+  const little=age==='little',kinds=['spiral','snake','square'];
+  const kind=kinds[(stage-1)%3],mirror=Math.floor((stage-1)/3)%2===1;
+  const k=little?(stage<=3?3:stage<=8?4:5):(stage<=2?4:stage<=6?5:6);
+  const n=little?Math.min(60,26+3*(stage-1)):Math.min(100,38+4*(stage-1));
+  Z={stage,k,total:n,score:0,shots:0,cleared:0,ended:false,busy:true,rescued:false,back:0,maxHead:0,pend:null,shot:null,pops:[],aim:-Math.PI/2,aimOn:false,aiming:null,tick:0,
+     speed:little?Math.min(1.4,.75+.04*(stage-1)):Math.min(2.8,1.45+.08*(stage-1)),rush:9,path:null,ch:[],cur:0,next:0};
+  Z.path=zPath(kind,mirror,innerWidth>innerHeight*1.15);
+  // the chain: index 0 is the tail (still in the tunnel), the last one is the head
+  let prev=-1,prev2=-2;for(let i=0;i<n;i++){let c;
+    if(prev>=0&&Math.random()<.4&&prev!==prev2)c=prev;else{do{c=Math.floor(Math.random()*k)}while(c===prev&&prev===prev2)}
+    Z.ch.push({c});prev2=prev;prev=c}
+  Z.base=-(n-1)*ZD-1;Z.ch.forEach((b,i)=>b.ds=Z.base+i*ZD);
+  Z.cur=zPick();Z.next=zPick();
+  skin=eskin();setScene(skin);sprites.clear();
+  $('#zChip').textContent=tf('stage',{n:stage});zProgress();
+  show('zgame');zLayout();
+  $('#bismGoal').textContent=t('carHint');ov('bism',true);
+}
+function zPick(){const vis=Z.ch.filter(zVisible),pool=(vis.length?vis:Z.ch).map(b=>b.c);
+  if(!pool.length)return Math.floor(Math.random()*Z.k);
+  // little ones often get a colour that is at the front of the chain
+  if(age==='little'&&vis.length&&Math.random()<.5){const front=vis.slice(-8);return front[Math.floor(Math.random()*front.length)].c}
+  return pool[Math.floor(Math.random()*pool.length)]}
+function zProgress(){const done=Z.total-Z.ch.length;$('#zFill').style.width=`calc(${(done/Z.total*100).toFixed(1)}% - 6px)`}
+/* ---------- layout ---------- */
+function zLayout(){if(!Z)return;
+  const land=innerWidth>innerHeight*1.15;if(Z.path.land!==land)Z.path=zPath(Z.path.kind,Z.path.mirror,land);
+  ZW=land?24:18;ZH=land?18:24;
+  const area=$('#zArea'),aw=area.clientWidth-12,ah=area.clientHeight-8,d=DPR();
+  ZU=Math.max(8,Math.min(aw/ZW,ah/ZH,48));const cw=ZW*ZU,ch=ZH*ZU;
+  zc.width=Math.round(cw*d);zc.height=Math.round(ch*d);zc.style.width=cw+'px';zc.style.height=ch+'px';
+  fx.width=Math.round(innerWidth*d);fx.height=Math.round(innerHeight*d);fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';
+  sprites.clear();zTrack=zMakeTrack(cw,ch,d)}
+addEventListener('resize',()=>{if(cur==='zgame')zLayout()});
+addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='zgame')zLayout()},250));
+function zMakeTrack(cw,ch,d){const c=document.createElement('canvas');c.width=Math.round(cw*d);c.height=Math.round(ch*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  // a soft glass panel so the track stands out on every world background
+  rr(x,2,2,cw-4,ch-4,ZU*1.2);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.5)';x.stroke();
+  const P=Z.path.pts,line=()=>{x.beginPath();P.forEach(([px,py],i)=>i?x.lineTo(px*ZU,py*ZU):x.moveTo(px*ZU,py*ZU))};
+  x.lineJoin='round';x.lineCap='round';
+  x.save();x.translate(0,ZU*.25);line();x.lineWidth=ZU*2.9;x.strokeStyle='rgba(30,15,0,.25)';x.stroke();x.restore();
+  line();x.lineWidth=ZU*2.75;x.strokeStyle=OUT;x.stroke();
+  line();x.lineWidth=ZU*2.35;x.strokeStyle='#f3d18f';x.stroke();
+  line();x.lineWidth=ZU*1.5;x.strokeStyle='#f9e2b0';x.stroke();
+  x.setLineDash([ZU*.35,ZU*.9]);line();x.lineWidth=ZU*.18;x.strokeStyle='rgba(180,120,50,.35)';x.stroke();x.setLineDash([]);
+  return c}
+/* ---------- update ---------- */
+let zLast=0;
+function zUpdate(now){
+  const dt=Math.min(.05,(now-(zLast||now))/1000);zLast=now;if(!Z)return;
+  const n=Z.ch.length,L=Z.path.L,run=!Z.busy&&!Z.ended&&!window.praying;
+  if(run&&n){const head=Z.base+(n-1)*ZD;let v=Z.speed;
+    if(Z.back>0){v=-Math.max(6,Z.back*2);Z.back=Math.max(0,Z.back+v*dt)}
+    else if(head<L*.2)v=Z.rush;else if(head>L*.85)v*=.6;
+    Z.base+=v*dt;Z.maxHead=Math.max(Z.maxHead,head/L);
+    if(head>L*.8&&now-Z.tick>800){Z.tick=now;tone(880,.06,'square',.04)}}
+  const k=Math.min(1,dt*12);Z.ch.forEach((b,i)=>{const t=Z.base+i*ZD;b.ds+=(t-b.ds)*k});
+  if(run&&Z.shot)zFly(dt);
+  if(Z.pend&&now>=Z.pend.at&&!window.praying){const p=Z.pend;Z.pend=null;zCombo(p.i,p.combo)}
+  const m=Z.ch.length;   // the chain may have changed above
+  if(run&&m&&Z.ch[m-1].ds>=L-.3)zReached();
+  if(!Z.ended&&!m&&!Z.shot&&!Z.pend){Z.ended=true;setTimeout(zWin,700)}
+}
+/* ---------- shooting ---------- */
+function zMouth(){const [sx,sy]=Z.path.sh;return[sx+Math.cos(Z.aim)*ZMOUTH,sy+Math.sin(Z.aim)*ZMOUTH]}
+function zHitAt(x,y){let best=-1,bd=1.85*1.85;Z.ch.forEach((b,i)=>{if(!zVisible(b))return;const [px,py]=zPos(b.ds),d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;best=i}});return best}
+function zShoot(){if(!Z||Z.shot||Z.busy||Z.ended||window.praying)return;const [mx,my]=zMouth();
+  Z.shot={x:mx,y:my,dx:Math.cos(Z.aim),dy:Math.sin(Z.aim),c:Z.cur};Z.cur=Z.next;Z.next=zPick();Z.shots++;sfx.shoot()}
+function zFly(dt){const s=Z.shot;let dist=34*dt;
+  while(dist>0){const st=Math.min(.25,dist);dist-=st;s.x+=s.dx*st;s.y+=s.dy*st;
+    if(s.x<-2||s.y<-2||s.x>ZW+2||s.y>ZH+2){Z.shot=null;return}
+    const j=zHitAt(s.x,s.y);if(j>=0){zInsert(j,s);Z.shot=null;return}}}
+function zInsert(j,s){
+  const b=Z.ch[j],[fx2,fy2]=zPos(b.ds+ZD*.5),[bx2,by2]=zPos(b.ds-ZD*.5);
+  const front=(fx2-s.x)**2+(fy2-s.y)**2<(bx2-s.x)**2+(by2-s.y)**2,k=front?j+1:j;
+  const c=s.c===RB?b.c:s.c;
+  Z.ch.splice(k,0,{c,ds:b.ds+(front?ZD*.5:-ZD*.5),fly:{x:s.x,y:s.y,t0:performance.now()}});
+  sfx.land();if(s.c===RB)sfx.rainbow();
+  const r=zRun(k);if(r[1]-r[0]+1>=3)zPop(r[0],r[1],0);else if(Z.cur!==RB&&Z.next!==RB&&Math.random()<.02)Z.next=RB;
+  Z.cur=zValid(Z.cur);Z.next=zValid(Z.next)}
+function zValid(c){if(c===RB)return c;const vis=Z.ch.filter(zVisible);if(!vis.length||vis.some(b=>b.c===c))return c;return zPick()}
+function zRun(i){const c=Z.ch[i].c;let lo=i,hi=i;while(lo>0&&Z.ch[lo-1].c===c&&zVisible(Z.ch[lo-1]))lo--;while(hi<Z.ch.length-1&&Z.ch[hi+1].c===c)hi++;return[lo,hi]}
+function zPop(lo,hi,combo){
+  const now=performance.now(),cnt=hi-lo+1;
+  for(let i=lo;i<=hi;i++){const b=Z.ch[i],[px,py]=zPos(b.ds),dl=(i-lo)*45;Z.pops.push({x:px,y:py,c:b.c,t0:now+dl,d:300});
+    setTimeout(()=>{sfx.pop(i-lo+combo*2);const [sx,sy]=zToScreen(px,py);burst(sx,sy,b.c,8);fxDirty=true},dl)}
+  Z.ch.splice(lo,cnt);Z.cleared+=cnt;Z.score+=cnt*10*(combo+1);zProgress();
+  if(combo>=1||cnt>=5){zCheer(Math.min(3,combo+(cnt>=5?1:0)))}
+  if((combo>=1||cnt>=6)&&Z.next!==RB&&Z.cur!==RB){Z.next=RB;zSay(t('rainbow'))}
+  // the chain in front rolls back to close the gap; if the colours meet, they may pop too
+  if(lo>0&&lo<Z.ch.length&&Z.ch[lo-1].c===Z.ch[lo].c)Z.pend={i:lo,at:now+380,combo:combo+1}}
+function zCombo(i,combo){if(!Z||i<=0||i>=Z.ch.length)return;const r=zRun(i);if(r[1]-r[0]+1>=3)zPop(r[0],r[1],combo)}
+function zCheer(i){const w=t('cheer')[i];const e=document.createElement('div');e.className='cheer c'+(1+(cheerN++%4));e.innerHTML=`<b>${w}</b><small>${t('cheerM')[i]}</small>`;
+  $('#zwrap').appendChild(e);setTimeout(()=>e.remove(),1300);zYay();if(i>=1)say(w)}
+function zYay(){const m=$('#zmo');m.classList.remove('yay');void m.offsetWidth;m.classList.add('yay');m.src='art/mo-jump.webp';clearTimeout(zYay.t);zYay.t=setTimeout(()=>m.src='art/mo-point.webp',1100)}
+function zSay(txt){const b=$('#zbub');b.textContent=txt;b.classList.add('on');clearTimeout(zSay.t);zSay.t=setTimeout(()=>b.classList.remove('on'),1800)}
+const zToScreen=(ux,uy)=>{const r=zc.getBoundingClientRect();return[r.left+ux*ZU,r.top+uy*ZU]};
+/* ---------- the bubbles reach the hole ---------- */
+function zReached(){if(Z.back>0)return;
+  if(age==='little'){Z.back=Z.path.L*.35;zSay(t('carBack'));say(t('carBack'));sfx.row();return}
+  Z.busy=true;sfx.over();
+  if(!Z.rescued){zOver(true);return}
+  Z.ended=true;zOver(false)}
+function zOver(canSave){
+  $('#overAr').style.display=canSave?'none':'';$('#overT').textContent=t('overT');
+  $('#overP').textContent=canSave?t('carOverP'):t('carTryP');
+  $('#overSave').style.display=canSave?'':'none';$('#overSave').querySelector('span').textContent=t('pushBack');
+  $('#overAgain').querySelector('span').textContent=t('retry');$('#overAgain').style.display=canSave?'none':'';
+  $('#overScore').innerHTML='';$('#overFactBox').style.display=canSave?'none':'';$('#overFact').textContent=fact(Math.floor(Math.random()*FACTS.length));
+  ov('over',true)}
+function zWin(){
+  const n=Z.stage,st=Z.maxHead<.6?3:Z.maxHead<.8?2:1;
+  zProgDone.open=Math.max(zProgDone.open,n+1);zProgDone.best=Math.max(zProgDone.best,n);store.set('car',zProgDone);
+  sfx.win();say(t('sayAlh'));confetti();fxDirty=true;zYay();
+  $('#winSub').textContent=tf('carDone',{n});
+  const is=$('#winStars').children;[...is].forEach((i,k)=>{i.className='';if(k<st)setTimeout(()=>{i.className='on';tone(880+k*220,.25,'triangle',.12)},400+k*300)});
+  $('#winFact').textContent=fact(n+7);$('#winUnl').innerHTML='';$('#winNext').style.display='';ov('win',true)}
+/* ---------- drawing ---------- */
+function zDraw(now){
+  const d=DPR(),x=zx,cw=ZW*ZU,ch=ZH*ZU;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cw,ch);if(!Z)return;
+  if(zTrack)x.drawImage(zTrack,0,0,cw,ch);
+  const S=ZU*2,L=Z.path.L,[ex,ey]=zPos(L),n=Z.ch.length,danger=n&&Z.ch[n-1].ds>L*.8;
+  // the hole at the end of the track
+  x.save();x.translate(ex*ZU,ey*ZU);const g=x.createRadialGradient(0,0,ZU*.2,0,0,ZU*1.6);g.addColorStop(0,'#000');g.addColorStop(.7,'#2a1650');g.addColorStop(1,danger?'#ff4d5e':'#6a4bd6');
+  x.beginPath();x.arc(0,0,ZU*1.6,0,7);x.fillStyle=g;x.fill();x.lineWidth=ZU*.25;x.strokeStyle=danger?`rgba(255,80,90,${.6+.4*Math.sin(now/120)})`:'#ffc928';x.stroke();
+  x.rotate(now/600);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=ZU*.12;for(let i=0;i<3;i++){x.beginPath();x.arc(0,0,ZU*(.5+i*.35),i*2,i*2+2.2);x.stroke()}x.restore();
+  // the chain
+  for(const b of Z.ch){if(!zVisible(b))continue;let [px,py]=zPos(b.ds);
+    if(b.fly){const k=(now-b.fly.t0)/120;if(k<1){px=b.fly.x+(px-b.fly.x)*k;py=b.fly.y+(py-b.fly.y)*k}else b.fly=null}
+    const a=Math.min(1,(b.ds+.5)/1.5);x.globalAlpha=Math.max(0,a);drawBubble(x,b.c,null,px*ZU,py*ZU,S);x.globalAlpha=1}
+  for(const p of Z.pops){if(now<p.t0)continue;const k=(now-p.t0)/p.d;if(k>=1)continue;const s=S*(k<.3?1+k:1.3*(1-(k-.3)/.7));x.globalAlpha=k<.5?1:1-(k-.5)/.5;drawBubble(x,p.c,null,p.x*ZU,p.y*ZU,Math.max(1,s));x.globalAlpha=1}
+  Z.pops=Z.pops.filter(p=>now<p.t0+p.d);
+  // aiming dots up to the first bubble they would hit
+  const [sx,sy]=Z.path.sh;
+  if(Z.aimOn&&!Z.shot&&!Z.busy){let [px,py]=zMouth();const dx=Math.cos(Z.aim),dy=Math.sin(Z.aim),max=age==='little'?40:9;let k=0;
+    for(let t2=1;t2<max;t2+=1.1){px+=dx*1.1;py+=dy*1.1;if(px<0||py<0||px>ZW||py>ZH||zHitAt(px,py)>=0)break;
+      x.globalAlpha=Math.min(1,(max-t2)/3);x.beginPath();x.arc(px*ZU,py*ZU,ZU*.24,0,7);x.fillStyle=Z.cur===RB?COLS[k++%6]:COLS[Z.cur];x.fill();x.lineWidth=Math.max(1.2,ZU*.07);x.strokeStyle='#fff';x.stroke()}
+    x.globalAlpha=1}
+  // the launcher turns all the way round
+  const B=ART['launcher-base'],T=ART['launcher-barrel'],St=ART['launcher-stone'],X=sx*ZU,Y=sy*ZU;
+  if(B.ok&&T.ok&&St.ok){const sw=ZU*3.6,shh=sw*St.height/St.width;x.drawImage(St,X-sw/2,Y+ZU*.9,sw,shh);
+    const tw=ZU*1.5,th=ZU*2.6;x.save();x.translate(X,Y);x.rotate(Z.aim+Math.PI/2);x.drawImage(T,-tw/2,-th+ZU*.3,tw,th);x.restore();
+    const bw=ZU*2.5,bh=bw*B.height/B.width;x.drawImage(B,X-bw/2,Y-ZU*.45,bw,bh)}
+  if(!Z.shot){const [mx,my]=zMouth();drawBubble(x,Z.cur,null,mx*ZU,my*ZU,S*(1+.03*Math.sin(now/300)))}
+  const [nx,ny]=zNextXY();x.beginPath();x.arc(nx*ZU,ny*ZU,ZU*.85,0,7);x.fillStyle='rgba(255,255,255,.45)';x.fill();drawBubble(x,Z.next,null,nx*ZU,ny*ZU,ZU*1.3);
+  if(Z.shot)drawBubble(x,Z.shot.c,null,Z.shot.x*ZU,Z.shot.y*ZU,S);
+}
+const zNextXY=()=>{const [sx,sy]=Z.path.sh;return[sx+2.3>ZW-1.2?sx-2.3:sx+2.3,sy+1.5>ZH-1.2?sy-1.5:sy+1.5]};
+/* ---------- touch / mouse ---------- */
+function zUnits(e){const r=zc.getBoundingClientRect();return[(e.clientX-r.left)/ZU,(e.clientY-r.top)/ZU]}
+function zAim(ux,uy){const [sx,sy]=Z.path.sh;if(Math.hypot(ux-sx,uy-sy)<.6)return;Z.aim=Math.atan2(uy-sy,ux-sx)}
+const zCan=()=>Z&&!Z.busy&&!Z.ended&&!window.praying;
+zc.addEventListener('pointerdown',e=>{if(!zCan())return;e.preventDefault();const [ux,uy]=zUnits(e),[sx,sy]=Z.path.sh,[nx,ny]=zNextXY();
+  if(Math.hypot(ux-nx,uy-ny)<1.2||Math.hypot(ux-sx,uy-sy)<1.3){if(!Z.shot){[Z.cur,Z.next]=[Z.next,Z.cur];sfx.swap()}return}
+  Z.aiming=e.pointerId;Z.aimOn=true;zAim(ux,uy);try{zc.setPointerCapture(e.pointerId)}catch(_){}});
+zc.addEventListener('pointermove',e=>{if(!Z||Z.busy)return;if(Z.aiming===e.pointerId||(e.pointerType==='mouse'&&Z.aiming==null)){const [ux,uy]=zUnits(e);Z.aimOn=true;zAim(ux,uy)}});
+zc.addEventListener('pointerup',e=>{if(!Z||Z.aiming!==e.pointerId)return;Z.aiming=null;if(e.pointerType!=='mouse')Z.aimOn=false;if(zCan())zShoot()});
+zc.addEventListener('pointercancel',e=>{if(Z&&Z.aiming===e.pointerId){Z.aiming=null;Z.aimOn=false}});
+/* ---------- buttons ---------- */
+$('#zHome').onclick=()=>{sfx.tap();ov('bism',false);goHome()};
+holdable($('#zRestart'),1000,()=>{sfx.tap();if(!Z)return;['over','win'].forEach(i=>ov(i,false));zStart(Z.stage)});
+/* the shared popups know which game they belong to */
+const zHere=()=>Z&&cur==='zgame';
+{const wrap=(id,fn)=>{const old=$(id).onclick;$(id).onclick=e=>{if(zHere()){fn(e);return}old&&old(e)}};
+ wrap('#bismBtn',()=>{ov('bism',false);sfx.bism();say(t('sayBism'));Z.busy=false;zLast=0;if(!store.get('zhint',0)){store.set('zhint',1);setTimeout(()=>zSay(t('aimHint')),600)}});
+ wrap('#winNext',()=>{ov('win',false);zStart(Z.stage+1)});
+ wrap('#winAgain',()=>{ov('win',false);zStart(Z.stage)});
+ wrap('#winMap',()=>{ov('win',false);Z=null;goHome()});
+ wrap('#overSave',()=>{ov('over',false);Z.rescued=true;Z.back=Z.path.L*.4;Z.busy=false;sfx.row()});
+ wrap('#overAgain',()=>{ov('over',false);zStart(Z.stage)})}
+
 /* ---------- home ---------- */
 function renderHomeArt(){
   const draw=(cv,cells,sk='classic')=>{const x=cv.getContext('2d'),s=cv.width/4.9;x.clearRect(0,0,cv.width,cv.width);
     cells.forEach(([X,Y,c,it])=>{const sp=sprite(c,it,s/DPR(),sk);x.drawImage(sp,s*.45+X*s+(Y%2?s/2:0),s*.6+Y*s*.87,s,s)})};
   draw($('#cvAdv'),[[0,0,0],[1,0,0,'moon'],[2,0,3],[3,0,3],[0,1,1],[1,1,2,'star'],[2,1,3],[0,2,1],[1,2,2],[2,2,4,'lantern'],[3,2,4],[1,3,5],[2,3,0]]);
   draw($('#cvEnd'),[[0,0,4],[1,0,4],[2,0,1],[3,0,1],[0,1,4],[1,1,3],[2,1,1],[0,2,2],[1,2,3],[2,2,RB],[3,2,0],[1,3,2],[2,3,5]],eskin());
+  // a little chain of bubbles rolling along a curve
+  const cv=$('#cvCar');if(cv){const x=cv.getContext('2d'),w=cv.width,s=w/5.2;x.clearRect(0,0,w,w);const cs=[0,0,3,1,1,1,2,4,4,0,5];
+    x.lineWidth=s*1.25;x.lineCap='round';x.strokeStyle='rgba(255,240,200,.75)';x.beginPath();x.arc(w*.5,w*.62,w*.36,Math.PI*1.02,Math.PI*2.05);x.stroke();
+    cs.forEach((c,i)=>{const a=Math.PI*1.05+i*.093*Math.PI,px=w*.5+Math.cos(a)*w*.36,py=w*.62+Math.sin(a)*w*.36;x.drawImage(sprite(c,null,s/DPR(),eskin()),px-s/2,py-s/2,s,s)});
+    const B=ART['launcher-base'];if(B.ok){const bw=w*.3,bh=bw*B.height/B.width;x.drawImage(B,w*.5-bw/2,w*.6,bw,bh)}}
 }
 /* idle hint on the main menu: after a few quiet seconds, Adventure and Endless take turns to wiggle */
 let idleT=0,idleI=0,idleN=0;
 function stopNudge(){clearTimeout(idleT);clearInterval(idleI);document.querySelectorAll('.mode.nudge').forEach(m=>m.classList.remove('nudge'))}
 function armNudge(){stopNudge();if(cur!=='home')return;idleT=setTimeout(()=>{const step=()=>{if(cur!=='home'||document.querySelector('.ov.on')){stopNudge();return}
-  const ms=[$('#goAdv'),$('#goEnd')];ms.forEach((m,i)=>m.classList.toggle('nudge',i===idleN%2));idleN++};step();idleI=setInterval(step,3200)},4000)}
+  const ms=[$('#goAdv'),$('#goEnd'),$('#goCar')];ms.forEach((m,i)=>m.classList.toggle('nudge',i===idleN%3));idleN++};step();idleI=setInterval(step,3200)},4000)}
 ['pointerdown','keydown','wheel'].forEach(ev=>document.addEventListener(ev,()=>{if(cur==='home')armNudge();else stopNudge()},true));
 document.addEventListener('scroll',()=>{if(cur==='home')armNudge()},true);
 function renderHome(){
@@ -1263,12 +1502,14 @@ function renderHome(){
   setScene('classic');renderHomeArt();
   $('#advBadge').innerHTML=`<img src="ui/star.webp" alt=""> ${totalStars()}`;
   $('#endBadge').innerHTML=`<img src="ui/star.webp" alt=""> ${best[age]}`;
+  $('#carBadge').innerHTML=`<img src="items/camel.webp" alt=""> ${zProgDone.best}`;
   document.querySelectorAll('#age button').forEach(b=>b.classList.toggle('on',b.dataset.a===age));
 }
 $('#age').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;age=b.dataset.a;store.set('age',age);sfx.tap();renderHome()});
 let picking=false;
 function pickMode(btn,go){if(picking)return;picking=true;btn.classList.add('pick');sfx.tap();setTimeout(()=>{btn.classList.remove('pick');picking=false;go()},420)}
 $('#goAdv').onclick=e=>pickMode(e.currentTarget,openMap);
+$('#goCar').onclick=e=>pickMode(e.currentTarget,()=>zStart(zProgDone.open||1));
 $('#goEnd').onclick=e=>pickMode(e.currentTarget,()=>{const sv=store.get('endless_'+age,null);startGame('end',0,sv&&sv.grid?sv:null)});
 function openMap(){renderMap();show('map');const c=$('#worlds .lvn.cur')||[...document.querySelectorAll('#worlds .lvn:not(.lock)')].pop();if(c)setTimeout(()=>c.scrollIntoView({block:'center'}),60)}
 const winUnlocked=n=>!!(prog.skins&&prog.skins[SKINS[n/WN-1]]);
@@ -1424,6 +1665,7 @@ renderSnd();renderMus();applyLang();setTimeout(()=>tickPrayer(Date.now()),300);
 document.fonts&&document.fonts.ready.then(()=>renderHome());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* for automated tests only */
+window.__mbz={get Z(){return Z},zStart,zShoot,zPos,zHitAt,setAim(a){Z.aim=a}};
 window.__mbs={get G(){return G},trace,cellXY,shooter,get U(){return U},get C(){return C},get ROWS(){return ROWS},genLevel,group,floating,
   aimAt(a){G.aim=clampA(a);G.tr=trace(G.aim)},shoot,pushRow,lowestRow};
 </script>
