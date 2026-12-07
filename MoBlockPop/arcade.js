@@ -50,7 +50,7 @@ function start(mode){A.mode=mode;A.over=false;A.busy=true;cancelAnimationFrame(r
   if(mode==='drop')Drop.init();else Crush.init();
   nextBg();show('arc');layout();requestAnimationFrame(layout);
   const bg=$('#bismGoal');bg.textContent=t(crush?'crushHow':'dropHow');
-  if(crush){const T=Crush.theme,row=document.createElement('div');row.className='thm';row.innerHTML=`<b>${t('th')[T.id]||T.id}</b>`;const pv=document.createElement('div');pv.className='thmT';
+  if(crush){const T=Crush.theme;CRUSH_THEMES.prep(T);const NT=CRUSH_THEMES.list[Crush.lv%CRUSH_THEMES.list.length];setTimeout(()=>CRUSH_THEMES.prep(NT),3000);const row=document.createElement('div');row.className='thm';row.innerHTML=`<b>${t('th')[T.id]||T.id}</b>`;const pv=document.createElement('div');pv.className='thmT';
     Crush.cols.forEach((c,i)=>{const k=document.createElement('canvas'),s=44,d=DPR();k.width=k.height=Math.round(s*d);k.style.width=k.style.height=s+'px';const tl=CRUSH_THEMES.tile(T,i,Math.round(s*d));if(tl)k.getContext('2d').drawImage(tl,0,0);else{const im=T.img&&T.img[i];if(im)im.onload=()=>{const t2=CRUSH_THEMES.tile(T,i,Math.round(s*d));t2&&k.getContext('2d').drawImage(t2,0,0)}}pv.appendChild(k)});
     row.appendChild(pv);bg.prepend(row)}
   ov('bism',true);

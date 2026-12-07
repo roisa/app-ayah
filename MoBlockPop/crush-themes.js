@@ -92,23 +92,25 @@ const fruit=[
 /* ---------- Masjid night (the painted Block Pop treasure tiles) ---------- */
 const imgs=src=>src.map(s=>{const i=new Image();i.src=s;return i});
 
-const THEMES=[
- {id:'candy',draw:candy,b:['#6b2f8f','#3d1660']},
- {id:'masjid',img:imgs(['art/t-lantern.webp','art/t-moon.webp','art/t-palm.webp','art/t-masjid.webp','art/t-camel.webp','art/t-star.webp']),b:['#24306e','#121a45']},
- {id:'dino',draw:dino,b:['#2f6b3a','#173d20']},
- {id:'jewel',draw:jewels,b:['#3b2d93','#1d1460']},
- {id:'fruit',draw:fruit,b:['#7a4a1f','#4a2a10']},
- {id:'ball',draw:balls,b:['#1f7a4d','#0f4a2c']}];
-/* painted art from ChatGPT replaces the drawn tiles when it is added: art/crush/<id>/0..5.webp */
-const PAINTED={candy:1,...(window.CRUSH_PAINTED||{})};
-THEMES.forEach(T=>{if(PAINTED[T.id])T.img=imgs([0,1,2,3,4,5].map(i=>`art/crush/${T.id}/${i}.webp`))});
-(window.CRUSH_EXTRA||[]).forEach(T=>THEMES.push({...T,img:imgs([0,1,2,3,4,5].map(i=>`art/crush/${T.id}/${i}.webp`))}));
+/* level order: fun themes mixed with Islamic ones; then it starts again */
+const ORDER=['candy','fruit','dino','masjids','ball','jewel','robot','kaaba','owl','gummy','lanterns','frogs','icecream','quran','racecar','butterfly',
+  'ramadan','dessert','birds','wudu','balloon','space','kue','safari','shapes','aquarium','vehicle','sadaqah','weather','dinos','mideast','flower',
+  'pets','indofood','bugs','juice','shapepals','farm','masjid','school','seashell','camping','arctic','breakfast','boats','kite','desert','veg','nature'];
+const DRAWN={candy,dino,jewel:jewels,fruit,ball:balls};
+/* board colours: deep and calm so the tiles pop */
+const BOARDS=[['#6b2f8f','#3d1660'],['#2b3a8f','#141d55'],['#1f6b5a','#0e3d33'],['#7a3a5a','#46193a'],['#3b2d93','#1d1460'],['#7a4a1f','#4a2a10'],['#1f5f8a','#0d3352'],['#5a2d8f','#2d1260']];
+const THEMES=ORDER.map((id,i)=>id==='masjid'
+  ?{id,src:['art/t-lantern.webp','art/t-moon.webp','art/t-palm.webp','art/t-masjid.webp','art/t-camel.webp','art/t-star.webp'],b:['#24306e','#121a45']}
+  :{id,src:[0,1,2,3,4,5].map(k=>`art/crush/${id}/${k}.webp`),draw:DRAWN[id],b:BOARDS[i%BOARDS.length]});
+/* pictures load only when their level is played */
+function prep(T){if(!T.img&&T.src)T.img=imgs(T.src);return T.img}
 
 const cache=new Map();
-function tile(T,i,px){const k=T.id+i+'|'+px;let c=cache.get(k);if(c)return c;
+function tile(T,i,px){const k=T.id+i+'|'+px;let c=cache.get(k);if(c)return c;prep(T);
+  const im=T.img&&T.img[i],ready=im&&im.complete&&im.naturalWidth;if(!ready&&!T.draw)return null;
   c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');
-  if(T.img){const im=T.img[i];if(!(im&&im.complete&&im.naturalWidth)){return null}x.drawImage(im,px*.04,px*.04,px*.92,px*.92)}
-  else{x.save();x.scale(px,px);x.translate(.04,.04);x.scale(.92,.92);T.draw[i](x);x.restore()}
+  if(ready)x.drawImage(im,px*.04,px*.04,px*.92,px*.92);
+  else{if(im&&!im.complete)return null;x.save();x.scale(px,px);x.translate(.04,.04);x.scale(.92,.92);T.draw[i](x);x.restore()}
   if(cache.size>500)cache.clear();cache.set(k,c);return c}
-window.CRUSH_THEMES={list:THEMES,tile,K};
+window.CRUSH_THEMES={list:THEMES,tile,K,prep};
 })();
