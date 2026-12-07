@@ -117,8 +117,8 @@ const Drop={
     tone(260,CH/1000,'sawtooth',.035,0,1100);tone(520,CH/1000,'triangle',.05,0,1600);
     setTimeout(()=>{if(A.mode!=='drop')return;const T1=now();
       full.forEach((y,i)=>{for(let x=0;x<CW;x++){const v=this.g[y][x];if(!v)continue;const cxr=(CW-1)/2,dir=(x-cxr)/(cxr||1);
-          this.debris.push({x,y,c:v.c,vx:dir*(3+Math.random()*4)+(Math.random()-.5)*2,vy:-(4+Math.random()*5)-n,r:0,vr:(Math.random()-.5)*14,t0:T1,d:900+Math.random()*300});
-          const [sx,sy]=toScreen(x,y);burst(sx,sy,v.c,n>1?12:9);this.g[y][x]=null}
+          const [sx,sy]=toScreen(x,y);parts.push({blk:sprite(v.c,Math.round(CELL),skin),s:CELL,x:sx,y:sy,vx:(dir*(3+Math.random()*4)+(Math.random()-.5)*2)*CELL,vy:(-(5+Math.random()*5)-n)*CELL,g:12*CELL,r:0,vr:(Math.random()-.5)*14,t0:T1,life:1100+Math.random()*350});
+          burst(sx,sy,v.c,n>1?12:9);this.g[y][x]=null}
         const [sx,sy]=toScreen((CW-1)/2,y);glowAt(sx,sy,true,i*50);this.rings.push({y,t0:T1+i*50,d:520})});
       fxDirty=true;sfx.clear(n,this.combo);noise(160,.5,.28,0,'lowpass',.8);tone(90,.45,'sine',.22,0,40);
       const sk='shake'+Math.min(4,n+1);wrap.classList.remove('shake2','shake3','shake4');void wrap.offsetWidth;wrap.classList.add(sk);setTimeout(()=>wrap.classList.remove(sk),1400);

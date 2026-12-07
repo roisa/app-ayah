@@ -300,7 +300,7 @@ img{-webkit-user-drag:none}
 .cheer small{display:block;margin-top:4px;font:800 clamp(14px,3.4vw,18px) "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.7)}
 /* combo streak badge */
 .cheer .combo{display:inline-block;margin-top:6px;background:linear-gradient(180deg,#ff8ac7,#e6479c);color:#fff;font:400 clamp(16px,4vw,22px) "Lilita One",sans-serif;padding:4px 16px;border-radius:999px;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(74,44,20,.6)}
-.cheer .rays{position:absolute;left:50%;top:45%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:repeating-conic-gradient(rgba(255,236,150,.32) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 62%);mask:radial-gradient(circle,#000 25%,transparent 62%);animation:rays 2.3s linear forwards}
+.cheer .rays{position:absolute;left:50%;top:45%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50' cy='50' r='50' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffec96' stop-opacity='.34'/%3E%3Cstop offset='.42' stop-color='%23ffec96' stop-opacity='.34'/%3E%3Cstop offset='1' stop-color='%23ffec96' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M50 50L120.00 50.00L118.94 62.16ZM50 50L115.78 73.94L110.62 85.00ZM50 50L103.62 95.00L95.00 103.62ZM50 50L85.00 110.62L73.94 115.78ZM50 50L62.16 118.94L50.00 120.00ZM50 50L37.84 118.94L26.06 115.78ZM50 50L15.00 110.62L5.00 103.62ZM50 50L-3.62 95.00L-10.62 85.00ZM50 50L-15.78 73.94L-18.94 62.16ZM50 50L-20.00 50.00L-18.94 37.84ZM50 50L-15.78 26.06L-10.62 15.00ZM50 50L-3.62 5.00L5.00 -3.62ZM50 50L15.00 -10.62L26.06 -15.78ZM50 50L37.84 -18.94L50.00 -20.00ZM50 50L62.16 -18.94L73.94 -15.78ZM50 50L85.00 -10.62L95.00 -3.62ZM50 50L103.62 5.00L110.62 15.00ZM50 50L115.78 26.06L118.94 37.84Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:rays 2.3s linear forwards}
 @keyframes rays{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1) rotate(60deg)}}
 #bwrap.shake2{animation:bshake .35s}#bwrap.shake3{animation:bshake .5s 2}#bwrap.shake4{animation:bshake .45s 3}
 #awrap.shake2{animation:bshake .35s}#awrap.shake3{animation:bshake .45s 2}#awrap.shake4{animation:bshake .4s 3}
@@ -1325,6 +1325,9 @@ const skinOpen=s=>age==='little'||totalStars()>=s.need;   // little ones (3+) ge
    Layout: board + tray sizes (portrait / landscape, phones and tablets)
    ================================================================= */
 const bc=$('#bc'),bx=bc.getContext('2d'),trayEl=$('#tray'),fx=$('#fx'),fxx=fx.getContext('2d');
+/* the full-screen effects layer always covers the whole window, whichever game is open */
+function sizeFx(){const d=DPR(),W=innerWidth,H=innerHeight;if(fx.width!==Math.round(W*d)||fx.height!==Math.round(H*d)){fx.width=Math.round(W*d);fx.height=Math.round(H*d)}fx.style.width=W+'px';fx.style.height=H+'px'}
+sizeFx();addEventListener('resize',sizeFx);
 let BS=300,GX=10,GY=10,CELL=35,land=false,slotS=100,trayH=100;
 function layout(){
   const W=innerWidth,H=innerHeight,area=$('#playArea'),aw=area.clientWidth-20,ah=area.clientHeight-10;
@@ -1337,7 +1340,7 @@ function layout(){
   const ins=BS*.014,side=Math.min(.829,.8304)*BS-2*ins;CELL=side/N;GX=BS*.0855+ins+(.829*BS-2*ins-side)/2;GY=BS*.0947+ins+(.8304*BS-2*ins-side)/2;
   if(!land){const hudH=Math.max(64,Math.min(150,$('#hud').offsetHeight||H*.09));trayH=Math.floor(Math.max(BS*.32,Math.min(BS*.46,ah-hudH-BS-44)));trayEl.style.width=BS+'px';trayEl.style.height=trayH+'px'}else{trayEl.style.width=slotS+'px';trayEl.style.height=BS+'px'}
   $('#hud').style.width=land?'':BS+'px';
-  fx.width=Math.round(W*d);fx.height=Math.round(H*d);fx.style.width=W+'px';fx.style.height=H+'px';
+  sizeFx();
   sprites.clear();boardDirty=true;if(G)renderTray(false);
   // the top buttons grow with the board, which makes the top bar taller: measure once more so everything fits
   if(!layout.again){const ah2=$('#playArea').clientHeight-10;if(Math.abs(ah2-ah)>2){layout.again=true;try{layout()}finally{layout.again=false}}}
@@ -1404,6 +1407,7 @@ function drawFx(now){
   for(const p of parts){const k=(now-p.t0)/p.life;if(k<0)continue;
     const tt=(now-p.t0)/1000;const px=p.x+p.vx*tt,py=p.y+p.vy*tt+p.g*tt*tt;x.globalAlpha=Math.max(0,1-k);
     if(p.img){const e=Math.min(1,k*1.6),sz=p.s0+(p.s1-p.s0)*(1-Math.pow(1-e,3));x.globalAlpha=k<.55?1:Math.max(0,1-(k-.55)/.45);x.save();x.translate(px,py);x.rotate(p.r+tt*(p.spin||0));if(ok(p.img))x.drawImage(p.img,-sz/2,-sz/2,sz,sz);x.restore()}
+    else if(p.blk){x.save();x.globalAlpha=k<.65?1:Math.max(0,1-(k-.65)/.35);x.translate(px,py);x.rotate(p.r+tt*p.vr);const sz=p.s*(1+.22*Math.sin(Math.min(1,k*3)*Math.PI))*(1-k*.35);x.drawImage(p.blk,-sz/2,-sz/2,sz,sz);x.restore()}
     else if(p.star){x.save();x.translate(px,py);x.rotate(p.r+tt*4);const im=p.tw?FX.twinkle:FX.star;if(ok(im))x.drawImage(im,-p.s*1.4,-p.s*1.4,p.s*2.8,p.s*2.8);else{star8(x,0,0,p.s);x.fillStyle=p.c;x.fill()}x.restore()}
     else if(p.conf){x.save();x.translate(px,py);x.rotate(p.r+tt*6);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}
     else{x.fillStyle=p.c;rr(x,px-p.s/2,py-p.s/2,p.s,p.s,p.s*.25);x.fill()}}
