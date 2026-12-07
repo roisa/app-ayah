@@ -53,7 +53,7 @@ const blk=(c,X,Y,s)=>cx.drawImage(sprite(c,s,skin),X,Y,s,s);
 
 /* ---------- start / leave ---------- */
 function start(mode){A.mode=mode;A.over=false;A.busy=true;cancelAnimationFrame(raf);
-  const crush=mode==='crush';$('#aCtl').style.display=crush?'none':'';
+  const crush=mode==='crush';$('#aCtl').style.display='none';Drop.tutEnd(true);
   if(mode==='drop')Drop.init();else Crush.init();
   nextBg();show('arc');layout();requestAnimationFrame(layout);
   const bg=$('#bismGoal');bg.textContent=t(crush?'crushHow':'dropHow');
@@ -61,10 +61,10 @@ function start(mode){A.mode=mode;A.over=false;A.busy=true;cancelAnimationFrame(r
     Crush.cols.forEach((c,i)=>{const k=document.createElement('canvas'),s=44,d=DPR();k.width=k.height=Math.round(s*d);k.style.width=k.style.height=s+'px';const tl=CRUSH_THEMES.tile(T,i,Math.round(s*d));if(tl)k.getContext('2d').drawImage(tl,0,0);else{const im=T.img&&T.img[i];if(im)im.onload=()=>{const t2=CRUSH_THEMES.tile(T,i,Math.round(s*d));t2&&k.getContext('2d').drawImage(t2,0,0)}}pv.appendChild(k)});
     row.appendChild(pv);bg.prepend(row)}
   ov('bism',true);
-  window.bismHook=()=>{A.busy=false;A.last=now();if(mode==='crush')Crush.hintAt=now()};
+  window.bismHook=()=>{A.busy=false;A.last=now();if(mode==='crush')Crush.hintAt=now();else if(!store.get('dropTut',0))setTimeout(()=>Drop.tutStart(),500)};
   raf=requestAnimationFrame(loop)}
 A.start=start;
-A.leave=()=>{cancelAnimationFrame(raf);A.mode=null;MUS.bpm=104;window.bismHook=null};
+A.leave=()=>{cancelAnimationFrame(raf);Drop.tutEnd(true);A.mode=null;MUS.bpm=104;window.bismHook=null};
 function loop(){raf=requestAnimationFrame(loop);if(cur!=='arc')return;(A.mode==='drop'?Drop:Crush).frame(now())}
 
 /* ---------- the end-of-game card ---------- */
@@ -98,12 +98,12 @@ const Drop={
     if(!this.ok(this.p.cells,this.p.x,this.p.y)){this.p=null;this.end()}},
   ok(cells,px,py){return cells.every(([x,y])=>{const X=px+x,Y=py+y;return X>=0&&X<CW&&Y<RH&&(Y<0||!this.g[Y][X])})},
   speed(){const l=this.lv-1;return age==='little'?Math.max(260,1000-l*70):Math.max(90,780-l*65)},
-  move(dx){if(!this.p||A.busy)return false;if(this.ok(this.p.cells,this.p.x+dx,this.p.y)){this.p.x+=dx;this.touch();tone(520,.04,'triangle',.04);return true}return false},
-  turn(){if(!this.p||A.busy)return;const r=rot(this.p.cells);for(const [kx,ky] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]])if(this.ok(r,this.p.x+kx,this.p.y+ky)){this.p.cells=r;this.p.x+=kx;this.p.y+=ky;this.touch();sfx.pick();return}sfx.bad()},
+  move(dx){if(!this.p||A.busy)return false;if(this.ok(this.p.cells,this.p.x+dx,this.p.y)){this.p.x+=dx;this.tutDid(dx>0?'R':'L');this.touch();tone(520,.04,'triangle',.04);return true}return false},
+  turn(){if(!this.p||A.busy)return;this.tutDid('T');const r=rot(this.p.cells);for(const [kx,ky] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]])if(this.ok(r,this.p.x+kx,this.p.y+ky)){this.p.cells=r;this.p.x+=kx;this.p.y+=ky;this.touch();sfx.pick();return}sfx.bad()},
   touch(){if(this.lockAt&&this.moves++<12)this.lockAt=now()+450},
   down(soft){if(!this.p||A.busy)return false;if(this.ok(this.p.cells,this.p.x,this.p.y+1)){this.p.y++;this.fall=now();if(soft)setScore(A.score+1);return true}
     if(!this.lockAt)this.lockAt=now()+450;return false},
-  hard(){if(!this.p||A.busy)return;let n=0;while(this.ok(this.p.cells,this.p.x,this.p.y+1)){this.p.y++;n++}setScore(A.score+n*2);
+  hard(){if(!this.p||A.busy)return;this.tutDid('D');let n=0;while(this.ok(this.p.cells,this.p.x,this.p.y+1)){this.p.y++;n++}setScore(A.score+n*2);
     const [sx,sy]=toScreen(this.p.x+1,this.p.y+1);glowAt(sx,sy,false);this.lock()},
   ghostY(){let y=this.p.y;while(this.ok(this.p.cells,this.p.x,y+1))y++;return y},
   lock(){const p=this.p;if(!p)return;let top=false;p.cells.forEach(([x,y])=>{const Y=p.y+y;if(Y<0)top=true;else this.g[Y][p.x+x]={c:p.c}});
@@ -131,8 +131,19 @@ const Drop={
   drawNext(){const s=Math.min(nv.clientWidth||70,nv.clientHeight||70),d=DPR();nv.width=nv.height=Math.round(s*d);nx.setTransform(d,0,0,d,0,0);nx.clearRect(0,0,s,s);
     const cells=norm(PCS[this.next]),w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1,c=Math.floor(s*.9/Math.max(w,h,3));
     cells.forEach(([x,y])=>nx.drawImage(sprite(PC[this.next],c,skin),(s-w*c)/2+x*c,(s-h*c)/2+y*c,c,c));this.drawSide()},
+  /* first game: Mo shows how to play, one move at a time; the piece waits for each move */
+  tut:-1,
+  tutStart(){if(A.mode!=='drop'||A.over)return;this.tut=0;this.tutShow()},
+  tutShow(){const S=TUT[this.tut],el=$('#dTut');el.className='on a-'+S.k;$('#dTutT').innerHTML=t(S.t);
+    const r=cv.getBoundingClientRect(),h=$('#dTutH');h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height*.55)+'px';
+    $('#dTutB').classList.remove('pop');void $('#dTutB').offsetWidth;$('#dTutB').classList.add('pop');say($('#dTutT').textContent)},
+  tutDid(k){if(this.tut<0||TUT[this.tut].k!==k)return;[880,1175].forEach((f,i)=>tone(f,.15,'triangle',.08,i*.08));this.tut++;
+    if(this.tut<TUT.length){setTimeout(()=>{if(this.tut>=0)this.tutShow()},k==='D'?0:350);return}
+    this.tut=-1;store.set('dropTut',1);const el=$('#dTut');el.className='on done';$('#dTutT').innerHTML=t('tutOK');say(t('tutOK').replace(/<[^>]+>/g,''));moYay(true);confetti();fxDirty=true;
+    clearTimeout(this.tutT);this.tutT=setTimeout(()=>{if(this.tut<0)el.className=''},2200)},
+  tutEnd(){this.tut=-1;clearTimeout(this.tutT);const el=$('#dTut');if(el)el.className=''},
   frame(T){
-    if(!A.busy&&!A.over&&this.p){if(paused()){this.fall=T;if(this.lockAt)this.lockAt=T+450}
+    if(!A.busy&&!A.over&&this.p){if(paused()||this.tut>=0){this.fall=T;if(this.lockAt)this.lockAt=T+450}
       else{const sp=this.soft?40:this.speed();if(T-this.fall>=sp){if(!this.down(this.soft))this.fall=T}
         if(this.lockAt&&!this.ok(this.p.cells,this.p.x,this.p.y+1)&&T>=this.lockAt)this.lock();else if(this.lockAt&&this.ok(this.p.cells,this.p.x,this.p.y+1))this.lockAt=0}}
     panel();
@@ -147,6 +158,7 @@ function checkBest(){const k=Drop.key,b=abest[k]||0;if(A.mode==='drop'&&!A.beat&
 function bestMomentArc(){const e=document.createElement('div');e.className='nbm';e.innerHTML=`<img src="art/trophy.webp" alt=""><em>MasyaAllah,</em><b>${t('newBest')}</b>`;
   wrap.appendChild(e);setTimeout(()=>e.remove(),2500);sfx.win();confetti();fxDirty=true;moYay(true);setTimeout(()=>say('MasyaAllah! '+t('newBest')),900)}
 
+const TUT=[{k:'R',t:'tutR'},{k:'L',t:'tutL'},{k:'T',t:'tutT'},{k:'D',t:'tutD'}];
 /* touch on the board: slide = move, tap = turn, quick swipe down = drop */
 let tp=null;
 cv.addEventListener('pointerdown',e=>{if(cur!=='arc')return;e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
@@ -158,7 +170,7 @@ cv.addEventListener('pointermove',e=>{if(A.mode==='crush'){Crush.move(e);return}
   while(dx-tp.sx*step<-step){if(!Drop.move(-1))break;tp.sx--;tp.moved=true}
   while(dy-tp.sy*step>step*1.2&&Math.abs(dx)<step*1.5){tp.sy++;tp.moved=true;Drop.down(true)}});
 cv.addEventListener('pointerup',e=>{if(A.mode==='crush'){Crush.up(e);return}if(!tp)return;const dt=now()-tp.t,dy=e.clientY-tp.y,dx=e.clientX-tp.x;
-  if(dy>CELL*2&&dt<260&&Math.abs(dx)<dy*.6)Drop.hard();else if(!tp.moved&&Math.hypot(dx,dy)<12)Drop.turn();tp=null});
+  if((dy>CELL*2&&dt<260&&Math.abs(dx)<dy*.6)||(Drop.tut>=0&&TUT[Drop.tut].k==='D'&&dy>CELL*1.2))Drop.hard();else if(!tp.moved&&Math.hypot(dx,dy)<12)Drop.turn();tp=null});
 cv.addEventListener('pointercancel',()=>{tp=null;if(A.mode==='crush')Crush.sel=null});
 /* the big buttons; left, right and down repeat while held */
 document.querySelectorAll('#aCtl button').forEach(b=>{let rep=0,t1=0;const k=b.dataset.k;
@@ -289,5 +301,5 @@ const Crush={
 };
 
 /* for automated tests only */
-window.__arc={A,Drop,Crush,get CELL(){return CELL},layout};
+window.__arc={tut:()=>Drop.tut,A,Drop,Crush,get CELL(){return CELL},layout};
 })();

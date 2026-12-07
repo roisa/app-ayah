@@ -613,6 +613,33 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #arc.drop:not(.land) #awrap{margin-top:calc(var(--moh,70px)*.88)}
 #arc.drop:not(.land) #aCtl{width:100%;max-width:calc(var(--aw,340px) + 16px);justify-content:space-between}
 @media (max-width:360px){#arc.drop:not(.land) #aBestBox{display:none}}
+/* no on-screen controller in Block Drop: slide, tap and swipe on the board */
+#arc.drop #aCtl{display:none!important}
+/* how-to-play guide: Mo's green ribbon at the top and a hand showing the move */
+#dTut{display:none}#dTut.on{display:block}
+#dTutB{position:fixed;z-index:9;left:10px;right:10px;top:calc(var(--safeT) + 74px);display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(180deg,#45d34f,#00aa0c 60%,#007d09);box-shadow:0 0 0 3.5px #fff8ee,0 0 0 6.5px #4a2c14,0 12px 18px rgba(0,40,0,.4);transform:rotate(-1.5deg)}
+#dTutB.pop{animation:tutPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tutPop{from{transform:rotate(-1.5deg) scale(.6);opacity:0}to{transform:rotate(-1.5deg) scale(1);opacity:1}}
+#dTutB img{height:clamp(62px,17vw,90px);margin:-22px 0 -10px -4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+#dTutB b{font:400 clamp(19px,5.4vw,30px)/1.15 "Lilita One",sans-serif;color:#fff8ee;-webkit-text-stroke:1.5px #4a2c14;paint-order:stroke fill}
+#dTutB b em{font-style:normal;color:#ffff01}
+#dTutH{position:fixed;z-index:9;width:clamp(64px,min(22vw,15vh),120px);transform:translate(-50%,-30%);pointer-events:none}
+#dTut.done #dTutH{display:none}
+#dTutH .mv{position:relative}
+#dTutH img{display:block;width:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+#dTutH .chev{position:absolute;width:60%;left:20%;top:-62%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+#dTutH .ring{position:absolute;left:8%;top:-8%;width:44%;aspect-ratio:1;border-radius:50%;border:5px solid #fff8ee;box-shadow:0 0 0 3px #4a2c14;opacity:0}
+#dTut.a-L .chev{transform:scaleX(-1)}#dTut.a-D .chev{transform:rotate(90deg)}#dTut.a-T .chev{display:none}
+#dTut.a-R .mv{animation:tutR 1.3s ease-in-out infinite}#dTut.a-L .mv{animation:tutL 1.3s ease-in-out infinite}
+#dTut.a-D .mv{animation:tutD 1.2s ease-in infinite}#dTut.a-T .mv{animation:tutT 1s ease-in-out infinite}#dTut.a-T .ring{animation:tutRing 1s ease-out infinite}
+@keyframes tutR{0%{transform:translateX(-70px);opacity:0}15%{opacity:1}75%{transform:translateX(70px);opacity:1}100%{transform:translateX(70px);opacity:0}}
+@keyframes tutL{0%{transform:translateX(70px);opacity:0}15%{opacity:1}75%{transform:translateX(-70px);opacity:1}100%{transform:translateX(-70px);opacity:0}}
+@keyframes tutD{0%{transform:translateY(-70px);opacity:0}15%{opacity:1}70%{transform:translateY(70px);opacity:1}100%{transform:translateY(70px);opacity:0}}
+@keyframes tutT{0%,100%{transform:scale(1)}40%{transform:scale(.86)}}
+@keyframes tutRing{0%{transform:scale(.4);opacity:0}35%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+@media (orientation:landscape){#dTutB{right:auto;width:min(36vw,440px);top:calc(var(--safeT) + 64px);padding:4px 12px 4px 4px}#dTutB img{height:clamp(48px,12vh,80px);margin:-12px 0 -6px -2px}#dTutB b{font-size:clamp(15px,3.6vh,26px)}}
+@media (prefers-reduced-motion:reduce){#dTut .mv,#dTut .ring{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#aStars i.on{animation:none}}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
@@ -749,6 +776,9 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
   </div></div>
 </section>
 
+<!-- Block Drop: how-to-play guide -->
+<div id="dTut"><div id="dTutB"><img src="ui/arc/mo-peek.webp" alt=""><b id="dTutT"></b></div>
+  <div id="dTutH"><div class="mv"><svg class="chev" viewBox="0 0 60 60"><path d="M18 8 42 30 18 52" fill="none" stroke="#4a2c14" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8 42 30 18 52" fill="none" stroke="#fff8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="ring"></i><img src="ui/hand.webp" alt=""></div></div></div>
 <div class="bgl" id="bgA"></div>
 <canvas id="fx"></canvas>
 <img id="hint" src="ui/hand.webp" alt="">
@@ -904,7 +934,7 @@ adv:'Adventure',advS:'Collect the treasures',end:'Endless',endS:'Pop as many as 
  lvlDone:'Level {n} complete!',allDone:'You finished every level, MasyaAllah!',
  overT:'No more room!',tryP:"There is no space left. Let's try this level again!",overP:'Great game! There is no space left for these blocks.',stuckP:'There is no space for these blocks. Let\'s make some room!',
  score:'Score',drop:'Block Drop',dropS:'Fill a row as blocks fall',crush:'Block Crush',crushS:'Match 3 of one colour',
- dropHow:'Tap to turn · Slide to move · Swipe down to drop',crushHow:'Slide a block to swap it. Match 3 or more of one colour!',
+ dropHow:'Slide to move · Tap to turn · Swipe down to drop',tutR:'<em>Slide right</em> to move the piece',tutL:'Now <em>slide left</em>',tutT:'<em>Tap</em> to turn the piece',tutD:'Now <em>swipe down</em> to drop it!',tutOK:'MasyaAllah! <em>You are ready!</em>',crushHow:'Slide a block to swap it. Match 3 or more of one colour!',
  th:{candy:'Candy Land',masjid:'Masjid Night',dino:'Dino Eggs',jewel:'Jewel Box',fruit:'Fruit Garden',ball:'Ball Park',kaaba:'Hajj & Umrah',toys:'Toy Box',ramadan:'Ramadan & Eid',ocean:'Under the Sea',space:'Space',farm:'Farm Friends',quran:'Animals in the Quran',veg:'Veggie Patch',kue:'Kue Party',dessert:'Sweet Bakery',bugs:'Bug Garden',vehicle:'Things That Go',weather:'Sky & Weather',flower:'Flower Garden',school:'School Bag',pets:'Pet Friends',birds:'Bird Garden',dinos:'Dino Friends',shapes:'Islamic Patterns',breakfast:'Breakfast',nature:'Nature Walk',camping:'Camping',seashell:'Beach Treasures',icecream:'Ice Cream',masjids:'Masjids of the World',lanterns:'Ramadan Lanterns',wudu:'Wudu & Clean',sadaqah:'Sharing & Sadaqah',mideast:'Middle East Sweets',indofood:'Indonesian Food',desert:'Desert Caravan',arctic:'Snowy North',safari:'Safari',frogs:'Happy Frogs',butterfly:'Butterflies',balloon:'Balloon Party',gummy:'Gummy Bears',robot:'Robot Friends',racecar:'Race Cars',kite:'Kite Day',owl:'Night Owls',aquarium:'Aquarium',boats:'Boats',juice:'Juice Bar',shapepals:'Shape Friends'},
  lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Goal',shuffle:'Shuffle!',crushWin:'Level {n} complete!',
  nextL:'Next',medalBook:'Medal Book',medalBookS:'Win medals in Endless and 9×9 Squares',medalsGame:'Medals this game:',
@@ -940,7 +970,7 @@ adv:'Petualangan',advS:'Kumpulkan hartanya',end:'Tanpa Batas',endS:'Letuskan seb
  lvlDone:'Level {n} selesai!',allDone:'Semua level sudah selesai, MasyaAllah!',
  overT:'Papan penuh!',tryP:'Tidak ada tempat lagi. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Tidak ada tempat lagi untuk balok ini.',stuckP:'Tidak ada tempat untuk balok ini. Ayo buat ruang!',
  score:'Skor',drop:'Blok Jatuh',dropS:'Penuhi baris saat balok jatuh',crush:'Blok Ledak',crushS:'Cocokkan 3 warna sama',
- dropHow:'Ketuk untuk putar · Geser untuk pindah · Usap ke bawah untuk jatuhkan',crushHow:'Geser balok untuk menukar. Cocokkan 3 atau lebih warna yang sama!',
+ dropHow:'Geser untuk pindah · Ketuk untuk putar · Usap ke bawah untuk jatuhkan',tutR:'<em>Geser ke kanan</em> untuk memindahkan balok',tutL:'Sekarang <em>geser ke kiri</em>',tutT:'<em>Ketuk</em> untuk memutar balok',tutD:'Sekarang <em>usap ke bawah</em> untuk menjatuhkan!',tutOK:'MasyaAllah! <em>Kamu sudah siap!</em>',crushHow:'Geser balok untuk menukar. Cocokkan 3 atau lebih warna yang sama!',
  th:{candy:'Negeri Permen',masjid:'Malam di Masjid',dino:'Telur Dino',jewel:'Kotak Permata',fruit:'Kebun Buah',ball:'Taman Bola',kaaba:'Haji & Umrah',toys:'Kotak Mainan',ramadan:'Ramadan & Idulfitri',ocean:'Bawah Laut',space:'Luar Angkasa',farm:'Teman di Peternakan',quran:'Hewan dalam Al-Quran',veg:'Kebun Sayur',kue:'Pesta Kue',dessert:'Toko Kue Manis',bugs:'Taman Serangga',vehicle:'Kendaraan',weather:'Langit & Cuaca',flower:'Taman Bunga',school:'Tas Sekolah',pets:'Hewan Peliharaan',birds:'Taman Burung',dinos:'Teman Dino',shapes:'Pola Islami',breakfast:'Sarapan',nature:'Jalan-jalan di Alam',camping:'Berkemah',seashell:'Harta Pantai',icecream:'Es Krim',masjids:'Masjid Dunia',lanterns:'Lentera Ramadan',wudu:'Wudu & Bersih',sadaqah:'Berbagi & Sedekah',mideast:'Manisan Timur Tengah',indofood:'Makanan Indonesia',desert:'Kafilah Gurun',arctic:'Kutub Bersalju',safari:'Safari',frogs:'Katak Ceria',butterfly:'Kupu-kupu',balloon:'Pesta Balon',gummy:'Permen Beruang',robot:'Teman Robot',racecar:'Mobil Balap',kite:'Hari Layang-layang',owl:'Burung Hantu',aquarium:'Akuarium',boats:'Perahu',juice:'Kedai Jus',shapepals:'Teman Bentuk'},
  lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Target',shuffle:'Diacak!',crushWin:'Level {n} selesai!',
  nextL:'Berikutnya',medalBook:'Buku Medali',medalBookS:'Menangkan medali di Tanpa Batas dan Kotak 9×9',medalsGame:'Medali permainan ini:',
