@@ -26,30 +26,24 @@ function moYay(big){const m=$('#amo'),c=big?'mega':'yay';m.classList.remove('yay
 /* ---------- screen size: the board takes the biggest space it can ---------- */
 function layout(){
   const land=innerWidth>innerHeight*1.1;arc.classList.toggle('land',land);arc.classList.toggle('drop',A.mode==='drop');
+  {const sg=$('#aSign');const home=land?(A.mode==='drop'?$('#aIn'):$('#aHud')):$('#abar');if(sg.parentNode!==home){if(land&&A.mode!=='drop')home.prepend(sg);else if(land)home.prepend(sg);else $('#abar').insertBefore(sg,$('#abar .mus'))}}
   const area=$('#aArea').getBoundingClientRect(),hud=$('#aHud'),ctl=$('#aCtl');
   const aw=area.width-20,ah=area.height-12;let bw,bh;
   if(land){const dr=A.mode==='drop',side=(dr?$('#aPad').offsetWidth+Math.max(hud.offsetWidth,$('#aRot').offsetWidth,130)+56:Math.max(hud.offsetWidth,130)+24)+20;bw=aw-side;bh=ah}
   else{bw=aw;bh=ah-hud.offsetHeight-(A.mode==='drop'?ctl.offsetHeight+14:0)-14}
-  if(land)bh-=Math.min(bw*.3,170)*.5;
-  CELL=Math.floor(Math.max(12,Math.min((bw-32)/CW,(bh-32)/RH,90)));PAD=Math.round(Math.max(11,CELL*.44));window.ACELL=CELL;stripe=null;
-  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';document.documentElement.style.setProperty('--aw',Math.max(W,300)+'px');wrap.style.setProperty('--moh',Math.round(Math.min(W*(land?.3:.32),land?150:190,innerHeight*.17))+'px');
+  const moL=Math.round(Math.min(bh*.24,140));if(land)bh-=moL*.92;
+  CELL=Math.floor(Math.max(12,Math.min((bw-16)/(CW+1),(bh-16)/(RH+1),90)));PAD=Math.round(Math.max(12,CELL*.5));window.ACELL=CELL;
+  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';document.documentElement.style.setProperty('--aw',Math.max(W,300)+'px');document.documentElement.style.setProperty('--moh',(land?moL:Math.round(Math.min(W*.3,170,innerHeight*.14)))+'px');wrap.style.setProperty('--fb',Math.round(PAD*1.9)+'px');
   document.documentElement.style.setProperty('--abs',Math.min(W,H)+'px');cx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',()=>{if(cur==='arc')layout()});
 addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='arc')layout()},250));
 
 /* board panel: night glass with the gold rim, like the Block Pop board */
-let stripe=null;
-function stripes(){if(stripe)return stripe;const n=Math.max(12,Math.round(PAD*1.3)),c=document.createElement('canvas'),d=DPR();c.width=c.height=Math.round(n*d);const x=c.getContext('2d');x.scale(d,d);
-  x.fillStyle='#fff8ee';x.fillRect(0,0,n,n);x.fillStyle='#ff6a00';x.beginPath();x.moveTo(0,n*.5);x.lineTo(n*.5,0);x.lineTo(n,0);x.lineTo(0,n);x.closePath();x.fill();x.beginPath();x.moveTo(n*.5,n);x.lineTo(n,n*.5);x.lineTo(n,n);x.closePath();x.fill();
-  stripe=cx.createPattern(c,'repeat');if(stripe.setTransform)stripe.setTransform(new DOMMatrix().scale(1/d));return stripe}
-/* board: candy-striped orange frame with a green edge and a glossy top, deep board inside */
+/* the deep board inside; the candy frame on top is the owner's picture (#aFrame) */
 function panel(){const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2;cx.clearRect(0,0,W,H);
-  rr(cx,2,2,W-4,H-4,PAD*1.4);cx.fillStyle=stripes();cx.fill();cx.lineWidth=3;cx.strokeStyle=OUT;cx.stroke();
-  rr(cx,4.5,4.5,W-9,H-9,PAD*1.3);cx.lineWidth=2.5;cx.strokeStyle='#00aa0c';cx.stroke();
-  const gl=cx.createLinearGradient(0,0,0,H*.5);gl.addColorStop(0,'rgba(255,255,255,.5)');gl.addColorStop(1,'rgba(255,255,255,0)');rr(cx,6,6,W-12,H*.5,PAD*1.2);cx.fillStyle=gl;cx.fill();
   const bc=A.mode==='crush'&&Crush.theme?Crush.theme.b:['#3b2d93','#231868'];const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,bc[0]);g.addColorStop(1,bc[1]);
-  const ip=PAD*.62;rr(cx,ip,ip,W-ip*2,H-ip*2,PAD*.9);cx.fillStyle=g;cx.fill();cx.lineWidth=3;cx.strokeStyle=OUT;cx.stroke();
-  const sh=cx.createLinearGradient(0,ip,0,ip+PAD*.8);sh.addColorStop(0,'rgba(0,0,0,.35)');sh.addColorStop(1,'rgba(0,0,0,0)');rr(cx,ip,ip,W-ip*2,PAD*.8,PAD*.9);cx.fillStyle=sh;cx.fill();
+  const ip=PAD*.45;rr(cx,ip,ip,W-ip*2,H-ip*2,PAD*1.4);cx.fillStyle=g;cx.fill();
+  const sh=cx.createLinearGradient(0,PAD,0,PAD+CELL*.6);sh.addColorStop(0,'rgba(0,0,0,.3)');sh.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sh;cx.fillRect(PAD,PAD,W-PAD*2,CELL*.6);
   cx.fillStyle='rgba(255,255,255,.07)';for(let y=0;y<RH;y++)for(let x=0;x<CW;x++){rr(cx,PAD+x*CELL+CELL*.06,PAD+y*CELL+CELL*.06,CELL*.88,CELL*.88,CELL*.2);cx.fill()}}
 const blk=(c,X,Y,s)=>cx.drawImage(sprite(c,s,skin),X,Y,s,s);
 
@@ -187,7 +181,7 @@ const Crush={
   side(){$('#aSide').style.display=this.limit?'':'none';
     $('#aSideL').textContent=this.limit?t('movesL'):t('target');
     $('#aSideN').textContent=this.limit?Math.max(0,this.limit-this.used):'';
-    const k=Math.min(1,A.score/this.target);[...$('#aStars').children].forEach((st,i)=>{const on=k>=[.34,.67,1][i];if(on&&!st.classList.contains('on'))tone(988+i*196,.2,'triangle',.08);st.classList.toggle('on',on)});$('#aGoal').style.setProperty('--k',(k*100).toFixed(1)+'%');$('#aGoalN').textContent=A.score.toLocaleString()+' / '+this.target.toLocaleString()},
+    const k=Math.min(1,A.score/this.target);[...$('#aStars').children].forEach((st,i)=>{const on=k>=[.34,.67,1][i];if(on&&!st.classList.contains('on'))tone(988+i*196,.2,'triangle',.08);st.classList.toggle('on',on)});$('#aGoal').style.setProperty('--kf',k.toFixed(3));$('#aGoalN').textContent=A.score.toLocaleString()+' / '+this.target.toLocaleString()},
   tile(c,X,Y,s){const i=this.cols.indexOf(c),d=DPR(),px=Math.max(8,Math.round(s*d/4)*4),tl=i>=0&&CRUSH_THEMES.tile(this.theme,i,px);if(tl)cx.drawImage(tl,X,Y,s,s);else cx.drawImage(sprite(c,Math.round(s),skin),X,Y,s,s)},
   at(x,y){return x>=0&&y>=0&&x<CW&&y<RH?this.g[y][x]:null},
   pos(e){const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left-PAD)/CELL),Math.floor((e.clientY-r.top-PAD)/CELL)]},
