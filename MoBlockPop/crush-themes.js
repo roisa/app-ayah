@@ -100,7 +100,7 @@ const THEMES=[
  {id:'fruit',draw:fruit,b:['#7a4a1f','#4a2a10']},
  {id:'ball',draw:balls,b:['#1f7a4d','#0f4a2c']}];
 /* painted art from ChatGPT replaces the drawn tiles when it is added: art/crush/<id>/0..5.webp */
-const PAINTED=window.CRUSH_PAINTED||{};
+const PAINTED={candy:1,...(window.CRUSH_PAINTED||{})};
 THEMES.forEach(T=>{if(PAINTED[T.id])T.img=imgs([0,1,2,3,4,5].map(i=>`art/crush/${T.id}/${i}.webp`))});
 (window.CRUSH_EXTRA||[]).forEach(T=>THEMES.push({...T,img:imgs([0,1,2,3,4,5].map(i=>`art/crush/${T.id}/${i}.webp`))}));
 
