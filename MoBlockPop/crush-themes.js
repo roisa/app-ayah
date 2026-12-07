@@ -109,7 +109,7 @@ const cache=new Map();
 function tile(T,i,px){const k=T.id+i+'|'+px;let c=cache.get(k);if(c)return c;prep(T);
   const im=T.img&&T.img[i],ready=im&&im.complete&&im.naturalWidth;if(!ready&&!T.draw)return null;
   c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');
-  if(ready)x.drawImage(im,px*.04,px*.04,px*.92,px*.92);
+  if(ready)x.drawImage(im,px*.01,px*.01,px*.98,px*.98);
   else{if(im&&!im.complete)return null;x.save();x.scale(px,px);x.translate(.04,.04);x.scale(.92,.92);T.draw[i](x);x.restore()}
   if(cache.size>500)cache.clear();cache.set(k,c);return c}
 window.CRUSH_THEMES={list:THEMES,tile,K,prep};
