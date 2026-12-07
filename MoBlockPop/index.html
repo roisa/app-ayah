@@ -597,21 +597,22 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #arc.land.drop #aSign{grid-area:sign;align-self:end;justify-self:center}
 #arc.land.drop #aIn{grid-template-areas:"sign board hud" "pad board rot"}
 #arc.land .rb.gl{width:clamp(44px,11vh,64px);height:clamp(44px,11vh,64px)}
-/* Block Drop upright: big board, the controller floats over its bottom edge, see-through until pressed */
-#arc.drop:not(.land) #aIn{position:relative;gap:8px}
-#arc.drop:not(.land) #aCtl{position:absolute;left:50%;transform:translateX(-50%);width:100vw;max-width:none;bottom:calc(var(--cr,40px)*-1 + 14px);z-index:4;pointer-events:none;padding:0 8px}
-#arc.drop:not(.land) #aPad,#arc.drop:not(.land) #aRot{pointer-events:auto;opacity:.5;transition:opacity .25s}
-#arc.drop:not(.land) #aPad:has(.on),#arc.drop:not(.land) #aRot:has(.on){opacity:.95;transition:opacity .05s}
-#arc.drop:not(.land) #aPad{--p:clamp(118px,34vw,170px)}
-#arc.drop:not(.land) #aCtl .rot{width:clamp(72px,21vw,110px);height:clamp(72px,21vw,110px)}
-#arc.drop:not(.land) #aHud{gap:8px;min-height:0;padding-left:calc(var(--moh,70px)*.95);justify-content:flex-start}
+/* Block Drop upright: one slim info row between the home and music buttons, controller under the board */
+#arc.drop:not(.land) #aSign{display:none}
+#arc.drop:not(.land) #aHud{position:fixed;z-index:6;top:calc(var(--safeT) + 10px);left:calc(clamp(50px,13vw,68px) + 16px);right:calc(clamp(50px,13vw,68px) + 16px);
+  width:auto;height:clamp(50px,13vw,68px);min-height:0;padding:0;gap:6px;justify-content:center;align-items:center}
+#arc.drop:not(.land) .acol{flex-direction:row;align-items:center;gap:6px}
+#arc.drop:not(.land) #aScore{--sh:clamp(42px,11.5vw,58px);min-width:calc(var(--sh)*1.9);font-size:calc(var(--sh)*.58)}
+#arc.drop:not(.land) #aBestBox{padding:2px 9px 2px 3px;font-size:clamp(14px,3.8vw,19px)}
+#arc.drop:not(.land) #aBestBox img{width:24px;height:24px}
+#arc.drop:not(.land) #aSide{flex-direction:column;gap:0;padding:3px 7px 2px;min-width:0;border-radius:12px}
 #arc.drop:not(.land) #aSide small{display:none}
-@media (max-width:380px){#arc.drop:not(.land) #aBestBox{display:none}#arc.drop:not(.land) #aScore{min-width:calc(var(--sh)*2)}}
-#arc.drop:not(.land) #aSide{flex-direction:row;gap:6px;padding:4px 10px}
-#arc.drop:not(.land) #aSide b{display:none}
-#arc.drop:not(.land) #aNext{width:46px;height:46px}
-#arc.drop:not(.land) #aScore{--sh:clamp(50px,13vw,70px)}
-#arc.drop:not(.land) .acol{flex-direction:row;align-items:center}
+#arc.drop:not(.land) #aNext{width:clamp(30px,8vw,40px);height:clamp(30px,8vw,40px)}
+#arc.drop:not(.land) #aSide b{display:block;font-size:11px;line-height:1.1;white-space:nowrap}
+#arc.drop:not(.land) #aIn{gap:12px}
+#arc.drop:not(.land) #awrap{margin-top:calc(var(--moh,70px)*.88)}
+#arc.drop:not(.land) #aCtl{width:100%;max-width:calc(var(--aw,340px) + 16px);justify-content:space-between}
+@media (max-width:360px){#arc.drop:not(.land) #aBestBox{display:none}}
 @media (prefers-reduced-motion:reduce){#aStars i.on{animation:none}}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
