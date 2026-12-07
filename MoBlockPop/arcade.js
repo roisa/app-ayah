@@ -34,7 +34,7 @@ function layout(){
   else{bw=aw;bh=A.mode==='drop'?ah-ctl.offsetHeight-12-Math.min(aw*.2,76)*.9:ah-hud.offsetHeight-14}
   const moL=Math.round(Math.min(bh*.24,140));if(land)bh-=moL*.92;
   CELL=Math.floor(Math.max(12,Math.min(bw/(CW+.56),(bh-8)/(RH+.56),90)));PAD=Math.round(Math.max(8,CELL*.28));window.ACELL=CELL;
-  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';document.documentElement.style.setProperty('--aw',Math.max(W,300)+'px');document.documentElement.style.setProperty('--moh',(land?moL:Math.round(A.mode==='drop'?Math.min(aw*.2,76):Math.min(W*.3,170,innerHeight*.14)))+'px');wrap.style.setProperty('--fb',Math.round(PAD*1.9)+'px');
+  const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2,d=DPR();cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';document.documentElement.style.setProperty('--aw',Math.max(W,300)+'px');document.documentElement.style.setProperty('--moh',(land?moL:Math.round(A.mode==='drop'?Math.min(aw*.2,76):Math.min(W*.3,170,innerHeight*.14)))+'px');wrap.style.setProperty('--fb',Math.round(PAD*(A.mode==='drop'?2.6:1.9))+'px');
   document.documentElement.style.setProperty('--abs',Math.min(W,H)+'px');cx.setTransform(d,0,0,d,0,0);
   /* Block Crush on a tall screen: board in the middle of the screen, score just above it */
   if(!land&&A.mode==='crush'){const top=area.top,hh=hud.offsetHeight,gap=12,want=(innerHeight-H)/2,minTop=top+hh+gap;

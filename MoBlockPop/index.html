@@ -578,6 +578,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #aSide small{color:#ffff01;-webkit-text-stroke:1px #4a2c14;paint-order:stroke fill}
 #arc:not(.drop) #aSide b{color:#ffff01}
 /* owner's candy-striped frame over the board edge; Mo leans on the board from behind */
+#arc.drop #aFrame{inset:calc(var(--fb,24px)*-.22);border-image:url(ui/arc/frame-glow.webp) 150 / var(--fb,24px) stretch}
 #aFrame{position:absolute;inset:0;z-index:2;pointer-events:none;border-style:solid;border-width:var(--fb,24px);border-image:url(ui/arc/frame.webp) 170 / var(--fb,24px) round}
 #awrap #amo{position:absolute;z-index:-1;left:3%;top:calc(var(--moh,120px)*-.9);height:var(--moh,120px);width:auto;transform-origin:50% 100%;animation:none}
 #awrap #amo.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1)}#awrap #amo.mega{animation:mega 1.1s cubic-bezier(.3,1.6,.5,1)}
@@ -618,29 +619,29 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #arc.drop #aCtl{display:none!important}
 /* how-to-play guide: Mo's green ribbon at the top and a hand showing the move */
 #dTut{display:none}#dTut.on{display:block}
-#dTutB{position:fixed;z-index:9;left:10px;right:10px;top:calc(var(--safeT) + 74px);display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:22px;pointer-events:none;
-  background:linear-gradient(180deg,#45d34f,#00aa0c 60%,#007d09);box-shadow:0 0 0 3.5px #fff8ee,0 0 0 6.5px #4a2c14,0 12px 18px rgba(0,40,0,.4);transform:rotate(-1.5deg)}
+#dTutB{position:fixed;z-index:9;left:50%;top:calc(var(--safeT) + 76px);width:min(96vw,600px);aspect-ratio:1100/325;margin-left:calc(min(96vw,600px)/-2);
+  display:flex;align-items:center;box-sizing:border-box;padding:3% 8% 3.5% 25%;pointer-events:none;background:url(ui/arc/banner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,40,0,.35))}
 #dTutB.pop{animation:tutPop .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes tutPop{from{transform:rotate(-1.5deg) scale(.6);opacity:0}to{transform:rotate(-1.5deg) scale(1);opacity:1}}
-#dTutB img{height:clamp(62px,17vw,90px);margin:-22px 0 -10px -4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-#dTutB b{font:400 clamp(19px,5.4vw,30px)/1.15 "Lilita One",sans-serif;color:#fff8ee;-webkit-text-stroke:1.5px #4a2c14;paint-order:stroke fill}
+@keyframes tutPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+#dTutB img{position:absolute;left:2%;bottom:14%;height:108%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+#dTutB b{position:relative;z-index:1;font:400 calc(min(96vw,600px)*.05)/1.1 "Lilita One",sans-serif;color:#fff8ee;-webkit-text-stroke:1.6px #4a2c14;paint-order:stroke fill;text-shadow:0 3px 0 rgba(74,44,20,.35)}
 #dTutB b em{font-style:normal;color:#ffff01}
 #dTutH{position:fixed;z-index:9;width:clamp(64px,min(22vw,15vh),120px);transform:translate(-50%,-30%);pointer-events:none}
 #dTut.done #dTutH{display:none}
 #dTutH .mv{position:relative}
 #dTutH img{display:block;width:100%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-#dTutH .chev{position:absolute;width:60%;left:20%;top:-62%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-#dTutH .ring{position:absolute;left:8%;top:-8%;width:44%;aspect-ratio:1;border-radius:50%;border:5px solid #fff8ee;box-shadow:0 0 0 3px #4a2c14;opacity:0}
-#dTut.a-L .chev{transform:scaleX(-1)}#dTut.a-D .chev{transform:rotate(90deg)}#dTut.a-T .chev{display:none}
+#dTutH .chev{position:absolute;width:80%;left:6%;top:-78%;aspect-ratio:1;background:center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+#dTut.a-R .chev{background-image:url(ui/arc/arrow-r.webp)}#dTut.a-L .chev{background-image:url(ui/arc/arrow-l.webp)}
+#dTut.a-D .chev{background-image:url(ui/arc/arrow-d.webp)}#dTut.a-T .chev{background-image:url(ui/arc/arrow-tap.webp);animation:tutRing 1s ease-out infinite}
 #dTut.a-R .mv{animation:tutR 1.3s ease-in-out infinite}#dTut.a-L .mv{animation:tutL 1.3s ease-in-out infinite}
-#dTut.a-D .mv{animation:tutD 1.2s ease-in infinite}#dTut.a-T .mv{animation:tutT 1s ease-in-out infinite}#dTut.a-T .ring{animation:tutRing 1s ease-out infinite}
+#dTut.a-D .mv{animation:tutD 1.2s ease-in infinite}#dTut.a-T .mv{animation:tutT 1s ease-in-out infinite}
 @keyframes tutR{0%{transform:translateX(-70px);opacity:0}15%{opacity:1}75%{transform:translateX(70px);opacity:1}100%{transform:translateX(70px);opacity:0}}
 @keyframes tutL{0%{transform:translateX(70px);opacity:0}15%{opacity:1}75%{transform:translateX(-70px);opacity:1}100%{transform:translateX(-70px);opacity:0}}
 @keyframes tutD{0%{transform:translateY(-70px);opacity:0}15%{opacity:1}70%{transform:translateY(70px);opacity:1}100%{transform:translateY(70px);opacity:0}}
 @keyframes tutT{0%,100%{transform:scale(1)}40%{transform:scale(.86)}}
-@keyframes tutRing{0%{transform:scale(.4);opacity:0}35%{opacity:1}100%{transform:scale(1.6);opacity:0}}
-@media (orientation:landscape){#dTutB{right:auto;width:min(36vw,440px);top:calc(var(--safeT) + 64px);padding:4px 12px 4px 4px}#dTutB img{height:clamp(48px,12vh,80px);margin:-12px 0 -6px -2px}#dTutB b{font-size:clamp(15px,3.6vh,26px)}}
-@media (prefers-reduced-motion:reduce){#dTut .mv,#dTut .ring{animation:none!important}}
+@keyframes tutRing{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+@media (orientation:landscape){#dTutB{left:12px;margin-left:0;width:min(44vw,520px);top:calc(var(--safeT) + 60px)}#dTutB b{font-size:calc(min(44vw,520px)*.05)}}
+@media (prefers-reduced-motion:reduce){#dTut .mv,#dTut .chev{animation:none!important}}
 @media (prefers-reduced-motion:reduce){#aStars i.on{animation:none}}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
@@ -779,7 +780,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 
 <!-- Block Drop: how-to-play guide -->
 <div id="dTut"><div id="dTutB"><img src="ui/arc/mo-peek.webp" alt=""><b id="dTutT"></b></div>
-  <div id="dTutH"><div class="mv"><svg class="chev" viewBox="0 0 60 60"><path d="M18 8 42 30 18 52" fill="none" stroke="#4a2c14" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8 42 30 18 52" fill="none" stroke="#fff8ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="ring"></i><img src="ui/hand.webp" alt=""></div></div></div>
+  <div id="dTutH"><div class="mv"><i class="chev"></i><img src="ui/hand.webp" alt=""></div></div></div>
 <div class="bgl" id="bgA"></div>
 <canvas id="fx"></canvas>
 <img id="hint" src="ui/hand.webp" alt="">
