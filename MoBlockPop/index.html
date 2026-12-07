@@ -536,6 +536,50 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 .aoScore .bigscore{margin-top:4px}
 .thm{margin:6px 0 8px}.thm b{display:block;font:400 22px 'Lilita One',sans-serif;color:var(--ink)}.thmT{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:4px}
 #bismGoal .thm{font-weight:400}
+
+/* ===== Block Drop / Crush: Baby Mo look (green #00aa0c, orange #ff6a00, yellow #ffff01, white #fff8ee) ===== */
+body.arcb .bgl{filter:blur(7px) saturate(1.15) brightness(1.04);transform:scale(1.08)}
+#abar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+/* glossy round buttons */
+#arc .rb.gl{position:relative;border-radius:50%;background:radial-gradient(circle at 50% 30%,#ffb26b,#ff6a00 58%,#d24f00);
+  box-shadow:0 0 0 3.5px #fff8ee,0 0 0 6px #4a2c14,0 6px 0 2px #4a2c14,0 10px 14px rgba(60,20,0,.35);border:0}
+#arc .rb.gl.mus{background:radial-gradient(circle at 50% 30%,#6fe36f,#00aa0c 58%,#007a08)}
+#arc .rb.gl::after{content:"";position:absolute;left:18%;right:18%;top:7%;height:34%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+#arc .rb.gl .ico{filter:brightness(0) invert(1) drop-shadow(0 2px 0 rgba(74,44,20,.6));width:58%;height:58%}
+#arc .rb.gl.mus.off{background:radial-gradient(circle at 50% 30%,#d8d0c4,#a89c8c 58%,#7d7266)}
+/* hanging level sign */
+#aSign{position:relative;margin-top:22px;min-width:clamp(160px,46vw,320px);max-width:60vw;padding:6px 22px 9px;border-radius:999px;text-align:center;
+  background:linear-gradient(180deg,#fffdf7,#fff8ee 55%,#ffe9c8);box-shadow:0 0 0 5px #00aa0c,0 0 0 7.5px #4a2c14,inset 0 -5px 0 rgba(255,106,0,.12),0 10px 16px rgba(0,50,0,.3)}
+#aSign::before,#aSign::after{content:"";position:absolute;top:-34px;width:7px;height:30px;border-radius:4px;
+  background:repeating-linear-gradient(160deg,#d9a35a 0 5px,#9a6424 5px 9px);box-shadow:0 0 0 1.5px #4a2c14}
+#aSign::before{left:22%}#aSign::after{right:22%}
+#aSignT{display:block;font:400 clamp(24px,6.6vw,40px)/1.05 "Lilita One",sans-serif;color:#ff6a00;-webkit-text-stroke:1.5px #4a2c14;paint-order:stroke fill;text-shadow:0 3px 0 rgba(74,44,20,.25)}
+#aSignS{display:block;font:800 clamp(15px,4vw,22px)/1.15 "Baloo 2",sans-serif;color:#4a2c14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* score: glossy green pill with cream and orange rims, stars on top */
+.acol{gap:10px}
+#aStars{display:flex;gap:2px;margin-bottom:-26px;z-index:2;position:relative}
+#aStars i{width:clamp(30px,8vw,44px);height:clamp(30px,8vw,44px);background:url(art/star-grey.webp) center/contain no-repeat;filter:drop-shadow(0 2px 0 rgba(74,44,20,.4))}
+#aStars i:nth-child(2){margin-top:-10px;width:clamp(36px,9.5vw,52px);height:clamp(36px,9.5vw,52px)}
+#aStars i.on{background-image:url(art/star-gold.webp);animation:starIn .5s cubic-bezier(.3,1.6,.5,1) both}
+#arc.drop #aStars{display:none}
+#aScore{position:relative;overflow:hidden;padding:10px 26px 10px;border-radius:999px;color:#ffff01;
+  background:linear-gradient(180deg,#45d34f,#00aa0c 55%,#007d09);
+  box-shadow:0 0 0 4px #fff8ee,0 0 0 8px #ff6a00,0 0 0 10.5px #4a2c14,inset 0 -6px 0 rgba(0,60,0,.25),0 12px 18px rgba(0,50,0,.35)}
+#aScore::before{content:"";position:absolute;left:10%;right:10%;top:4%;height:40%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#arc:not(.drop) #aScore{padding-top:18px}
+/* progress bar */
+#aGoal{height:26px;border-radius:13px;background:#0a5a12;box-shadow:0 0 0 3.5px #fff8ee,0 0 0 6px #4a2c14,inset 0 3px 4px rgba(0,0,0,.35)}
+#aGoal i{border-radius:13px;background:linear-gradient(180deg,#ffff9a,#ffff01 45%,#ffc400);box-shadow:inset 0 -3px 0 rgba(255,106,0,.35)}
+#aGoal span{font-size:16px;line-height:26px;color:#fff8ee;-webkit-text-stroke:1.5px #4a2c14}
+#aBestBox{display:none}#arc.drop #aBestBox{display:flex}
+/* moves / next box */
+#aSide{background:linear-gradient(180deg,#45d34f,#00aa0c 55%,#007d09);box-shadow:0 0 0 3.5px #fff8ee,0 0 0 6px #ff6a00,0 0 0 8px #4a2c14,0 8px 12px rgba(0,50,0,.3)}
+#aSide small{color:#ffff01;-webkit-text-stroke:1px #4a2c14;paint-order:stroke fill}
+#arc:not(.drop) #aSide b{color:#ffff01}
+/* Mo peeks from behind the board */
+#awrap #amo{position:absolute;z-index:-1;left:4%;top:calc(var(--moh,120px)*-.56);height:var(--moh,120px);width:auto;transform-origin:50% 100%}
+#arc.land #awrap #amo{left:-2%}
+@media (prefers-reduced-motion:reduce){#aStars i.on{animation:none}}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
 </head>
@@ -647,19 +691,17 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 <!-- BLOCK DROP / BLOCK CRUSH -->
 <section id="arc" class="scr">
   <div class="bar" id="abar">
-    <button class="rb" id="aHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
-    <span class="chipL" id="aChip"></span>
-    <span class="best" id="aBestBox"><img src="art/trophy.webp" alt=""><span id="aBestN">0</span></span>
-    <span class="sp"></span>
-    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+    <button class="rb gl" id="aHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <div id="aSign"><b id="aSignT"></b><span id="aSignS"></span></div>
+    <button class="rb mus gl" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
   </div>
   <div id="aArea"><div id="aIn">
     <div id="aHud">
-      <div class="amo"><img class="gmo" id="amo" src="../home/mo.webp" alt=""></div>
-      <div class="acol"><div id="aScore">0</div><div id="aGoal"><i></i><span id="aGoalN"></span></div></div>
+      <div class="acol"><div id="aStars"><i></i><i></i><i></i></div><div id="aScore">0</div><div id="aGoal"><i></i><span id="aGoalN"></span></div>
+        <span class="best" id="aBestBox"><img src="art/trophy.webp" alt=""><span id="aBestN">0</span></span></div>
       <div id="aSide"><small id="aSideL"></small><canvas id="aNext"></canvas><b id="aSideN"></b></div>
     </div>
-    <div id="awrap"><canvas id="ac"></canvas></div>
+    <div id="awrap"><img class="gmo" id="amo" src="../home/mo.webp" alt=""><canvas id="ac"></canvas></div>
     <div id="aCtl">
       <div id="aPad" aria-label="Move">
         <button class="u" data-k="H" aria-label="Drop"><svg viewBox="0 0 24 24"><path d="M4 15l8-8 8 8" fill="none" stroke="#4a2c14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1703,6 +1745,7 @@ let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add
 let cur='home';
 function show(s,push=true){
   document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===s));cur=s;try{musicLevel()}catch(e){}
+  document.body.classList.toggle('arcb',s==='arc');
   if(s!=='game'){hideHint();fxxClear()}
   if(s==='home')requestAnimationFrame(placeHand);
   if(push){try{history.pushState({s,i:((history.state&&history.state.i)||0)+1},'')}catch(e){}}
