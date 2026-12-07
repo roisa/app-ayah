@@ -38,7 +38,7 @@ addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='arc')layout()
 /* board panel: night glass with the gold rim, like the Block Pop board */
 function panel(){const W=CELL*CW+PAD*2,H=CELL*RH+PAD*2;cx.clearRect(0,0,W,H);
   rr(cx,2,2,W-4,H-4,PAD*1.2);cx.fillStyle='#ffc23a';cx.fill();cx.lineWidth=3;cx.strokeStyle=OUT;cx.stroke();
-  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3b2d93');g.addColorStop(1,'#231868');
+  const bc=A.mode==='crush'&&Crush.theme?Crush.theme.b:['#3b2d93','#231868'];const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,bc[0]);g.addColorStop(1,bc[1]);
   rr(cx,PAD*.55,PAD*.55,W-PAD*1.1,H-PAD*1.1,PAD*.8);cx.fillStyle=g;cx.fill();cx.lineWidth=2.5;cx.strokeStyle=OUT;cx.stroke();
   cx.fillStyle='rgba(255,255,255,.07)';for(let y=0;y<RH;y++)for(let x=0;x<CW;x++){rr(cx,PAD+x*CELL+CELL*.06,PAD+y*CELL+CELL*.06,CELL*.88,CELL*.88,CELL*.2);cx.fill()}}
 const blk=(c,X,Y,s)=>cx.drawImage(sprite(c,s,skin),X,Y,s,s);
@@ -49,7 +49,11 @@ function start(mode){A.mode=mode;A.over=false;A.busy=true;cancelAnimationFrame(r
   $('#aBestBox').style.display=crush?'none':'';$('#aCtl').style.display=crush?'none':'';
   if(mode==='drop')Drop.init();else Crush.init();
   nextBg();show('arc');layout();requestAnimationFrame(layout);
-  $('#bismGoal').textContent=t(crush?'crushHow':'dropHow');ov('bism',true);
+  const bg=$('#bismGoal');bg.textContent=t(crush?'crushHow':'dropHow');
+  if(crush){const T=Crush.theme,row=document.createElement('div');row.className='thm';row.innerHTML=`<b>${t('th')[T.id]||T.id}</b>`;const pv=document.createElement('div');pv.className='thmT';
+    Crush.cols.forEach((c,i)=>{const k=document.createElement('canvas'),s=44,d=DPR();k.width=k.height=Math.round(s*d);k.style.width=k.style.height=s+'px';const tl=CRUSH_THEMES.tile(T,i,Math.round(s*d));if(tl)k.getContext('2d').drawImage(tl,0,0);else{const im=T.img&&T.img[i];if(im)im.onload=()=>{const t2=CRUSH_THEMES.tile(T,i,Math.round(s*d));t2&&k.getContext('2d').drawImage(t2,0,0)}}pv.appendChild(k)});
+    row.appendChild(pv);bg.prepend(row)}
+  ov('bism',true);
   window.bismHook=()=>{A.busy=false;A.last=now();if(mode==='crush')Crush.hintAt=now()};
   raf=requestAnimationFrame(loop)}
 A.start=start;
@@ -166,7 +170,8 @@ const Crush={
   init(){const little=age==='little';CW=RH=little?7:8;this.cols=little?[0,2,3,5,6]:[0,2,3,5,6,7];
     this.key='crush_'+age;this.lv=store.get(this.key,1);this.target=little?250+this.lv*120:400+this.lv*220;
     this.limit=little?0:Math.min(30,18+Math.floor(this.lv/4));this.used=0;this.extra=false;this.sel=null;this.pops=[];this.beams=[];this.hint=null;this.hintAt=now();
-    $('#aChip').textContent=t('crush')+' · '+tf('lvShort',{n:this.lv});setScore(0);this.side();
+    const TL=CRUSH_THEMES.list;this.theme=TL[(this.lv-1)%TL.length];
+    $('#aChip').textContent=tf('lvShort',{n:this.lv})+' · '+(t('th')[this.theme.id]||this.theme.id);setScore(0);this.side();
     do{this.g=Array.from({length:RH},()=>Array.from({length:CW},()=>this.cell()));this.fixStart()}while(!this.anyMove())},
   cell(c){return{c:c==null?this.cols[Math.floor(Math.random()*this.cols.length)]:c,sp:null,ox:0,oy:0,s:1}},
   fixStart(){for(let y=0;y<RH;y++)for(let x=0;x<CW;x++){let n=0;while(n++<20&&((x>1&&this.g[y][x-1].c===this.g[y][x].c&&this.g[y][x-2].c===this.g[y][x].c)||(y>1&&this.g[y-1][x].c===this.g[y][x].c&&this.g[y-2][x].c===this.g[y][x].c)))this.g[y][x].c=this.cols[Math.floor(Math.random()*this.cols.length)]}},
@@ -174,6 +179,7 @@ const Crush={
     $('#aSideL').textContent=this.limit?t('movesL'):t('target');
     $('#aSideN').textContent=this.limit?Math.max(0,this.limit-this.used):'';
     const k=Math.min(1,A.score/this.target);$('#aGoal').style.setProperty('--k',(k*100).toFixed(1)+'%');$('#aGoalN').textContent=A.score.toLocaleString()+' / '+this.target.toLocaleString()},
+  tile(c,X,Y,s){const i=this.cols.indexOf(c),d=DPR(),px=Math.max(8,Math.round(s*d/4)*4),tl=i>=0&&CRUSH_THEMES.tile(this.theme,i,px);if(tl)cx.drawImage(tl,X,Y,s,s);else cx.drawImage(sprite(c,Math.round(s),skin),X,Y,s,s)},
   at(x,y){return x>=0&&y>=0&&x<CW&&y<RH?this.g[y][x]:null},
   pos(e){const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left-PAD)/CELL),Math.floor((e.clientY-r.top-PAD)/CELL)]},
   down(e){if(A.busy||A.over||paused())return;const [x,y]=this.pos(e);if(!this.at(x,y))return;this.hintAt=now();this.hint=null;
@@ -261,7 +267,7 @@ const Crush={
       cx.save();cx.translate(X+CELL/2,Y+CELL/2);if(wob)cx.rotate(wob);
       if(Y<PAD){cx.globalAlpha=Math.max(0,1-(PAD-Y)/CELL)}
       if(c.sp==='star'){const i=FX.star;cx.rotate(T/600);if(i&&i.complete)cx.drawImage(i,-s*.55,-s*.55,s*1.1,s*1.1);cx.restore();continue}
-      cx.drawImage(sprite(c.c,Math.round(s),skin),-s/2,-s/2,s,s);
+      this.tile(c.c,-s/2,-s/2,s);
       if(c.sp==='h'||c.sp==='v'){cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=Math.max(2,s*.09);cx.lineCap='round';cx.beginPath();
         for(const o of [-.16,.16]){if(c.sp==='h'){cx.moveTo(-s*.3,o*s);cx.lineTo(s*.3,o*s)}else{cx.moveTo(o*s,-s*.3);cx.lineTo(o*s,s*.3)}}cx.stroke();
         const a=s*.36,b=s*.12;cx.fillStyle='#fff';cx.beginPath();if(c.sp==='h'){cx.moveTo(-a,0);cx.lineTo(-a+b,-b);cx.lineTo(-a+b,b);cx.moveTo(a,0);cx.lineTo(a-b,-b);cx.lineTo(a-b,b)}else{cx.moveTo(0,-a);cx.lineTo(-b,-a+b);cx.lineTo(b,-a+b);cx.moveTo(0,a);cx.lineTo(-b,a-b);cx.lineTo(b,a-b)}cx.fill()}
@@ -269,7 +275,7 @@ const Crush={
       cx.restore();
       if(sel){cx.save();cx.strokeStyle='#fff';cx.lineWidth=3;rr(cx,PAD+x*CELL+1,PAD+y*CELL+1,CELL-2,CELL-2,CELL*.24);cx.stroke();cx.restore()}}
     this.pops=this.pops.filter(p=>T-p.t0<p.d);this.pops.forEach(p=>{const k=(T-p.t0)/p.d,s=CELL*(1+.3*k)*(1-k*.9);cx.save();cx.globalAlpha=1-k;
-      if(p.c>=0)cx.drawImage(sprite(p.c,Math.max(4,Math.round(s)),skin),PAD+(p.x+.5)*CELL-s/2,PAD+(p.y+.5)*CELL-s/2,s,s);cx.restore()});
+      if(p.c>=0)this.tile(p.c,PAD+(p.x+.5)*CELL-s/2,PAD+(p.y+.5)*CELL-s/2,Math.max(4,s));cx.restore()});
     this.beams=this.beams.filter(b=>T-b.t0<b.d);cx.save();cx.globalCompositeOperation='lighter';this.beams.forEach(b=>{const k=(T-b.t0)/b.d,a=1-k;
       if(b.line){const w=CELL*(.9-.6*k);cx.fillStyle=`rgba(255,245,190,${a})`;if(b.line==='h'){rr(cx,PAD,PAD+(b.y+.5)*CELL-w/2,CELL*CW,w,w/2)}else if(b.line==='v'){rr(cx,PAD+(b.x+.5)*CELL-w/2,PAD,w,CELL*RH,w/2)}else{const r=CELL*(1+1.2*k);cx.beginPath();cx.arc(PAD+(b.x+.5)*CELL,PAD+(b.y+.5)*CELL,r,0,7)}cx.fill()}
       else{cx.strokeStyle=`rgba(255,240,170,${a})`;cx.lineWidth=3;cx.beginPath();cx.moveTo(PAD+(b.x0+.5)*CELL,PAD+(b.y0+.5)*CELL);cx.lineTo(PAD+(b.x1+.5)*CELL,PAD+(b.y1+.5)*CELL);cx.stroke()}});cx.restore()}

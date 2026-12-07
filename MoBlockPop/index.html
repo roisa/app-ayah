@@ -534,6 +534,8 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 @media (max-height:500px){#arc.land.drop #aIn{gap:6px 24px}#arc.land.drop .amo .gmo{height:11vh}#arc.land.drop #aHud{gap:6px}#arc.land.drop #aNext{width:52px;height:52px}#arc.land.drop #aSide{padding:3px 8px}}
 #arc:not(.drop) #aCtl{display:none!important}
 .aoScore .bigscore{margin-top:4px}
+.thm{margin:6px 0 8px}.thm b{display:block;font:400 22px 'Lilita One',sans-serif;color:var(--ink)}.thmT{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+#bismGoal .thm{font-weight:400}
 @media (prefers-reduced-motion:reduce){#nextMedal.near,#bwrap.fever::before,.ftag{animation:none}}
 </style>
 </head>
@@ -827,6 +829,7 @@ adv:'Adventure',advS:'Collect the treasures',end:'Endless',endS:'Pop as many as 
  overT:'No more room!',tryP:"There is no space left. Let's try this level again!",overP:'Great game! There is no space left for these blocks.',stuckP:'There is no space for these blocks. Let\'s make some room!',
  score:'Score',drop:'Block Drop',dropS:'Fill a row as blocks fall',crush:'Block Crush',crushS:'Match 3 of one colour',
  dropHow:'Tap to turn · Slide to move · Swipe down to drop',crushHow:'Slide a block to swap it. Match 3 or more of one colour!',
+ th:{candy:'Candy Land',masjid:'Masjid Night',dino:'Dino Eggs',jewel:'Jewel Box',fruit:'Fruit Garden',ball:'Ball Park',kaaba:'Hajj & Umrah',toys:'Toy Box',ramadan:'Ramadan',ocean:'Under the Sea',space:'Space',farm:'Farm Friends',quran:'Animals in the Quran',veg:'Veggie Patch',kue:'Kue Party',dessert:'Sweet Bakery',bugs:'Bug Garden',vehicle:'Things That Go',weather:'Sky & Weather',flower:'Flower Garden',school:'School Bag',pets:'Pet Friends',birds:'Bird Garden',dinos:'Dino Friends',shapes:'Islamic Patterns',breakfast:'Breakfast',nature:'Nature Walk',camping:'Camping',seashell:'Beach Treasures',icecream:'Ice Cream'},
  lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Goal',shuffle:'Shuffle!',crushWin:'Level {n} complete!',
  nextL:'Next',medalBook:'Medal Book',medalBookS:'Win medals in Endless and 9×9 Squares',medalsGame:'Medals this game:',
  md:{moon:'Bronze Crescent',star:'Silver Star',lantern:'Gold Lantern',palm:'Date Palm',masjid:'Masjid Medal',camel:'Caravan',champion:'Champion',diamond:'Golden Star'},
@@ -862,6 +865,7 @@ adv:'Petualangan',advS:'Kumpulkan hartanya',end:'Tanpa Batas',endS:'Letuskan seb
  overT:'Papan penuh!',tryP:'Tidak ada tempat lagi. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Tidak ada tempat lagi untuk balok ini.',stuckP:'Tidak ada tempat untuk balok ini. Ayo buat ruang!',
  score:'Skor',drop:'Blok Jatuh',dropS:'Penuhi baris saat balok jatuh',crush:'Blok Ledak',crushS:'Cocokkan 3 warna sama',
  dropHow:'Ketuk untuk putar · Geser untuk pindah · Usap ke bawah untuk jatuhkan',crushHow:'Geser balok untuk menukar. Cocokkan 3 atau lebih warna yang sama!',
+ th:{candy:'Negeri Permen',masjid:'Malam di Masjid',dino:'Telur Dino',jewel:'Kotak Permata',fruit:'Kebun Buah',ball:'Taman Bola',kaaba:'Haji & Umrah',toys:'Kotak Mainan',ramadan:'Ramadan',ocean:'Bawah Laut',space:'Luar Angkasa',farm:'Teman di Peternakan',quran:'Hewan dalam Al-Quran',veg:'Kebun Sayur',kue:'Pesta Kue',dessert:'Toko Kue Manis',bugs:'Taman Serangga',vehicle:'Kendaraan',weather:'Langit & Cuaca',flower:'Taman Bunga',school:'Tas Sekolah',pets:'Hewan Peliharaan',birds:'Taman Burung',dinos:'Teman Dino',shapes:'Pola Islami',breakfast:'Sarapan',nature:'Jalan-jalan di Alam',camping:'Berkemah',seashell:'Harta Pantai',icecream:'Es Krim'},
  lvUp:'Level {n}! MasyaAllah!',lvShort:'Level {n}',target:'Target',shuffle:'Diacak!',crushWin:'Level {n} selesai!',
  nextL:'Berikutnya',medalBook:'Buku Medali',medalBookS:'Menangkan medali di Tanpa Batas dan Kotak 9×9',medalsGame:'Medali permainan ini:',
  md:{moon:'Bulan Sabit Perunggu',star:'Bintang Perak',lantern:'Lentera Emas',palm:'Pohon Kurma',masjid:'Medali Masjid',camel:'Kafilah',champion:'Juara',diamond:'Bintang Emas'},
@@ -1931,6 +1935,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 /* for automated tests only */
 window.__mbp={rest:sec=>{playSec=sec},fever:()=>startFever(),get feverOn(){return feverOn()},medals:()=>store.get('medals',{}),get N(){return N},bg:id=>{bgNow=id;store.set('bg',id);showBg(id)},get bgNow(){return bgNow},BGS,geo:()=>({GX,GY,CELL}),idle:ms=>{lastAct=performance.now()-ms},get G(){return G},SH,fits,placePiece,genLevel,deal,get ghost(){return ghost}};
 </script>
+<script src="crush-themes.js"></script>
 <script src="arcade.js"></script>
 </body>
 </html>
