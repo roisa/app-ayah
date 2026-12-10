@@ -1,5 +1,5 @@
 // Mo Ocean Explorer: offline support. Bump VERSION when files change.
-const VERSION = 'moox-v1';
+const VERSION = 'moox-v2';
 // Needed to open the game at all.
 const CORE = [
   './', 'css/scene.css', 'css/style.css', 'icons/favicon-32.png', 'icons/icon-192.png',
