@@ -132,7 +132,19 @@ img{-webkit-user-drag:none}
 /* ===== Bubble Caravan (a chain of bubbles rolling along a track) ===== */
 .mode.z .in{background:linear-gradient(160deg,#ffc46b,#f07a2a)}
 .mode.z{animation-delay:-.7s}
+.mode .in img.cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mode .in .badge{z-index:2}
 #zgame{background:none}
+.scene.sk-caravan{background:#f3c96a url(art/caravan/bg-portrait.webp) center/cover no-repeat}
+@media (orientation:landscape){.scene.sk-caravan{background-image:url(art/caravan/bg-landscape.webp)}}
+#zBadge{position:relative;flex:none;width:clamp(46px,12vw,58px);aspect-ratio:520/509;background:url(art/caravan/badge.webp) center/contain no-repeat;display:grid;place-items:center;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+#zBadge b{font:400 clamp(20px,5.4vw,26px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px #6b3a10;paint-order:stroke fill;text-shadow:0 2px 0 #6b3a10}
+#zProg{position:relative;flex:1;max-width:300px;min-width:110px;height:auto;aspect-ratio:520/125;margin-top:10px;background:url(art/caravan/bar.webp) center/100% 100% no-repeat;display:block;gap:0}
+#zProg .fillw{position:absolute;left:12.5%;right:12.5%;top:27%;bottom:27%}
+#zFill{position:absolute;left:0;top:0;bottom:0;width:0;border:solid transparent;border-width:0 6px;border-image:url(art/caravan/bar-fill.webp) 0 46 fill / 0 6px stretch;transition:width .35s}
+#zCamel{position:absolute;bottom:38%;left:12.5%;height:150%;width:auto;transform:translateX(-50%);transition:left .35s;animation:camelBob .5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+@keyframes camelBob{to{transform:translate(-50%,-6%) rotate(-3deg)}}
+#zMoBox{height:62px}
 #zgame .bar{padding:calc(8px + var(--safeT)) 12px 4px;gap:clamp(6px,1.6vw,12px);position:relative;z-index:2}
 #zgame .rb{width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px)}
 #zProg{flex:1;max-width:280px;display:flex;align-items:center;gap:4px;min-width:90px}
@@ -417,7 +429,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
     </div>
     <div class="modes modes2">
       <button class="mode z" id="goCar"><img class="tapHand" src="ui/hand.webp" alt="">
-        <span class="in"><canvas id="cvCar" width="300" height="300"></canvas><span class="badge" id="carBadge"></span></span>
+        <span class="in"><img class="cardart" src="art/caravan/card.webp" alt=""><span class="badge" id="carBadge"></span></span>
         <span class="lbl"><span data-t="car">Bubble Caravan</span><small data-t="carS">Stop the rolling bubbles!</small></span>
       </button>
     </div>
@@ -467,9 +479,9 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 <section id="zgame" class="scr">
   <div class="bar" id="zbar">
     <button class="rb" id="zHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
-    <span class="chipL" id="zChip"></span>
-    <div id="zProg"><img src="items/camel.webp" alt=""><i><b id="zFill"></b></i></div>
-    <div id="zMoBox"><img class="gmo" id="zmo" src="art/mo-point.webp" alt=""><span class="bub" id="zbub"></span></div>
+    <div id="zBadge"><b id="zChip"></b></div>
+    <div id="zProg"><div class="fillw"><i id="zFill"></i></div><img id="zCamel" src="art/caravan/camel-hud.webp" alt=""></div>
+    <div id="zMoBox"><img class="gmo" id="zmo" src="art/caravan/mo-ride.webp" alt=""><span class="bub" id="zbub"></span></div>
     <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
     <button class="rb hold" id="zRestart" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg><span class="ring"></span><span class="tip" data-t="holdR">Hold to start again</span></button>
   </div>
@@ -750,7 +762,7 @@ const skinImg={};
 function skinB(sk,col){if(col===RB||sk==='classic')return artB(col);if(!SKIN_ART[sk])return null;
   const k=sk+col;let i=skinImg[k];if(!i){i=new Image();i.onload=()=>{i.ok=1;sprites.clear()};i.src='art/skins/'+sk+'/b'+col+'.webp';skinImg[k]=i}return i.ok?i:null}
 let skin='classic';
-function setScene(sk){const sc=document.querySelector('.scene');SKINS.forEach(k=>sc.classList.toggle('sk-'+k,k===sk))}
+function setScene(sk){const sc=document.querySelector('.scene');SKINS.forEach(k=>sc.classList.toggle('sk-'+k,k===sk));sc.classList.toggle('sk-caravan',sk==='caravan')}
 const sprites=new Map();
 function sprite(col,it,s,sk=skin){
   const d=DPR(),px=Math.max(4,Math.round(s*d)),k=sk+'|'+col+'|'+(it||'')+'|'+px;let c=sprites.get(k);
@@ -1192,7 +1204,7 @@ function startGame(mode,level,resume){
 }
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));if(!G)return;G.busy=false;afterMove();
   if(!store.get('hinted',0))setTimeout(showHint,900)};
-function levelWin(){
+function levelWin(){$('#win .mo').src='art/mo-jump.webp';
   const n=G.level,st=G.shots<=G.par?3:G.shots<=G.par*1.5?2:1;
   prog.stars[n]=Math.max(prog.stars[n]||0,st);prog.open=Math.max(prog.open,Math.min(LEVELS,n+1));store.set('prog',prog);
   sfx.win();say(t('sayAlh'));confetti();fxDirty=true;moYay();
@@ -1290,6 +1302,10 @@ let ZW=18,ZH=24;const ZD=2,ZMOUTH=2.2;   // 24 x 18 in landscape (the tracks are
 let Z=null,ZU=20,zTrack=null;
 const zc=$('#zc'),zx=zc.getContext('2d');
 let zProgDone=store.get('car',{open:1,best:0});
+/* the owner's Bubble Caravan art (art/caravan) */
+const CAR={};['road-sand','road-stone','road-gold','cave-sand','cave-stone','tent','turret-base','turret-barrel','turret-cup','camel-walk1','camel-walk2','camel-push','camel-jump'].forEach(k=>{
+  const i=new Image();i.onload=()=>{i.ok=1;if(cur==='zgame'&&Z&&k.startsWith('road'))zLayout()};i.src='art/caravan/'+k+'.webp';CAR[k]=i});
+const ROADS=['road-sand','road-stone','road-gold'],CAVES=['cave-sand','cave-stone','cave-sand'];
 function chaikin(pts,it){for(let k=0;k<it;k++){const o=[pts[0]];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(pts[pts.length-1]);pts=o}return pts}
 /* the tracks (they leave room around the launcher) */
 function zPath(kind,mirror,land){
@@ -1304,7 +1320,7 @@ function zPath(kind,mirror,land){
 function zPos(s){const P=Z.path,c=P.cum;if(s<=0)return P.pts[0];if(s>=P.L)return P.pts[P.pts.length-1];
   let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<=s)lo=m;else hi=m}
   const k=(s-c[lo])/((c[hi]-c[lo])||1),a=P.pts[lo],b=P.pts[hi];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
-const zVisible=b=>b.ds>-.5;
+const zVisible=b=>b.ds>zEntry()-.3;   // bubbles still inside the cave can't be seen or hit
 /* ---------- start a stage ---------- */
 function zStart(stage){
   const little=age==='little',kinds=['spiral','snake','square'];
@@ -1320,8 +1336,8 @@ function zStart(stage){
     Z.ch.push({c});prev2=prev;prev=c}
   Z.base=-(n-1)*ZD-1;Z.ch.forEach((b,i)=>b.ds=Z.base+i*ZD);
   Z.cur=zPick();Z.next=zPick();
-  skin=eskin();setScene(skin);sprites.clear();
-  $('#zChip').textContent=tf('stage',{n:stage});zProgress();
+  Z.road=(stage-1)%3;skin=eskin();setScene('caravan');sprites.clear();
+  $('#zChip').textContent=stage;$('#zBadge').setAttribute('aria-label',tf('stage',{n:stage}));zProgress();
   show('zgame');zLayout();
   $('#bismGoal').textContent=t('carHint');ov('bism',true);
 }
@@ -1330,10 +1346,10 @@ function zPick(){const vis=Z.ch.filter(zVisible),pool=(vis.length?vis:Z.ch).map(
   // little ones often get a colour that is at the front of the chain
   if(age==='little'&&vis.length&&Math.random()<.5){const front=vis.slice(-8);return front[Math.floor(Math.random()*front.length)].c}
   return pool[Math.floor(Math.random()*pool.length)]}
-function zProgress(){const done=Z.total-Z.ch.length;$('#zFill').style.width=`calc(${(done/Z.total*100).toFixed(1)}% - 6px)`}
+function zProgress(){const k=(Z.total-Z.ch.length)/Z.total;$('#zFill').style.width=`max(12px,${(k*100).toFixed(1)}%)`;$('#zCamel').style.left=`calc(12.5% + ${(k*75).toFixed(1)}%)`}
 /* ---------- layout ---------- */
 function zLayout(){if(!Z)return;
-  const land=innerWidth>innerHeight*1.15;if(Z.path.land!==land)Z.path=zPath(Z.path.kind,Z.path.mirror,land);
+  const land=innerWidth>innerHeight*1.15;if(Z.path.land!==land)Z.path=zPath(Z.path.kind,Z.path.mirror,land);Z.path.entry=null;
   ZW=land?24:18;ZH=land?18:24;
   const area=$('#zArea'),aw=area.clientWidth-12,ah=area.clientHeight-8,d=DPR();
   ZU=Math.max(8,Math.min(aw/ZW,ah/ZH,48));const cw=ZW*ZU,ch=ZH*ZU;
@@ -1343,16 +1359,19 @@ function zLayout(){if(!Z)return;
 addEventListener('resize',()=>{if(cur==='zgame')zLayout()});
 addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='zgame')zLayout()},250));
 function zMakeTrack(cw,ch,d){const c=document.createElement('canvas');c.width=Math.round(cw*d);c.height=Math.round(ch*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
-  // a soft glass panel so the track stands out on every world background
-  rr(x,2,2,cw-4,ch-4,ZU*1.2);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.lineWidth=2;x.strokeStyle='rgba(255,255,255,.5)';x.stroke();
-  const P=Z.path.pts,line=()=>{x.beginPath();P.forEach(([px,py],i)=>i?x.lineTo(px*ZU,py*ZU):x.moveTo(px*ZU,py*ZU))};
+  const s0=zEntry()-.6,P=Z.path.pts.filter((q,i)=>Z.path.cum[i]>=s0),line=()=>{x.beginPath();P.forEach(([px,py],i)=>i?x.lineTo(px*ZU,py*ZU):x.moveTo(px*ZU,py*ZU))};
   x.lineJoin='round';x.lineCap='round';
-  x.save();x.translate(0,ZU*.25);line();x.lineWidth=ZU*2.9;x.strokeStyle='rgba(30,15,0,.25)';x.stroke();x.restore();
-  line();x.lineWidth=ZU*2.75;x.strokeStyle=OUT;x.stroke();
-  line();x.lineWidth=ZU*2.35;x.strokeStyle='#f3d18f';x.stroke();
-  line();x.lineWidth=ZU*1.5;x.strokeStyle='#f9e2b0';x.stroke();
-  x.setLineDash([ZU*.35,ZU*.9]);line();x.lineWidth=ZU*.18;x.strokeStyle='rgba(180,120,50,.35)';x.stroke();x.setLineDash([]);
+  // soft shadow under the road
+  x.save();x.translate(0,ZU*.3);line();x.lineWidth=ZU*3.1;x.strokeStyle='rgba(90,50,0,.28)';x.stroke();x.restore();
+  const T=CAR[ROADS[Z.road]];
+  if(T&&T.ok){const RW=2.9,k=T.height/RW,step=.18,L=Z.path.L;   // k: texture pixels per bubble unit
+    for(let s=s0;s<L;s+=step){const [px,py]=zPos(s),[ax,ay]=zPos(Math.max(0,s-.25)),[bx,by]=zPos(Math.min(L,s+.25));
+      const ang=Math.atan2(by-ay,bx-ax),sw=Math.min(T.width-1,step*k*1.7);let sx=(s*k)%T.width;if(sx+sw>T.width)sx=T.width-sw;
+      x.save();x.translate(px*ZU,py*ZU);x.rotate(ang);x.drawImage(T,sx,0,sw,T.height,-step*ZU*.85,-RW*ZU/2,step*ZU*1.7,RW*ZU);x.restore()}}
+  else{line();x.lineWidth=ZU*2.75;x.strokeStyle=OUT;x.stroke();line();x.lineWidth=ZU*2.35;x.strokeStyle='#f3d18f';x.stroke()}
   return c}
+/* where the road comes onto the board (the cave sits there) */
+function zEntry(){if(Z.path.entry!=null)return Z.path.entry;let s=0;for(;s<Z.path.L;s+=.2){const [px,py]=zPos(s);if(px>1.7&&py>1.5&&px<ZW-1.7&&py<ZH-.6)break}return Z.path.entry=s}   // the whole cave fits on the board
 /* ---------- update ---------- */
 let zLast=0;
 function zUpdate(now){
@@ -1401,7 +1420,7 @@ function zPop(lo,hi,combo){
 function zCombo(i,combo){if(!Z||i<=0||i>=Z.ch.length)return;const r=zRun(i);if(r[1]-r[0]+1>=3)zPop(r[0],r[1],combo)}
 function zCheer(i){const w=t('cheer')[i];const e=document.createElement('div');e.className='cheer c'+(1+(cheerN++%4));e.innerHTML=`<b>${w}</b><small>${t('cheerM')[i]}</small>`;
   $('#zwrap').appendChild(e);setTimeout(()=>e.remove(),1300);zYay();if(i>=1)say(w)}
-function zYay(){const m=$('#zmo');m.classList.remove('yay');void m.offsetWidth;m.classList.add('yay');m.src='art/mo-jump.webp';clearTimeout(zYay.t);zYay.t=setTimeout(()=>m.src='art/mo-point.webp',1100)}
+function zYay(){const m=$('#zmo');m.classList.remove('yay');void m.offsetWidth;m.classList.add('yay');m.src='art/caravan/mo-cheer.webp';clearTimeout(zYay.t);zYay.t=setTimeout(()=>m.src='art/caravan/mo-ride.webp',1100)}
 function zSay(txt){const b=$('#zbub');b.textContent=txt;b.classList.add('on');clearTimeout(zSay.t);zSay.t=setTimeout(()=>b.classList.remove('on'),1800)}
 const zToScreen=(ux,uy)=>{const r=zc.getBoundingClientRect();return[r.left+ux*ZU,r.top+uy*ZU]};
 /* ---------- the bubbles reach the hole ---------- */
@@ -1423,22 +1442,26 @@ function zWin(){
   sfx.win();say(t('sayAlh'));confetti();fxDirty=true;zYay();
   $('#winSub').textContent=tf('carDone',{n});
   const is=$('#winStars').children;[...is].forEach((i,k)=>{i.className='';if(k<st)setTimeout(()=>{i.className='on';tone(880+k*220,.25,'triangle',.12)},400+k*300)});
-  $('#winFact').textContent=fact(n+7);$('#winUnl').innerHTML='';$('#winNext').style.display='';ov('win',true)}
+  $('#winFact').textContent=fact(n+7);$('#winUnl').innerHTML='';$('#winNext').style.display='';$('#win .mo').src='art/caravan/mo-cheer.webp';ov('win',true)}
 /* ---------- drawing ---------- */
 function zDraw(now){
   const d=DPR(),x=zx,cw=ZW*ZU,ch=ZH*ZU;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cw,ch);if(!Z)return;
   if(zTrack)x.drawImage(zTrack,0,0,cw,ch);
-  const S=ZU*2,L=Z.path.L,[ex,ey]=zPos(L),n=Z.ch.length,danger=n&&Z.ch[n-1].ds>L*.8;
-  // the hole at the end of the track
-  x.save();x.translate(ex*ZU,ey*ZU);const g=x.createRadialGradient(0,0,ZU*.2,0,0,ZU*1.6);g.addColorStop(0,'#000');g.addColorStop(.7,'#2a1650');g.addColorStop(1,danger?'#ff4d5e':'#6a4bd6');
-  x.beginPath();x.arc(0,0,ZU*1.6,0,7);x.fillStyle=g;x.fill();x.lineWidth=ZU*.25;x.strokeStyle=danger?`rgba(255,80,90,${.6+.4*Math.sin(now/120)})`:'#ffc928';x.stroke();
-  x.rotate(now/600);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=ZU*.12;for(let i=0;i<3;i++){x.beginPath();x.arc(0,0,ZU*(.5+i*.35),i*2,i*2+2.2);x.stroke()}x.restore();
+  const S=ZU*2,L=Z.path.L,[ex,ey]=zPos(L),n=Z.ch.length,danger=n&&Z.ch[n-1].ds>L*.8,sE=zEntry();
   // the chain
   for(const b of Z.ch){if(!zVisible(b))continue;let [px,py]=zPos(b.ds);
     if(b.fly){const k=(now-b.fly.t0)/120;if(k<1){px=b.fly.x+(px-b.fly.x)*k;py=b.fly.y+(py-b.fly.y)*k}else b.fly=null}
-    const a=Math.min(1,(b.ds+.5)/1.5);x.globalAlpha=Math.max(0,a);drawBubble(x,b.c,null,px*ZU,py*ZU,S);x.globalAlpha=1}
+    const a=Math.min(1,(b.ds-sE+.3)/1.2);x.globalAlpha=Math.max(0,a);drawBubble(x,b.c,null,px*ZU,py*ZU,S);x.globalAlpha=1}
   for(const p of Z.pops){if(now<p.t0)continue;const k=(now-p.t0)/p.d;if(k>=1)continue;const s=S*(k<.3?1+k:1.3*(1-(k-.3)/.7));x.globalAlpha=k<.5?1:1-(k-.5)/.5;drawBubble(x,p.c,null,p.x*ZU,p.y*ZU,Math.max(1,s));x.globalAlpha=1}
   Z.pops=Z.pops.filter(p=>now<p.t0+p.d);
+  // the baby camel pushes the last bubble of the chain
+  if(n&&Z.ch[0].ds>sE+.5&&CAR['camel-walk1'].ok){const cs=Z.ch[0].ds-2.3,[cx,cy]=zPos(cs),[qx]=zPos(cs+.5);
+    const im=Z.ended?CAR['camel-jump']:danger?CAR['camel-push']:(Math.floor(now/230)%2?CAR['camel-walk1']:CAR['camel-walk2']),h=ZU*2.7,w=h*im.width/im.height;
+    x.save();x.translate(cx*ZU,cy*ZU-ZU*.6);if(qx<cx)x.scale(-1,1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+  // the cave where the bubbles come from, and the tent they roll to
+  const cave=CAR[CAVES[Z.road]];if(cave.ok){const [cx,cy]=zPos(sE),w=ZU*3.5,h=w*cave.height/cave.width;x.drawImage(cave,cx*ZU-w/2,cy*ZU-h*.72,w,h)}
+  const tent=CAR.tent;if(tent.ok){const w=ZU*3.8,h=w*tent.height/tent.width;x.save();
+    if(danger){x.shadowColor=`rgba(255,40,40,${.6+.4*Math.sin(now/120)})`;x.shadowBlur=ZU*1.4}x.drawImage(tent,ex*ZU-w/2,ey*ZU-h*.8,w,h);x.restore()}
   // aiming dots up to the first bubble they would hit
   const [sx,sy]=Z.path.sh;
   if(Z.aimOn&&!Z.shot&&!Z.busy){let [px,py]=zMouth();const dx=Math.cos(Z.aim),dy=Math.sin(Z.aim),max=age==='little'?40:9;let k=0;
@@ -1446,15 +1469,15 @@ function zDraw(now){
       x.globalAlpha=Math.min(1,(max-t2)/3);x.beginPath();x.arc(px*ZU,py*ZU,ZU*.24,0,7);x.fillStyle=Z.cur===RB?COLS[k++%6]:COLS[Z.cur];x.fill();x.lineWidth=Math.max(1.2,ZU*.07);x.strokeStyle='#fff';x.stroke()}
     x.globalAlpha=1}
   // the launcher turns all the way round
-  const B=ART['launcher-base'],T=ART['launcher-barrel'],St=ART['launcher-stone'],X=sx*ZU,Y=sy*ZU;
-  if(B.ok&&T.ok&&St.ok){const sw=ZU*3.6,shh=sw*St.height/St.width;x.drawImage(St,X-sw/2,Y+ZU*.9,sw,shh);
-    const tw=ZU*1.5,th=ZU*2.6;x.save();x.translate(X,Y);x.rotate(Z.aim+Math.PI/2);x.drawImage(T,-tw/2,-th+ZU*.3,tw,th);x.restore();
-    const bw=ZU*2.5,bh=bw*B.height/B.width;x.drawImage(B,X-bw/2,Y-ZU*.45,bw,bh)}
+  const B=CAR['turret-base'],T=CAR['turret-barrel'],X=sx*ZU,Y=sy*ZU;
+  if(B.ok&&T.ok){const bw=ZU*3.4,bh=bw*B.height/B.width;x.save();x.shadowColor='rgba(80,40,0,.35)';x.shadowBlur=ZU*.5;x.shadowOffsetY=ZU*.2;x.drawImage(B,X-bw/2,Y-bh/2,bw,bh);x.restore();
+    const tw=ZU*1.55,th=tw*T.height/T.width;x.save();x.translate(X,Y);x.rotate(Z.aim+Math.PI/2);x.drawImage(T,-tw/2,-th+ZU*.55,tw,th);x.restore()}
   if(!Z.shot){const [mx,my]=zMouth();drawBubble(x,Z.cur,null,mx*ZU,my*ZU,S*(1+.03*Math.sin(now/300)))}
-  const [nx,ny]=zNextXY();x.beginPath();x.arc(nx*ZU,ny*ZU,ZU*.85,0,7);x.fillStyle='rgba(255,255,255,.45)';x.fill();drawBubble(x,Z.next,null,nx*ZU,ny*ZU,ZU*1.3);
+  const [nx,ny]=zNextXY(),cup=CAR['turret-cup'];if(cup.ok){const w=ZU*1.75;x.drawImage(cup,nx*ZU-w/2,ny*ZU-w/2,w,w*cup.height/cup.width)}else{x.beginPath();x.arc(nx*ZU,ny*ZU,ZU*.85,0,7);x.fillStyle='rgba(255,255,255,.45)';x.fill()}
+  drawBubble(x,Z.next,null,nx*ZU,ny*ZU,ZU*1.2);
   if(Z.shot)drawBubble(x,Z.shot.c,null,Z.shot.x*ZU,Z.shot.y*ZU,S);
 }
-const zNextXY=()=>{const [sx,sy]=Z.path.sh;return[sx+2.3>ZW-1.2?sx-2.3:sx+2.3,sy+1.5>ZH-1.2?sy-1.5:sy+1.5]};
+const zNextXY=()=>{const [sx,sy]=Z.path.sh;return[sx+2.1>ZW-1.2?sx-2.1:sx+2.1,sy+1.6>ZH-1.2?sy-1.6:sy+1.6]};
 /* ---------- touch / mouse ---------- */
 function zUnits(e){const r=zc.getBoundingClientRect();return[(e.clientX-r.left)/ZU,(e.clientY-r.top)/ZU]}
 function zAim(ux,uy){const [sx,sy]=Z.path.sh;if(Math.hypot(ux-sx,uy-sy)<.6)return;Z.aim=Math.atan2(uy-sy,ux-sx)}
