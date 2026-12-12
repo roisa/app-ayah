@@ -28,7 +28,7 @@ canvas{display:block;border-radius:18px;touch-action:none}
 #grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-height:60%;overflow-y:auto;touch-action:pan-y;padding:4px;box-sizing:border-box;margin:8px 0;position:relative}
 .lv{font:inherit;aspect-ratio:1;border:0;border-radius:12px;background:#ffd43b;color:#1d2a6b;border-bottom:4px solid #e0a800;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;padding:0}
 .lv i{font-style:normal;font-size:10px;height:11px;color:#c46a00}.lv:disabled{background:#5562b3;border-bottom-color:#414d99;font-size:14px}.lv.cur{outline:3px solid #fff}
-.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0;min-height:56px}.stars img{width:56px;height:56px;margin:0 2px;vertical-align:middle}.lv img{width:24px;height:24px}.hero{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,7 +36,7 @@ canvas{display:block;border-radius:18px;touch-action:none}
 <div id="wrap"><div id="stage">
 <canvas id="c" width="360" height="640"></canvas>
 <div class="ov" id="start">
-  <div style="font-size:60px">💧</div>
+  <img class="hero" src="../art/icon.webp" alt="">
   <h1>Hose Rush</h1>
   <p>Connect the hoses, open the tap, and fill every friend before the time or the water runs out! 100 levels.</p>
   <div class="ar">بِسْمِ اللهِ</div>
@@ -177,8 +177,13 @@ function drawFx(){const dt=Math.min(.05,now-lastFx);lastFx=now;fg.clearRect(0,0,
     fg.save();fg.translate(p.x,p.y);fg.rotate(p.r);fg.globalAlpha=Math.min(1,(p.life-p.t)*2);fg.fillStyle=p.c;
     if(p.star){fg.beginPath();for(let i=0;i<10;i++){const rr2=i%2?3.2:7.5,a=i*Math.PI/5;fg.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}fg.fill()}
     else{const f=Math.abs(Math.cos(p.t*8+p.r));fg.fillRect(-p.w/2,-p.h/2*f,p.w,p.h*f)}fg.restore()}}
-function popStars(st){$('rs').textContent='☆☆☆';for(let i=1;i<=st;i++)setTimeout(()=>{$('rs').textContent='⭐'.repeat(i)+'☆'.repeat(3-i);snd(700+i*200,.25,'triangle',.15,200);buzz(25);burst(W/2+(i-2)*52,H*.44,14,-Math.PI/2,Math.PI*2,260)},250+i*330)}
+function popStars(st){const sh=n=>{$('rs').innerHTML='<img src="../art/star.webp" alt="★">'.repeat(n)+'<img src="../art/star0.webp" alt="☆">'.repeat(3-n)};sh(0);for(let i=1;i<=st;i++)setTimeout(()=>{sh(i);snd(700+i*200,.25,'triangle',.15,200);buzz(25);burst(W/2+(i-2)*52,H*.44,14,-Math.PI/2,Math.PI*2,260)},250+i*330)}
 function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+// ---------- art ----------
+const ARTS={};function art(n){if(typeof Image=='undefined')return null;let i=ARTS[n];if(!i){i=ARTS[n]=new Image();i.src='../art/'+n+'.webp'}return i.complete&&i.naturalWidth?i:null}
+function spr(n,x,y,s,r){const i=art(n);if(!i)return false;if(r){g.save();g.translate(x,y);g.rotate(r);g.drawImage(i,-s/2,-s/2,s,s);g.restore()}else g.drawImage(i,x-s/2,y-s/2,s,s);return true}
+function hintBar(t){g.font='700 14px "Baloo 2",sans-serif';const w=Math.min(344,((g.measureText(t)||{}).width||220)+24);g.fillStyle='rgba(18,32,79,.62)';rr(180-w/2,608,w,26,13);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,180,622,330)}
+
 const CL='#59d4ff',MU='#8a5a2b';
 function liquid(e){if(e.f>0&&part(e.pts,e.f,e.d))stroke(CL,8);if(e.fm>0&&part(e.pts,e.fm,e.dm))stroke(MU,8)}
 function collar(x,y,col,r){g.fillStyle='#1d2a6b';g.beginPath();g.arc(x,y,r+3,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();
@@ -197,23 +202,24 @@ function target(id,kind){const n=P(id),x=n[0],y=n[1],nd=NEED[kind],fr=fill[id]/n
   if(fr>0){g.save();g.beginPath();g.arc(x,y,31,0,7);g.clip();g.fillStyle=mud?MU:CL;g.globalAlpha=.55;g.fillRect(x-31,y+31-62*fr*.45,62,62);g.restore()}
   const sad={plant:'🥀',cat:'😿',bird:'🐥',pond:'🐟',tree:'🍂',tulip:'🥀',sheep:'🐑',camel:'🐪'}[kind],hap={plant:'🌻',cat:'😺',bird:'🐥',pond:'🐠',tree:'🌳',tulip:'🌷',sheep:'🐑',camel:'🐪'}[kind];
   const b=ended=='win'?-Math.abs(Math.sin(now*8+x))*9:full?Math.sin(now*6)*3:wetT[id]?Math.sin(now*20)*1.5:0;
-  emoji(full?hap:sad,x,y-2+b,full?34:29);
+  if(!spr('f_'+kind+'_'+(full?1:0),x,y-1+b,full?56:50))emoji(full?hap:sad,x,y-2+b,full?34:29);
   if(full)emoji(/plant|tree|tulip/.test(kind)?'✨':'💚',x+23,y-21,15);else if(wetT[id])emoji('💦',x+23,y-21,15);
   // size pips
   const pips=nd<=2.5?1:nd<=4?2:3;g.fillStyle='#fff';for(let i=0;i<pips;i++){g.beginPath();g.arc(x-(pips-1)*4+i*8,y+47,3,0,7);g.fill()}}
 function draw(){
   g.clearRect(0,0,W,H);
-  for(let i=0;i<6;i++){g.fillStyle=L.bg[i%2];g.fillRect(i*60,0,60,H)}
-  g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,585,W,55);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,580,W,6);
+  const bgI=art('bg_hose');if(bgI){g.drawImage(bgI,0,0,W,H);g.globalAlpha=.3;g.fillStyle=L.bg[0];g.fillRect(0,0,W,566);g.globalAlpha=1}
+  else{for(let i=0;i<6;i++){g.fillStyle=L.bg[i%2];g.fillRect(i*60,0,60,H)}g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,585,W,55);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,580,W,6)}
   const low=tank/cap<.25&&valve;
-  tank_(22,440,68,110,low&&Math.sin(now*14)>0?'#ff8a8a':CL,Math.max(0,tank/cap));
+  if(art('tank')){const lv=Math.max(0,tank/cap);spr('tank',50,498,98);g.save();g.beginPath();g.ellipse(50,501,38,27,0,0,7);g.clip();g.fillStyle=low&&Math.sin(now*14)>0?'rgba(255,170,170,.9)':'rgba(236,246,255,.86)';g.fillRect(8,472,90,58*(1-lv));g.restore()}
+  else tank_(22,440,68,110,low&&Math.sin(now*14)>0?'#ff8a8a':CL,Math.max(0,tank/cap));
   g.strokeStyle='#1d2a6b';g.lineWidth=16;g.beginPath();g.moveTo(88,500);g.lineTo(100,500);g.stroke();
-  if(L.mt)tank_(L.mt[0],L.mt[1],60,70,MU,.8,'🚫');(L.mts||[]).forEach(m=>tank_(m[0],m[1],m[2],m[3],MU,.8,'🚫'));
+  if(L.mt&&!spr('mud',L.mt[0]+30,L.mt[1]+33,84))tank_(L.mt[0],L.mt[1],60,70,MU,.8,'🚫');(L.mts||[]).forEach(m=>{if(!spr('mud',m[0]+m[2]/2,m[1]+m[3]/2-2,76))tank_(m[0],m[1],m[2],m[3],MU,.8,'🚫')});
   g.lineCap='round';g.lineJoin='round';
   L.p.forEach((p,i)=>{const e=EG[i];path(e.pts);stroke('#1d2a6b',18);path(e.pts);stroke('#dfe6ff',12);path(e.pts);stroke('#2f3fb0',8);liquid(e)});
   for(const k in L.n){const n=L.n[k];
-    if(n[2]=='c'){collar(n[0],n[1],'#ff5a5a',13);g.fillStyle='#fff';g.fillRect(n[0]-7,n[1]-2,14,4)}
-    else if(L.k.includes(k)){const pulse=!hoses.some(h=>h.at==k)?1+Math.sin(now*5)*.08:1;collar(n[0],n[1],'#ffd43b',13*pulse)}
+    if(n[2]=='c'){if(!spr('stopper',n[0],n[1],36)){collar(n[0],n[1],'#ff5a5a',13);g.fillStyle='#fff';g.fillRect(n[0]-7,n[1]-2,14,4)}}
+    else if(L.k.includes(k)){const pulse=!hoses.some(h=>h.at==k)?1+Math.sin(now*5)*.08:1;if(!spr('socket',n[0],n[1],36*pulse))collar(n[0],n[1],'#ffd43b',13*pulse)}
     else if(!n[2]&&!hoses.some(h=>h.an==k)){const d=L.p.filter(p=>p[0]==k||p[1]==k).length;if(d==1){g.fillStyle='#1d2a6b';g.beginPath();g.arc(n[0],n[1],11,0,7);g.fill();g.fillStyle='#0c1240';g.beginPath();g.arc(n[0],n[1],6,0,7);g.fill()}}}
   for(const k in L.t)target(k,L.t[k]);
   hoses.forEach((h,i)=>{const pts=h.e.pts||hosePts(h),col=['#35c46a','#b05cf0','#ff9f1c','#ff6fae','#20c5c5'][i%5];
@@ -222,9 +228,10 @@ function draw(){
     const a=P(h.an);collar(a[0],a[1],'#dfe6ff',10);const e=pts[pts.length-1];collar(e[0],e[1],col,h===drag?16:13)});
   // valve
   const vp=!valve&&!ended?1+Math.sin(now*6)*.1:1;
+  if(spr(valve?'valve_g':'valve_r',VALVE[0],VALVE[1],48*vp,valve?now*6:.0001)){}else{
   g.save();g.translate(VALVE[0],VALVE[1]);g.scale(vp,vp);g.rotate(valve?now*8:0);
   g.fillStyle='#1d2a6b';g.beginPath();g.arc(0,0,21,0,7);g.fill();g.fillStyle=valve?'#3ddc6a':'#ff4d4d';g.beginPath();g.arc(0,0,18,0,7);g.fill();
-  g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(0,0,10,0,7);g.moveTo(-10,0);g.lineTo(10,0);g.moveTo(0,-10);g.lineTo(0,10);g.stroke();g.restore();
+  g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.arc(0,0,10,0,7);g.moveTo(-10,0);g.lineTo(10,0);g.moveTo(0,-10);g.lineTo(0,10);g.stroke();g.restore()}
   g.fillStyle='#fff';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText(valve?'OPEN':'TAP',VALVE[0],VALVE[1]+33);
   // leaks
   leaks.forEach((l,j)=>{for(let i=0;i<10;i++){const ph=(now*1.9+i/10+j*.13)%1;g.fillStyle='rgba(89,212,255,'+(1-ph)+')';g.beginPath();g.arc(l[0]+Math.sin(i*2.4)*26*ph,l[1]-18*ph+ph*ph*(600-l[1]),5.5-ph*2,0,7);g.fill()}
@@ -238,7 +245,7 @@ function draw(){
   const tf=Math.max(0,tleft/tmax),hot=tf<.25&&started;
   g.fillStyle='#1d2a6b';rr(70,54,220,16,8);g.fill();g.fillStyle=hot?(Math.sin(now*14)>0?'#ff4d4d':'#ffb3b3'):tf<.5?'#ffd43b':'#7dff8a';if(tf>0.02){rr(73,57,214*tf,10,5);g.fill()}
   g.fillStyle='#fff';g.font='bold 13px sans-serif';g.textAlign='left';g.fillText(Math.ceil(tleft)+'s',296,63);g.textAlign='center';emoji('⏱',58,62,15);
-  g.fillStyle='#fff';g.font='bold 14px "Trebuchet MS",sans-serif';g.fillText(L.hint,180,614,340);
+  hintBar(L.hint);
   if(li==0&&!started&&state=='play'&&!drag){const h=hoses[0];let x,y;
     if(!h.at){const k=P('k'),t=(now*.7)%1;x=h.x+(k[0]-h.x)*t;y=h.y+(k[1]-h.y)*t}else{x=VALVE[0];y=VALVE[1]+Math.sin(now*6)*4}
     emoji('👆',x+10,y+22,34)}
@@ -283,7 +290,7 @@ function drop(){if(!drag)return;const h=drag;drag=null;let best=null,bd=34;
 cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
 function showMap(){const G=$('grid');G.innerHTML='';
   LV.forEach((_,i)=>{const b=document.createElement('button');b.className='lv'+(i==li?' cur':'');const open=i<=maxU;b.disabled=!open;
-    b.innerHTML=open?'<b>'+(i+1)+'</b><i>'+'★'.repeat(stars[i]||0)+'</i>':'🔒';b.onclick=()=>{$('map').hidden=true;$('res').hidden=true;state='play';load(i)};G.appendChild(b)});
+    b.innerHTML=open?'<b>'+(i+1)+'</b><i>'+'★'.repeat(stars[i]||0)+'</i>':'<img src="../art/lock.webp" alt="locked">';b.onclick=()=>{$('map').hidden=true;$('res').hidden=true;state='play';load(i)};G.appendChild(b)});
   state='map';$('map').hidden=false;const c=G.children[li];if(c)G.scrollTop=c.offsetTop-G.clientHeight/2}
 $('mapx').onclick=()=>{$('map').hidden=true;state='play'};
 $('go').onclick=()=>{$('start').hidden=true;state='play';try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}};
@@ -291,6 +298,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(devicePix
   cv.style.width=W*s+'px';cv.style.height=H*s+'px';$('stage').style.width=W*s+'px';
   cv.width=W*s*d;cv.height=H*s*d;g.setTransform(s*d,0,0,s*d,0,0);
   fx.style.width=W*s+'px';fx.style.height=H*s+'px';fx.width=W*s*d;fx.height=H*s*d;fg.setTransform(s*d,0,0,s*d,0,0)}
+['bg_hose','tank','mud','valve_r','valve_g','socket','stopper','star','star0','lock'].concat(...Object.keys(NEED).map(k=>['f_'+k+'_0','f_'+k+'_1'])).forEach(art);
 addEventListener('resize',fit);fit();load(li);step(0);draw();requestAnimationFrame(tick);
 </script>
 </body>
