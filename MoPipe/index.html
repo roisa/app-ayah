@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mo Pipe – Water Pipe Puzzles for Muslim Kids | Mo Games</title>
+<meta name="description" content="Mo Pipe: two water pipe games in one. Hose Rush (drag hoses and beat the clock) and Pipe Twist (turn the pipes, no leaks). Start with Bismillah, pause for salah, save every drop. No ads.">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoPipe/">
+<meta name="theme-color" content="#00aa0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mo Pipe – Water Pipe Puzzles for Muslim Kids">
+<meta property="og:description" content="Two water pipe games in one: Hose Rush and Pipe Twist. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:url" content="https://roisa.github.io/app-ayah/MoPipe/">
+<meta property="og:image" content="https://roisa.github.io/app-ayah/MoPipe/icons/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
+<style>
+:root{--moG:#00aa0c;--moO:#ff6a00;--moY:#ffff01;--moW:#fff8ee;--ink:#0b3a17}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--moG);font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+body{background:repeating-linear-gradient(90deg,#00aa0c 0 60px,#00a00b 60px 120px)}
+main{max-width:440px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top a{color:var(--moW);font-weight:800;text-decoration:none;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px}
+h1{font-family:'Lilita One','Baloo 2',sans-serif;font-size:52px;line-height:1;margin:18px 0 4px;color:var(--moY);text-shadow:0 4px 0 #066b0c;text-align:center}
+.sub{text-align:center;color:var(--moW);font-weight:700;margin:0 0 6px}
+.bis{font-family:'Amiri',serif;font-size:30px;text-align:center;color:var(--moW);margin:0 0 14px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--moW);border-radius:22px;border-bottom:7px solid #d9cfbb;margin:14px 0;overflow:hidden}
+.card:active{transform:translateY(3px);border-bottom-width:4px}
+.card svg{display:block;width:100%;height:auto}
+.card .in{padding:12px 16px 14px;display:flex;align-items:center;gap:12px}
+.card h2{font-family:'Lilita One','Baloo 2',sans-serif;font-size:26px;margin:0;line-height:1.1}
+.card p{margin:2px 0 0;font-size:15px;line-height:1.3}
+.card .go{margin-left:auto;flex:none;background:var(--moO);color:#fff;font-weight:800;border-radius:14px;padding:8px 16px;border-bottom:4px solid #c24f00}
+.chip{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:14px;color:var(--moW);background:rgba(0,0,0,.2);border:0;border-radius:99px;padding:8px 12px;margin-top:8px}
+#set{background:var(--moW);border-radius:18px;padding:14px;margin-top:10px;font-size:15px}
+#set[hidden]{display:none}
+#set select,#set input{font:inherit;padding:6px;border-radius:8px;border:2px solid #d9cfbb;max-width:100%}
+.mpll{display:flex;gap:8px;margin-top:8px}.mpll input{width:50%}
+.mptimes{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0;text-align:center;font-size:12px}
+.mptimes div{background:#fff;border-radius:8px;padding:4px 0}.mptimes b{display:block;font-size:15px}.mptimes .now{background:var(--moY)}
+.mpwait{display:flex;gap:6px}.mpwait button,#mpPrev{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 10px;background:#e9e1d0;color:var(--ink)}
+.mpwait button.on{background:var(--moG);color:#fff}#mpPrev{margin-top:10px;width:100%;background:var(--moO);color:#fff}
+#set p{margin:8px 0 6px}.mpnote{font-size:12px;opacity:.7}
+.val{color:var(--moW);font-size:14px;text-align:center;margin-top:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../">← Mo Games</a><a href="#" id="pt">🕌 Prayer times</a></div>
+<h1>Mo Pipe</h1>
+<p class="sub">Two water games. Save every drop!</p>
+<p class="bis" lang="ar" dir="rtl">بِسْمِ اللهِ</p>
+
+<a class="card" href="hose/" aria-label="Play Hose Rush">
+<svg viewBox="0 0 400 150" role="img" aria-label="A hose carrying water from a tank to a flower">
+<rect width="400" height="150" fill="#5b6fe0"/><g fill="#4c5fd0"><rect x="60" width="60" height="150"/><rect x="180" width="60" height="150"/><rect x="300" width="60" height="150"/></g>
+<rect x="30" y="50" width="66" height="84" rx="10" fill="#1d2a6b"/><rect x="35" y="66" width="56" height="63" rx="6" fill="#59d4ff"/><rect x="24" y="40" width="78" height="13" rx="5" fill="#2f3fb0"/>
+<path d="M96 110H150" stroke="#1d2a6b" stroke-width="18" stroke-linecap="round"/><path d="M96 110H150" stroke="#59d4ff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="124" cy="110" r="15" fill="#1d2a6b"/><circle cx="124" cy="110" r="12" fill="#3ddc6a"/>
+<path d="M150 110C190 170 250 150 290 84" fill="none" stroke="#1d2a6b" stroke-width="19" stroke-linecap="round"/><path d="M150 110C190 170 250 150 290 84" fill="none" stroke="#35c46a" stroke-width="15" stroke-dasharray="3 5"/><path d="M150 110C190 170 250 150 290 84" fill="none" stroke="#59d4ff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="290" cy="84" r="14" fill="#1d2a6b"/><circle cx="290" cy="84" r="11" fill="#ffd43b"/>
+<path d="M290 84V40H330" fill="none" stroke="#1d2a6b" stroke-width="18"/><path d="M290 84V40H330" fill="none" stroke="#59d4ff" stroke-width="8"/>
+<circle cx="345" cy="42" r="30" fill="#1d2a6b"/><circle cx="345" cy="42" r="25" fill="#bdf0ff"/><text x="345" y="52" font-size="30" text-anchor="middle">🌻</text>
+<rect x="150" y="12" width="110" height="14" rx="7" fill="#1d2a6b"/><rect x="153" y="15" width="70" height="8" rx="4" fill="#7dff8a"/>
+</svg>
+<div class="in"><div><h2>Hose Rush</h2><p>Drag the hoses, open the tap and fill every friend before the clock runs out. 100 levels.</p></div><span class="go">Play</span></div>
+</a>
+
+<a class="card" href="twist/" aria-label="Play Pipe Twist">
+<svg viewBox="0 0 400 150" role="img" aria-label="A grid of pipe pieces, some blue with water and some yellow and dry">
+<rect width="400" height="150" fill="#3f8f86"/><g fill="#347b73"><rect x="60" width="60" height="150"/><rect x="180" width="60" height="150"/><rect x="300" width="60" height="150"/></g>
+<g fill="none" stroke-linecap="butt">
+<path d="M75 0V50H125M125 50H175V100H225" stroke="#12204f" stroke-width="26"/><path d="M75 0V50H125M125 50H175V100H225" stroke="#59d4ff" stroke-width="18"/>
+<path d="M225 75V125" stroke="#12204f" stroke-width="26"/><path d="M225 75V125" stroke="#ffd43b" stroke-width="18"/>
+<path d="M275 100H325V150" stroke="#12204f" stroke-width="26"/><path d="M275 100H325V150" stroke="#ffd43b" stroke-width="18"/>
+<path d="M275 25H325V75" stroke="#12204f" stroke-width="26"/><path d="M275 25H325V75" stroke="#aab3c5" stroke-width="18"/>
+</g>
+<g fill="rgba(255,255,255,.12)"><rect x="52" y="27" width="46" height="46" rx="8"/><rect x="102" y="27" width="46" height="46" rx="8"/><rect x="152" y="27" width="46" height="46" rx="8"/><rect x="152" y="77" width="46" height="46" rx="8"/><rect x="202" y="77" width="46" height="46" rx="8"/><rect x="252" y="77" width="46" height="46" rx="8"/><rect x="302" y="77" width="46" height="46" rx="8"/><rect x="252" y="27" width="46" height="46" rx="8"/><rect x="302" y="27" width="46" height="46" rx="8"/></g>
+<text x="238" y="68" font-size="30">👆</text>
+<rect x="20" y="104" width="80" height="30" rx="15" fill="#ff6a00"/><text x="60" y="125" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">👆 12</text>
+</svg>
+<div class="in"><div><h2>Pipe Twist</h2><p>Tap to turn the pipes. Bring water to every friend with no leaks and few moves. 100 levels.</p></div><span class="go">Play</span></div>
+</a>
+
+<button class="chip" id="chip" type="button">🕌 Prayer times</button>
+<div id="set" hidden></div>
+<p class="val">Start with <b>Bismillah</b> · Pause for salah · Water is a gift, so we do not waste it · Finish with <b>Alhamdulillah</b><br>No ads · No shop · No data collected</p>
+</main>
+<script src="prayer.js"></script>
+<script>
+const chip=document.getElementById('chip'),set=document.getElementById('set');
+function upd(){const t=MoPrayer.chip();if(t)chip.textContent='🕌 '+t}
+function tog(e){if(e)e.preventDefault();set.hidden=!set.hidden;if(!set.hidden){MoPrayer.settings(set);set.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+chip.onclick=tog;document.getElementById('pt').onclick=tog;upd();setInterval(upd,20000);
+</script>
+</body>
+</html>

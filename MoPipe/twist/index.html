@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pipe Twist – Mo Pipe | Mo Games</title>
+<meta name="description" content="Pipe Twist: turn the pipes to bring water from the tank to every friend, with no leaks and a limited number of moves. Part of Mo Pipe by Mo Games.">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoPipe/twist/">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../NurConnect/fonts/fonts.css">
+<style>
+html,body{margin:0;height:100%;background:#12204f;overflow:hidden;font-family:'Baloo 2',"Trebuchet MS",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative}
+canvas{display:block;border-radius:18px;touch-action:none}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(14,24,70,.86);border-radius:18px;color:#fff8ee;padding:24px;box-sizing:border-box}
+.ov[hidden]{display:none}
+.ov h1{font-family:'Lilita One','Baloo 2',sans-serif;font-size:36px;margin:0 0 6px;color:#ffff01;text-shadow:0 3px 0 #12204f}
+.ov h2{font-family:'Lilita One','Baloo 2',sans-serif;font-size:30px;margin:0 0 6px;color:#ffff01}
+.ov p{font-size:16px;line-height:1.4;margin:6px 0 16px;max-width:280px}
+.ar{font-family:'Amiri',serif;font-size:34px;margin:4px 0 2px}
+.btn{font:inherit;font-weight:800;font-size:20px;color:#fff;background:#ff6a00;border:0;border-bottom:5px solid #c24f00;border-radius:16px;padding:10px 30px;margin:6px;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}
+.btn.alt{background:#fff8ee;color:#12204f;border-bottom-color:#c9c2b4;font-size:16px}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-height:62%;overflow-y:auto;touch-action:pan-y;padding:4px;box-sizing:border-box;margin:8px 0;position:relative}
+.lv{font:inherit;font-weight:800;aspect-ratio:1;border:0;border-radius:12px;background:#ffff01;color:#12204f;border-bottom:4px solid #c9c900;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;padding:0}
+.lv i{font-style:normal;font-size:10px;height:11px;color:#ff6a00}.lv:disabled{background:#4a57a8;border-bottom-color:#38448c;font-size:14px}.lv.cur{outline:3px solid #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<canvas id="c" width="360" height="640"></canvas>
+<div class="ov" id="start">
+  <div style="font-size:56px">🔧</div>
+  <h1>Pipe Twist</h1>
+  <p>Tap the pipes to turn them. Bring water to every friend with no leaks, before you run out of moves!</p>
+  <div class="ar" lang="ar" dir="rtl">بِسْمِ اللهِ</div>
+  <p>Say <b>Bismillah</b> before we start</p>
+  <button class="btn" id="go">Bismillah! ▶</button>
+  <a class="btn alt" href="../">← Mo Pipe</a>
+</div>
+<div class="ov" id="map" hidden><h2>Levels</h2><div id="grid"></div><button class="btn alt" id="mapx">Back to game</button><a class="btn alt" href="../">← Mo Pipe</a></div>
+<div class="ov" id="res" hidden>
+  <h2 id="rt"></h2>
+  <div class="ar" id="ra" lang="ar" dir="rtl"></div>
+  <div class="stars" id="rs"></div>
+  <p id="rp"></p>
+  <button class="btn" id="rb"></button>
+</div>
+</div></div>
+<script src="../prayer.js"></script>
+<script>
+const W=360,H=640,cv=document.getElementById('c'),g=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const NLV=100,N=1,E=2,S=4,Wd=8,DX={1:0,2:1,4:0,8:-1},DY={1:-1,2:0,4:1,8:0},OPP={1:4,2:8,4:1,8:2};
+const rot=m=>((m<<1)&15)|(m>>3);
+const BG=[['#5b6fe0','#4c5fd0'],['#3f8f86','#347b73'],['#6a5acd','#5a4abd'],['#c75b8a','#b74c7b'],['#4a90c2','#3d80b0'],['#d98a45','#c97a38']];
+const FR=[['🥀','🌻'],['😿','😺'],['🐥','🐥'],['🐟','🐠'],['🍂','🌳'],['🥀','🌷'],['🐑','🐑'],['🐪','🐪']];
+const TIPS=['Plan first: every tap counts','Yellow pipes are dry. Blue pipes have water','Water must not spill from an open pipe','Grey pipes are stuck. Work around them','Not every pipe is needed','Water is a gift — save every drop'];
+function rngf(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let li=0,L,now=0,state='start',stars={},maxU=0,ended=null,endT=0,shown=false,tries=0,shake=0;
+try{li=Math.min(NLV-1,+(localStorage.getItem('mopipe_tw_lv')||0))||0;stars=JSON.parse(localStorage.getItem('mopipe_tw_st')||'{}')||{};maxU=Math.min(NLV-1,Math.max(li,+(localStorage.getItem('mopipe_tw_max')||0)||0))}catch(e){}
+function save(){try{localStorage.setItem('mopipe_tw_lv',li);localStorage.setItem('mopipe_tw_max',maxU);localStorage.setItem('mopipe_tw_st',JSON.stringify(stars))}catch(e){}}
+let AC=null;function snd(f,d,type,v,slide){if(!AC)return;try{const o=AC.createOscillator(),q=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(f+slide,t+d);q.gain.setValueAtTime(v||.12,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q);q.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+function gen(i){const lv=i+1,r=rngf(lv*92821+17),ri=n=>Math.floor(r()*n);
+  const w=lv<=10?4:lv<=60?5:6,h=lv<=10?5:lv<=30?6:lv<=60?7:8,K=lv<=4?1:lv<=35?2:3;
+  const sx=ri(w),par_=new Int32Array(w*h).fill(-2),id=(x,y)=>y*w+x;
+  // random spanning tree (DFS)
+  const st=[id(sx,0)];par_[id(sx,0)]=-1;
+  while(st.length){const c=st[st.length-1],x=c%w,y=(c/w)|0,opt=[];
+    for(const d of [1,2,4,8]){const nx=x+DX[d],ny=y+DY[d];if(nx<0||ny<0||nx>=w||ny>=h||par_[id(nx,ny)]!=-2)continue;opt.push(id(nx,ny))}
+    if(!opt.length){st.pop();continue}const n=opt[ri(opt.length)];par_[n]=c;st.push(n)}
+  const cols=[];while(cols.length<K){const c=ri(w);if(!cols.includes(c))cols.push(c)}
+  const sol=new Uint8Array(w*h);sol[id(sx,0)]|=N;
+  for(const c of cols){let a=id(c,h-1);sol[a]|=S;while(par_[a]>=0){const b=par_[a],dx=(b%w)-(a%w),dy=((b/w)|0)-((a/w)|0),d=dx==1?E:dx==-1?Wd:dy==1?S:N;sol[a]|=d;sol[b]|=OPP[d];a=b}}
+  const pd=lv<=5?.25:lv<=30?.45:.6,pf=lv<12?0:.1,f=lv<10?.6:lv<30?.4:lv<60?.28:.18;
+  const T=[];let par=0;
+  for(let k=0;k<w*h;k++){if(sol[k]){const fixed=r()<pf;let m=sol[k],need=0;if(!fixed){const rr=ri(4);for(let q=0;q<rr;q++)m=rot(m);let t=m;while(t!=sol[k]){t=rot(t);need++}}par+=need;T.push({m,sol:sol[k],fixed,path:1,a:0})}
+    else if(r()<pd){let m=[5,3,3,5,7][ri(5)];for(let q=ri(4);q>0;q--)m=rot(m);T.push({m,sol:0,fixed:false,a:0})}else T.push(null)}
+  if(par<3){for(let k=0;k<w*h&&par<3;k++){const t=T[k];if(t&&t.path&&!t.fixed&&t.m==t.sol&&t.sol!=15){t.m=rot(t.m);let q=t.m,n=0;while(q!=t.sol){q=rot(q);n++}par+=n}}}
+  const buf=Math.max(2,Math.ceil(par*f)),cell=Math.floor(Math.min(332/w,392/h)),gx=(W-w*cell)/2,gy=140+(392-h*cell)/2;
+  return{w,h,sx,cols,T,par,buf,limit:par+buf,left:par+buf,cell,gx,gy,bg:BG[i%BG.length],fr:cols.map(()=>FR[ri(FR.length)]),
+    hint:lv==1?'Tap a pipe to turn it. Bring water to your friend!':lv==2?'Water must not spill from an open pipe':lv==3?'Watch your moves! Every tap counts':lv==12?'Grey pipes are stuck. Work around them':TIPS[ri(TIPS.length)]}}
+let wet,leaks,fed;
+function flow(){const {w,h,sx,cols,T}=L;wet=new Uint8Array(w*h);leaks=[];fed=cols.map(()=>false);
+  const s=T[sx];if(!s||!(s.m&N)){leaks.push([sx,-1,S]);return}
+  const q=[sx];wet[sx]=1;
+  while(q.length){const c=q.pop(),x=c%w,y=(c/w)|0,m=T[c].m;
+    for(const d of [1,2,4,8]){if(!(m&d))continue;if(d==N&&y==0&&x==sx)continue;
+      if(d==S&&y==h-1&&cols.includes(x)){fed[cols.indexOf(x)]=true;continue}
+      const nx=x+DX[d],ny=y+DY[d],n=ny*w+nx,t=(nx<0||ny<0||nx>=w||ny>=h)?null:T[n];
+      if(!t||!(t.m&OPP[d])){leaks.push([x,y,d]);continue}
+      if(!wet[n]){wet[n]=1;q.push(n)}}}}
+function load(i,keep){li=i;L=gen(i);if(!keep)tries=0;ended=null;shown=false;flow();maxU=Math.max(maxU,i);save()}
+function tap(x,y){if(ended||(window.MoPrayer&&MoPrayer.locked))return;const {w,h,cell,gx,gy,T}=L,cx=Math.floor((x-gx)/cell),cy=Math.floor((y-gy)/cell);
+  if(cx<0||cy<0||cx>=w||cy>=h)return;const t=T[cy*w+cx];if(!t)return;
+  if(t.fixed){shake=now;snd(140,.12,'square',.08);return}
+  const before=fed.filter(Boolean).length;t.m=rot(t.m);t.a=-Math.PI/2;t.at=now;L.left--;snd(420+Math.random()*60,.06,'square',.06);flow();
+  if(fed.filter(Boolean).length>before){snd(880,.2,'sine',.14,300);buzz(20)}
+  if(fed.every(Boolean)&&!leaks.length)end('win');else if(L.left<=0)end('moves')}
+function end(r){ended=r;endT=now;if(r=='win'){tries++;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.14),i*110))}else{tries++;snd(200,.5,'sawtooth',.1,-120)}}
+
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function emoji(s,x,y,sz){g.font=sz+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function pipe(m,c,col,hi){g.lineCap='butt';const pass=(wd,st)=>{g.strokeStyle=st;g.lineWidth=wd;for(const d of [1,2,4,8])if(m&d){g.beginPath();g.moveTo(0,0);g.lineTo(DX[d]*c/2,DY[d]*c/2);g.stroke()}g.fillStyle=st;g.beginPath();g.arc(0,0,wd/2,0,7);g.fill()};
+  pass(c*.5,'#12204f');pass(c*.38,col);pass(c*.12,hi);
+  // collars
+  g.fillStyle='#12204f';for(const d of [1,2,4,8])if(m&d){g.save();g.rotate(d==1?0:d==2?Math.PI/2:d==4?Math.PI:-Math.PI/2);g.fillRect(-c*.3,-c/2,c*.6,c*.13);g.fillStyle=col;g.fillRect(-c*.25,-c/2+1.5,c*.5,c*.13-3);g.fillStyle='#12204f';g.restore()}}
+function draw(){const {w,h,sx,cols,T,cell:c,gx,gy}=L;
+  g.clearRect(0,0,W,H);for(let i=0;i<6;i++){g.fillStyle=L.bg[i%2];g.fillRect(i*60,0,60,H)}
+  // tank
+  const tx=gx+sx*c+c/2;g.fillStyle='#12204f';rr(tx-37,72,74,50,10);g.fill();g.fillStyle='#59d4ff';rr(tx-33,80,66,38,7);g.fill();g.fillStyle='#2f3fb0';rr(tx-41,64,82,12,5);g.fill();
+  g.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<3;i++){g.beginPath();g.arc(tx-18+i*18,112-((now*18+i*11)%26),3,0,7);g.fill()}
+  g.fillStyle='#12204f';g.fillRect(tx-c*.25,122,c*.5,gy-122);g.fillStyle='#59d4ff';g.fillRect(tx-c*.19,122,c*.38,gy-122);
+  // board
+  g.fillStyle='rgba(0,0,0,.22)';rr(gx-6,gy-6,w*c+12,h*c+12,14);g.fill();
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x,t=T[k],px=gx+x*c,py=gy+y*c;
+    g.fillStyle='rgba(255,255,255,'+((x+y)%2?.07:.11)+')';rr(px+2,py+2,c-4,c-4,8);g.fill();
+    if(!t)continue;if(t.a){const p=Math.min(1,(now-t.at)/.13);t.a=-Math.PI/2*(1-p)}
+    g.save();g.translate(px+c/2+(t.fixed&&now-shake<.25?Math.sin(now*60)*2:0),py+c/2);g.rotate(t.a||0);
+    const isWet=wet[k];pipe(t.m,c,isWet?'#59d4ff':t.fixed?'#aab3c5':'#ffd43b',isWet?'#c9f1ff':t.fixed?'#d5dbe6':'#fff3a8');
+    if(t.fixed){g.fillStyle='#12204f';g.beginPath();g.arc(0,0,c*.07,0,7);g.fill()}g.restore()}
+  // leaks
+  leaks.forEach((l,j)=>{const lx=gx+l[0]*c+c/2+DX[l[2]]*c*.5,ly=gy+l[1]*c+c/2+DY[l[2]]*c*.5;
+    for(let i=0;i<5;i++){const ph=(now*1.8+i/5+j*.17)%1;g.fillStyle='rgba(160,230,255,'+(1-ph)+')';g.beginPath();g.arc(lx+DX[l[2]]*10*ph+Math.sin(i*2.3)*5*ph,ly+DY[l[2]]*10*ph+ph*ph*18,3.6-ph*1.5,0,7);g.fill()}});
+  // friends
+  cols.forEach((cx,i)=>{const x=gx+cx*c+c/2,y=gy+h*c+36,ok=fed[i];
+    g.fillStyle='#12204f';g.fillRect(x-c*.25,gy+h*c,c*.5,14);g.fillStyle=ok?'#59d4ff':'#2f3fb0';g.fillRect(x-c*.19,gy+h*c,c*.38,14);
+    g.fillStyle='#12204f';g.beginPath();g.arc(x,y,27,0,7);g.fill();g.fillStyle=ok?'#bdf0ff':'#ffe9b8';g.beginPath();g.arc(x,y,23,0,7);g.fill();
+    emoji(L.fr[i][ok?1:0],x,y-1+(ok?Math.sin(now*6+i)*2:0),ok?27:24);if(ok)emoji('💦',x+19,y-17,13)});
+  // HUD
+  g.fillStyle='#12204f';rr(96,14,110,30,15);g.fill();g.fillStyle='#fff8ee';g.font='18px "Lilita One","Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('LEVEL '+(li+1),151,30);
+  const low=L.left<=3&&!ended;g.fillStyle=low?(Math.sin(now*12)>0?'#ff4d4d':'#ff8a8a'):'#ff6a00';rr(214,14,72,30,15);g.fill();g.fillStyle='#fff';g.fillText('👆 '+L.left,250,30);
+  g.fillStyle='#fff8ee';g.beginPath();g.arc(328,29,19,0,7);g.fill();g.fillStyle=L.bg[1];g.font='bold 24px sans-serif';g.fillText('↺',328,31);
+  g.fillStyle='#fff8ee';g.beginPath();g.arc(32,29,19,0,7);g.fill();g.fillStyle=L.bg[1];g.fillRect(24,23,16,3);g.fillRect(24,28,16,3);g.fillRect(24,33,16,3);
+  g.fillStyle='#fff';g.font='700 14px "Baloo 2",sans-serif';g.fillText(L.hint,180,622,340);
+  if(li==0&&state=='play'&&!ended&&L.left==L.limit){const k=T.findIndex(t=>t&&t.path&&!t.fixed&&t.m!=t.sol);if(k>=0)emoji('👆',gx+(k%w)*c+c/2+8,gy+((k/w)|0)*c+c/2+18+Math.sin(now*6)*4,30)}
+}
+function tick(ts){now=ts/1000;if(state!='start'){draw();if(ended&&!shown&&now-endT>(ended=='win'?.9:.5)){shown=true;result(ended)}}requestAnimationFrame(tick)}
+function result(r){$('res').hidden=false;
+  if(r=='win'){const used=L.limit-L.left,st=used<=L.par+1?3:used<=L.par+Math.ceil(L.buf/2)?2:1,lastL=li==NLV-1;stars[li]=Math.max(stars[li]||0,st);if(!lastL)maxU=Math.max(maxU,li+1);save();
+    $('rt').textContent=st==3?'MashaAllah!':'Well done!';if((li+1)%10==0&&!lastL)$('rt').textContent='MashaAllah! '+(li+1)+' levels!';
+    $('ra').textContent='اَلْحَمْدُ لِلّٰهِ';$('rs').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+    $('rp').textContent=lastL?'Alhamdulillah — you finished every level!':st==3?'Alhamdulillah — everyone has water and no tap was wasted!':'Alhamdulillah! Use fewer taps for more stars.';
+    $('rb').textContent=lastL?'Play again ↺':'Next level ▶';$('rb').onclick=()=>{$('res').hidden=true;load(lastL?0:li+1)};buzz(60)}
+  else{$('rt').textContent='Oops!';$('ra').textContent='';$('rs').textContent='👆';$('rp').textContent='No moves left. Look at the pipes first, then tap.';$('rb').textContent='Try again ↺';$('rb').onclick=()=>{$('res').hidden=true;load(li,true)}}}
+function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+cv.addEventListener('pointerdown',e=>{if(state!='play')return;const [x,y]=pos(e);
+  if(Math.hypot(x-328,y-29)<26){load(li,true);return}if(Math.hypot(x-32,y-29)<26){showMap();return}tap(x,y)});
+function showMap(){const G=$('grid');G.innerHTML='';
+  for(let i=0;i<NLV;i++){const b=document.createElement('button');b.className='lv'+(i==li?' cur':'');const open=i<=maxU;b.disabled=!open;
+    b.innerHTML=open?'<b>'+(i+1)+'</b><i>'+'★'.repeat(stars[i]||0)+'</i>':'🔒';b.onclick=()=>{$('map').hidden=true;$('res').hidden=true;state='play';load(i)};G.appendChild(b)}
+  state='map';$('map').hidden=false;const c=G.children[li];if(c)G.scrollTop=c.offsetTop-G.clientHeight/2}
+$('mapx').onclick=()=>{$('map').hidden=true;state='play'};
+$('go').onclick=()=>{$('start').hidden=true;state='play';try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}};
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(devicePixelRatio||1,3);
+  cv.style.width=W*s+'px';cv.style.height=H*s+'px';$('stage').style.width=W*s+'px';cv.width=W*s*d;cv.height=H*s*d;g.setTransform(s*d,0,0,s*d,0,0)}
+addEventListener('resize',fit);fit();load(li);draw();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
