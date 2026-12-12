@@ -37,7 +37,7 @@ canvas{display:block;border-radius:18px;touch-action:none}
 <div class="ov" id="start">
   <div style="font-size:56px">🔧</div>
   <h1>Pipe Twist</h1>
-  <p>Tap the pipes to turn them. Bring water to every friend with no leaks, before you run out of moves!</p>
+  <p>Tap the pipes to turn them. Bring water to every friend with no leaks. Fewer taps earn more stars!</p>
   <div class="ar" lang="ar" dir="rtl">بِسْمِ اللهِ</div>
   <p>Say <b>Bismillah</b> before we start</p>
   <button class="btn" id="go">Bismillah! ▶</button>
@@ -79,14 +79,14 @@ function gen(i){const lv=i+1,r=rngf(lv*92821+17),ri=n=>Math.floor(r()*n);
   const cols=[];while(cols.length<K){const c=ri(w);if(!cols.includes(c))cols.push(c)}
   const sol=new Uint8Array(w*h);sol[id(sx,0)]|=N;
   for(const c of cols){let a=id(c,h-1);sol[a]|=S;while(par_[a]>=0){const b=par_[a],dx=(b%w)-(a%w),dy=((b/w)|0)-((a/w)|0),d=dx==1?E:dx==-1?Wd:dy==1?S:N;sol[a]|=d;sol[b]|=OPP[d];a=b}}
-  const pd=lv<=5?.25:lv<=30?.45:.6,pf=lv<12?0:.1,f=lv<10?.6:lv<30?.4:lv<60?.28:.18;
+  const pd=lv<=5?.25:lv<=30?.45:.6,pf=lv<12?0:.1,f=lv<=70?.4:.25,quota=lv>50;
   const T=[];let par=0;
   for(let k=0;k<w*h;k++){if(sol[k]){const fixed=r()<pf;let m=sol[k],need=0;if(!fixed){const rr=ri(4);for(let q=0;q<rr;q++)m=rot(m);let t=m;while(t!=sol[k]){t=rot(t);need++}}par+=need;T.push({m,sol:sol[k],fixed,path:1,a:0})}
     else if(r()<pd){let m=[5,3,3,5,7][ri(5)];for(let q=ri(4);q>0;q--)m=rot(m);T.push({m,sol:0,fixed:false,a:0})}else T.push(null)}
   if(par<3){for(let k=0;k<w*h&&par<3;k++){const t=T[k];if(t&&t.path&&!t.fixed&&t.m==t.sol&&t.sol!=15){t.m=rot(t.m);let q=t.m,n=0;while(q!=t.sol){q=rot(q);n++}par+=n}}}
   const buf=Math.max(2,Math.ceil(par*f)),cell=Math.floor(Math.min(332/w,392/h)),gx=(W-w*cell)/2,gy=140+(392-h*cell)/2;
-  return{w,h,sx,cols,T,par,buf,limit:par+buf,left:par+buf,cell,gx,gy,bg:BG[i%BG.length],fr:cols.map(()=>FR[ri(FR.length)]),
-    hint:lv==1?'Tap a pipe to turn it. Bring water to your friend!':lv==2?'Water must not spill from an open pipe':lv==3?'Watch your moves! Every tap counts':lv==12?'Grey pipes are stuck. Work around them':TIPS[ri(TIPS.length)]}}
+  return{w,h,sx,cols,T,par,buf,quota,limit:par+buf,left:par+buf,cell,gx,gy,bg:BG[i%BG.length],fr:cols.map(()=>FR[ri(FR.length)]),
+    hint:lv==1?'Tap a pipe to turn it. Bring water to your friend!':lv==2?'Water must not spill from an open pipe':lv==3?'Fewer taps earn more stars':lv==51?'New! You only have a few taps now. Plan first':lv==12?'Grey pipes are stuck. Work around them':TIPS[ri(TIPS.length)]}}
 let wet,leaks,fed;
 function flow(){const {w,h,sx,cols,T}=L;wet=new Uint8Array(w*h);leaks=[];fed=cols.map(()=>false);
   const s=T[sx];if(!s||!(s.m&N)){leaks.push([sx,-1,S]);return}
@@ -103,7 +103,7 @@ function tap(x,y){if(ended||(window.MoPrayer&&MoPrayer.locked))return;const {w,h
   if(t.fixed){shake=now;snd(140,.12,'square',.08);return}
   const before=fed.filter(Boolean).length;t.m=rot(t.m);t.a=-Math.PI/2;t.at=now;L.left--;snd(420+Math.random()*60,.06,'square',.06);flow();
   if(fed.filter(Boolean).length>before){snd(880,.2,'sine',.14,300);buzz(20)}
-  if(fed.every(Boolean)&&!leaks.length)end('win');else if(L.left<=0)end('moves')}
+  if(fed.every(Boolean)&&!leaks.length)end('win');else if(L.quota&&L.left<=0)end('moves')}
 function end(r){ended=r;endT=now;if(r=='win'){tries++;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.14),i*110))}else{tries++;snd(200,.5,'sawtooth',.1,-120)}}
 
 function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
@@ -136,7 +136,7 @@ function draw(){const {w,h,sx,cols,T,cell:c,gx,gy}=L;
     emoji(L.fr[i][ok?1:0],x,y-1+(ok?Math.sin(now*6+i)*2:0),ok?27:24);if(ok)emoji('💦',x+19,y-17,13)});
   // HUD
   g.fillStyle='#12204f';rr(96,14,110,30,15);g.fill();g.fillStyle='#fff8ee';g.font='18px "Lilita One","Baloo 2",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('LEVEL '+(li+1),151,30);
-  const low=L.left<=3&&!ended;g.fillStyle=low?(Math.sin(now*12)>0?'#ff4d4d':'#ff8a8a'):'#ff6a00';rr(214,14,72,30,15);g.fill();g.fillStyle='#fff';g.fillText('👆 '+L.left,250,30);
+  const low=L.quota&&L.left<=3&&!ended;g.fillStyle=!L.quota?'#12204f':low?(Math.sin(now*12)>0?'#ff4d4d':'#ff8a8a'):'#ff6a00';rr(214,14,72,30,15);g.fill();g.fillStyle='#fff';g.fillText('👆 '+(L.quota?L.left:L.limit-L.left),250,30);
   g.fillStyle='#fff8ee';g.beginPath();g.arc(328,29,19,0,7);g.fill();g.fillStyle=L.bg[1];g.font='bold 24px sans-serif';g.fillText('↺',328,31);
   g.fillStyle='#fff8ee';g.beginPath();g.arc(32,29,19,0,7);g.fill();g.fillStyle=L.bg[1];g.fillRect(24,23,16,3);g.fillRect(24,28,16,3);g.fillRect(24,33,16,3);
   g.fillStyle='#fff';g.font='700 14px "Baloo 2",sans-serif';g.fillText(L.hint,180,622,340);
@@ -144,7 +144,7 @@ function draw(){const {w,h,sx,cols,T,cell:c,gx,gy}=L;
 }
 function tick(ts){now=ts/1000;if(state!='start'){draw();if(ended&&!shown&&now-endT>(ended=='win'?.9:.5)){shown=true;result(ended)}}requestAnimationFrame(tick)}
 function result(r){$('res').hidden=false;
-  if(r=='win'){const used=L.limit-L.left,st=used<=L.par+1?3:used<=L.par+Math.ceil(L.buf/2)?2:1,lastL=li==NLV-1;stars[li]=Math.max(stars[li]||0,st);if(!lastL)maxU=Math.max(maxU,li+1);save();
+  if(r=='win'){const used=L.limit-L.left,st=L.quota?(used<=L.par+1?3:used<=L.par+Math.ceil(L.buf/2)?2:1):(used<=L.par+2?3:used<=Math.ceil(L.par*1.5)+2?2:1),lastL=li==NLV-1;stars[li]=Math.max(stars[li]||0,st);if(!lastL)maxU=Math.max(maxU,li+1);save();
     $('rt').textContent=st==3?'MashaAllah!':'Well done!';if((li+1)%10==0&&!lastL)$('rt').textContent='MashaAllah! '+(li+1)+' levels!';
     $('ra').textContent='اَلْحَمْدُ لِلّٰهِ';$('rs').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
     $('rp').textContent=lastL?'Alhamdulillah — you finished every level!':st==3?'Alhamdulillah — everyone has water and no tap was wasted!':'Alhamdulillah! Use fewer taps for more stars.';
