@@ -1,0 +1,17 @@
+# Mo Puzzle
+
+Four easy drag-and-drop puzzles with Baby Mo. Play: https://roisa.github.io/app-ayah/MoPuzzle/
+
+| Mode | How it plays | Levels |
+|---|---|---|
+| Shadows | Drag each object onto its grey shadow | 8 (3 to 6 objects) |
+| Strips | A picture cut into strips | 8 (2 to 6 strips) |
+| Blocks | A picture cut into block-shaped pieces (new cut every time) | 8 (2x2 to 5x4 grid) |
+| Jigsaw | Real jigsaw pieces with a faint guide picture | 8 (2x2 to 5x4) |
+
+- One file, `index.html`. Content is at the top of the script: `PICS` (the eight 4:3 pictures `img/s1.jpg` to `s8.jpg`), `SHADOWS` (object names per level, files `img/o-NAME.webp`) and `DIFF` (pieces per level).
+- The tray shows three pieces at a time. Wrong drops slide back. After a few quiet seconds a hand shows where a piece goes.
+- Baby Mo (`img/mo-stand|point|think|cheer.webp`) stands beside the board. The pointing pose is mirrored in code so he points at the board.
+- Starts with **Bismillah**, praises with **MashaAllah**, ends each puzzle with **Alhamdulillah**. `prayer.js` is the shared prayer pause (same `nur:settings` / `nur:prayed` storage as the other Mo games); pieces cannot be picked up while `MoPrayer.locked` is true.
+- English and Indonesian. Works in landscape and portrait. Sound is synthesised in the browser. Progress is saved on the device (`mo-puzzle.v1`).
+- Art was made in ChatGPT and sliced from sheets: UI pieces are `img/ui-*.webp`, backgrounds `img/bg-l.jpg` and `img/bg-p.jpg`, logo `img/logo.webp`.

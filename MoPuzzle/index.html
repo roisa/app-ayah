@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mo Puzzle – Jigsaw and Shape Puzzles for Muslim Kids | Mo Games</title>
+<meta name="description" content="Mo Puzzle: four easy drag-and-drop puzzles with Baby Mo. Match shadows, picture strips, blocks and jigsaws. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads.">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoPuzzle/">
+<meta name="theme-color" content="#00aa0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mo Puzzle – Jigsaw and Shape Puzzles for Muslim Kids">
+<meta property="og:description" content="Four easy puzzles with Baby Mo: shadows, strips, blocks and jigsaws. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:url" content="https://roisa.github.io/app-ayah/MoPuzzle/">
+<meta property="og:image" content="https://roisa.github.io/app-ayah/MoPuzzle/icons/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;font-family:'Baloo 2',Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:#4A2C14}
+body{background:#8fdc3c url(img/bg-l.jpg) center/cover no-repeat}
+@media (orientation:portrait){body{background-image:url(img/bg-p.jpg)}}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer}
+img{-webkit-user-drag:none;pointer-events:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.6vmin;padding:3vmin}
+.scr.on{display:flex}
+.row{display:flex;gap:3vmin;align-items:center;justify-content:center}
+#top{display:flex;align-items:flex-end;justify-content:center;gap:1vmin}
+#top .lg{width:58vmin;filter:drop-shadow(0 1.2vmin 1.2vmin rgba(60,40,0,.3))}
+#top .mo{height:30vmin;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.4vmin)}}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin}
+@media (orientation:portrait){.modes{grid-template-columns:repeat(2,1fr);gap:4vmin}#top{flex-direction:column;align-items:center}#top .lg{width:78vmin}#top .mo{height:34vmin}}
+.mode{width:21vmin;height:23vmin;border-radius:5vmin;border:1vmin solid #fff;color:#fff;font-weight:700;font-size:3.6vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;
+ box-shadow:0 1.2vmin 0 rgba(0,0,0,.22),0 2.4vmin 3vmin rgba(40,60,20,.3);transition:transform .08s}
+.mode .ic{position:relative;height:11vmin;width:13vmin}
+.mode .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mode svg{width:12vmin;height:11vmin}
+@media (orientation:portrait){.mode{width:38vmin;height:36vmin;font-size:5.6vmin}.mode .ic{height:17vmin;width:20vmin}.mode svg{width:20vmin;height:17vmin}}
+.mode:active,.ib:active,.rb:active,.pic:active{transform:translateY(.5vmin) scale(.94)}
+.ib{width:13vmin;height:13vmin;min-width:48px;min-height:48px;transition:transform .08s;filter:drop-shadow(0 .8vmin .8vmin rgba(60,40,0,.3))}
+.ib img{width:100%;height:100%;object-fit:contain}
+.ib.big{width:19vmin;height:19vmin}
+.chip{font-weight:700;font-size:max(13px,3.2vmin);color:#fff8ee;background:rgba(0,60,10,.55);border-radius:99px;padding:.8vmin 3.4vmin}
+#setW{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,40,10,.5);padding:16px}
+#setW.on{display:grid}
+#set{background:#fff8ee;border-radius:18px;padding:14px;font-size:15px;max-width:420px;width:100%;max-height:90vh;overflow:auto;touch-action:pan-y}
+#set select,#set input{font:inherit;padding:6px;border-radius:8px;border:2px solid #d9cfbb;max-width:100%}
+#set p{margin:8px 0 6px}.mpnote{font-size:12px;opacity:.7}
+.rb{width:11.4vmin;height:11.4vmin;min-width:43px;min-height:43px;border-radius:50%;display:grid;place-items:center;font-size:4.6vmin;font-weight:700;color:#fff;
+ background:radial-gradient(circle at 35% 28%,#ffb84d,#ff8a00 70%);border:.5vmin solid #8a3d00;box-shadow:inset 0 .6vmin 0 rgba(255,255,255,.35),0 .8vmin .8vmin rgba(60,40,0,.3);transition:transform .08s}
+</style>
+<div class="scr on" id="sHome">
+ <div id="top"><img class="mo" src="img/mo-cheer.webp" alt=""><img class="lg" src="img/logo.webp" alt="Mo Puzzle"></div>
+ <div class="modes" id="modes"></div>
+ <div class="row"><button class="ib" id="bSnd" aria-label="Sound"><img src="img/ui-sound.webp" alt=""></button><button class="rb" id="bLang" aria-label="Language">EN</button><button class="chip" id="chip" type="button">🕌 Prayer times</button></div>
+</div>
+<div id="setW"><div id="set"></div></div>
+
+<style>
+#sPick{justify-content:flex-start}
+#pickTop{width:100%;display:flex;align-items:center;gap:3vmin}
+#pickTop h2{margin:0;font-size:7.4vmin;color:#fff;-webkit-text-stroke:.5vmin #ff7a00;paint-order:stroke fill;text-shadow:0 .7vmin 0 rgba(120,50,0,.35)}
+#pics{display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin;margin:auto}
+@media (orientation:portrait){#pics{grid-template-columns:repeat(2,1fr);gap:4vmin}}
+.pic{position:relative;width:30vmin;aspect-ratio:4/3;border-radius:3.4vmin;border:.9vmin solid #fff;overflow:hidden;background:#fff4dc;box-shadow:0 1vmin 0 rgba(0,0,0,.2),0 2vmin 2.6vmin rgba(40,60,20,.3);
+ display:flex;align-items:center;justify-content:center;gap:.6vmin;padding:1vmin;transition:transform .08s}
+@media (orientation:portrait){.pic{width:40vmin}}
+.pic>img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic>img.ob{width:30%;height:70%;object-fit:contain}
+.pic b{position:absolute;right:.4vmin;top:.2vmin;width:8vmin;height:8vmin}
+.pic b img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .3vmin .2vmin rgba(0,0,0,.3))}
+.pic u{position:absolute;left:1vmin;bottom:.8vmin;text-decoration:none;font-size:3.6vmin;font-weight:700;color:#fff;background:rgba(74,44,20,.6);border-radius:2vmin;padding:0 1.6vmin}
+</style>
+<div class="scr" id="sPick">
+ <div id="pickTop"><button class="ib" id="pBack" aria-label="Back"><img src="img/ui-close.webp" alt=""></button><h2 id="pickH"></h2></div>
+ <div id="pics"></div>
+</div>
+
+<style>
+#sPlay{display:none;position:fixed;inset:0}
+#sPlay.on{display:block}
+#tray{position:absolute;border:5.4vmin solid transparent;border-image:url(img/ui-tray.webp) 112 fill/5.4vmin stretch;filter:drop-shadow(0 1vmin 1vmin rgba(20,60,20,.3))}
+#board{position:absolute;border-radius:1.2vmin;background:#fff;box-shadow:0 0 0 1vmin #fff,0 0 0 1.7vmin #ff9a10,0 2.4vmin 3vmin rgba(40,60,20,.35)}
+#board.soft{border-radius:5vmin;background:#fff4dc}
+#board canvas{width:100%;height:100%;display:block;border-radius:inherit}
+.sil{position:absolute;object-fit:contain;filter:brightness(0) opacity(.28)}
+.pc{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;will-change:transform;transition:transform .28s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 .5vmin .5vmin rgba(0,0,0,.35));z-index:3}
+.pc img{width:100%;height:100%;object-fit:contain}
+.pc.drag{transition:none;z-index:20;filter:drop-shadow(0 1.6vmin 1.2vmin rgba(0,0,0,.4))}
+.pc.in{z-index:1;filter:none;pointer-events:none;transition:transform .16s ease-out}
+.pc.pop{animation:pop .3s}
+@keyframes pop{from{opacity:0;scale:.3}}
+#x{position:absolute;left:2vmin;top:2vmin;z-index:30}
+#mo{position:absolute;z-index:2;transform-origin:50% 100%;filter:drop-shadow(0 1vmin 1vmin rgba(20,60,20,.35));transition:transform .15s}
+#mo.hop{animation:hop .5s}
+@keyframes hop{30%{translate:0 -3vmin}60%{translate:0 0}80%{translate:0 -1.2vmin}}
+#hand{position:absolute;left:0;top:0;width:17vmin;z-index:25;opacity:0;filter:drop-shadow(0 .6vmin .5vmin rgba(0,0,0,.35))}
+#say{position:absolute;top:2.6vmin;transform:translateX(-50%) scale(0);z-index:26;background:#fff;border:.7vmin solid #ff9a10;border-radius:6vmin;padding:1vmin 4vmin;font-size:5vmin;font-weight:700;color:#ff7a00;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+#say.on{transform:translateX(-50%) scale(1)}
+.sp{position:absolute;z-index:22;width:5vmin;animation:sp .7s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(180deg);opacity:0}}
+.cf{position:fixed;top:-4vmin;width:2.2vmin;height:3.2vmin;z-index:40;pointer-events:none;border-radius:.5vmin;animation:cf var(--d) linear forwards}
+@keyframes cf{to{transform:translate(var(--x),112vh) rotate(var(--r))}}
+</style>
+<div id="sPlay">
+ <div id="tray"></div>
+ <div id="board"></div>
+ <img id="mo" src="img/mo-stand.webp" alt="">
+ <div id="pcs"></div>
+ <button class="ib" id="x" aria-label="Close"><img src="img/ui-close.webp" alt=""></button>
+ <div id="say"></div>
+ <img id="hand" src="img/ui-hand.webp" alt="">
+</div>
+
+<style>
+#win{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(40,100,150,.4)}
+#win.on{display:grid}
+.card{position:relative;border:7vmin solid transparent;border-image:url(img/ui-card.webp) 110 fill/7vmin stretch;padding:0 5vmin;text-align:center;filter:drop-shadow(0 2vmin 3vmin rgba(40,30,10,.4));animation:in .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{transform:scale(.6);opacity:0}}
+.card .st{display:flex;justify-content:center;gap:1.4vmin}
+.card .st img{width:14vmin;animation:star .5s backwards}
+.card .st img:nth-child(2){width:17vmin;animation-delay:.2s}.card .st img:nth-child(3){animation-delay:.4s}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}}
+.card h2{margin:.6vmin 0 2vmin;font-size:8vmin;color:#ff7a00}
+</style>
+<div id="win"><div class="card">
+ <div class="st"><img src="img/ui-star.webp" alt=""><img src="img/ui-star.webp" alt=""><img src="img/ui-star.webp" alt=""></div>
+ <h2 id="winH"></h2>
+ <div class="row"><button class="ib" id="wGrid" aria-label="All puzzles"><img src="img/ui-grid.webp" alt=""></button>
+ <button class="ib" id="wAgain" aria-label="Again"><img src="img/ui-replay.webp" alt=""></button>
+ <button class="ib big" id="wNext" aria-label="Next"><img src="img/ui-next.webp" alt=""></button></div>
+</div></div>
+
+<script src="prayer.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+
+/* ───── save + text ───── */
+const KEY='mo-puzzle.v1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const S=Object.assign({done:{},sound:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},
+ win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MashaAllah!','Great!','Yes!','Clever!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!']},start:{en:'Bismillah!',id:'Bismillah!'}};
+const t=k=>TX[k][S.lang];
+
+/* ───── CONTENT — edit here to add puzzles ─────
+   PICS: 4:3 pictures for strips, blocks and jigsaw.   SHADOWS: one list of object images (img/o-NAME.webp) per level.
+   DIFF: number of pieces per level for each mode.                                                                  */
+const PICS=[1,2,3,4,5,6,7,8].map(n=>`img/s${n}.jpg`);
+const SHADOWS=[['apple','banana','grapes'],['dog','cat','rabbit'],['car','bus','airplane','bicycle'],['star','moon','sun','cloud'],
+ ['elephant','giraffe','turtle','fish','butterfly'],['ball','balloon','teddy','drum','kite'],
+ ['strawberry','carrot','watermelon','pear','cupcake','cookie'],['rocket','train','sailboat','helicopter','tractor','firetruck']];
+const OB=n=>`img/o-${n}.webp`;
+const DIFF={strip:[2,3,3,4,4,5,5,6],block:[[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[4,4],[5,4]],jig:[[2,2],[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[5,4]]};
+const MODES=['shadow','strip','block','jig'],MCOL={shadow:'#FF5FA8',strip:'#FFA51F',block:'#22C08D',jig:'#3FA8FF'};
+const cache={};
+const load=src=>cache[src]||(cache[src]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}));
+['stand','point','think','cheer'].forEach(p=>load(`img/mo-${p}.webp`));
+
+/* ───── sound ───── */
+let ac;function tone(f,t0=0,d=.15,type='sine',v=.18,f2){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const n=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);
+ g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}}
+const sfx={click:()=>tone(660,0,.07,'triangle',.14),pick:()=>tone(420,0,.09,'sine',.16,700),back:()=>tone(360,0,.2,'sine',.12,210),
+ snap:()=>{tone(784,0,.12,'triangle',.2);tone(1175,.09,.22,'triangle',.2)},win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.1,.34,'triangle',.2))};
+
+/* ───── screens ───── */
+const show=id=>{['#sHome','#sPick','#sPlay'].forEach(s=>$(s).classList.toggle('on',s===id));$('#win').classList.remove('on')};
+const ICON={shadow:'<span class="ic"><img src="img/o-apple.webp" style="filter:brightness(0) opacity(.3);translate:18% 6%" alt=""><img src="img/o-apple.webp" style="translate:-12% -4%" alt=""></span>',
+ strip:'<svg viewBox="0 0 48 44"><g fill="#fff"><rect x="2" y="4" width="13" height="36" rx="3"/><rect x="18" y="4" width="13" height="36" rx="3" opacity=".8"/><rect x="34" y="9" width="13" height="36" rx="3" transform="rotate(8 40 26)"/></g></svg>',
+ block:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M4 4h40v13H31v23H17V17H4z"/><g fill="none" stroke="#22C08D" stroke-width="2"><path d="M17 4v13M31 4v13M17 28h14"/></g></svg>',
+ jig:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M6 12h11a6 6 0 1 1 11 0h11v10a6 6 0 1 0 0 11v9H6z"/></svg>'};
+function home(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m}" style="background:${MCOL[m]}">${ICON[m]}<span>${t(m)}</span></button>`).join('');
+ $('#bSnd img').src=S.sound?'img/ui-sound.webp':'img/ui-mute.webp';$('#bLang').textContent=S.lang.toUpperCase();document.documentElement.lang=S.lang;show('#sHome')}
+$('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){sfx.click();pick(b.dataset.m)}};
+$('#bSnd').onclick=()=>{S.sound=!S.sound;save();sfx.click();home()};
+$('#bLang').onclick=()=>{S.lang=S.lang==='en'?'id':'en';save();sfx.click();home()};
+function pick(m){G.mode=m;$('#pickH').textContent=t(m);
+ $('#pics').innerHTML=[...Array(8)].map((_,i)=>`<button class="pic" data-i="${i}">${m==='shadow'?SHADOWS[i].slice(0,3).map(n=>`<img class="ob" src="${OB(n)}" alt="">`).join(''):`<img class="full" src="${PICS[i]}" alt="">`}<u>${i+1}</u>${S.done[m+i]?'<b><img src="img/ui-star.webp" alt=""></b>':''}</button>`).join('');
+ show('#sPick')}
+$('#pics').onclick=e=>{const b=e.target.closest('.pic');if(b){sfx.click();start(G.mode,+b.dataset.i)}};
+$('#pBack').onclick=()=>{sfx.click();home()};
+$('#x').onclick=()=>{sfx.click();pick(G.mode)};
+$('#wGrid').onclick=()=>{sfx.click();pick(G.mode)};
+$('#wAgain').onclick=()=>{sfx.click();start(G.mode,G.idx)};
+$('#wNext').onclick=()=>{sfx.click();G.idx<7?start(G.mode,G.idx+1):pick(G.mode)};
+
+/* ───── Baby Mo guide ───── */
+const moEl=$('#mo');let moT;
+function mo(pose,ms){clearTimeout(moT);moEl.src=`img/mo-${pose}.webp`;moEl.style.transform=pose==='point'?'scaleX(-1)':'';moEl.classList.remove('hop');void moEl.offsetWidth;if(pose!=='stand')moEl.classList.add('hop');
+ if(ms)moT=setTimeout(()=>mo('stand'),ms)}
+
+/* ───── puzzle engine ───── */
+const G={mode:'shadow',idx:0,defs:[],slots:[null,null,null],done:false,idle:0,drag:null,pic:null};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function groups(cols,rows){ // random block-shaped pieces
+ const N=cols*rows,id=Array(N).fill(-1),out=[],nb=q=>{const c=q%cols,r=q/cols|0,o=[];c>0&&o.push(q-1);c<cols-1&&o.push(q+1);r>0&&o.push(q-cols);r<rows-1&&o.push(q+cols);return o};
+ for(const s of shuffle([...Array(N).keys()])){if(id[s]>=0)continue;const g=[s];id[s]=out.length;const want=2+(Math.random()<.55)+(N>12&&Math.random()<.4);
+  while(g.length<want){const cand=g.flatMap(nb).filter(n=>id[n]<0);if(!cand.length)break;const n=cand[Math.random()*cand.length|0];id[n]=out.length;g.push(n)}out.push(g)}
+ for(const g of out){if(g.length!==1)continue;const ks=[...new Set(nb(g[0]).map(q=>id[q]))].filter(k=>k!==id[g[0]]).sort((a,b)=>out[a].length-out[b].length);
+  if(ks.length){out[ks[0]].push(g[0]);id[g[0]]=ks[0];g.length=0}}
+ const res=out.filter(g=>g.length);
+ return res.length>1?res.map(g=>g.map(q=>[q%cols,q/cols|0])):[...Array(cols)].map((_,c)=>[...Array(rows)].map((_,r)=>[c,r]));
+}
+let run_id=0;
+async function start(mode,idx){
+ const my=++run_id;G.mode=mode;G.idx=idx;G.done=false;G.idle=0;G.drag=null;G.slots=[null,null,null];G.defs=[];G.queue=[];
+ show('#sPlay');$('#pcs').innerHTML='';$('#board').innerHTML='';mo('stand');
+ if(mode==='shadow'){await Promise.all(SHADOWS[idx].map(n=>load(OB(n))));if(my!==run_id)return;G.defs=SHADOWS[idx].map(n=>({n}))}
+ else{G.pic=await load(PICS[idx]);if(my!==run_id)return;let cols,rows,cells;
+  if(mode==='strip'){cols=DIFF.strip[idx];rows=1;cells=[...Array(cols)].map((_,c)=>[[c,0]])}
+  else{[cols,rows]=DIFF[mode][idx];cells=mode==='block'?groups(cols,rows):[...Array(cols*rows)].map((_,q)=>[[q%cols,q/cols|0]])}
+  G.cols=cols;G.rows=rows;G.defs=cells.map(c=>({cells:c}));
+  const s=()=>Math.random()<.5?1:-1;G.hs=[...Array(rows+1)].map((_,r)=>[...Array(cols)].map(()=>r&&r<rows?s():0));G.vs=[...Array(rows)].map(()=>[...Array(cols+1)].map((_,c)=>c&&c<cols?s():0))}
+ G.queue=shuffle(G.defs.slice());render();say(t('start'));
+}
+// jigsaw edge: chain of cubic béziers along A→B with a knob on side `sign`
+const TAB=[[0,0],[.13,0],[.27,0],[.4,0],[.46,.08],[.3,.1],[.34,.17],[.38,.25],[.62,.25],[.66,.17],[.7,.1],[.54,.08],[.6,0],[.73,0],[.87,0],[1,0]];
+function edge(ax,ay,bx,by,sign,m){if(!sign)return[[ax,ay],[bx,by]];const L=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/L,uy=(by-ay)/L;
+ return TAB.map(([tt,d])=>{const k=tt===0||tt===1?tt:.5+(tt-.5)*m/L;return[ax+ux*L*k-uy*m*d*sign,ay+uy*L*k+ux*m*d*sign]})}
+function run(ctx,p,rev){if(rev)p=p.slice().reverse();if(p.length===2)return ctx.lineTo(p[1][0],p[1][1]);for(let i=1;i<p.length;i+=3)ctx.bezierCurveTo(p[i][0],p[i][1],p[i+1][0],p[i+1][1],p[i+2][0],p[i+2][1])}
+function shape(ctx,d,cw,ch){ // clip path of a piece, in board px
+ const m=Math.min(cw,ch);ctx.beginPath();
+ if(G.mode==='jig'){const[c,r]=d.cells[0];ctx.moveTo(c*cw,r*ch);
+  run(ctx,edge(c*cw,r*ch,(c+1)*cw,r*ch,G.hs[r][c],m));run(ctx,edge((c+1)*cw,r*ch,(c+1)*cw,(r+1)*ch,G.vs[r][c+1],m));
+  run(ctx,edge(c*cw,(r+1)*ch,(c+1)*cw,(r+1)*ch,G.hs[r+1][c],m),1);run(ctx,edge(c*cw,r*ch,c*cw,(r+1)*ch,G.vs[r][c],m),1);ctx.closePath()}
+ else for(const[c,r]of d.cells)ctx.rect(c*cw-.5,r*ch-.5,cw+1,ch+1);
+}
+function outline(ctx,d,cw,ch){ // visible border of a piece
+ if(G.mode==='jig')return shape(ctx,d,cw,ch);ctx.beginPath();const has=(c,r)=>d.cells.some(q=>q[0]===c&&q[1]===r);
+ for(const[c,r]of d.cells){const x=c*cw,y=r*ch;if(!has(c,r-1)){ctx.moveTo(x,y);ctx.lineTo(x+cw,y)}if(!has(c,r+1)){ctx.moveTo(x,y+ch);ctx.lineTo(x+cw,y+ch)}
+  if(!has(c-1,r)){ctx.moveTo(x,y);ctx.lineTo(x,y+ch)}if(!has(c+1,r)){ctx.moveTo(x+cw,y);ctx.lineTo(x+cw,y+ch)}}
+}
+function render(){ // (re)build everything for the current screen size; keeps progress
+ if(!G.defs.length)return;
+ const W=innerWidth,H=innerHeight,land=W>H*1.05,pad=Math.round(Math.min(W,H)*.035),xb=Math.max(48,Math.min(W,H)*.13)+pad*1.4,dpr=Math.min(devicePixelRatio||1,2);
+ let T,A,M;
+ if(land){const tw=Math.max(110,Math.min(W*.2,230)),mh=Math.min(H*.5,W*.26),mw=mh*.64;T={x:pad,y:xb,w:tw,h:H-xb-pad};A={x:pad*2.4+tw,y:pad*1.6,w:W-tw-pad*4.4-mw,h:H-pad*3.2};M={h:mh,r:pad,b:pad*1.4}}
+ else{const th=Math.max(110,Math.min(H*.2,210)),mh=Math.max(110,Math.min(H*.2,200));T={x:pad,y:H-pad-th,w:W-2*pad,h:th};A={x:pad*1.6,y:mh+pad*2.2,w:W-pad*3.2,h:H-th-mh-pad*4.4};M={h:mh,r:pad*1.5,t:pad}}
+ const bw=Math.min(A.w,A.h*4/3),bh=bw*.75,bx=A.x+(A.w-bw)/2,by=A.y+(A.h-bh)/(land?2:1.3);
+ Object.assign(G,{bx,by,bw,bh,T,land});
+ const st=(el,r)=>Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});
+ st($('#tray'),T);const B=$('#board');st(B,{x:bx,y:by,w:bw,h:bh});B.innerHTML='';B.classList.toggle('soft',G.mode==='shadow');
+ Object.assign(moEl.style,{right:M.r+'px',top:M.t!=null?M.t+'px':'auto',bottom:M.b!=null?M.b+'px':'auto',height:M.h+'px'});$('#say').style.left=(land?bx+bw/2:(W-M.h*.56)/2+pad)+'px';
+ G.slotPos=[0,1,2].map(i=>land?{x:T.x+T.w/2,y:T.y+T.h*(i+.5)/3,w:T.w*.72,h:T.h/3*.8}:{x:T.x+T.w*(i+.5)/3,y:T.y+T.h/2,w:T.w/3*.8,h:T.h*.7});
+ const box=$('#pcs');box.innerHTML='';
+ if(G.mode==='shadow'){const n=G.defs.length,cols=n<=3?n:Math.ceil(n/2),rows=Math.ceil(n/cols),fs=Math.min(bw/cols,bh/rows)*.78;G.tol=fs*.6;
+  G.defs.forEach((d,i)=>{const c=i%cols,r=i/cols|0,inRow=r<rows-1?cols:n-cols*(rows-1);
+   d.w=d.h=fs;d.home={x:bx+bw*((c+.5)/cols+(cols-inRow)/(2*cols)),y:by+bh*(r+.5)/rows};
+   const s=new Image();s.className='sil';s.src=OB(d.n);Object.assign(s.style,{left:d.home.x-bx-fs/2+'px',top:d.home.y-by-fs/2+'px',width:fs+'px',height:fs+'px'});B.appendChild(s);
+   const el=document.createElement('div');el.className='pc';el.innerHTML=`<img src="${OB(d.n)}" alt="">`;Object.assign(el.style,{width:fs+'px',height:fs+'px'});d.el=el})}
+ else{const cw=bw/G.cols,ch=bh/G.rows,pic=G.pic,mg=G.mode==='jig'?Math.ceil(Math.min(cw,ch)*.28):3;G.tol=Math.max(44,Math.min(cw,ch)*.5);
+  const bc=document.createElement('canvas');bc.width=bw*dpr;bc.height=bh*dpr;const b=bc.getContext('2d');b.scale(dpr,dpr);
+  if(pic){b.globalAlpha=.22;b.drawImage(pic,0,0,bw,bh);b.globalAlpha=1}
+  b.strokeStyle='rgba(110,110,120,.6)';b.lineWidth=1.5;for(const d of G.defs){outline(b,d,cw,ch);b.stroke()}B.appendChild(bc);
+  for(const d of G.defs){const cs=d.cells.map(q=>q[0]),rs=d.cells.map(q=>q[1]),x0=Math.min(...cs)*cw-mg,y0=Math.min(...rs)*ch-mg,w=(Math.max(...cs)-Math.min(...cs)+1)*cw+2*mg,h=(Math.max(...rs)-Math.min(...rs)+1)*ch+2*mg;
+   const el=document.createElement('canvas');el.className='pc';el.width=w*dpr;el.height=h*dpr;el.style.width=w+'px';el.style.height=h+'px';
+   const x=el.getContext('2d');x.scale(dpr,dpr);x.translate(-x0,-y0);x.save();shape(x,d,cw,ch);x.clip();if(pic)x.drawImage(pic,0,0,bw,bh);else{x.fillStyle='#ffc928';x.fillRect(0,0,bw,bh)}x.restore();
+   outline(x,d,cw,ch);x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=2.4;x.stroke();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=.8;x.stroke();
+   Object.assign(d,{el,w,h,home:{x:bx+x0+w/2,y:by+y0+h/2}})}}
+ for(const d of G.defs){const el=d.el;box.appendChild(el);el.style.display='none';
+  el.onpointerdown=e=>{if(d.placed||G.done||G.drag||(window.MoPrayer&&MoPrayer.locked))return;try{el.setPointerCapture(e.pointerId)}catch(_){}G.drag=d;G.idle=0;hideHand();el.classList.add('drag');sfx.pick();d.lift=e.pointerType==='mouse'?0:Math.min(70,d.h*.45);put(d,e.clientX,e.clientY-d.lift,1)};
+  el.onpointermove=e=>{if(G.drag===d)put(d,e.clientX,e.clientY-d.lift,1)};
+  el.onpointerup=el.onpointercancel=()=>{if(G.drag!==d)return;G.drag=null;el.classList.remove('drag');
+   if(Math.hypot(d.cx-d.home.x,d.cy-d.home.y)<G.tol)place(d);else{sfx.back();toSlot(d)}}}
+ for(const d of G.defs)if(d.placed){d.el.style.display='';d.el.classList.add('in');put(d,d.home.x,d.home.y,1)}
+ G.slots.forEach((d,i)=>d&&show1(d,i,false));fill();
+}
+function put(d,cx,cy,s){d.cx=cx;d.cy=cy;d.el.style.transform=`translate(${cx-d.w*s/2}px,${cy-d.h*s/2}px) scale(${s})`}
+function toSlot(d){const i=G.slots.indexOf(d),p=G.slotPos[i];put(d,p.x,p.y,Math.min(1,p.w/d.w,p.h/d.h))}
+function show1(d,i,pop){d.el.style.display='';toSlot(d);if(pop){d.el.classList.remove('pop');void d.el.offsetWidth;d.el.classList.add('pop')}}
+function fill(){for(let i=0;i<3;i++){if(G.slots[i]&&G.slots[i].placed)G.slots[i]=null;if(!G.slots[i]){const d=G.queue.find(q=>!q.placed&&!G.slots.includes(q));if(d){G.slots[i]=d;show1(d,i,true)}}}}
+function place(d){d.placed=true;d.el.classList.add('in');put(d,d.home.x,d.home.y,1);sfx.snap();sparkle(d.home.x,d.home.y);G.idle=0;
+ if(G.defs.every(q=>q.placed))return win();mo('cheer',900);const a=t('praise');if(Math.random()<.5)say(a[Math.random()*a.length|0]);setTimeout(fill,180)}
+function sparkle(x,y){for(let i=0;i<7;i++){const s=new Image();s.className='sp';s.src='img/ui-star.webp';const a=i/7*6.28,r=60+Math.random()*50;
+  s.style.cssText=`left:${x-12}px;top:${y-12}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;$('#sPlay').appendChild(s);setTimeout(()=>s.remove(),720)}}
+let sayT;function say(x){const e=$('#say');e.textContent=x;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1100)}
+function win(){G.done=true;S.done[G.mode+G.idx]=1;save();sfx.win();hideHand();mo('cheer');
+ const col=['#FFA51F','#FFC928','#22C08D','#FF5FA8','#3FA8FF','#fff'];
+ for(let i=0;i<60;i++){const c=document.createElement('div');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${col[i%6]};--x:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*1400}deg;--d:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s`;
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+ const my=run_id;setTimeout(()=>{if(my===run_id&&G.done&&$('#sPlay').classList.contains('on')){$('#winH').textContent=t('win');$('#win').classList.add('on')}},1300);
+}
+/* helping hand after a quiet moment (fingertip is the right end of the hand picture) */
+const hand=$('#hand');let handT;
+function hideHand(){clearTimeout(handT);hand.style.transition='none';hand.style.opacity=0}
+const tip=(x,y)=>`translate(${x-hand.offsetWidth*.96}px,${y-hand.offsetHeight*.2}px)`;
+setInterval(()=>{if(!$('#sPlay').classList.contains('on')||G.done||G.drag)return;if(++G.idle<5||G.idle%4!==1)return;const d=G.slots.find(q=>q&&!q.placed);if(!d)return;
+ mo(G.idle>12?'think':'point',2200);hand.style.transition='none';hand.style.transform=tip(d.cx,d.cy);hand.style.opacity=1;
+ handT=setTimeout(()=>{hand.style.transition='transform 1.2s ease-in-out,opacity .3s 1.3s';hand.style.transform=tip(d.home.x,d.home.y);hand.style.opacity=0},60)},1000);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#sPlay').classList.contains('on')){G.drag=null;render()}},120)});
+/* shared Mo Games prayer pause */
+if(window.MoPrayer){const chip=$('#chip'),sw=$('#setW'),upd=()=>{const x=MoPrayer.chip();if(x)chip.textContent='🕌 '+x};
+ chip.onclick=()=>{sfx.click();sw.classList.add('on');MoPrayer.settings($('#set'))};sw.onclick=e=>{if(e.target===sw)sw.classList.remove('on')};upd();setInterval(upd,20000)}
+else $('#chip').style.display='none';
+window.__g=G;home();
+</script>
+</body>
+</html>
