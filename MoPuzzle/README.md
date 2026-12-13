@@ -10,6 +10,7 @@ Four easy drag-and-drop puzzles with Baby Mo. Play: https://roisa.github.io/app-
 | Jigsaw | Real jigsaw pieces with a faint guide picture | 8 (2x2 to 5x4) |
 
 - One file, `index.html`. Content is at the top of the script: `PICS` (the eight 4:3 pictures `img/s1.jpg` to `s8.jpg`), `SHADOWS` (object names per level, files `img/o-NAME.webp`) and `DIFF` (pieces per level).
+- Previews are grey until a puzzle is finished: the level thumbnails and the faint guide picture on the board are greyscale, the pieces are in colour, and a finished level's thumbnail turns to colour.
 - The tray shows three pieces at a time. Wrong drops slide back. After a few quiet seconds a hand shows where a piece goes.
 - Baby Mo (`img/mo-stand|point|think|cheer.webp`) stands beside the board. The pointing pose is mirrored in code so he points at the board.
 - Starts with **Bismillah**, praises with **MashaAllah**, ends each puzzle with **Alhamdulillah**. `prayer.js` is the shared prayer pause (same `nur:settings` / `nur:prayed` storage as the other Mo games); pieces cannot be picked up while `MoPrayer.locked` is true.

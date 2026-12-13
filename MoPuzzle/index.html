@@ -75,6 +75,7 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 @media (orientation:portrait){.pic{width:40vmin}}
 .pic>img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic>img.ob{width:30%;height:70%;object-fit:contain}
+.pic.todo>img{filter:grayscale(1)}
 .pic b{position:absolute;right:.4vmin;top:.2vmin;width:8vmin;height:8vmin}
 .pic b img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .3vmin .2vmin rgba(0,0,0,.3))}
 .pic u{position:absolute;left:1vmin;bottom:.8vmin;text-decoration:none;font-size:3.6vmin;font-weight:700;color:#fff;background:rgba(74,44,20,.6);border-radius:2vmin;padding:0 1.6vmin}
@@ -90,7 +91,7 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 #tray{position:absolute;border:5.4vmin solid transparent;border-image:url(img/ui-tray.webp) 112 fill/5.4vmin stretch;filter:drop-shadow(0 1vmin 1vmin rgba(20,60,20,.3))}
 #board{position:absolute;border-radius:1.2vmin;background:#fff;box-shadow:0 0 0 1vmin #fff,0 0 0 1.7vmin #ff9a10,0 2.4vmin 3vmin rgba(40,60,20,.35)}
 #board.soft{border-radius:5vmin;background:#fff4dc}
-#board canvas{width:100%;height:100%;display:block;border-radius:inherit}
+#board canvas{width:100%;height:100%;display:block;border-radius:inherit;filter:grayscale(1)}
 .sil{position:absolute;object-fit:contain;filter:brightness(0) opacity(.28)}
 .pc{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;will-change:transform;transition:transform .28s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 .5vmin .5vmin rgba(0,0,0,.35));z-index:3}
 .pc img{width:100%;height:100%;object-fit:contain}
@@ -184,7 +185,7 @@ $('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){sfx.click();pick
 $('#bSnd').onclick=()=>{S.sound=!S.sound;save();sfx.click();home()};
 $('#bLang').onclick=()=>{S.lang=S.lang==='en'?'id':'en';save();sfx.click();home()};
 function pick(m){G.mode=m;$('#pickH').textContent=t(m);
- $('#pics').innerHTML=[...Array(8)].map((_,i)=>`<button class="pic" data-i="${i}">${m==='shadow'?SHADOWS[i].slice(0,3).map(n=>`<img class="ob" src="${OB(n)}" alt="">`).join(''):`<img class="full" src="${PICS[i]}" alt="">`}<u>${i+1}</u>${S.done[m+i]?'<b><img src="img/ui-star.webp" alt=""></b>':''}</button>`).join('');
+ $('#pics').innerHTML=[...Array(8)].map((_,i)=>`<button class="pic${S.done[m+i]?'':' todo'}" data-i="${i}">${m==='shadow'?SHADOWS[i].slice(0,3).map(n=>`<img class="ob" src="${OB(n)}" alt="">`).join(''):`<img class="full" src="${PICS[i]}" alt="">`}<u>${i+1}</u>${S.done[m+i]?'<b><img src="img/ui-star.webp" alt=""></b>':''}</button>`).join('');
  show('#sPick')}
 $('#pics').onclick=e=>{const b=e.target.closest('.pic');if(b){sfx.click();start(G.mode,+b.dataset.i)}};
 $('#pBack').onclick=()=>{sfx.click();home()};
