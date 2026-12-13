@@ -11,6 +11,7 @@
 | `MoJourney/` | https://roisa.github.io/app-ayah/MoJourney/ | Baby Mo & Baby Ais: Journey to Jannah: simple classic platformer for kids 3–7 (see `MoJourney/README.md`) |
 | `MoFishing/` | https://roisa.github.io/app-ayah/MoFishing/ | Mo Fishing: 3D fishing game for kids 5+ (see `MoFishing/README.md`) |
 | `MoPipe/` | https://roisa.github.io/app-ayah/MoPipe/ | Mo Pipe: two water pipe games for kids 5+, Hose Rush (`hose/`) and Pipe Twist (`twist/`) (see `MoPipe/README.md`) |
+| `MoIceCreamDrop/` | https://roisa.github.io/app-ayah/MoIceCreamDrop/ | Mo Ice Cream Drop: one-tap ice cream stacking game for kids 3+ (see `MoIceCreamDrop/README.md`) |
 
 The old links (`/v1/`, `/about/`, `/store-kit/`, `/privacy/`, `/support/`) redirect to their new place under `NurConnect/`. Paths inside the Nur Connect README below are relative to `NurConnect/`.
 
