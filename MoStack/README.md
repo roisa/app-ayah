@@ -1,8 +1,8 @@
-# Mo Ice Cream Drop
+# Mo Stack
 
-Two one-tap stacking games in one. Play: https://roisa.github.io/app-ayah/MoIceCreamDrop/
+Two one-tap stacking games in one. Play: https://roisa.github.io/app-ayah/MoStack/
 
-The name is temporary: it may become "Mo Stack Drop", with Ice Cream Drop and Gift Boxes as the games inside it.
+Was "Mo Ice Cream Drop" (folder `MoIceCreamDrop/`, which now redirects here). Ice Cream Drop and Gift Boxes are the games inside it.
 
 | Game | Pieces | Base | Scene |
 |---|---|---|---|
@@ -16,4 +16,4 @@ The name is temporary: it may become "Mo Stack Drop", with Ice Cream Drop and Gi
 - Helpers: Baby Mo and Baby Ais (`mo`, `ais`, `emo`, `eais`, each with a `-cheer` pose). UI pieces: `score`, `gscore`, `heart`, `snd`, `bar`, `knob`, `panel`, `play`, `green`, `star`, `sparkle`, `c1`–`c3`, `logo`.
 - Starts with **Bismillah**, praises perfect drops with **MashaAllah / SubhanAllah / Barakallahu fik / Allahu Akbar**, ends with **Alhamdulillah**. `prayer.js` is the shared prayer pause; the game freezes while `MoPrayer.locked` is true.
 - English only. Portrait. Sound is synthesised in the browser. Best scores are saved on the device (`mo-icecream.v1`, `mo-giftbox.v1`).
-- The logo art reads "MoIceCream Drop" (no spaces); `icons/og.jpg` is still the first code-drawn version.
+- The start screen shows the name as text until a "Mo Stack" logo image is made; `img/logo.webp` is the old "Mo Ice Cream Drop" logo and is not used.

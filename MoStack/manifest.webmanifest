@@ -1,7 +1,7 @@
 {
-  "name": "Mo Ice Cream Drop",
-  "short_name": "Mo Ice Cream",
-  "description": "Tap to drop the scoops onto the cone and keep the ice cream tower balanced. A one-tap stacking game for Muslim kids. No ads, no shop, no data collected.",
+  "name": "Mo Stack",
+  "short_name": "Mo Stack",
+  "description": "Two one-tap stacking games for Muslim kids, Ice Cream Drop and Gift Boxes: tap to drop and keep the tower balanced. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
