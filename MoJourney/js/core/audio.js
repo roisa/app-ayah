@@ -91,6 +91,7 @@
     73, 0, 73, 76, 80, 0, 76, 73,   73, 76, 81, 0, 80, 0, 78, 0,
     83, 0, 80, 83, 88, 0, 83, 80,   87, 0, 83, 87, 90, 0, 87, 83,
     85, 0, 80, 85, 88, 0, 85, 80,   81, 85, 88, 0, 87, 83, 78, 75];
+  const RUSH_VOL = 0.6;          // how loud the rush tune is (the walking tune plays at 0.12 during a level)
   const RCH = [[40, [64, 68, 71]], [35, [63, 66, 71]], [37, [64, 68, 73]], [33, [64, 69, 73]]];
   function mOsc(f, t, d, v, type) {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
@@ -152,7 +153,7 @@
   }
   function musicLevel() {
     if (!MUS.on || !MUS.gain) return; const g = MUS.gain.gain;
-    g.cancelScheduledValues(AC.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), AC.currentTime); g.exponentialRampToValueAtTime(musVol(), AC.currentTime + 0.6);
+    g.cancelScheduledValues(AC.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), AC.currentTime); g.exponentialRampToValueAtTime(MUS.rush ? RUSH_VOL : musVol(), AC.currentTime + 0.6);
   }
   /* Browsers only allow sound after a touch, so wake the audio on the first one. */
   ['pointerdown', 'touchend', 'keydown'].forEach((ev) => document.addEventListener(ev, () => {
@@ -188,7 +189,7 @@
     on = !!on; if (MUS.rush === on) return; MUS.rush = on; MUS.step = 0; if (!AC) return;
     if (on && MUS.on) { [64, 68, 71, 76, 80, 83, 88].forEach((n, i) => mOsc(MN(n), AC.currentTime + i * 0.035, 0.18, 0.07, 'square')); MUS.t0 = AC.currentTime + 0.3; }   // a quick run up, then the tune
     else MUS.t0 = AC.currentTime + 0.06;
-    if (MUS.gain) MUS.gain.gain.setTargetAtTime(on ? Math.max(0.2, musVol() * 1.7) : musVol(), AC.currentTime, 0.08);
+    if (MUS.gain) { const g = MUS.gain.gain; g.cancelScheduledValues(AC.currentTime); g.setValueAtTime(Math.max(0.0001, g.value), AC.currentTime); g.linearRampToValueAtTime(on ? RUSH_VOL : musVol(), AC.currentTime + 0.25); }
   }
   MJ.Audio = { sfx, tone, say, hush, musicOn, musicOff, musicLevel, rush };
 })();
