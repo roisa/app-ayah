@@ -16,4 +16,4 @@ Was "Mo Ice Cream Drop" (folder `MoIceCreamDrop/`, which now redirects here). Ic
 - Helpers: Baby Mo and Baby Ais (`mo`, `ais`, `emo`, `eais`, each with a `-cheer` pose). UI pieces: `score`, `gscore`, `heart`, `snd`, `bar`, `knob`, `panel`, `play`, `green`, `star`, `sparkle`, `c1`–`c3`, `logo`.
 - Starts with **Bismillah**, praises perfect drops with **MashaAllah / SubhanAllah / Barakallahu fik / Allahu Akbar**, ends with **Alhamdulillah**. `prayer.js` is the shared prayer pause; the game freezes while `MoPrayer.locked` is true.
 - English only. Portrait. Sound is synthesised in the browser. Best scores are saved on the device (`mo-icecream.v1`, `mo-giftbox.v1`).
-- The start screen shows the name as text until a "Mo Stack" logo image is made; `img/logo.webp` is the old "Mo Ice Cream Drop" logo and is not used.
+- `img/logo.webp` is the "Mo Stack" logo on the start screen (made in ChatGPT, with Baby Mo and Baby Ais).
