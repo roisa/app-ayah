@@ -28,7 +28,7 @@
     /* ---------- world map ---------- */
     map() {
       $('#worlds').innerHTML = MJ.WORLDS.map((w) => {
-        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color};background-image:url(art/sky${w.id}.webp)"></span><div><b>${t('W.' + w.id)}</b><span></span></div>`;
+        const head = `<span class="wn">${w.id}</span><span class="wi" style="--wc:${w.color};background-image:url(art/th${w.id}.webp)"></span><div><b>${t('W.' + w.id)}</b><span></span></div>`;
         if (!Screens.open(w.levels[0])) return `<div class="wcard locked">${head}<img class="wlk" src="art/btn-lock.webp" alt="${t('locked')}"></div>`;
         const lv = w.levels.map((id, i) => {
           const rec = S().levels[id];

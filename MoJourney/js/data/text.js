@@ -27,6 +27,7 @@
       /* worlds and levels */
       'W.1': 'Garden of Kindness', 'W.2': 'Village of Sharing', 'W.3': 'Shore of Patience', 'W.4': 'Mountain of Gratitude',
       'W.5': 'Forest of Compassion', 'W.6': 'Desert of Honesty', 'W.7': 'Sky of Courage', 'W.8': 'Night of Peace',
+      'W.9': 'Fields of Hard Work', 'W.10': 'River of Calm', 'W.11': 'Orchard of Generosity', 'W.12': 'Market of Fairness', 'W.13': 'Volcano of Self-Control', 'W.14': 'Lava Fields of Forgiveness', 'W.15': 'Magma Cave of Carefulness', 'W.16': 'Moon of Wonder', 'W.17': 'Mars of Curiosity', 'W.18': 'Skyland of Hope', 'W.19': 'Zoo of Gentleness', 'W.20': 'Mine of Perseverance', 'W.21': 'Dinosaur Valley of Humility', 'W.22': 'Candy Land of Moderation', 'W.23': 'Island of Trust', 'W.24': 'Reef of Caring', 'W.25': 'Toy Room of Tidiness', 'W.26': 'Farm of Responsibility', 'W.27': 'Castle of Respect', 'W.28': 'Robot City of Teamwork',
       'L.1-1': 'The Welcome Garden', 'L.1-2': 'Stepping Stones', 'L.1-3': 'The Long Garden Walk', roadN: 'Road {n}',
       /* settings + parents */
       tSound: 'Sound effects', tMusic: 'Music', tVoice: 'Voice', pLang: 'Language',
@@ -65,6 +66,7 @@
       paused: 'Jeda', resume: 'Lanjut main', restart: 'Ulangi level', quit: 'Kembali ke menu',
       'W.1': 'Taman Kebaikan', 'W.2': 'Desa Berbagi', 'W.3': 'Pantai Kesabaran', 'W.4': 'Gunung Syukur',
       'W.5': 'Hutan Kasih Sayang', 'W.6': 'Gurun Kejujuran', 'W.7': 'Langit Keberanian', 'W.8': 'Malam Kedamaian',
+      'W.9': 'Sawah Kerja Keras', 'W.10': 'Sungai Ketenangan', 'W.11': 'Kebun Kedermawanan', 'W.12': 'Pasar Keadilan', 'W.13': 'Gunung Api Menahan Diri', 'W.14': 'Padang Lava Memaafkan', 'W.15': 'Gua Magma Kehati-hatian', 'W.16': 'Bulan Kekaguman', 'W.17': 'Mars Rasa Ingin Tahu', 'W.18': 'Negeri Langit Harapan', 'W.19': 'Kebun Binatang Kelembutan', 'W.20': 'Tambang Ketekunan', 'W.21': 'Lembah Dinosaurus Rendah Hati', 'W.22': 'Negeri Permen Secukupnya', 'W.23': 'Pulau Amanah', 'W.24': 'Terumbu Kepedulian', 'W.25': 'Kamar Mainan Kerapian', 'W.26': 'Peternakan Tanggung Jawab', 'W.27': 'Istana Saling Hormat', 'W.28': 'Kota Robot Kerja Sama',
       'L.1-1': 'Taman Selamat Datang', 'L.1-2': 'Batu Loncatan', 'L.1-3': 'Jalan Taman yang Panjang', roadN: 'Jalan {n}',
       tSound: 'Efek suara', tMusic: 'Musik', tVoice: 'Suara', pLang: 'Bahasa',
       gateT: 'Untuk orang dewasa', gateS: 'Tahan tombol selama 3 detik', pProgress: 'Kemajuan', tCalm: 'Mode tenang (gerakan lebih sedikit)', tHints: 'Tampilkan petunjuk',

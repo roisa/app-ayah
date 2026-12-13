@@ -15,7 +15,7 @@ the simple base game; more features and new challenges are meant to be added on 
 |---|---|
 | Hero | Choose Baby Mo or Baby Ais before each level. Both move the same for now |
 | Controls | Touch: a walk strip, one big jump button, and a second button that appears only while holding the bow or the hat. Keyboard: arrows or A/D, Up/W/Space to jump, X or F for the bow or hat, P to pause. Hold jump longer to jump higher |
-| Levels | 8 worlds with 3 levels each (24 levels). Each level opens when the one before it is finished. Every world has its own backdrop: garden, village, shore, snow, forest, desert, sky and night |
+| Levels | 28 worlds with 3 levels each (84 levels). Each level opens when the one before it is finished. Every world has its own backdrop. Worlds 1 to 8: garden, village, shore, snow, forest, desert, sky, night. Worlds 9 to 28: rice fields, bamboo river, orchard, old town, volcano, eruption, magma cave, moon, mars, skyland, zoo, mine, dinosaur valley, candy land, pirate island, coral reef (all swimming), toy room, farm, castle, robot city |
 | Collect | Hasanat Tokens (floating, and inside gold blocks) and 3 stars per level |
 | Blocks | Jump up under a gold block for a token or a star; plain blocks just bump |
 | Mischief Makers | Bloop walks, Momoop hops. Land on top: it pops and disappears, +1 token, and the hero bounces. Touch from the side: "oops" |
@@ -84,6 +84,7 @@ explains every field.
   The star ring and the shield are drawn in code (`Art.rainbowStar`, `Art.shield`).
 - **Grumble** (purple, with a crown) walks at the back of gangs from World 2. It needs two hits
   (arrows, hat or stomps); the shield pops it at once.
+- **Adding a world:** put `skyN.webp`, `groundN.webp` and `thN.webp` in `art/`, add one line to `MJ.WORLDS` (colours, platform picture, and `gap: 'lava'` or `'none'` if the gaps should not hold water) and its name as `W.N` in `js/data/text.js`. Levels are built automatically. `MJ.tier` sets how hard it plays: worlds after 8 go round 6, 7, 8. Backdrops of worlds 9 and up load when a level starts.
 - **Worlds 2–8 are built by `build(world, level, seed)`** from nine small tested pieces (flat run,
   block row, stump, gap, gap with platform, stairs, stairs with a gap, platforms, islands). Later
   worlds are longer, with taller stairs, wider gaps and more Mischief Makers. Each level has a fixed
@@ -128,7 +129,7 @@ images are used. To change a picture, replace the file and keep its name and rou
 | Pony, sea animals | `pony`, `pony-run`, `jelly`, `puffer`, `coral` | |
 | Items | `token`, `token-edge`, `star`, `star-empty`, `bow`, `arrow`, `peci`, `flag-down`, `flag-up`, `bubble`, `stump`, `masjid`, `masjid-icon` | |
 | Blocks and platforms | `b-token b-plain b-used b-bow b-hat`, `plat-grass`, `plat-cloud` | |
-| Worlds | `sky1–8.webp`, `ground1–8.webp` | Cut from one 1536×1024 picture per world: everything above the road is the sky, the road strip fades into the `dirt` colour set in `MJ.WORLDS` (`js/data/levels.js`) |
+| Worlds | `sky1–28.webp`, `ground1–28.webp`, `th1–28.webp` (map thumbnails) | Cut from one 1536×1024 picture per world: everything above the road is the sky, the road strip fades into the `dirt` colour set in `MJ.WORLDS` (`js/data/levels.js`) |
 | Menus | `logo`, `menu-bg`, `pill-*`, `btn-*`, `panel`, `chip`, `ribbon`, `track`, `fill`, `node-*`, `tog-*`, `card-*`, `hintbar` | Applied in `css/skin.css` with `border-image`, so they stretch without losing their round ends |
 
 Brand colours (Baby Mo): green `#00aa0c`, orange `#ff6a00`, yellow `#ffff01`, white `#fff8ee`.

@@ -42,7 +42,31 @@
     { id: 6, color: '#f5b83a', sky: '#d26f7e', dirt: '#fb7501', pit: '#8a4001', plat: 'plat-grass' },
     { id: 7, color: '#ba94f7', sky: '#488afc', dirt: '#ba94f7', pit: '#665188', plat: 'plat-cloud' },
     { id: 8, color: '#3b3fa8', sky: '#0a177c', dirt: '#94300b', pit: '#511a06', plat: 'plat-grass' },
+    /* worlds 9 to 28: rice fields, bamboo river, orchard, old town, volcano, eruption, magma cave, moon, mars, skyland,
+       zoo, mine, dinosaur valley, candy land, pirate island, coral reef, toy room, farm, castle, robot city */
+    { id: 9, color: '#3fb52a', sky: '#0086fd', dirt: '#f46603', pit: '#863802', plat: 'plat-grass' },
+    { id: 10, color: '#16a9b8', sky: '#008afd', dirt: '#a54310', pit: '#5b2509', plat: 'plat-grass' },
+    { id: 11, color: '#f08a1c', sky: '#008ffd', dirt: '#d15508', pit: '#732f04', plat: 'plat-grass' },
+    { id: 12, color: '#d98a2b', sky: '#ad6bf3', dirt: '#ec5507', pit: '#822f04', plat: 'plat-grass' },
+    { id: 13, color: '#7a5a86', sky: '#008bfd', dirt: '#b93603', pit: '#661e02', plat: 'plat-grass', gap: 'lava' },
+    { id: 14, color: '#e2541b', sky: '#252ab5', dirt: '#bf2a07', pit: '#691704', plat: 'plat-grass', gap: 'lava' },
+    { id: 15, color: '#c2371f', sky: '#a12719', dirt: '#9b1720', pit: '#550d12', plat: 'plat-grass', gap: 'lava' },
+    { id: 16, color: '#7d86c9', sky: '#000861', dirt: '#44508f', pit: '#252c4f', plat: 'plat-cloud', gap: 'none' },
+    { id: 17, color: '#e2602a', sky: '#bc64c7', dirt: '#a61705', pit: '#5b0d03', plat: 'plat-grass', gap: 'none' },
+    { id: 18, color: '#f2b62e', sky: '#00abe4', dirt: '#fdbe29', pit: '#8b6917', plat: 'plat-grass' },
+    { id: 19, color: '#31b54a', sky: '#008dfd', dirt: '#f16505', pit: '#853803', plat: 'plat-grass' },
+    { id: 20, color: '#8a6a52', sky: '#0189fd', dirt: '#a33e16', pit: '#5a220c', plat: 'plat-grass', gap: 'none' },
+    { id: 21, color: '#2fa84a', sky: '#0096fd', dirt: '#df5009', pit: '#7b2c05', plat: 'plat-grass' },
+    { id: 22, color: '#ff6fb5', sky: '#4ce8e3', dirt: '#a5350e', pit: '#5b1d08', plat: 'plat-cloud' },
+    { id: 23, color: '#c9872f', sky: '#0092fd', dirt: '#fdcb32', pit: '#8b701c', plat: 'plat-grass' },
+    { id: 24, color: '#1bb7d6', sky: '#58fbfd', dirt: '#308ebf', pit: '#1a4e69', plat: 'plat-grass' },
+    { id: 25, color: '#ff8a3c', sky: '#84c8df', dirt: '#fc972c', pit: '#8b5318', plat: 'plat-cloud', gap: 'none' },
+    { id: 26, color: '#d2402f', sky: '#0094fd', dirt: '#bb4907', pit: '#672804', plat: 'plat-grass' },
+    { id: 27, color: '#8e97a8', sky: '#0091fd', dirt: '#f26b03', pit: '#853b02', plat: 'plat-grass' },
+    { id: 28, color: '#2aa8e0', sky: '#03aadc', dirt: '#3e6da5', pit: '#223c5b', plat: 'plat-cloud', gap: 'none' },
   ];
+  /* How hard a world plays. Worlds 1 to 8 climb from 1 to 8; later worlds go round 6, 7, 8 so they stay fair. */
+  MJ.tier = (world) => (world <= 8 ? world : 6 + ((world - 9) % 3));
   const PER_WORLD = 3;
   MJ.WORLDS.forEach((w) => { w.levels = []; for (let i = 1; i <= PER_WORLD; i++) w.levels.push(w.id + '-' + i); });
   MJ.ORDER = MJ.WORLDS.reduce((a, w) => a.concat(w.levels), []);
@@ -113,7 +137,7 @@
   /* build(world, n, seed) makes a whole level. With `base` (a hand-made level) it adds `extra`
      more pieces after the old masjid place instead, so the hand-made levels grow longer too. */
   function build(world, n, seed, base, extra) {
-    const R = rng(seed), d = world + (n - 1) * 0.4;                    // difficulty grows a little with every level
+    const R = rng(seed), tier = MJ.tier(world), d = tier + (n - 1) * 0.4;                    // difficulty grows a little with every level
     const L = base || { world, gaps: [], hills: [], stumps: [], blocks: [], plats: [], tokens: [[3, 5, 1]], stars: [], foes: [], chunks: [] };
     L.rainbows = []; L.bows = L.bows || []; let gangs = 0, bowN = seed;
     /* the bow: sometimes lying in the open (walk into it), sometimes inside a green block */
@@ -144,7 +168,7 @@
     };
     const plain = ['run', 'run', 'gang', 'gang', 'blocks', 'blocks', 'stump', 'stairs', 'plats', 'gap', 'gapPlat'].concat(d >= 2 ? ['gap', 'stairGap'] : [], d >= 3 ? ['islands', 'stump'] : [], d >= 5 ? ['islands', 'stairGap', 'gap'] : []);
     const afterGap = ['stump', 'stairs', 'plats'], isGap = { gap: 1, gapPlat: 1, stairGap: 1, islands: 1 }, starry = ['blocks', 'stairs', 'plats', 'gapPlat'];
-    const count = extra || Math.round((8 + Math.ceil(world / 2) + n) * 2.5), starAt = base ? [] : [Math.floor(count * 0.2), Math.floor(count * 0.5), Math.floor(count * 0.8)];
+    const count = extra || Math.round((8 + Math.ceil(tier / 2) + n) * 2.5), starAt = base ? [] : [Math.floor(count * 0.2), Math.floor(count * 0.5), Math.floor(count * 0.8)];
     const flagAt = base ? [0, Math.floor(count / 3), Math.floor(count * 2 / 3)] : [Math.floor(count / 4), Math.floor(count / 2), Math.floor(count * 3 / 4)];      // a flag every quarter of the way, each with a bow block beside it and a crowd to shoot right after
     let afterFlag = false;
     let prev = 'run';
@@ -204,13 +228,15 @@
     L.swim = { from: 10, to: E + PL - 1, top: PL - 0.45 }; L.goal = E + PL + 8; L.w = E + PL + 15; L.flag = L.flags[0];
     return L;
   }
-  const SWIM = { '3-2': 1, '5-2': 1 };          // the sea in the Shore world, the river in the Forest world
+  const SWIM = { '3-2': 1, '5-2': 1, '10-2': 1, '23-2': 1, '24-1': 1, '24-2': 1, '24-3': 1 };          // the sea in the Shore world, the river in the Forest world
 
   /* one fixed seed per level, so a level is the same every time it is played (change a seed to
      get a different level; every seed below was played through by the test bot) */
   const SEEDS = { '2-1': 21, '2-2': 122, '2-3': 23, '3-1': 31, '3-2': 132, '3-3': 33, '4-1': 41, '4-2': 42, '4-3': 43, '5-1': 51, '5-2': 52, '5-3': 53, '6-1': 61, '6-2': 62, '6-3': 63, '7-1': 71, '7-2': 72, '7-3': 73, '8-1': 81, '8-2': 82, '8-3': 83 };
+  SEEDS['10-2'] = 302; SEEDS['24-1'] = 341;
+  for (let w = 9; w <= MJ.WORLDS.length; w++) for (let n = 1; n <= PER_WORLD; n++) if (!SEEDS[w + '-' + n]) SEEDS[w + '-' + n] = w * 10 + n;
   MJ.SEEDS = SEEDS; MJ.buildLevel = build;
-  MJ.buildAny = (id, seed) => { const [w, n] = id.split('-').map(Number); return SWIM[id] ? buildSwim(w, n, seed) : powerUps(build(w, n, seed), id, seed); };
+  MJ.buildAny = (id, seed) => { const [w, n] = id.split('-').map(Number), L = SWIM[id] ? buildSwim(w, n, seed) : powerUps(build(w, n, seed), id, seed); L.tier = MJ.tier(w); return L; };
   /* the hand-made garden levels get a second half built from the same pieces */
   const TAIL = { '1-1': [14, 11], '1-2': [16, 12], '1-3': [18, 13] };
   MJ.TAIL = TAIL; MJ.HAND = {}; for (const id in TAIL) MJ.HAND[id] = JSON.stringify(MJ.LEVELS[id]);
