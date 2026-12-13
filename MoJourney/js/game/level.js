@@ -33,8 +33,8 @@
       this.shots = [];
       this.foes = (d.foes || []).map(([c, kind, hgt]) => WET.includes(kind)
         ? { kind, wet: true, x: c * S + 4, y: (FLOOR - hgt) * S - 20, hx: c * S + 4, hy: (FLOOR - hgt) * S - 20, w: 40, h: 40, vx: -1, t: c * 1.3, on: true, squash: 0 }
-        : kind === 'g' ? { kind, x: c * S + 1, y: this.topAt(c) - 44, w: 46, h: 44, vx: -(36 + d.world * 2), vy: 0, t: c, on: true, squash: 0, hop: 9, hp: 2, hurt: 0 }
-        : { kind, x: c * S + 5, y: this.topAt(c) - 36, w: 38, h: 36, vx: -(kind === 'o' ? 34 : 50) - d.world * 4, vy: 0, t: c, on: true, squash: 0, hop: 1 + (c % 3) * 0.4 });
+        : kind === 'g' ? { kind, x: c * S + 1, y: this.topAt(c) - 44, w: 46, h: 44, vx: -(36 + (d.tier || d.world) * 2), vy: 0, t: c, on: true, squash: 0, hop: 9, hp: 2, hurt: 0 }
+        : { kind, x: c * S + 5, y: this.topAt(c) - 36, w: 38, h: 36, vx: -(kind === 'o' ? 34 : 50) - (d.tier || d.world) * 4, vy: 0, t: c, on: true, squash: 0, hop: 1 + (c % 3) * 0.4 });
       let blockTokens = 0, blockStars = 0; g.forEach((row) => row.forEach((ch) => { if (ch === '?') blockTokens++; if (ch === 'S') blockStars++; }));
       this.total = { tokens: this.items.filter((i) => i.type === 'token').length + blockTokens, stars: this.items.filter((i) => i.type === 'star').length + blockStars };
       this.run = { tokens: 0, stars: 0, bops: 0, oops: 0 };
@@ -150,11 +150,14 @@
     /* ---------- drawing ---------- */
     draw(c, cam, vw, top) {
       const t = this.t, im = I(), c0 = Math.max(0, Math.floor(cam / S) - 1), c1 = Math.min(this.cols - 1, Math.ceil((cam + vw) / S) + 1), g = this.g;
-      /* water in the gaps */
-      const wy = GY + 34; let gr = c.createLinearGradient(0, wy, 0, wy + 120); gr.addColorStop(0, '#6fd3ff'); gr.addColorStop(1, '#2b86e6');
-      c.fillStyle = gr; c.fillRect(cam - 60, wy, vw + 120, 700);
-      c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 4; c.lineCap = 'round';
-      for (let x = Math.floor((cam - 60) / 46) * 46; x < cam + vw + 60; x += 46) { const y = wy + 4 + Math.sin(t * 2 + x * 0.05) * 3; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 12, y - 7, x + 24, y); c.stroke(); }
+      /* what lies in the gaps: water in most worlds, glowing lava in the fire worlds, nothing (a dark pit) on the moon and other dry places */
+      const gapKind = this.world.gap || 'water';
+      if (gapKind !== 'none') {
+        const lava = gapKind === 'lava', wy = GY + 34; let gr = c.createLinearGradient(0, wy, 0, wy + 120); gr.addColorStop(0, lava ? '#ffc03a' : '#6fd3ff'); gr.addColorStop(1, lava ? '#e2400f' : '#2b86e6');
+        c.fillStyle = gr; c.fillRect(cam - 60, wy, vw + 120, 700);
+        c.strokeStyle = lava ? 'rgba(255,245,170,.85)' : 'rgba(255,255,255,.75)'; c.lineWidth = 4; c.lineCap = 'round';
+        for (let x = Math.floor((cam - 60) / 46) * 46; x < cam + vw + 60; x += 46) { const y = wy + 4 + Math.sin(t * 2 + x * 0.05) * 3; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 12, y - 7, x + 24, y); c.stroke(); }
+      }
 
       /* garden floor: earth first, then a strip of grass on every top edge */
       const gi = im['ground' + this.d.world], tw = 768, th = gi ? tw * gi.height / gi.width : 122;

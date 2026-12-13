@@ -16,6 +16,8 @@
   const Art = { IMG, ready: false, tokenURL: 'art/token.webp', starURL: 'art/star.webp' };
   Art.heroURL = (kind, pose) => `art/${kind}-${pose || 'idle'}.webp`;
 
+  /* Backdrops of worlds 9 and up are fetched when a level there starts, so the first load stays small. */
+  Art.world = (n) => { ['sky', 'ground'].forEach((k) => { const key = k + n; if (IMG[key] || FILES[key]) return; FILES[key] = `art/${key}.webp`; const im = new Image(); im.onload = () => { IMG[key] = im; }; im.src = FILES[key]; }); };
   Art.load = () => Promise.all(Object.keys(FILES).map((k) => new Promise((res) => {
     const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => { console.error('missing art', FILES[k]); res(); }; im.src = FILES[k];
   }))).then(() => { Art.ready = true; });

@@ -39,6 +39,7 @@
 
     /* ---------- starting and stopping ---------- */
     start(id) {
+      MJ.Art.world(MJ.LEVELS[id].world);
       const s = MJ.Save.data, L = (G.L = new MJ.Level(id));
       G.hero = new MJ.Hero(s.hero, L.start.x, L.start.feet);
       G.won = false; G.paused = false; G.fx = []; G.flies = []; G.floats = []; G.talkQ = []; G.talkT = 0; G.talkNow = null; $('#talk').classList.remove('on');
