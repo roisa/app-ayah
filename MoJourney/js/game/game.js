@@ -162,7 +162,7 @@
       if (!(h.safe > 0 && Math.floor(time * 14) % 2)) {
         const ride = h.riding && !h.bub, lift = ride ? 38 : 0, moving = Math.abs(h.vx) > 30, aim = !ride && h.weapon === 'bow' && h.aimT > 0 && h.pose !== 'swim' && h.pose !== 'cheer';
         if (ride) { const gal = (moving && Math.floor(h.t * 7) % 2) || !h.onGround; A.stand(c, gal ? im['pony-run'] : im.pony, h.cx + h.face * 4, h.feet + 5 - (gal && h.onGround ? 4 : 0), gal ? 85 : 92, h.face < 0, !h.onGround ? -h.face * 0.1 : 0); }
-        A.hero(c, { kind: h.kind, x: h.cx - (ride ? h.face * 8 : 0), y: h.feet + 3 - lift, face: h.face, pose: ride ? 'sit' : aim ? 'aim' : h.pose, t: h.t, squash: h.squash }, ride ? 80 : 92);
+        A.hero(c, { kind: h.kind, x: h.cx - (ride ? h.face * 8 : 0), y: h.feet + 3 - lift, face: h.face, pose: ride ? 'sit' : aim ? 'aim' : h.pose, t: h.t, squash: h.squash, ph: h.runPh, sp: Math.min(1, Math.abs(h.vx) / MJ.TUNE.run) }, ride ? 80 : 92);
         const hy = h.feet - lift - (ride ? 40 : 46);
         if (h.weapon === 'bow' && !aim) { c.save(); c.translate(h.cx + h.face * (ride ? 22 : 24), hy + 8); if (h.face < 0) c.scale(-1, 1); c.drawImage(im.bow, -11, -20, 22, 40); c.restore(); }
         if (h.weapon === 'hat' && !h.hatOut) c.drawImage(im.peci, h.cx - (ride ? h.face * 8 : 0) + h.face * 3 - 19, h.feet - lift - (ride ? 78 : h.pose === 'jump' ? 86 : 101), 38, 26);

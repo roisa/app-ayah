@@ -17,7 +17,7 @@
     bubble: 620,
     ride: { run: 335, jump: 1060 },                       // on the horse: faster and higher
     swim: { run: 185, gravity: 520, sink: 150, stroke: 320, wait: 0.16 },   // under water: slow, floaty, jump = a stroke up
-    arrow: 640, arrowLife: 0.85, arrowWait: 0.24, shieldTime: 10, hatOut: 0.38, hatSpeed: 560,
+    arrow: 640, arrowLife: 0.85, arrowWait: 0.24, shieldTime: 10, stride: 40 /* pixels of ground for one running step */, hatOut: 0.38, hatSpeed: 560,
   };
   MJ.TUNE = TUNE;
 
@@ -87,6 +87,8 @@
         if (hit != null) { this.y = (r + 1) * S; this.vy = 60; this.jumping = false; L.bump(hit, r, this); }
       }
       if (this.onGround && !was && fall > 300) { this.squash = -Math.min(0.22, fall / 3600); MJ.Audio.sfx.land(); MJ.Game.puff(this.cx, this.feet, '#e8f7c8', 3); }
+      /* the running phase moves with the ground covered, so the legs keep time with the speed; a puff of dust on each footfall */
+      if (this.onGround && !wet && !this.riding && Math.abs(this.vx) > 30) { const was = Math.floor(this.runPh || 0); this.runPh = (this.runPh || 0) + Math.abs(this.vx) * dt / TUNE.stride; if (Math.floor(this.runPh) !== was && Math.abs(this.vx) > TUNE.run * 0.7) MJ.Game.puff(this.cx - this.face * 12, this.feet, 'rgba(255,255,255,.7)', 1); } else this.runPh = Math.round(this.runPh || 0);
       this.pose = this.cheer ? 'cheer' : wet ? 'swim' : !this.onGround ? 'jump' : Math.abs(this.vx) > 30 ? 'run' : 'stand';
     }
   }
