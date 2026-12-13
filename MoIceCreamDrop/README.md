@@ -1,10 +1,19 @@
 # Mo Ice Cream Drop
 
-One-tap ice cream stacking game. Play: https://roisa.github.io/app-ayah/MoIceCreamDrop/
+Two one-tap stacking games in one. Play: https://roisa.github.io/app-ayah/MoIceCreamDrop/
 
-- A scoop slides in from the left or right. Tap to drop it onto the cone.
-- Off-centre scoops make the tower lean and sway; when the balance meter reaches red the tower tips over. A scoop that misses the tower costs one of three hearts.
-- A dead-centre drop is a perfect: more points and a combo. Three perfects in a row pull the tower back toward the centre. Gold scoops score double. Scoops get faster as the tower grows.
-- One file, `index.html`. Everything is drawn in code on a canvas (scoops, cone, shop, cat and bunny); there are no image files apart from `icons/` and the landing-page cover `home/moicecream.webp`, which were rendered from the same drawing code.
-- Starts with **Bismillah**, praises perfect drops with **MashaAllah / SubhanAllah / Barakallahu fik / Allahu Akbar**, ends with **Alhamdulillah**. `prayer.js` is the shared prayer pause (same `nur:settings` / `nur:prayed` storage as the other Mo games); the game freezes while `MoPrayer.locked` is true.
-- English only. Portrait. Sound is synthesised in the browser. The best score is saved on the device (`mo-icecream.v1`).
+The name is temporary: it may become "Mo Stack Drop", with Ice Cream Drop and Gift Boxes as the games inside it.
+
+| Game | Pieces | Base | Scene |
+|---|---|---|---|
+| Ice Cream Drop | 17 flavours + a golden scoop (`img/s01`–`s18.webp`, `s09` is gold) | cone | ice cream shop (`img/bg.jpg`) |
+| Gift Boxes | 4 widths x 3 designs (`img/b{size}{design}.webp`) + golden boxes (`img/g{size}.webp`) | table | Eid evening (`img/gbg.jpg`) |
+
+- A piece slides in from the left or right. Tap to drop it. Off-centre pieces make the tower lean and sway; when the balance meter reaches red the tower tips over. A piece that misses the tower costs one of three hearts.
+- A dead-centre drop is a perfect: more points and a combo. Three perfects in a row pull the tower back toward the centre. Golden pieces score double. Pieces get faster as the tower grows.
+- Gift Boxes: a box stays only if enough of it rests on the box below (`stability()` weighs each box by its width); narrow boxes appear more often as the tower grows.
+- One file, `index.html`; `mode` is `'ice'` or `'gift'` and the start screen picks it. Art is in `img/` (made in ChatGPT, sliced from sheets). `img/h01`–`h18.webp` are the soft shadows each scoop casts on the one below; the cone/table and tower are drawn on their own canvas layer so shadows land only on them.
+- Helpers: Baby Mo and Baby Ais (`mo`, `ais`, `emo`, `eais`, each with a `-cheer` pose). UI pieces: `score`, `gscore`, `heart`, `snd`, `bar`, `knob`, `panel`, `play`, `green`, `star`, `sparkle`, `c1`–`c3`, `logo`.
+- Starts with **Bismillah**, praises perfect drops with **MashaAllah / SubhanAllah / Barakallahu fik / Allahu Akbar**, ends with **Alhamdulillah**. `prayer.js` is the shared prayer pause; the game freezes while `MoPrayer.locked` is true.
+- English only. Portrait. Sound is synthesised in the browser. Best scores are saved on the device (`mo-icecream.v1`, `mo-giftbox.v1`).
+- The logo art reads "MoIceCream Drop" (no spaces); `icons/og.jpg` is still the first code-drawn version.
