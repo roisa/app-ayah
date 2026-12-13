@@ -76,16 +76,33 @@
     Art.stand(c, im, x, y, h * im.height / ref.height, face < 0);
   };
 
-  /* A hero. p: { kind, x (centre), y (feet), face, pose, t, squash }. h is the height of the standing picture;
-     every other pose is drawn at the same scale so the head never changes size. */
+  /* Where the head sits in the two running pictures: [centre x, picture height] in the file's own pixels.
+     The run is drawn "by the head": both pictures keep the head on one spot, so only the legs and arms change. */
+  const RUNHEAD = { mo: { run1: [117, 302], run2: [118, 308] }, ais: { run1: [110, 315], run2: [107, 314] } };
+  /* A hero. p: { kind, x (centre), y (feet), face, pose, t, squash, ph (running phase: +1 per step), sp (0..1 speed) }.
+     h is the height of the standing picture; every other pose is drawn at the same scale so the head never changes size. */
   Art.hero = (c, p, h) => {
     const ref = IMG[p.kind + '-idle']; if (!ref) return;
-    const pose = p.pose === 'run' ? (Math.floor(p.t * 9) % 2 ? 'run2' : 'run1') : p.pose === 'stand' ? 'idle' : p.pose === 'dash' ? 'jump' : p.pose;
-    const im = IMG[`${p.kind}-${pose}`] || ref, u = h / ref.height, ih = im.height * u;
-    const sy = 1 + (p.squash || 0), sx = 1 - (p.squash || 0) * 0.6;
-    if (pose === 'swim') { const w = im.width * u; c.save(); c.translate(p.x, p.y - h * 0.34 + Math.sin(p.t * 5) * 3); c.rotate(Math.sin(p.t * 5) * 0.06); c.scale(p.face < 0 ? -1 : 1, 1); c.drawImage(im, -w / 2, -ih / 2, w, ih); c.restore(); return; }
-    const bob = pose === 'idle' ? Math.sin(p.t * 2.4) * 1.2 : pose.startsWith('run') ? Math.abs(Math.sin(p.t * 9 * Math.PI)) * 3 : 0;
-    Art.stand(c, im, p.x, p.y - bob, ih, p.face < 0, 0, sx, sy);
+    const u = h / ref.height, sq = p.squash || 0, f = p.face < 0 ? -1 : 1;
+    if (p.pose === 'run') {
+      const ph = p.ph || 0, step = Math.floor(ph) % 2, k = ph - Math.floor(ph), sp = p.sp == null ? 1 : p.sp, RH = RUNHEAD[p.kind];
+      const i1 = IMG[p.kind + '-run1'], i2 = IMG[p.kind + '-run2']; if (!i1 || !i2) return;
+      const top = Math.max(RH.run1[1], RH.run2[1]) * u, fwd = (RH.run1[0] - i1.width / 2 + RH.run2[0] - i2.width / 2) / 2;   // how far the head leans ahead of the feet
+      const bob = Math.sin(k * Math.PI) * 4.5 * sp, lean = 0.05 * sp + Math.sin(k * Math.PI * 2) * 0.012, land = Math.max(0, Math.cos(k * Math.PI * 2)) * 0.035 * sp;
+      const one = (name, alpha) => {
+        const im = IMG[`${p.kind}-${name}`]; if (!im) return; const w = im.width * u, ih = im.height * u;
+        c.globalAlpha = alpha; c.drawImage(im, (fwd - RH[name][0]) * u, -top - bob, w, ih);
+      };
+      c.save(); c.translate(p.x, p.y); c.scale(f * (1 - sq * 0.6 + land), 1 + sq - land); c.rotate(lean);
+      one(step ? 'run2' : 'run1', 1); if (k > 0.78) one(step ? 'run1' : 'run2', (k - 0.78) / 0.22);      // melt into the next step instead of snapping
+      c.restore(); c.globalAlpha = 1; return;
+    }
+    const pose = p.pose === 'stand' ? 'idle' : p.pose === 'dash' ? 'jump' : p.pose;
+    const im = IMG[`${p.kind}-${pose}`] || ref, ih = im.height * u;
+    const sy = 1 + sq, sx = 1 - sq * 0.6;
+    if (pose === 'swim') { const w = im.width * u; c.save(); c.translate(p.x, p.y - h * 0.34 + Math.sin(p.t * 5) * 3); c.rotate(Math.sin(p.t * 5) * 0.06); c.scale(f, 1); c.drawImage(im, -w / 2, -ih / 2, w, ih); c.restore(); return; }
+    const bob = pose === 'idle' ? Math.sin(p.t * 2.4) * 1.2 : 0;
+    Art.stand(c, im, p.x, p.y - bob, ih, f < 0, 0, sx * (pose === 'idle' ? 1 - Math.sin(p.t * 2.4) * 0.008 : 1), sy * (pose === 'idle' ? 1 + Math.sin(p.t * 2.4) * 0.012 : 1));
   };
 
   /* Blocks. 'B' stone block, '?' or 'S' golden token block, 'A' bow block, 'C' hat block, 'U' a block already used. */
