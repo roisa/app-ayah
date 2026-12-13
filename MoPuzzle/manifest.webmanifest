@@ -1,7 +1,7 @@
 {
   "name": "Mo Puzzle",
   "short_name": "Mo Puzzle",
-  "description": "Four easy drag-and-drop puzzles for Muslim kids with Baby Mo: shadows, strips, blocks and jigsaws. No ads, no shop, no data collected.",
+  "description": "Five easy puzzles for Muslim kids with Baby Mo: shadows, strips, blocks, jigsaws and turning tiles. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

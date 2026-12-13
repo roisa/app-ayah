@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Mo Puzzle – Jigsaw and Shape Puzzles for Muslim Kids | Mo Games</title>
-<meta name="description" content="Mo Puzzle: four easy drag-and-drop puzzles with Baby Mo. Match shadows, picture strips, blocks and jigsaws. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads.">
+<meta name="description" content="Mo Puzzle: five easy puzzles with Baby Mo. Match shadows, picture strips, blocks, jigsaws and turn-the-tile pictures. Start with Bismillah, pause for salah, finish with Alhamdulillah. No ads.">
 <link rel="canonical" href="https://roisa.github.io/app-ayah/MoPuzzle/">
 <meta name="theme-color" content="#00aa0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mo Puzzle – Jigsaw and Shape Puzzles for Muslim Kids">
-<meta property="og:description" content="Four easy puzzles with Baby Mo: shadows, strips, blocks and jigsaws. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:description" content="Five easy puzzles with Baby Mo: shadows, strips, blocks, jigsaws and turning tiles. Start with Bismillah, finish with Alhamdulillah. No ads.">
 <meta property="og:url" content="https://roisa.github.io/app-ayah/MoPuzzle/">
 <meta property="og:image" content="https://roisa.github.io/app-ayah/MoPuzzle/icons/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -36,14 +36,14 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 #top .lg{width:58vmin;filter:drop-shadow(0 1.2vmin 1.2vmin rgba(60,40,0,.3))}
 #top .mo{height:30vmin;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-1.4vmin)}}
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:3vmin}
-@media (orientation:portrait){.modes{grid-template-columns:repeat(2,1fr);gap:4vmin}#top{flex-direction:column;align-items:center}#top .lg{width:78vmin}#top .mo{height:34vmin}}
+.modes{display:grid;grid-template-columns:repeat(5,auto);gap:3vmin}
+@media (orientation:portrait){.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin}#top{flex-direction:column;align-items:center}#top .lg{width:78vmin}#top .mo{height:34vmin}}
 .mode{width:21vmin;height:23vmin;border-radius:5vmin;border:1vmin solid #fff;color:#fff;font-weight:700;font-size:3.6vmin;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;
  box-shadow:0 1.2vmin 0 rgba(0,0,0,.22),0 2.4vmin 3vmin rgba(40,60,20,.3);transition:transform .08s}
 .mode .ic{position:relative;height:11vmin;width:13vmin}
 .mode .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mode svg{width:12vmin;height:11vmin}
-@media (orientation:portrait){.mode{width:38vmin;height:36vmin;font-size:5.6vmin}.mode .ic{height:17vmin;width:20vmin}.mode svg{width:20vmin;height:17vmin}}
+@media (orientation:portrait){.mode{width:29vmin;height:30vmin;font-size:4.6vmin}.mode .ic{height:14vmin;width:16vmin}.mode svg{width:16vmin;height:14vmin}}
 .mode:active,.ib:active,.rb:active,.pic:active{transform:translateY(.5vmin) scale(.94)}
 .ib{width:13vmin;height:13vmin;min-width:48px;min-height:48px;transition:transform .08s;filter:drop-shadow(0 .8vmin .8vmin rgba(60,40,0,.3))}
 .ib img{width:100%;height:100%;object-fit:contain}
@@ -91,7 +91,11 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 #tray{position:absolute;border:5.4vmin solid transparent;border-image:url(img/ui-tray.webp) 112 fill/5.4vmin stretch;filter:drop-shadow(0 1vmin 1vmin rgba(20,60,20,.3))}
 #board{position:absolute;border-radius:1.2vmin;background:#fff;box-shadow:0 0 0 1vmin #fff,0 0 0 1.7vmin #ff9a10,0 2.4vmin 3vmin rgba(40,60,20,.35)}
 #board.soft{border-radius:5vmin;background:#fff4dc}
-#board canvas{width:100%;height:100%;display:block;border-radius:inherit;filter:grayscale(1)}
+#board canvas.ghost{width:100%;height:100%;display:block;border-radius:inherit;filter:grayscale(1)}
+.tile{position:absolute;touch-action:none;transition:transform .22s ease-out;outline:1.5px solid rgba(255,255,255,.85);outline-offset:-1px;cursor:pointer}
+.tile.ok{pointer-events:none;outline-color:transparent;animation:okp .4s}
+@keyframes okp{50%{scale:1.1}}
+.cb{position:absolute;z-index:22;width:1.7vmin;height:2.3vmin;border-radius:.4vmin;pointer-events:none;animation:sp .75s ease-out forwards}
 .sil{position:absolute;object-fit:contain;filter:brightness(0) opacity(.28)}
 .pc{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;will-change:transform;transition:transform .28s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 .5vmin .5vmin rgba(0,0,0,.35));z-index:3}
 .pc img{width:100%;height:100%;object-fit:contain}
@@ -148,7 +152,7 @@ const $=s=>document.querySelector(s);
 const KEY='mo-puzzle.v1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const S=Object.assign({done:{},sound:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},
+const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},turn:{en:'Turn',id:'Putar'},hore:{en:'Hooray!',id:'Hore!'},
  win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MashaAllah!','Great!','Yes!','Clever!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!']},start:{en:'Bismillah!',id:'Bismillah!'}};
 const t=k=>TX[k][S.lang];
 
@@ -160,8 +164,8 @@ const SHADOWS=[['apple','banana','grapes'],['dog','cat','rabbit'],['car','bus','
  ['elephant','giraffe','turtle','fish','butterfly'],['ball','balloon','teddy','drum','kite'],
  ['strawberry','carrot','watermelon','pear','cupcake','cookie'],['rocket','train','sailboat','helicopter','tractor','firetruck']];
 const OB=n=>`img/o-${n}.webp`;
-const DIFF={strip:[2,3,3,4,4,5,5,6],block:[[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[4,4],[5,4]],jig:[[2,2],[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[5,4]]};
-const MODES=['shadow','strip','block','jig'],MCOL={shadow:'#FF5FA8',strip:'#FFA51F',block:'#22C08D',jig:'#3FA8FF'};
+const DIFF={strip:[2,3,3,4,4,5,5,6],block:[[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[4,4],[5,4]],jig:[[2,2],[2,2],[3,2],[3,2],[3,3],[4,3],[4,3],[5,4]],turn:[[2,2],[2,2],[3,3],[3,3],[3,3],[4,3],[4,3],[4,4]]};
+const MODES=['shadow','strip','block','jig','turn'],MCOL={shadow:'#FF5FA8',strip:'#FFA51F',block:'#22C08D',jig:'#3FA8FF',turn:'#9B6BFF'};
 const cache={};
 const load=src=>cache[src]||(cache[src]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}));
 ['stand','point','think','cheer'].forEach(p=>load(`img/mo-${p}.webp`));
@@ -178,7 +182,8 @@ const show=id=>{['#sHome','#sPick','#sPlay'].forEach(s=>$(s).classList.toggle('o
 const ICON={shadow:'<span class="ic"><img src="img/o-apple.webp" style="filter:brightness(0) opacity(.3);translate:18% 6%" alt=""><img src="img/o-apple.webp" style="translate:-12% -4%" alt=""></span>',
  strip:'<svg viewBox="0 0 48 44"><g fill="#fff"><rect x="2" y="4" width="13" height="36" rx="3"/><rect x="18" y="4" width="13" height="36" rx="3" opacity=".8"/><rect x="34" y="9" width="13" height="36" rx="3" transform="rotate(8 40 26)"/></g></svg>',
  block:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M4 4h40v13H31v23H17V17H4z"/><g fill="none" stroke="#22C08D" stroke-width="2"><path d="M17 4v13M31 4v13M17 28h14"/></g></svg>',
- jig:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M6 12h11a6 6 0 1 1 11 0h11v10a6 6 0 1 0 0 11v9H6z"/></svg>'};
+ jig:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M6 12h11a6 6 0 1 1 11 0h11v10a6 6 0 1 0 0 11v9H6z"/></svg>',
+ turn:'<svg viewBox="0 0 48 44"><rect x="15" y="13" width="18" height="18" rx="4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 22a16 16 0 1 1-5-11.6"/><path d="M36 2.5v9.5h-9.5"/></g></svg>'};
 function home(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m}" style="background:${MCOL[m]}">${ICON[m]}<span>${t(m)}</span></button>`).join('');
  $('#bSnd img').src=S.sound?'img/ui-sound.webp':'img/ui-mute.webp';$('#bLang').textContent=S.lang.toUpperCase();document.documentElement.lang=S.lang;show('#sHome')}
 $('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){sfx.click();pick(b.dataset.m)}};
@@ -216,6 +221,8 @@ async function start(mode,idx){
  const my=++run_id;G.mode=mode;G.idx=idx;G.done=false;G.idle=0;G.drag=null;G.slots=[null,null,null];G.defs=[];G.queue=[];
  show('#sPlay');$('#pcs').innerHTML='';$('#board').innerHTML='';mo('stand');
  if(mode==='shadow'){await Promise.all(SHADOWS[idx].map(n=>load(OB(n))));if(my!==run_id)return;G.defs=SHADOWS[idx].map(n=>({n}))}
+ else if(mode==='turn'){G.pic=await load(PICS[idx]);if(my!==run_id)return;if(!G.pic)return pick(mode);[G.cols,G.rows]=DIFF.turn[idx];
+  for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++)G.defs.push({c,r,ang:90*(1+(Math.random()*3|0))})}
  else{G.pic=await load(PICS[idx]);if(my!==run_id)return;let cols,rows,cells;
   if(mode==='strip'){cols=DIFF.strip[idx];rows=1;cells=[...Array(cols)].map((_,c)=>[[c,0]])}
   else{[cols,rows]=DIFF[mode][idx];cells=mode==='block'?groups(cols,rows):[...Array(cols*rows)].map((_,q)=>[[q%cols,q/cols|0]])}
@@ -243,23 +250,29 @@ function outline(ctx,d,cw,ch){ // visible border of a piece
 function render(){ // (re)build everything for the current screen size; keeps progress
  if(!G.defs.length)return;
  const W=innerWidth,H=innerHeight,land=W>H*1.05,pad=Math.round(Math.min(W,H)*.035),xb=Math.max(48,Math.min(W,H)*.13)+pad*1.4,dpr=Math.min(devicePixelRatio||1,2);
- let T,A,M;
- if(land){const tw=Math.max(110,Math.min(W*.2,230)),mh=Math.min(H*.5,W*.26),mw=mh*.64;T={x:pad,y:xb,w:tw,h:H-xb-pad};A={x:pad*2.4+tw,y:pad*1.6,w:W-tw-pad*4.4-mw,h:H-pad*3.2};M={h:mh,r:pad,b:pad*1.4}}
- else{const th=Math.max(110,Math.min(H*.2,210)),mh=Math.max(110,Math.min(H*.2,200));T={x:pad,y:H-pad-th,w:W-2*pad,h:th};A={x:pad*1.6,y:mh+pad*2.2,w:W-pad*3.2,h:H-th-mh-pad*4.4};M={h:mh,r:pad*1.5,t:pad}}
- const bw=Math.min(A.w,A.h*4/3),bh=bw*.75,bx=A.x+(A.w-bw)/2,by=A.y+(A.h-bh)/(land?2:1.3);
+ const turn=G.mode==='turn',ar=turn?G.cols/G.rows:4/3;let T,A,M;
+ if(land){const tw=turn?xb-pad*1.4:Math.max(110,Math.min(W*.2,230)),mh=Math.min(H*.5,W*.26),mw=mh*.64;T={x:pad,y:xb,w:tw,h:H-xb-pad};A={x:pad*2.4+tw,y:pad*1.6,w:W-tw-pad*4.4-mw,h:H-pad*3.2};M={h:mh,r:pad,b:pad*1.4}}
+ else{const th=turn?0:Math.max(110,Math.min(H*.2,210)),mh=Math.max(110,Math.min(H*.2,200));T={x:pad,y:H-pad-th,w:W-2*pad,h:th};A={x:pad*1.6,y:mh+pad*2.2,w:W-pad*3.2,h:H-th-mh-pad*4.4};M={h:mh,r:pad*1.5,t:pad}}
+ const bw=Math.min(A.w,A.h*ar),bh=bw/ar,bx=A.x+(A.w-bw)/2,by=A.y+(A.h-bh)/(land||turn?2:1.3);
  Object.assign(G,{bx,by,bw,bh,T,land});
  const st=(el,r)=>Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});
- st($('#tray'),T);const B=$('#board');st(B,{x:bx,y:by,w:bw,h:bh});B.innerHTML='';B.classList.toggle('soft',G.mode==='shadow');
+ st($('#tray'),T);$('#tray').style.display=turn?'none':'';const B=$('#board');st(B,{x:bx,y:by,w:bw,h:bh});B.innerHTML='';B.classList.toggle('soft',G.mode==='shadow');
  Object.assign(moEl.style,{right:M.r+'px',top:M.t!=null?M.t+'px':'auto',bottom:M.b!=null?M.b+'px':'auto',height:M.h+'px'});$('#say').style.left=(land?bx+bw/2:(W-M.h*.56)/2+pad)+'px';
  G.slotPos=[0,1,2].map(i=>land?{x:T.x+T.w/2,y:T.y+T.h*(i+.5)/3,w:T.w*.72,h:T.h/3*.8}:{x:T.x+T.w*(i+.5)/3,y:T.y+T.h/2,w:T.w/3*.8,h:T.h*.7});
  const box=$('#pcs');box.innerHTML='';
+ if(turn){const cs=bw/G.cols,pic=G.pic,sw=pic.width/pic.height>ar?pic.height*ar:pic.width,sh=sw/ar,sx=(pic.width-sw)/2,sy=(pic.height-sh)/2;
+  for(const d of G.defs){const el=document.createElement('canvas');el.className='tile'+(d.placed?' ok':'');el.width=el.height=Math.round(cs*dpr);
+   Object.assign(el.style,{left:d.c*cs+'px',top:d.r*cs+'px',width:cs+'px',height:cs+'px',transform:`rotate(${d.ang}deg)`});
+   el.getContext('2d').drawImage(pic,sx+d.c*sw/G.cols,sy+d.r*sh/G.rows,sw/G.cols,sh/G.rows,0,0,el.width,el.height);
+   d.el=el;d.home={x:bx+(d.c+.5)*cs,y:by+(d.r+.5)*cs};d.cx=d.home.x;d.cy=d.home.y;el.onpointerdown=()=>spin(d);B.appendChild(el)}
+  return}
  if(G.mode==='shadow'){const n=G.defs.length,cols=n<=3?n:Math.ceil(n/2),rows=Math.ceil(n/cols),fs=Math.min(bw/cols,bh/rows)*.78;G.tol=fs*.6;
   G.defs.forEach((d,i)=>{const c=i%cols,r=i/cols|0,inRow=r<rows-1?cols:n-cols*(rows-1);
    d.w=d.h=fs;d.home={x:bx+bw*((c+.5)/cols+(cols-inRow)/(2*cols)),y:by+bh*(r+.5)/rows};
    const s=new Image();s.className='sil';s.src=OB(d.n);Object.assign(s.style,{left:d.home.x-bx-fs/2+'px',top:d.home.y-by-fs/2+'px',width:fs+'px',height:fs+'px'});B.appendChild(s);
    const el=document.createElement('div');el.className='pc';el.innerHTML=`<img src="${OB(d.n)}" alt="">`;Object.assign(el.style,{width:fs+'px',height:fs+'px'});d.el=el})}
  else{const cw=bw/G.cols,ch=bh/G.rows,pic=G.pic,mg=G.mode==='jig'?Math.ceil(Math.min(cw,ch)*.28):3;G.tol=Math.max(44,Math.min(cw,ch)*.5);
-  const bc=document.createElement('canvas');bc.width=bw*dpr;bc.height=bh*dpr;const b=bc.getContext('2d');b.scale(dpr,dpr);
+  const bc=document.createElement('canvas');bc.className='ghost';bc.width=bw*dpr;bc.height=bh*dpr;const b=bc.getContext('2d');b.scale(dpr,dpr);
   if(pic){b.globalAlpha=.22;b.drawImage(pic,0,0,bw,bh);b.globalAlpha=1}
   b.strokeStyle='rgba(110,110,120,.6)';b.lineWidth=1.5;for(const d of G.defs){outline(b,d,cw,ch);b.stroke()}B.appendChild(bc);
   for(const d of G.defs){const cs=d.cells.map(q=>q[0]),rs=d.cells.map(q=>q[1]),x0=Math.min(...cs)*cw-mg,y0=Math.min(...rs)*ch-mg,w=(Math.max(...cs)-Math.min(...cs)+1)*cw+2*mg,h=(Math.max(...rs)-Math.min(...rs)+1)*ch+2*mg;
@@ -275,6 +288,12 @@ function render(){ // (re)build everything for the current screen size; keeps pr
  for(const d of G.defs)if(d.placed){d.el.style.display='';d.el.classList.add('in');put(d,d.home.x,d.home.y,1)}
  G.slots.forEach((d,i)=>d&&show1(d,i,false));fill();
 }
+// Turn mode: tap a tile to turn it a quarter; it locks with a cheer when it is the right way up
+function spin(d){if(d.placed||G.done||(window.MoPrayer&&MoPrayer.locked))return;G.idle=0;hideHand();d.ang+=90;d.el.style.transform=`rotate(${d.ang}deg)`;sfx.pick();
+ if(d.ang%360)return;d.placed=true;d.el.classList.add('ok');const my=run_id;
+ setTimeout(()=>{if(my!==run_id)return;sfx.snap();burst(d.home.x,d.home.y);if(G.defs.every(q=>q.placed))win();else{say(t('hore'));mo('cheer',900)}},230)}
+function burst(x,y){const col=['#FFA51F','#FFC928','#22C08D','#FF5FA8','#3FA8FF','#fff'];for(let i=0;i<14;i++){const s=document.createElement('div');s.className='cb';const a=Math.random()*6.28,r=40+Math.random()*70;
+  s.style.cssText=`left:${x-5}px;top:${y-7}px;background:${col[i%6]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+30}px`;$('#sPlay').appendChild(s);setTimeout(()=>s.remove(),780)}}
 function put(d,cx,cy,s){d.cx=cx;d.cy=cy;d.el.style.transform=`translate(${cx-d.w*s/2}px,${cy-d.h*s/2}px) scale(${s})`}
 function toSlot(d){const i=G.slots.indexOf(d),p=G.slotPos[i];put(d,p.x,p.y,Math.min(1,p.w/d.w,p.h/d.h))}
 function show1(d,i,pop){d.el.style.display='';toSlot(d);if(pop){d.el.classList.remove('pop');void d.el.offsetWidth;d.el.classList.add('pop')}}
@@ -294,7 +313,7 @@ function win(){G.done=true;S.done[G.mode+G.idx]=1;save();sfx.win();hideHand();mo
 const hand=$('#hand');let handT;
 function hideHand(){clearTimeout(handT);hand.style.transition='none';hand.style.opacity=0}
 const tip=(x,y)=>`translate(${x-hand.offsetWidth*.96}px,${y-hand.offsetHeight*.2}px)`;
-setInterval(()=>{if(!$('#sPlay').classList.contains('on')||G.done||G.drag)return;if(++G.idle<5||G.idle%4!==1)return;const d=G.slots.find(q=>q&&!q.placed);if(!d)return;
+setInterval(()=>{if(!$('#sPlay').classList.contains('on')||G.done||G.drag)return;if(++G.idle<5||G.idle%4!==1)return;const d=G.mode==='turn'?G.defs.find(q=>!q.placed):G.slots.find(q=>q&&!q.placed);if(!d)return;
  mo(G.idle>12?'think':'point',2200);hand.style.transition='none';hand.style.transform=tip(d.cx,d.cy);hand.style.opacity=1;
  handT=setTimeout(()=>{hand.style.transition='transform 1.2s ease-in-out,opacity .3s 1.3s';hand.style.transform=tip(d.home.x,d.home.y);hand.style.opacity=0},60)},1000);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('#sPlay').classList.contains('on')){G.drag=null;render()}},120)});
