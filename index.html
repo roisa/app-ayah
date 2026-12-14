@@ -233,6 +233,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none
 /* featured carousel */
 .ci{border-radius:26px;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(150,70,0,.25)}
 .ci.on{border-radius:46px;border:1.5px solid var(--glb);padding:0}
+.ci{box-shadow:0 10px 24px rgba(120,50,0,.35)}.ci.on{z-index:10}
 .ci.on img{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:36px}
 .ci.on::after{content:"";position:absolute;inset:9px;border-radius:36px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,0) 32%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .ci .gp,.gp{right:18px;bottom:18px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.25)}
@@ -482,9 +483,12 @@ ds.querySelector('.dsb').onclick=dHide;ds.querySelector('.dsx').onclick=dHide;ad
 
 /* featured: every game in one centre-focus carousel. Swipe, tap a side picture, or use the arrows; tap the big one to play */
 const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length;let cur=0;
-function cfLay(){const W=cf.clientWidth,H=cf.clientHeight,ah=H-18,aw=Math.min(W*.72,ah,460),ah2=aw,th=Math.min(aw*.44,W*.2,180),tw=th,g=Math.max(8,W*.022),half=CN>>1;
-  ci.forEach((e,i)=>{let d=((i-cur)%CN+CN)%CN;if(d>half)d-=CN;const on=d===0,a=Math.abs(d),x=on?0:Math.sign(d)*(aw/2+g+tw/2+(a-1)*(tw+g));
-    e.classList.toggle('on',on);e.classList.toggle('far',a>4||Math.abs(x)>W/2+tw*1.5);e.style.width=(on?aw:tw)+'px';e.style.height=(on?ah2:th)+'px';
+function cfLay(){const W=cf.clientWidth,H=cf.clientHeight,ah=H-18,aw=Math.min(W*.68,ah,460),half=CN>>1,S=[aw],X=[0];
+  /* neighbours sit behind the main picture, each a step smaller and peeking out from under the one in front */
+  for(let a=1,edge=aw/2;a<=5;a++){const sz=aw*Math.max(.42,1-.17*a),vis=Math.min(sz*.5,Math.max(W/2-edge-6,sz*.14));edge+=vis;S[a]=sz;X[a]=edge-sz/2}
+  ci.forEach((e,i)=>{let d=((i-cur)%CN+CN)%CN;if(d>half)d-=CN;const on=d===0,a=Math.abs(d),sz=S[Math.min(a,5)],x=Math.sign(d)*X[Math.min(a,5)];
+    e.classList.toggle('on',on);e.classList.toggle('far',a>5||Math.abs(x)-sz/2>W/2);e.style.width=e.style.height=sz+'px';e.style.zIndex=10-a;
+    e.style.borderRadius=on?'':Math.round(sz*.17)+'px';e.style.filter=on?'':'brightness('+(1-.07*a)+')';
     e.style.transform='translate(calc(-50% + '+x+'px),-50%)';e.tabIndex=on?0:-1;
     if(a<=1){const c=e.querySelector('.cc');if(!c.src)c.src=c.dataset.src}});
   const e=ci[cur];document.getElementById('cfN').textContent=e.dataset.n;document.getElementById('cfT').textContent=L==='id'&&ID[e.dataset.k]||e.dataset.en;document.getElementById('cfK').textContent=(cur+1)+' / '+CN}
