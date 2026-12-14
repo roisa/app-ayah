@@ -158,12 +158,27 @@ footer a{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* ---- home v3: featured row + big game cards ---- */
-.shelf{padding-top:14px;padding-bottom:20px;gap:16px}
-.big{width:min(480px,80vw);height:clamp(190px,29vh,300px);border-radius:44px;padding:8px}.big .in{border-radius:37px}
-.big .name{left:20px;bottom:16px}.go{width:72px;height:72px}.go i{width:54px;height:54px}
-.ribbon{top:58px}
-section#games{padding-top:8px}
+/* ---- home v3: centre-focus carousel of all games + big game cards ---- */
+.cf{position:relative;height:clamp(210px,31vh,330px);margin-top:12px;overflow:hidden;touch-action:pan-y;max-width:1280px;margin-left:auto;margin-right:auto}
+.ci{position:absolute;left:50%;top:50%;display:block;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 5px 0 rgba(176,92,0,.25),0 10px 20px rgba(140,70,0,.18);transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.9,.3,1),width .5s cubic-bezier(.2,.9,.3,1),height .5s cubic-bezier(.2,.9,.3,1),opacity .3s,border-radius .5s;will-change:transform}
+.ci.far{opacity:0;pointer-events:none;transition:none}
+.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ci .cc{opacity:0;transition:opacity .35s}
+.ci.on{border-radius:40px;border:7px solid #fff;box-shadow:var(--shadow);z-index:2}
+.ci.on .cc[src]{opacity:1}
+.ci .gp{opacity:0;transform:scale(.4);transition:.3s;width:56px;height:56px;right:10px;bottom:10px;border-width:4px}
+.ci .gp svg{width:24px;height:24px}
+.ci.on .gp{opacity:1;transform:none;animation:pulse 2.2s ease-in-out infinite}
+.cfa{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(176,92,0,.25);display:none;place-items:center;z-index:3}
+.cfa svg{width:22px;height:22px;stroke:#e98a00;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.cfa.p{left:16px}.cfa.n{right:16px}.cfa.n svg{transform:scaleX(-1)}.cfa:active{transform:scale(.9)}
+@media (hover:hover) and (min-width:7px){.cfa{display:grid}}
+.cfc{display:flex;align-items:center;gap:12px;max-width:560px;margin:10px auto 0;padding:0 22px;color:#fff;text-shadow:0 2px 0 rgba(176,92,0,.35)}
+.cfc div{flex:1;min-width:0}
+.cfc b{display:block;font-size:clamp(24px,6.400vw,30px);line-height:1.05}
+.cfc small{display:block;font-weight:800;font-size:14px;line-height:1.25;opacity:.96;min-height:2.500em}
+#cfK{flex:none;font:400 17px "Lilita One",sans-serif;background:rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;text-shadow:none}
+section#games{padding-top:26px}
 .gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
 .gc{position:relative;min-width:0}
 .gl{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:34px;padding:8px 8px 12px;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
@@ -217,56 +232,25 @@ section#games{padding-top:8px}
 </header>
 
 <main>
-  <div class="shelf" id="shelf">
-    <a class="big" href="MoStack/" aria-label="Play Mo Stack">
-      <div class="in">
-        <img class="bg" src="home/mostack.webp" alt="">
-        <span class="tag">🍦 <span data-t="action">Action</span></span>
-        <span class="ribbon" data-t="isNew">New</span><div class="name">Mo Stack<small data-t="icS">Stack ice cream or Eid gift boxes with one tap · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoPuzzle/" aria-label="Play Mo Puzzle">
-      <div class="in">
-        <img class="bg" src="home/mopuzzle.webp" alt="">
-        <span class="tag">🧩 <span data-t="c1">Puzzle</span></span>
-        <span class="ribbon" data-t="isNew">New</span><div class="name">Mo Puzzle<small data-t="pzS">Shadows, strips, blocks, jigsaws and turns · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoPipe/" aria-label="Play Mo Pipe">
-      <div class="in">
-        <img class="bg" src="home/mopipe.webp?v=2" alt="">
-        <span class="tag">💧 <span data-t="c1">Puzzle</span></span>
-        <span class="ribbon" data-t="isNew">New</span><div class="name">Mo Pipe<small data-t="piS">Two water pipe games: drag hoses or turn pipes · Ages 5+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoFishing/" aria-label="Play Mo Fishing">
-      <div class="in">
-        <img class="bg" src="home/mofishing.webp" alt="">
-        <span class="tag">🎣 <span data-t="action">Action</span></span>
-        <div class="name">Mo Fishing<small data-t="fiS">Throw the hook, strike and reel in the fish · Ages 5+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoJourney/" aria-label="Play Journey to Jannah">
-      <div class="in">
-        <img class="bg" src="home/mojourney.webp" alt="">
-        <span class="tag">⭐ <span data-t="learn">Learn</span></span>
-        <div class="name">Journey to Jannah<small data-t="jjS">Run and jump to the masjid · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoOceanExplorer/" aria-label="Play Mo Ocean Explorer">
-      <div class="in">
-        <img class="bg" src="home/mooceanexplorer.webp" alt="">
-        <span class="tag">🌊 <span data-t="learn">Learn</span></span>
-        <div class="name">Mo Ocean Explorer<small data-t="oxS">Dive, discover sea animals, care for the reef · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
+  <div class="cf" id="cf">
+      <a class="ci" href="NurConnect/" data-n="Nur Connect" data-k="nurS" data-en="Match tiles · Ages 3+" aria-label="Nur Connect"><img class="ct" src="home/ic/nurconnect.webp" alt="" draggable="false"><img class="cc" data-src="home/nur-hero.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoColorAndDraw/" data-n="Mo Color &amp; Draw" data-k="cdS" data-en="Color and draw · Ages 3+" aria-label="Mo Color &amp; Draw"><img class="ct" src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><img class="cc" data-src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBlockPop/" data-n="Mo Block Pop" data-k="bpS" data-en="Drag, fill a line, pop · Ages 3+" aria-label="Mo Block Pop"><img class="ct" src="home/ic/moblockpop.webp" alt="" draggable="false"><img class="cc" data-src="home/blockpop.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBlockGo/" data-n="Mo Block Go!" data-k="bgS" data-en="Slide each block to its door · Ages 3+" aria-label="Mo Block Go!"><img class="ct" src="home/ic/moblockgo.webp" alt="" draggable="false"><img class="cc" data-src="home/blockgo.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFashionShow/" data-n="Mo Fashion Show" data-k="fsS" data-en="Dress up and walk the runway · Ages 3+" aria-label="Mo Fashion Show"><img class="ct" src="home/ic/mofashionshow.webp" alt="" draggable="false"><img class="cc" data-src="MoFashionShow/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBubbleShot/" data-n="Mo Bubble Shot" data-k="bsS" data-en="Aim, shoot, pop the same colours · Ages 3+" aria-label="Mo Bubble Shot"><img class="ct" src="home/ic/mobubbleshot.webp" alt="" draggable="false"><img class="cc" data-src="home/bubbleshot.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoArchery/" data-n="Mo Archery" data-k="arS" data-en="Pull back the bow, break the barriers · Ages 3+" aria-label="Mo Archery"><img class="ct" src="home/ic/moarchery.webp" alt="" draggable="false"><img class="cc" data-src="MoArchery/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="BabyMoMusic/" data-n="Baby Mo Music" data-k="bmS" data-en="Piano, drums, rebana, angklung and more · Ages 1+" aria-label="Baby Mo Music"><img class="ct" src="home/ic/babymomusic.webp" alt="" draggable="false"><img class="cc" data-src="BabyMoMusic/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFactory/" data-n="Mo Factory" data-k="mfS" data-en="Sort, count, wash and pack · Ages 3+" aria-label="Mo Factory"><img class="ct" src="home/ic/mofactory.webp" alt="" draggable="false"><img class="cc" data-src="home/mofactory.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoOceanExplorer/" data-n="Mo Ocean Explorer" data-k="oxS" data-en="Dive, discover sea animals, care for the reef · Ages 3+" aria-label="Mo Ocean Explorer"><img class="ct" src="home/ic/mooceanexplorer.webp" alt="" draggable="false"><img class="cc" data-src="home/mooceanexplorer.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoJourney/" data-n="Journey to Jannah" data-k="jjS" data-en="Run and jump to the masjid · Ages 3+" aria-label="Journey to Jannah"><img class="ct" src="home/ic/mojourney.webp" alt="" draggable="false"><img class="cc" data-src="home/mojourney.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFishing/" data-n="Mo Fishing" data-k="fiS" data-en="Throw the hook, strike and reel in the fish · Ages 5+" aria-label="Mo Fishing"><img class="ct" src="home/ic/mofishing.webp" alt="" draggable="false"><img class="cc" data-src="home/mofishing.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoPipe/" data-n="Mo Pipe" data-k="piS" data-en="Two water pipe games: drag hoses or turn pipes · Ages 5+" aria-label="Mo Pipe"><img class="ct" src="home/ic/mopipe.webp" alt="" draggable="false"><img class="cc" data-src="home/mopipe.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoPuzzle/" data-n="Mo Puzzle" data-k="pzS" data-en="Shadows, strips, blocks, jigsaws and turns · Ages 3+" aria-label="Mo Puzzle"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"><img class="cc" data-src="home/mopuzzle.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoStack/" data-n="Mo Stack" data-k="icS" data-en="Stack ice cream or Eid gift boxes with one tap · Ages 3+" aria-label="Mo Stack"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"><img class="cc" data-src="home/mostack.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+    <button class="cfa p" id="cfP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cfa n" id="cfN2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
+  <div class="cfc"><div><b class="fun" id="cfN"></b><small id="cfT"></small></div><span id="cfK"></span></div>
 
   <section id="games">
     <div class="sh"><span class="ic">🎮</span><div><h2 class="fun" data-t="gH">Our games</h2><p data-t="gS">Made for little Muslims and their families</p></div></div>
@@ -430,13 +414,7 @@ let ac=null;
 function pop(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
   o.type='sine';o.frequency.setValueAtTime(f||520,t);o.frequency.exponentialRampToValueAtTime((f||520)*1.9,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
-document.querySelectorAll('.big,.gl,.gq,.dock a,.btn,.rb').forEach(e=>e.addEventListener('pointerdown',()=>pop(e.classList.contains('dock')?440:560)));
-
-const sh=document.getElementById('shelf');
-/* drag to scroll with a mouse */
-let dn=null;sh.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,l:sh.scrollLeft,m:0}});
-addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dn.x;if(Math.abs(d)>4){dn.m=1;sh.style.scrollSnapType='none';sh.scrollLeft=dn.l-d}});
-addEventListener('pointerup',()=>{if(dn){sh.style.scrollSnapType='';if(dn.m){const stop=e=>{e.preventDefault();e.stopPropagation()};sh.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>sh.removeEventListener('click',stop,{capture:true}),50)}}dn=null});
+document.querySelectorAll('.ci,.cfa,.gl,.gq,.dock a,.btn,.rb').forEach(e=>e.addEventListener('pointerdown',()=>pop(e.classList.contains('dock')?440:560)));
 
 /* dock highlights the section on screen */
 const tabs=[...document.querySelectorAll('.dock a')];
@@ -452,6 +430,26 @@ function dShow(id){dOpen&&(dOpen.hidden=true);dOpen=document.getElementById('d-'
 function dHide(){ds.classList.remove('on');ds.setAttribute('aria-hidden','true')}
 document.querySelectorAll('.gq').forEach(b=>b.onclick=()=>dShow(b.dataset.d));
 ds.querySelector('.dsb').onclick=dHide;ds.querySelector('.dsx').onclick=dHide;addEventListener('keydown',e=>{if(e.key==='Escape')dHide()});
+
+/* featured: every game in one centre-focus carousel. Swipe, tap a side picture, or use the arrows; tap the big one to play */
+const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length;let cur=0;
+function cfLay(){const W=cf.clientWidth,H=cf.clientHeight,ah=H-18,aw=Math.min(W*.54,ah*1.45,470),th=Math.min(ah*.56,170),tw=Math.min(th*.66,W*.17),g=Math.max(8,W*.022),half=CN>>1;
+  ci.forEach((e,i)=>{let d=((i-cur)%CN+CN)%CN;if(d>half)d-=CN;const on=d===0,a=Math.abs(d),x=on?0:Math.sign(d)*(aw/2+g+tw/2+(a-1)*(tw+g));
+    e.classList.toggle('on',on);e.classList.toggle('far',a>4||Math.abs(x)>W/2+tw*1.5);e.style.width=(on?aw:tw)+'px';e.style.height=(on?ah:th)+'px';
+    e.style.transform='translate(calc(-50% + '+x+'px),-50%)';e.tabIndex=on?0:-1;
+    if(a<=1){const c=e.querySelector('.cc');if(!c.src)c.src=c.dataset.src}});
+  const e=ci[cur];document.getElementById('cfN').textContent=e.dataset.n;document.getElementById('cfT').textContent=L==='id'&&ID[e.dataset.k]||e.dataset.en;document.getElementById('cfK').textContent=(cur+1)+' / '+CN}
+function cfGo(i){cur=((i%CN)+CN)%CN;cfLay()}
+let cd=null,cMoved=0;
+cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa'))return;cd={x:e.clientX,y:e.clientY};cMoved=0});
+addEventListener('pointerup',e=>{if(!cd)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;cd=null;if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)){cMoved=1;cfGo(cur+(dx<0?1:-1)*Math.max(1,Math.min(3,Math.round(Math.abs(dx)/110))));setTimeout(()=>cMoved=0,80)}});
+addEventListener('pointercancel',()=>cd=null);
+cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
+cf.addEventListener('dragstart',e=>e.preventDefault());
+document.getElementById('cfP').onclick=()=>cfGo(cur-1);document.getElementById('cfN2').onclick=()=>cfGo(cur+1);
+addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfGo(cur+1);if(e.key==='ArrowLeft')cfGo(cur-1)});
+addEventListener('resize',cfLay);const _sl=setLang;setLang=function(l){_sl(l);cfLay()};
+ci.forEach(e=>e.classList.add('far'));cfLay();requestAnimationFrame(()=>ci.forEach(e=>e.style.transition=''));
 </script>
 </body>
 </html>
