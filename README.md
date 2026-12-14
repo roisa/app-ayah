@@ -12,6 +12,7 @@
 | `MoFishing/` | https://roisa.github.io/app-ayah/MoFishing/ | Mo Fishing: 3D fishing game for kids 5+ (see `MoFishing/README.md`) |
 | `MoPipe/` | https://roisa.github.io/app-ayah/MoPipe/ | Mo Pipe: two water pipe games for kids 5+, Hose Rush (`hose/`) and Pipe Twist (`twist/`) (see `MoPipe/README.md`) |
 | `MoStack/` | https://roisa.github.io/app-ayah/MoStack/ | Mo Stack: two one-tap stacking games for kids 3+, Ice Cream Drop and Gift Boxes (see `MoStack/README.md`); the old `MoIceCreamDrop/` link redirects here |
+| `MoFruitMerge/` | https://roisa.github.io/app-ayah/MoFruitMerge/ | Mo Fruit Merge: drop-and-merge fruit puzzle for kids 5+, Classic and Levels (see `MoFruitMerge/README.md`) |
 
 The old links (`/v1/`, `/about/`, `/store-kit/`, `/privacy/`, `/support/`) redirect to their new place under `NurConnect/`. Paths inside the Nur Connect README below are relative to `NurConnect/`.
 
