@@ -82,7 +82,7 @@ footer a{text-decoration:underline}
 
 /* ===== home screen (launcher) ===== */
 html,body{height:100%}
-body{background:#2f9bff;padding:0;min-height:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{background:#2f9bff;padding:0;min-height:100%;overflow-x:clip;user-select:none;-webkit-user-select:none}
 .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(#1f8cff 0%,#55b8ff 34%,#aee6ff 58%,#dff7ff 70%)}
 .scene>*{position:absolute}
 .sun{right:-12vmin;top:-12vmin;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,255,220,.75),rgba(255,255,200,0) 62%)}
@@ -94,7 +94,7 @@ body{background:#2f9bff;padding:0;min-height:0;overflow:hidden;overscroll-behavi
 .tree{left:-6vmin;top:-4vmin;width:58vmin}
 .bush{bottom:-2vmin;width:34vmin}.bush.l{left:-8vmin}.bush.r{right:-8vmin;transform:scaleX(-1)}
 
-.app{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));gap:0}
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(104px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px))}
 /* top bar */
 .hud{display:flex;align-items:center;gap:8px;position:relative;z-index:5}
 .ava{width:52px;height:52px;border-radius:50%;flex:none;background:#ffe9c4;border:4px solid #ffb300;box-shadow:0 0 0 2px #fff,0 4px 0 rgba(0,60,120,.3);overflow:hidden;transition:transform .15s}
@@ -114,41 +114,37 @@ body{background:#2f9bff;padding:0;min-height:0;overflow:hidden;overscroll-behavi
 .toast.on{opacity:1;transform:none}
 
 /* logo + Baby Mo */
-.hero{position:relative;min-height:0}
-.logo{position:absolute;z-index:2;left:62%;top:1%;height:min(52%,28vw + 30px);aspect-ratio:300/190;transform:translateX(-50%);filter:drop-shadow(0 8px 0 rgba(0,70,150,.28));animation:bob 5s ease-in-out infinite}
+.hero{position:relative;height:clamp(170px,27vh,280px)}
+.logo{position:absolute;z-index:2;left:62%;top:2%;height:min(78%,34vw + 30px);aspect-ratio:300/190;transform:translateX(-50%);filter:drop-shadow(0 8px 0 rgba(0,70,150,.28));animation:bob 5s ease-in-out infinite}
 .logo text{font-family:"Lilita One","Baloo 2",sans-serif}
 .tw{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.tw:nth-of-type(2){animation-delay:.8s}.tw:nth-of-type(3){animation-delay:1.5s}
 @keyframes tw{50%{transform:scale(.7) rotate(18deg);opacity:.75}}
 @keyframes bob{50%{translate:0 -5px}}
-.mo{position:absolute;left:-5%;bottom:-34%;height:min(112%,80vw);width:auto;max-width:none;filter:drop-shadow(0 10px 8px rgba(0,60,20,.28));transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite;z-index:1}
+.mo{position:absolute;left:-3%;bottom:-38%;height:min(136%,80vw);width:auto;max-width:none;filter:drop-shadow(0 10px 8px rgba(0,60,20,.28));transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite;z-index:1}
 @keyframes sway{50%{transform:rotate(1.6deg) translateY(-1.5%)}}
 .mo.hop{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{30%{transform:translateY(-9%) scale(1.04,.97)}60%{transform:translateY(0) scale(.97,1.03)}}
 
-/* game board */
-.board{position:relative;z-index:2;justify-self:center;width:min(100% - 22px,600px);height:min(51vh,calc((min(100vw,600px) - 46px)*1.36));margin:0 0 12px;border-radius:38px;background:linear-gradient(#fff8e6,#ffe7bd);border:7px solid #f2b56b;box-shadow:inset 0 0 0 4px #fff6df,inset 0 -10px 0 rgba(214,150,70,.18),0 0 0 4px #c98743,0 10px 0 #a2642a,0 20px 30px rgba(40,70,10,.35);display:flex;flex-direction:column;padding:12px 8px 6px}
-.pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.pages::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;min-width:0;height:100%;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);scroll-snap-align:start;scroll-snap-stop:always;padding:0 14px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.tile:active{transform:scale(.9)}
-.tile .ic{position:relative;width:var(--s);height:var(--s);border-radius:26%;overflow:hidden;border:calc(var(--s)*.045) solid #fff;box-shadow:0 calc(var(--s)*.06) 0 rgba(120,70,20,.3),0 calc(var(--s)*.1) calc(var(--s)*.12) rgba(120,70,20,.22);background:#ffd27a}
+/* game board: big cards, the page scrolls */
+.board{position:relative;z-index:2;border-radius:38px;background:linear-gradient(#fff8e6,#ffe7bd);border:7px solid #f2b56b;box-shadow:inset 0 0 0 4px #fff6df,0 0 0 4px #c98743,0 10px 0 #a2642a,0 20px 30px rgba(40,70,10,.35);padding:14px 12px 16px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:28px;padding:7px 7px 0;background:linear-gradient(165deg,var(--c1),var(--c2));border:4px solid #fff;box-shadow:0 7px 0 rgba(120,70,20,.32),0 14px 18px rgba(120,70,20,.2);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.tile:active{transform:scale(.94)}
+.tile .ic{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.25)}
 .tile .ic img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
-.tile .ic::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 36%);pointer-events:none}
-.tile b{font:400 var(--fs,14px)/1.1 "Lilita One",sans-serif;color:#7a4312;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;letter-spacing:.01em}
-.nolabel .tile b{display:none}
-.tile.soon .ic{background:repeating-linear-gradient(45deg,#ffe4a8 0 10px,#ffd98c 10px 20px);border-style:dashed;border-color:#f2b56b;box-shadow:none;display:grid;place-items:center;font-size:calc(var(--s)*.5)}
-.tile.soon .ic::after{display:none}
-.arr{position:absolute;top:50%;width:44px;height:54px;margin-top:-34px;display:grid;place-items:center;z-index:3;transition:transform .15s,opacity .2s;filter:drop-shadow(0 4px 0 rgba(150,80,0,.45))}
-.arr svg{width:100%;height:100%}
-.arr.p{left:-26px}.arr.n{right:-26px}.arr.n svg{transform:scaleX(-1)}
-.arr:active{transform:scale(.85)}.arr[disabled]{opacity:.35;pointer-events:none}
-.dots{display:flex;justify-content:center;gap:9px;padding:6px 0 4px}
-.dots i{width:13px;height:13px;border-radius:50%;background:#efd3a4;box-shadow:inset 0 2px 0 rgba(150,90,20,.25);transition:.2s}
-.dots i.on{background:radial-gradient(circle at 35% 30%,#ffe66b,#ffb300);box-shadow:0 2px 0 #c97a00;transform:scale(1.2)}
+.tile .ic::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 32%);pointer-events:none}
+.tile b{display:block;text-align:center;font:400 clamp(17px,4.6vw,23px)/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.22);padding:9px 2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.tile .go{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff6a0,#ffc928 55%,#f09a00);border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25);display:grid;place-items:center}
+.tile .go svg{width:15px;height:15px;fill:#7a3d00;margin-left:2px}
+.tile.soon{background:repeating-linear-gradient(45deg,#ffe4a8 0 12px,#ffd98c 12px 24px);border:4px dashed #f2b56b;box-shadow:none}
+.tile.soon .ic{background:none;display:grid;place-items:center;font-size:64px}.tile.soon .ic::after{display:none}
+.tile.soon b{color:#a2642a;text-shadow:none}
+@media (min-width:640px){.pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile b{font-size:22px}.board{padding:20px}}
+@media (min-width:800px){.pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1150px){.pages{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* bottom nav */
-.nav5{position:relative;z-index:2;justify-self:center;width:min(100%,600px);display:flex;justify-content:space-around;align-items:center;background:linear-gradient(#fff8e6,#ffe9c4);border:4px solid #fff;border-radius:99px;padding:5px 8px;box-shadow:0 0 0 3px #e9c48d,0 7px 0 #c99a5c,0 16px 24px rgba(40,70,10,.3)}
+.nav5{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(100% - 24px,560px);display:flex;justify-content:space-around;align-items:center;background:linear-gradient(#fff8e6,#ffe9c4);border:4px solid #fff;border-radius:99px;padding:5px 8px;box-shadow:0 0 0 3px #e9c48d,0 7px 0 #c99a5c,0 16px 24px rgba(40,70,10,.3)}
 .nav5 a{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0 3px;border-radius:99px;position:relative;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 .nav5 a:active{transform:scale(.88)}
 .nav5 svg{width:38px;height:38px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15));position:relative}
@@ -156,24 +152,15 @@ body{background:#2f9bff;padding:0;min-height:0;overflow:hidden;overscroll-behavi
 .nav5 a.on::before{content:"";position:absolute;inset:-3px 6%;border-radius:99px;background:radial-gradient(circle at 40% 25%,#ffe66b,#ffbe1a 60%,#f79a00);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 4px 0 #cf7c00}
 .nav5 a.on small{color:#7a3d00}
 
-/* landscape: Baby Mo on the left, board on the right */
 @media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .app{grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:10px}
-  .hud{grid-column:1/-1;grid-row:1}
-  .hero{grid-column:1/-1;grid-row:1/4;pointer-events:none}
-  .hero>*{pointer-events:auto}
-  .logo{left:67%;top:-6px;height:calc(min(27vh,150px) - 8px)}
-  .mo{left:0;bottom:-16%;height:min(96vh,62vw)}
-  .board{grid-column:2;grid-row:2;align-self:end;width:min(100% - 44px,760px);height:min(100%,calc(100vh - min(27vh,150px) - 22px),70vw);margin:0 22px 14px;justify-self:center}
-  .nav5{grid-column:2;grid-row:3;width:min(100% - 44px,520px)}
-  .app{grid-template-rows:min(27vh,150px) minmax(0,1fr) auto}
-  .hud{align-self:start}
-  .masjid{top:9%;width:24vmin;right:auto;left:37%}
+  .hero{height:clamp(150px,34vh,300px)}
+  .logo{left:50%;height:92%}
+  .mo{left:2%;height:150%;bottom:-52%}
+  .masjid{top:8%;width:24vmin;right:8%}
   .tree{width:60vmin}
-  .hills{height:58%}
-  .c1{left:16%;top:20%}
+  .c1{left:22%;top:16%}
 }
-@media (max-height:430px){.ava{width:42px;height:42px}.gear{width:38px;height:38px}.pill{height:28px;font-size:14px}.nav5 svg{width:28px;height:28px}.nav5 small{display:none}.nav5{padding:3px 8px}.board{border-radius:28px;padding:8px 6px 2px;margin-bottom:10px}.dots i{width:9px;height:9px}}
+@media (max-height:430px){.ava{width:42px;height:42px}.gear{width:38px;height:38px}.pill{height:28px;font-size:14px}.nav5 svg{width:28px;height:28px}.nav5 small{display:none}.nav5{padding:3px 8px}}
 
 /* sheets (all games, our way, parents) */
 .sheet{position:fixed;inset:0;z-index:20;background:var(--or);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(102%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.9,.3,1),visibility 0s .38s;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));user-select:text;-webkit-user-select:text}
@@ -243,10 +230,7 @@ body{background:#2f9bff;padding:0;min-height:0;overflow:hidden;overscroll-behavi
     <img class="mo" id="mo" src="home/mo-point.webp" alt="Baby Mo" draggable="false">
   </div>
   <div class="board" id="board">
-    <button class="arr p" id="aPrev" aria-label="Previous"><svg viewBox="0 0 44 54"><path d="M30 6 8 24a4 4 0 0 0 0 6l22 18a4 4 0 0 0 6.500-3.500L33 27l3.500-17.500A4 4 0 0 0 30 6Z" fill="#ffc21a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M27 13 13 25" stroke="#fff3a0" stroke-width="4" stroke-linecap="round"/></svg></button>
-    <button class="arr n" id="aNext" aria-label="Next"><svg viewBox="0 0 44 54"><path d="M30 6 8 24a4 4 0 0 0 0 6l22 18a4 4 0 0 0 6.500-3.500L33 27l3.500-17.500A4 4 0 0 0 30 6Z" fill="#ffc21a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M27 13 13 25" stroke="#fff3a0" stroke-width="4" stroke-linecap="round"/></svg></button>
     <div class="pages" id="pages"></div>
-    <div class="dots" id="dots"></div>
   </div>
   <nav class="nav5" aria-label="Sections">
     <a href="#home" class="on" data-s="home"><svg viewBox="0 0 48 48"><path d="M8 24 24 9l16 15v15a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#fff8ee" stroke="#e9c48d" stroke-width="2"/><path d="M4 25 24 6l20 19" fill="none" stroke="#ff4b3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="28" width="10" height="14" rx="3" fill="#3fa8ff"/></svg><small data-t="nHome">Home</small></a>
@@ -383,7 +367,7 @@ p3:'Tanpa chat, tanpa orang asing',p3p:'Tidak ada fitur sosial atau pemain onlin
 p5:'Jeda salat bawaan',p5p:'Momen alami untuk berhenti, peregangan, dan salat bersama.',p6:'Bahasa Inggris & Indonesia',p6p:'Kalimat Arab selalu disertai artinya.',
 contact:'Ada pertanyaan atau ide? Kami senang mendengarnya.',bpS:'Geser, penuhi baris, letuskan · Usia 3+',bsS:'Bidik, tembak, letuskan warna yang sama · Usia 3+',bsD:'Bidik peluncurnya dan tembakkan gelembung. Saat gelembung menyentuh warna yang sama, semuanya meletus! Jelajahi 60 level di 6 dunia (taman, gua permata, lembah dino, kebun buah, laut, dan luar angkasa), masing-masing dengan gelembungnya sendiri, main tanpa batas, atau hentikan Karavan Gelembung yang menggelinding. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bgS:'Geser balok ke pintunya · Usia 3+',dressup:'Dandan',c6:'Dandan',fsS:'Berdandan dan berjalan di catwalk · Usia 3+',fsD:'Dandani teman-teman lucu dengan baju yang sopan: jilbab, kopiah, gamis, baju koko, kebaya, dan batik. Pilih tema seperti Lebaran, sekolah, atau hari hujan, berjalan di catwalk, dan dapatkan baju baru. Tanpa toko, tanpa iklan. Sorakannya dzikir, dan setiap pentas ditutup dengan fakta tentang Islam.',bgD:'Geser setiap balok warna-warni ke pintu yang warnanya sama, dan bantu semua balok pulang. Level untuk anak Kecil dan Besar, plus teka-teki Tanpa Batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bpD:'Geser balok warna-warni ke papan, penuhi satu baris atau kolom, lalu letuskan! Kumpulkan bulan, bintang, dan lentera di 30 level, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',priv:'Privasi',sup:'Bantuan',nHome:'Beranda',nGames:'Game',nAbout:'Tentang',nParents:'Orang tua'};
 
-const GAMES=[["NurConnect/","NurConnect/assets/icon-192.png","Nur Connect"],["MoColorAndDraw/","MoColorAndDraw/icons/icon-192.png","Color &amp; Draw"],["MoBlockPop/","MoBlockPop/icons/icon-192.png","Block Pop"],["MoBlockGo/","MoBlockGo/icons/icon-192.png","Block Go!"],["MoFashionShow/","MoFashionShow/icons/icon-192.png","Fashion Show"],["MoBubbleShot/","MoBubbleShot/icons/icon-192.png","Bubble Shot"],["MoArchery/","MoArchery/icons/icon-192.png","Archery"],["BabyMoMusic/","BabyMoMusic/icons/icon-192.png","Music"],["MoFactory/","MoFactory/icons/icon-192.png","Factory"],["MoOceanExplorer/","MoOceanExplorer/icons/icon-192.png","Ocean Explorer"],["MoJourney/","MoJourney/icons/icon-192.png","Journey"],["MoFishing/","MoFishing/icons/icon-192.png","Fishing"],["MoPipe/","MoPipe/icons/icon-192.png","Pipe"],["MoPuzzle/","MoPuzzle/icons/icon-192.png","Puzzle"],["MoStack/","MoStack/icons/icon-192.png","Stack"]];
+const GAMES=[["NurConnect/","home/ic/nurconnect.webp","Nur Connect","#b98cff","#7a3ff0"],["MoColorAndDraw/","home/ic/mocoloranddraw.webp","Color &amp; Draw","#ffb04a","#ff6a8a"],["MoBlockPop/","home/ic/moblockpop.webp","Block Pop","#8f7bff","#4b2fd6"],["MoBlockGo/","home/ic/moblockgo.webp","Block Go!","#4fd8c4","#12a08f"],["MoFashionShow/","home/ic/mofashionshow.webp","Fashion Show","#ff9bd6","#e04aa6"],["MoBubbleShot/","home/ic/mobubbleshot.webp","Bubble Shot","#6cc8ff","#2a86f0"],["MoArchery/","home/ic/moarchery.webp","Archery","#ffc24a","#ff8a00"],["BabyMoMusic/","home/ic/babymomusic.webp","Music","#7be05a","#1fae22"],["MoFactory/","home/ic/mofactory.webp","Factory","#ffc85a","#f29100"],["MoOceanExplorer/","home/ic/mooceanexplorer.webp","Ocean Explorer","#59c2ff","#1f74e8"],["MoJourney/","home/ic/mojourney.webp","Journey","#8fe06a","#22a83a"],["MoFishing/","home/ic/mofishing.webp","Fishing","#5fd6d0","#1697a8"],["MoPipe/","home/ic/mopipe.webp","Pipe","#6fe07a","#14a63a"],["MoPuzzle/","home/ic/mopuzzle.webp","Puzzle","#ffd34a","#ff9a1a"],["MoStack/","home/ic/mostack.webp","Stack","#ff9ac0","#f0527e"]];
 const els=[...document.querySelectorAll('[data-t]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 const $=s=>document.querySelector(s);
 let L='en';
@@ -398,33 +382,12 @@ function pop(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tile,.nav5 a,.arr,.ava,.pill,.gear,.x,.btn');if(t)pop(t.matches('.nav5 a,.x')?440:t.matches('.arr')?620:560)});
 
-/* game board: pages of icons that fit the screen */
-const pages=$('#pages'),dots=$('#dots'),board=$('#board');let per=0,cur=0;
-function build(){
-  const land=matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)').matches,cols=land?3:2,rows=land?2:3,n=cols*rows;
-  const cs=getComputedStyle(board),w=pages.clientWidth-28,h=pages.clientHeight;
-  let lab=true,s=Math.min(w/cols-14,h/rows-26);if(s<54){lab=false;s=Math.min(w/cols-12,h/rows-10)}
-  s=Math.max(40,Math.min(s,190));board.classList.toggle('nolabel',!lab);
-  board.style.setProperty('--s',Math.floor(s)+'px');board.style.setProperty('--cols',cols);board.style.setProperty('--rows',rows);board.style.setProperty('--fs',Math.max(11,Math.min(17,s*.15))+'px');
-  if(n!==per){per=n;const items=GAMES.map(g=>'<a class="tile" href="'+g[0]+'" aria-label="Play '+g[2]+'"><span class="ic"><img src="'+g[1]+'" alt="" loading="lazy"></span><b>'+g[2]+'</b></a>');
-    items.push('<div class="tile soon" aria-label="More games on the way, Insya Allah"><span class="ic">🎁</span><b id="soonT">'+(L==='id'?'Segera':'Soon')+'</b></div>');
-    let h2='';for(let i=0;i<items.length;i+=n)h2+='<div class="page">'+items.slice(i,i+n).join('')+'</div>';pages.innerHTML=h2;
-    dots.innerHTML=[...pages.children].map((_,i)=>'<i data-i="'+i+'"></i>').join('');}
-  go(Math.min(cur,pages.children.length-1),true)}
-function mark(){cur=Math.round(pages.scrollLeft/Math.max(1,pages.clientWidth));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
-  $('#aPrev').disabled=cur<=0;$('#aNext').disabled=cur>=pages.children.length-1}
-function go(i,instant){i=Math.max(0,Math.min(pages.children.length-1,i));pages.scrollTo({left:i*pages.clientWidth,behavior:instant?'auto':'smooth'});if(instant)mark()}
-pages.addEventListener('scroll',mark,{passive:true});
-$('#aPrev').onclick=()=>go(cur-1);$('#aNext').onclick=()=>go(cur+1);
-dots.onclick=e=>{const i=e.target.dataset.i;if(i!=null)go(+i)};
-addEventListener('keydown',e=>{if(document.querySelector('.sheet.open')){if(e.key==='Escape')location.hash='#home';return}if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-/* drag to turn the page with a mouse */
-let dn=null;pages.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,l:pages.scrollLeft,m:0}});
-addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dn.x;if(Math.abs(d)>5){dn.m=1;pages.style.scrollSnapType='none';pages.scrollLeft=dn.l-d}});
-addEventListener('pointerup',e=>{if(!dn)return;const d=e.clientX-dn.x,m=dn.m,from=Math.round(dn.l/pages.clientWidth);dn=null;if(m){pages.style.scrollSnapType='';go(from+(d<-40?1:d>40?-1:0));
-  const stop=ev=>{ev.preventDefault();ev.stopPropagation()};pages.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>pages.removeEventListener('click',stop,{capture:true}),60)}});
-pages.addEventListener('dragstart',e=>e.preventDefault());
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,80)});
+/* game board: one big card per game */
+const pages=$('#pages');
+function build(){pages.innerHTML=GAMES.map(g=>'<a class="tile" style="--c1:'+g[3]+';--c2:'+g[4]+'" href="'+g[0]+'" aria-label="Play '+g[2]+'"><span class="ic"><img src="'+g[1]+'" alt="" loading="lazy"></span><span class="go"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></span><b>'+g[2]+'</b></a>').join('')
+  +'<div class="tile soon" aria-label="More games on the way, Insya Allah"><span class="ic">🎁</span><b id="soonT">'+(L==='id'?'Segera':'Soon')+'</b></div>'}
+function go(){scrollTo({top:0,behavior:'smooth'})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sheet.open'))location.hash='#home'});
 
 /* star bar: today's prayers, from the record the games share (nur:prayed) */
 function prayedToday(){try{const pr=JSON.parse(localStorage.getItem('nur:prayed')||'{}')||{},d=new Date(),t=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
@@ -440,11 +403,12 @@ $('#bLang').onclick=()=>setLang(L==='en'?'id':'en');
 /* sheets open from the bottom bar, and the phone's back button closes them */
 const sheets=[...document.querySelectorAll('.sheet')],tabs=[...document.querySelectorAll('.nav5 a')];
 function route(){const id=(location.hash||'#home').slice(1),ok=sheets.some(s=>s.id===id);
+  document.documentElement.style.overflow=ok?'hidden':'';
   sheets.forEach(s=>{const on=s.id===id;s.classList.toggle('open',on);s.setAttribute('aria-hidden',!on);if(on)s.scrollTop=0});
   tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===(ok?id:'home')))}
 addEventListener('hashchange',route);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=a.getAttribute('href');
-  if(h==='#home'){if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search);else go(0);route()}
+  if(h==='#home'){if(location.hash&&location.hash!=='#home')history.replaceState(null,'',location.pathname+location.search);else go();route()}
   else if(location.hash===h){history.replaceState(null,'',location.pathname+location.search);route()}
   else if(location.hash&&location.hash!=='#home'){history.replaceState(null,'',h);route()}else location.hash=h}));
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()});
@@ -452,8 +416,7 @@ document.querySelectorAll('.x').forEach(b=>b.onclick=()=>{history.replaceState(n
 let s0=null;try{s0=localStorage.getItem('moLang')}catch(e){}
 setLang(new URLSearchParams(location.search).get('lang')||s0||((navigator.language||'').startsWith('id')?'id':'en'));
 build();stars();route();
-addEventListener('pageshow',()=>{stars();build()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)stars()});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+addEventListener('pageshow',stars);document.addEventListener('visibilitychange',()=>{if(!document.hidden)stars()});
 </script>
 </body>
 </html>
