@@ -29,3 +29,6 @@
 - `*.jpg`: panel art cut from the UI design image. `icons/`: app icons and share image.
 - Fonts come from `../NurConnect/fonts/`.
 - Fish, boat, reel and scenery are built in code; there are no model files.
+- Background music made in code (calm while waiting, faster in a fight) with its own on/off button.
+- Spoken dzikir in the Baby Mo voice (shared `../mo-voice.js` and `../voice/`).
+- A line-length meter in metres during the fight, and a jumping fish on the catch card.
