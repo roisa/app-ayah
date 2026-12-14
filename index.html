@@ -262,6 +262,18 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none
 .dock small{display:none}
 .dock a.on .ic{transform:scale(1.12);background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:inset 0 1.5px 0 #fff,0 6px 14px rgba(150,70,0,.25);border-radius:50%}
 footer{padding-bottom:20px}
+/* carousel v2: every slide is the same box and only its transform changes, so swipes stay smooth */
+.ci,.ci.on{width:var(--aw,260px);height:var(--aw,260px);border-radius:17%;padding:0;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 22px rgba(120,50,0,.3);transform-origin:50% 50%;transition:transform .5s cubic-bezier(.22,.85,.3,1),opacity .3s;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cf.drag .ci{transition:none}
+.ci.far{transition:none}
+.ci img,.ci.on img{inset:3.2%;width:93.6%;height:93.6%;border-radius:15%}
+.ci.on::after{inset:3.2%;border-radius:15%}
+.cdm{position:absolute;inset:0;background:#4a2000;opacity:0;pointer-events:none;border-radius:inherit}
+.ci .gp{right:8%;bottom:8%}
+#bMus.off{opacity:.6}#bMus.off::after{content:"";position:absolute;width:30px;height:3px;border-radius:2px;background:#fff;transform:rotate(-45deg);box-shadow:0 1px 2px rgba(150,70,0,.5)}
+#bMus{position:relative}
+.brand{min-width:0}.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.top{gap:8px}.rb{width:46px;height:46px}.brand h1{font-size:24px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}}
 :root[data-theme="dark"] .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}
 </style>
@@ -277,27 +289,28 @@ footer{padding-bottom:20px}
 <header class="top" id="home">
   <a class="rb" href="#home" aria-label="Mo Games"><img src="home/mo.webp" alt=""></a>
   <div class="brand"><h1 class="fun">Mo Games</h1><p data-t="tag">Play Games the Islamic Way</p></div>
+  <button class="rb" id="bMus" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 4.5 20 2v13.2a3.3 3.3 0 1 1-2-3V6.6l-7 1.6v9a3.3 3.3 0 1 1-2-3Z"/></svg></button>
   <button class="rb" id="bLang" aria-label="Language"><b>ID</b></button>
   <a class="rb" href="#parents" aria-label="For parents"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></svg></a>
 </header>
 
 <main>
   <div class="cf" id="cf">
-      <a class="ci" href="NurConnect/" data-n="Nur Connect" data-k="nurS" data-en="Match tiles · Ages 3+" aria-label="Nur Connect"><img class="ct" src="home/ic/nurconnect.webp" alt="" draggable="false"><img class="cc" data-src="home/nur-hero.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoColorAndDraw/" data-n="Mo Color &amp; Draw" data-k="cdS" data-en="Color and draw · Ages 3+" aria-label="Mo Color &amp; Draw"><img class="ct" src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><img class="cc" data-src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoBlockPop/" data-n="Mo Block Pop" data-k="bpS" data-en="Drag, fill a line, pop · Ages 3+" aria-label="Mo Block Pop"><img class="ct" src="home/ic/moblockpop.webp" alt="" draggable="false"><img class="cc" data-src="home/blockpop.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoBlockGo/" data-n="Mo Block Go!" data-k="bgS" data-en="Slide each block to its door · Ages 3+" aria-label="Mo Block Go!"><img class="ct" src="home/ic/moblockgo.webp" alt="" draggable="false"><img class="cc" data-src="home/blockgo.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoFashionShow/" data-n="Mo Fashion Show" data-k="fsS" data-en="Dress up and walk the runway · Ages 3+" aria-label="Mo Fashion Show"><img class="ct" src="home/ic/mofashionshow.webp" alt="" draggable="false"><img class="cc" data-src="MoFashionShow/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoBubbleShot/" data-n="Mo Bubble Shot" data-k="bsS" data-en="Aim, shoot, pop the same colours · Ages 3+" aria-label="Mo Bubble Shot"><img class="ct" src="home/ic/mobubbleshot.webp" alt="" draggable="false"><img class="cc" data-src="home/bubbleshot.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoArchery/" data-n="Mo Archery" data-k="arS" data-en="Pull back the bow, break the barriers · Ages 3+" aria-label="Mo Archery"><img class="ct" src="home/ic/moarchery.webp" alt="" draggable="false"><img class="cc" data-src="MoArchery/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="BabyMoMusic/" data-n="Baby Mo Music" data-k="bmS" data-en="Piano, drums, rebana, angklung and more · Ages 1+" aria-label="Baby Mo Music"><img class="ct" src="home/ic/babymomusic.webp" alt="" draggable="false"><img class="cc" data-src="BabyMoMusic/icons/card.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoFactory/" data-n="Mo Factory" data-k="mfS" data-en="Sort, count, wash and pack · Ages 3+" aria-label="Mo Factory"><img class="ct" src="home/ic/mofactory.webp" alt="" draggable="false"><img class="cc" data-src="home/mofactory.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoOceanExplorer/" data-n="Mo Ocean Explorer" data-k="oxS" data-en="Dive, discover sea animals, care for the reef · Ages 3+" aria-label="Mo Ocean Explorer"><img class="ct" src="home/ic/mooceanexplorer.webp" alt="" draggable="false"><img class="cc" data-src="home/mooceanexplorer.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoJourney/" data-n="Journey to Jannah" data-k="jjS" data-en="Run and jump to the masjid · Ages 3+" aria-label="Journey to Jannah"><img class="ct" src="home/ic/mojourney.webp" alt="" draggable="false"><img class="cc" data-src="home/mojourney.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoFishing/" data-n="Mo Fishing" data-k="fiS" data-en="Throw the hook, strike and reel in the fish · Ages 5+" aria-label="Mo Fishing"><img class="ct" src="home/ic/mofishing.webp" alt="" draggable="false"><img class="cc" data-src="home/mofishing.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoPipe/" data-n="Mo Pipe" data-k="piS" data-en="Two water pipe games: drag hoses or turn pipes · Ages 5+" aria-label="Mo Pipe"><img class="ct" src="home/ic/mopipe.webp" alt="" draggable="false"><img class="cc" data-src="home/mopipe.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoPuzzle/" data-n="Mo Puzzle" data-k="pzS" data-en="Shadows, strips, blocks, jigsaws and turns · Ages 3+" aria-label="Mo Puzzle"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"><img class="cc" data-src="home/mopuzzle.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
-      <a class="ci" href="MoStack/" data-n="Mo Stack" data-k="icS" data-en="Stack ice cream or Eid gift boxes with one tap · Ages 3+" aria-label="Mo Stack"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"><img class="cc" data-src="home/mostack.webp" alt="" draggable="false"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="NurConnect/" data-n="Nur Connect" data-k="nurS" data-en="Match tiles · Ages 3+" aria-label="Nur Connect"><img class="ct" src="home/ic/nurconnect.webp" alt="" draggable="false"><img class="cc" data-src="home/nur-hero.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoColorAndDraw/" data-n="Mo Color &amp; Draw" data-k="cdS" data-en="Color and draw · Ages 3+" aria-label="Mo Color &amp; Draw"><img class="ct" src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><img class="cc" data-src="home/ic/mocoloranddraw.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBlockPop/" data-n="Mo Block Pop" data-k="bpS" data-en="Drag, fill a line, pop · Ages 3+" aria-label="Mo Block Pop"><img class="ct" src="home/ic/moblockpop.webp" alt="" draggable="false"><img class="cc" data-src="home/blockpop.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBlockGo/" data-n="Mo Block Go!" data-k="bgS" data-en="Slide each block to its door · Ages 3+" aria-label="Mo Block Go!"><img class="ct" src="home/ic/moblockgo.webp" alt="" draggable="false"><img class="cc" data-src="home/blockgo.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFashionShow/" data-n="Mo Fashion Show" data-k="fsS" data-en="Dress up and walk the runway · Ages 3+" aria-label="Mo Fashion Show"><img class="ct" src="home/ic/mofashionshow.webp" alt="" draggable="false"><img class="cc" data-src="MoFashionShow/icons/card.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoBubbleShot/" data-n="Mo Bubble Shot" data-k="bsS" data-en="Aim, shoot, pop the same colours · Ages 3+" aria-label="Mo Bubble Shot"><img class="ct" src="home/ic/mobubbleshot.webp" alt="" draggable="false"><img class="cc" data-src="home/bubbleshot.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoArchery/" data-n="Mo Archery" data-k="arS" data-en="Pull back the bow, break the barriers · Ages 3+" aria-label="Mo Archery"><img class="ct" src="home/ic/moarchery.webp" alt="" draggable="false"><img class="cc" data-src="MoArchery/icons/card.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="BabyMoMusic/" data-n="Baby Mo Music" data-k="bmS" data-en="Piano, drums, rebana, angklung and more · Ages 1+" aria-label="Baby Mo Music"><img class="ct" src="home/ic/babymomusic.webp" alt="" draggable="false"><img class="cc" data-src="BabyMoMusic/icons/card.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFactory/" data-n="Mo Factory" data-k="mfS" data-en="Sort, count, wash and pack · Ages 3+" aria-label="Mo Factory"><img class="ct" src="home/ic/mofactory.webp" alt="" draggable="false"><img class="cc" data-src="home/mofactory.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoOceanExplorer/" data-n="Mo Ocean Explorer" data-k="oxS" data-en="Dive, discover sea animals, care for the reef · Ages 3+" aria-label="Mo Ocean Explorer"><img class="ct" src="home/ic/mooceanexplorer.webp" alt="" draggable="false"><img class="cc" data-src="home/mooceanexplorer.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoJourney/" data-n="Journey to Jannah" data-k="jjS" data-en="Run and jump to the masjid · Ages 3+" aria-label="Journey to Jannah"><img class="ct" src="home/ic/mojourney.webp" alt="" draggable="false"><img class="cc" data-src="home/mojourney.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoFishing/" data-n="Mo Fishing" data-k="fiS" data-en="Throw the hook, strike and reel in the fish · Ages 5+" aria-label="Mo Fishing"><img class="ct" src="home/ic/mofishing.webp" alt="" draggable="false"><img class="cc" data-src="home/mofishing.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoPipe/" data-n="Mo Pipe" data-k="piS" data-en="Two water pipe games: drag hoses or turn pipes · Ages 5+" aria-label="Mo Pipe"><img class="ct" src="home/ic/mopipe.webp" alt="" draggable="false"><img class="cc" data-src="home/mopipe.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoPuzzle/" data-n="Mo Puzzle" data-k="pzS" data-en="Shadows, strips, blocks, jigsaws and turns · Ages 3+" aria-label="Mo Puzzle"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"><img class="cc" data-src="home/mopuzzle.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
+      <a class="ci" href="MoStack/" data-n="Mo Stack" data-k="icS" data-en="Stack ice cream or Eid gift boxes with one tap · Ages 3+" aria-label="Mo Stack"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"><img class="cc" data-src="home/mostack.webp" alt="" draggable="false"><i class="cdm"></i><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12-7.500a1 1 0 0 0 0-1.720l-12-7.500A1 1 0 0 0 7 4.500Z"/></svg></i></a>
     <button class="cfa p" id="cfP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cfa n" id="cfN2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
   <div class="cfc"><div><b class="fun" id="cfN"></b><small id="cfT"></small></div><span id="cfK"></span></div>
@@ -481,28 +494,75 @@ function dHide(){ds.classList.remove('on');ds.setAttribute('aria-hidden','true')
 document.querySelectorAll('.gq').forEach(b=>b.onclick=()=>dShow(b.dataset.d));
 ds.querySelector('.dsb').onclick=dHide;ds.querySelector('.dsx').onclick=dHide;addEventListener('keydown',e=>{if(e.key==='Escape')dHide()});
 
-/* featured: every game in one centre-focus carousel. Swipe, tap a side picture, or use the arrows; tap the big one to play */
-const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length;let cur=0;
-function cfLay(){const W=cf.clientWidth,H=cf.clientHeight,ah=H-18,aw=Math.min(W*.68,ah,460),half=CN>>1,S=[aw],X=[0];
-  /* neighbours sit behind the main picture, each a step smaller and peeking out from under the one in front */
-  for(let a=1,edge=aw/2;a<=5;a++){const sz=aw*Math.max(.42,1-.17*a),vis=Math.min(sz*.5,Math.max(W/2-edge-6,sz*.14));edge+=vis;S[a]=sz;X[a]=edge-sz/2}
-  ci.forEach((e,i)=>{let d=((i-cur)%CN+CN)%CN;if(d>half)d-=CN;const on=d===0,a=Math.abs(d),sz=S[Math.min(a,5)],x=Math.sign(d)*X[Math.min(a,5)];
-    e.classList.toggle('on',on);e.classList.toggle('far',a>5||Math.abs(x)-sz/2>W/2);e.style.width=e.style.height=sz+'px';e.style.zIndex=10-a;
-    e.style.borderRadius=on?'':Math.round(sz*.17)+'px';e.style.filter=on?'':'brightness('+(1-.07*a)+')';
-    e.style.transform='translate(calc(-50% + '+x+'px),-50%)';e.tabIndex=on?0:-1;
-    if(a<=1){const c=e.querySelector('.cc');if(!c.src)c.src=c.dataset.src}});
-  const e=ci[cur];document.getElementById('cfN').textContent=e.dataset.n;document.getElementById('cfT').textContent=L==='id'&&ID[e.dataset.k]||e.dataset.en;document.getElementById('cfK').textContent=(cur+1)+' / '+CN}
-function cfGo(i){cur=((i%CN)+CN)%CN;cfLay()}
+/* sound: one audio context for taps, swipes and the background tune */
+let AC=null,musG=null,sfxG=null;
+function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();sfxG=AC.createGain();sfxG.gain.value=.9;sfxG.connect(AC.destination);musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination)}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,v,type,dest,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(dest||sfxG);o.start(t);o.stop(t+d+.03)}
+let nz=null;function noise(){if(!nz){nz=AC.createBuffer(1,AC.sampleRate*.4,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nz}
+const SFX={
+  tap(){tone(900,AC.currentTime,.06,.07,'sine',0,620)},
+  btn(){const t=AC.currentTime;tone(520,t,.16,.2,'sine',0,990)},
+  nav(){const t=AC.currentTime;tone(440,t,.14,.18,'sine',0,760)},
+  play(){const t=AC.currentTime;tone(659,t,.14,.2,'triangle');tone(880,t+.09,.16,.2,'triangle');tone(1319,t+.18,.3,.18,'triangle')},
+  open(){const t=AC.currentTime;tone(392,t,.2,.16,'sine',0,784)},
+  close(){const t=AC.currentTime;tone(700,t,.16,.14,'sine',0,350)},
+  swipe(dir){const t=AC.currentTime,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noise();f.type='bandpass';f.Q.value=1.4;
+    f.frequency.setValueAtTime(dir>0?500:2600,t);f.frequency.exponentialRampToValueAtTime(dir>0?2600:500,t+.22);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+    n.connect(f).connect(g).connect(sfxG);n.start(t);n.stop(t+.3);tone(dir>0?660:520,t+.04,.12,.08,'sine',0,dir>0?880:392)}};
+function sfx(n,a){if(!au())return;try{SFX[n](a)}catch(e){}}
+pop=function(){};
+/* every tap makes a sound: buttons pop, the big picture chimes, anything else gives a soft tick */
+document.addEventListener('pointerdown',e=>{const t=e.target;musStart();
+  if(t.closest('.ci.on,.gl,.btn:not(.w)'))return sfx('play');
+  if(t.closest('.gq'))return sfx('open');if(t.closest('.dsx,.dsb'))return sfx('close');
+  if(t.closest('.dock a'))return sfx('nav');if(t.closest('.ci'))return;
+  if(t.closest('button,a,.val'))return sfx('btn');sfx('tap')},true);
+
+/* background tune: a gentle marimba loop made in code, 8 bars */
+const MEL=[72,0,76,79,76,0,72,0, 69,0,72,76,72,0,69,0, 77,0,76,72,69,0,72,0, 74,0,71,74,79,0,0,0, 84,0,79,76,79,0,76,0, 81,0,76,72,76,0,72,0, 77,76,72,69,72,0,74,0, 76,0,74,0,72,0,0,0],
+  CH=[[48,64,67],[45,64,69],[41,60,65],[43,62,67],[48,64,67],[45,64,69],[41,60,65],[43,62,67]],STEP=.29,hz=m=>440*Math.pow(2,(m-69)/12);
+let musOn=true,musT=0,musI=0,musTimer=null;try{musOn=localStorage.getItem('moHomeMusic')!=='0'}catch(e){}
+function musTick(){if(!AC)return;while(musT<AC.currentTime+.35){const i=musI%64,b=i>>3,t=musT;
+    if(MEL[i]){tone(hz(MEL[i]),t,.42,.16,'sine',musG);tone(hz(MEL[i])*4,t,.09,.03,'sine',musG)}
+    if(i%8===0){CH[b].slice(1).forEach(n=>tone(hz(n),t,STEP*8,.035,'triangle',musG));tone(hz(CH[b][0]),t,.5,.13,'sine',musG)}
+    if(i%8===4)tone(hz(CH[b][0]+7),t,.4,.09,'sine',musG);
+    if(i%2===1)tone(6500,t,.03,.012,'square',musG);
+    musT+=STEP;musI++}}
+function musStart(){if(!musOn||musTimer||!au())return;musT=AC.currentTime+.08;musG.gain.cancelScheduledValues(AC.currentTime);musG.gain.setValueAtTime(.0001,AC.currentTime);musG.gain.exponentialRampToValueAtTime(.55,AC.currentTime+1.2);musTimer=setInterval(musTick,90);musTick()}
+function musStop(){if(!musTimer)return;clearInterval(musTimer);musTimer=null;if(AC){musG.gain.cancelScheduledValues(AC.currentTime);musG.gain.setTargetAtTime(.0001,AC.currentTime,.08)}}
+const bMus=document.getElementById('bMus');function musUI(){bMus.classList.toggle('off',!musOn);bMus.setAttribute('aria-pressed',musOn)}
+bMus.onclick=()=>{musOn=!musOn;try{localStorage.setItem('moHomeMusic',musOn?'1':'0')}catch(e){}musUI();musOn?musStart():musStop()};musUI();
+document.addEventListener('visibilitychange',()=>{document.hidden?musStop():0});addEventListener('pagehide',musStop);
+
+/* featured: every game in one stacked carousel. The pictures follow your finger; tap a side picture or use the arrows; tap the front one to play */
+const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length,cdm=ci.map(e=>e.querySelector('.cdm'));let cur=0,pos=0,AW=260,S=[],X=[];
+function cfSize(){const W=cf.clientWidth,H=cf.clientHeight;AW=Math.min(W*.68,H-18,460);cf.style.setProperty('--aw',AW+'px');S=[AW];X=[0];
+  for(let a=1,edge=AW/2;a<=6;a++){const sz=AW*Math.max(.42,1-.17*a),vis=Math.min(sz*.5,Math.max(W/2-edge-6,sz*.14));edge+=vis;S[a]=sz;X[a]=edge-sz/2}}
+function cfDraw(){const W=cf.clientWidth,half=CN/2,front=((Math.round(pos)%CN)+CN)%CN;
+  ci.forEach((e,i)=>{let d=(((i-pos)%CN)+CN)%CN;if(d>half)d-=CN;const a=Math.abs(d),lo=Math.min(5,Math.floor(a)),t=Math.min(1,a-lo),sz=S[lo]+(S[lo+1]-S[lo])*t,x=Math.sign(d)*(X[lo]+(X[lo+1]-X[lo])*t),far=a>5.4||Math.abs(x)-sz/2>W/2+20;
+    e.classList.toggle('far',far);e.classList.toggle('on',i===front);if(far){e.style.opacity=0;return}
+    e.style.opacity=1;e.style.zIndex=100-Math.round(a*10);e.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0) scale('+(sz/AW).toFixed(4)+')';cdm[i].style.opacity=Math.min(.34,a*.085).toFixed(3);e.tabIndex=i===front?0:-1;
+    if(a<1.5){const c=e.querySelector('.cc');if(!c.src)c.src=c.dataset.src}});
+  if(front!==cur||!cfDraw.done){cur=front;cfDraw.done=1;const e=ci[cur];document.getElementById('cfN').textContent=e.dataset.n;document.getElementById('cfT').textContent=L==='id'&&ID[e.dataset.k]||e.dataset.en;document.getElementById('cfK').textContent=(cur+1)+' / '+CN}}
+function cfTo(p,quiet){const dir=p>pos?1:-1;if(Math.round(p)!==Math.round(pos)&&!quiet)sfx('swipe',dir);pos=p;cf.classList.remove('drag');cfDraw()}
+function cfGo(i){let d=(((i-Math.round(pos))%CN)+CN)%CN;if(d>CN/2)d-=CN;cfTo(Math.round(pos)+d)}
 let cd=null,cMoved=0;
-cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa'))return;cd={x:e.clientX,y:e.clientY};cMoved=0});
-addEventListener('pointerup',e=>{if(!cd)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;cd=null;if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)){cMoved=1;cfGo(cur+(dx<0?1:-1)*Math.max(1,Math.min(3,Math.round(Math.abs(dx)/110))));setTimeout(()=>cMoved=0,80)}});
-addEventListener('pointercancel',()=>cd=null);
+cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa')||(e.pointerType==='mouse'&&e.button))return;cd={x:e.clientX,y:e.clientY,p:Math.round(pos),on:0,t:performance.now(),id:e.pointerId};cMoved=0});
+addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;
+  if(!cd.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;cd.on=1;cMoved=1;cf.classList.add('drag');try{cf.setPointerCapture(cd.id)}catch(_){}}
+  pos=cd.p-dx/(AW*.62);if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
+let cfRaf=0;
+function cfEnd(e){if(!cd||(e&&e.pointerId!==cd.id))return;const c=cd;cd=null;if(!c.on)return;const dx=(e?e.clientX:c.x)-c.x,v=dx/Math.max(1,performance.now()-c.t);
+  let tgt=Math.round(pos-v*.35);if(tgt===c.p&&Math.abs(dx)>26)tgt=c.p+(dx<0?1:-1);const from=pos;pos=c.p;const moved=tgt!==c.p;pos=from;
+  cf.classList.remove('drag');void cf.offsetWidth;if(moved)sfx('swipe',tgt>c.p?1:-1);pos=tgt;cfDraw();setTimeout(()=>cMoved=0,120)}
+addEventListener('pointerup',cfEnd);addEventListener('pointercancel',cfEnd);
 cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
 cf.addEventListener('dragstart',e=>e.preventDefault());
-document.getElementById('cfP').onclick=()=>cfGo(cur-1);document.getElementById('cfN2').onclick=()=>cfGo(cur+1);
-addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfGo(cur+1);if(e.key==='ArrowLeft')cfGo(cur-1)});
-addEventListener('resize',cfLay);const _sl=setLang;setLang=function(l){_sl(l);cfLay()};
-ci.forEach(e=>e.classList.add('far'));cfLay();requestAnimationFrame(()=>ci.forEach(e=>e.style.transition=''));
+document.getElementById('cfP').onclick=()=>cfTo(Math.round(pos)-1);document.getElementById('cfN2').onclick=()=>cfTo(Math.round(pos)+1);
+addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
+function cfLay(){cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
+addEventListener('resize',cfLay);const _sl=setLang;setLang=function(l){_sl(l);cfDraw.done=0;cfDraw()};
+cfLay();
 </script>
 </body>
 </html>
