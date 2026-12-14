@@ -1,5 +1,5 @@
 // Mo Factory: offline support. Bump VERSION when files change.
-const VERSION = 'mofa-v3';
+const VERSION = 'mofa-v4';
 // Needed to open the game at all.
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/play.css',
@@ -14,8 +14,8 @@ const CORE = [
   'art/mo/mo-jump.webp', 'art/mo/mo.webp', 'art/f/coin.webp', 'art/f/star.webp', 'art/f/star-grey.webp',
   'art/f/padlock.webp', 'art/f/badge-fruit.webp', 'art/f/badge-toy.webp', 'art/f/badge-sweet.webp', 'art/f/badge-robot.webp',
   'art/f/badge-space.webp', 'art/f/node-green.webp', 'art/f/node-gold.webp', 'art/f/node-silver.webp', 'art/f/node-boss.webp',
-  'art/f/btn-pause.webp', 'art/f/btn-gear.webp', '../NurConnect/fonts/fonts.css', '../NurConnect/fonts/lilita-one-latin-400-normal.woff2', '../NurConnect/fonts/baloo-2-latin-600-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-700-normal.woff2', '../NurConnect/fonts/baloo-2-latin-800-normal.woff2', '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
+  'art/f/btn-pause.webp', 'art/f/btn-gear.webp', '../NurConnect/fonts/fonts.css', '../NurConnect/fonts/fredoka-latin-700-normal.woff2', '../NurConnect/fonts/fredoka-latin-500-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-600-normal.woff2', '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
 // World 1 artwork: fetched in the background after install, so the first load stays fast.
 const WORLD1 = [
   'art/products/apple.webp', 'art/products/avocado.webp', 'art/products/banana.webp', 'art/products/bell-pepper.webp', 'art/products/broccoli.webp',

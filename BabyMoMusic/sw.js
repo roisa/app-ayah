@@ -1,5 +1,5 @@
 // Baby Mo Music: offline support. Bump VERSION when files change.
-const VERSION='bmm-v8';
+const VERSION='bmm-v9';
 const ASSETS=[
   './','index.html','game.js','game.js?v=8','manifest.webmanifest','art/a-1.webp','art/a-2.webp','art/a-3.webp','art/a-4.webp','art/a-5.webp','art/a-6.webp','art/a-7.webp',
   'art/a-8.webp','art/b-1.webp','art/b-2.webp','art/b-3.webp','art/b-4.webp','art/b-5.webp','art/b-6.webp','art/b-7.webp','art/b-8.webp','art/b-close.webp',
@@ -15,8 +15,8 @@ const ASSETS=[
   'voice/en/pray-fajr.mp3','voice/en/pray-isha.mp3','voice/en/pray-maghrib.mp3','voice/en/subhan.mp3','voice/en/taqabbal.mp3','voice/en/win.mp3','voice/id/akbar.mp3',
   'voice/id/barak.mp3','voice/id/bismillah.mp3','voice/id/masya1.mp3','voice/id/pray-asr.mp3','voice/id/pray-dhuhr.mp3','voice/id/pray-fajr.mp3','voice/id/pray-isha.mp3',
   'voice/id/pray-maghrib.mp3','voice/id/subhan.mp3','voice/id/taqabbal.mp3','voice/id/win.mp3','../NurConnect/fonts/fonts.css',
-  '../NurConnect/fonts/lilita-one-latin-400-normal.woff2','../NurConnect/fonts/baloo-2-latin-600-normal.woff2','../NurConnect/fonts/baloo-2-latin-700-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-800-normal.woff2','../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
+  '../NurConnect/fonts/fredoka-latin-700-normal.woff2','../NurConnect/fonts/fredoka-latin-500-normal.woff2','../NurConnect/fonts/fredoka-latin-600-normal.woff2',
+  '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
 // each file is cached on its own, so one missing file does not stop the rest
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bmm-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

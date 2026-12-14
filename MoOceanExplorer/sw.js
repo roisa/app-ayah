@@ -1,5 +1,5 @@
 // Mo Ocean Explorer: offline support. Bump VERSION when files change.
-const VERSION = 'moox-v2';
+const VERSION = 'moox-v3';
 // Needed to open the game at all.
 const CORE = [
   './', 'css/scene.css', 'css/style.css', 'icons/favicon-32.png', 'icons/icon-192.png',
@@ -11,8 +11,8 @@ const CORE = [
   'ui/hand.webp', 'ui/help.webp', 'ui/home.webp', 'ui/lang-en.webp', 'ui/lang-id.webp',
   'ui/lock.webp', 'ui/masjid.webp', 'ui/ok.webp',
   'ui/play.webp', 'ui/sound-off.webp', 'ui/sound-on.webp', 'ui/star.webp', 'art/mo/mo-cheer.webp',
-  'art/mo/mo-dua.webp', 'art/mo/mo-jump.webp', 'art/mo/mo.webp', '../NurConnect/fonts/fonts.css', '../NurConnect/fonts/lilita-one-latin-400-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-600-normal.woff2', '../NurConnect/fonts/baloo-2-latin-700-normal.woff2', '../NurConnect/fonts/baloo-2-latin-800-normal.woff2', '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
+  'art/mo/mo-dua.webp', 'art/mo/mo-jump.webp', 'art/mo/mo.webp', '../NurConnect/fonts/fonts.css', '../NurConnect/fonts/fredoka-latin-700-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-500-normal.woff2', '../NurConnect/fonts/fredoka-latin-600-normal.woff2', '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
 // Animal and reef artwork: fetched in the background after install, so the first load stays fast.
 const ART = [
   'art/creatures/clownfish.webp', 'art/creatures/green-sea-turtle.webp', 'art/creatures/jellyfish.webp', 'art/creatures/octopus.webp', 'art/creatures/seahorse.webp',

@@ -1,5 +1,5 @@
 // Mo Archery: offline support. Bump VERSION when files change.
-const VERSION='moar-v47';
+const VERSION='moar-v48';
 const ASSETS=['./','index.html','game.js','lib/planck.min.js','manifest.webmanifest','icons/icon-192.png','icons/favicon-32.png','icons/cursor-hand.png','icons/cursor-hand@2x.png',
   'ui/back.webp','ui/close.webp','ui/games.webp','ui/gear.webp','ui/gift.webp','ui/hand.webp','ui/help.webp','ui/home.webp','ui/lang-en.webp','ui/lang-id.webp','ui/lock.webp','ui/masjid.webp','ui/music-off.webp','ui/music-on.webp','ui/ok.webp','ui/play.webp','ui/sound-off.webp','ui/sound-on.webp','ui/star.webp',
   'art/bg-beach.webp','art/bg-desert.webp','art/bg-forest.webp','art/bg-garden.webp','art/bg-home.webp','art/bg-night.webp','art/bg-snow.webp','art/ped-grass.webp','art/ped-night.webp','art/ped-sand.webp','art/ped-snow.webp','art/roof-brick.webp','art/roof-glass.webp','art/roof-stone.webp','art/roof-wood.webp',
@@ -11,9 +11,8 @@ const ASSETS=['./','index.html','game.js','lib/planck.min.js','manifest.webmanif
   'art/mf-w1.webp','art/mf-w2.webp','art/mf-w3.webp','art/mf-w4.webp','art/mf-w5.webp','art/mf-w6.webp','art/mf-r1.webp','art/mf-r2.webp','art/mf-r3.webp','art/mf-r4.webp','art/mf-a1.webp','art/mf-a2.webp','art/mf-a3.webp','art/mf-a4.webp','art/mf-a5.webp','art/mf-a6.webp','art/mf-f2.webp','art/mf-f3.webp','art/mf-f4.webp','art/mf-f5.webp','art/mf-f6.webp',
   'art/bg-lava.webp','art/bg-dino.webp','art/bg-cloud.webp','art/bg-crystal.webp','art/ped-lava.webp','art/ped-dino.webp','art/ped-cloud.webp','art/ped-crystal.webp','art/opal.webp','art/nugget.webp','art/egg.webp','art/amber.webp','art/orb.webp','art/feather.webp','art/heart.webp','art/diamond.webp','art/bomb.webp','art/tnt.webp','art/flag-0.webp','art/flag-1.webp','art/flag-2.webp','art/flag-3.webp','art/xb-0.webp','art/xt-0.webp','art/xb-1.webp','art/xt-1.webp','art/xb-2.webp','art/xt-2.webp','art/xb-3.webp','art/xt-3.webp','art/xb-4.webp','art/xt-4.webp','art/xb-5.webp','art/xt-5.webp','art/st-1.webp','art/st-2.webp','art/st-3.webp','art/st-4.webp','art/st-5.webp','art/st-6.webp','art/st-7.webp','art/st-8.webp','art/st-9.webp','art/st-10.webp',
   '../NurConnect/fonts/fonts.css',
-  '../NurConnect/fonts/lilita-one-latin-400-normal.woff2','../NurConnect/fonts/baloo-2-latin-600-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-700-normal.woff2','../NurConnect/fonts/baloo-2-latin-800-normal.woff2',
-  '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
+  '../NurConnect/fonts/fredoka-latin-700-normal.woff2','../NurConnect/fonts/fredoka-latin-500-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-600-normal.woff2','../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('moar-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Network first (so updates show up), cache as fallback when offline.

@@ -1,5 +1,5 @@
 // Journey to Jannah: offline support. Bump VERSION when files change.
-const VERSION = 'mojj-v16';
+const VERSION = 'mojj-v17';
 const FILES = [
   './',
   'art/ais-aim.webp',
@@ -149,10 +149,9 @@ const FILES = [
   'icons/favicon-32.png',
   'icons/icon-192.png',
   '../NurConnect/fonts/fonts.css',
-  '../NurConnect/fonts/lilita-one-latin-400-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-600-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-700-normal.woff2',
-  '../NurConnect/fonts/baloo-2-latin-800-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-700-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-500-normal.woff2',
+  '../NurConnect/fonts/fredoka-latin-600-normal.woff2',
   '../NurConnect/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).catch(() => {}));
