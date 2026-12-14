@@ -347,6 +347,42 @@ body{background:#3aa0f5}
 .ci.soon .cinf b{white-space:normal;font-size:1.2em;line-height:1.08}
 .ci.soon{cursor:default}
 .cfa[disabled]{opacity:.35;pointer-events:none}
+/* play button: glass, centred on the line between the picture and the text */
+.ci .gp{left:50%;right:auto;bottom:auto;top:calc(var(--aw,240px) - 6px);width:calc(var(--aw,240px)*.2);height:calc(var(--aw,240px)*.2);transform:translate(-50%,-50%) scale(.5);background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);border:2px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -6px 10px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.3)}
+.ci.on .gp{transform:translate(-50%,-50%);animation:none}
+.ci .gp svg{width:40%;height:40%;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.cinf{padding-top:calc(var(--aw,240px)*.095)}
+.cinf b{font-size:1.26em}.cinf small{font-size:.76em}
+.ci.soon .cinf{padding-top:0}
+/* keep the cards' stacking inside the slider so sheets and the bottom bar always sit above them */
+.cf{isolation:isolate}
+/* settings */
+.st{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .3s}
+.st.on{visibility:visible;transition:none}
+.stb{position:absolute;inset:0;background:rgba(0,30,60,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.st.on .stb{opacity:1}
+.stp{position:absolute;left:50%;bottom:0;width:min(560px,100% - 20px);max-height:88vh;overflow-y:auto;transform:translate(-50%,104%);transition:transform .34s cubic-bezier(.2,.9,.3,1);margin-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:22px 20px 24px;border-radius:36px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 0 #fff,0 14px 34px rgba(0,40,20,.3);color:var(--ink)}
+.st.on .stp{transform:translate(-50%,0)}
+.stp h2{font-size:28px;margin:0 50px 6px 4px}
+.stp h3{font:400 18px "Lilita One",sans-serif;margin:16px 4px 10px;color:var(--ink2)}
+.sto{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.so{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;border-radius:24px;background:rgba(255,255,255,.7);border:3px solid transparent;box-shadow:0 4px 12px rgba(0,40,20,.14);font:inherit;color:inherit;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.so:active{transform:scale(.95)}
+.so .sth{display:block;width:100%;aspect-ratio:4/3;border-radius:16px;background:#cfe9ff center/cover no-repeat}
+.so .sth.ch{background-size:contain;background-position:50% 100%;background-color:#d9f3d0}
+.so .sth.glow{background:radial-gradient(40% 40% at 20% 20%,#ffe36a,transparent 70%),radial-gradient(45% 45% at 85% 30%,#ff7fae,transparent 70%),radial-gradient(50% 50% at 30% 80%,#7a5cf0,transparent 72%),linear-gradient(160deg,#ffb02e,#ff6a8a)}
+.so b{font:400 16px "Lilita One",sans-serif}
+.so.on{border-color:#19b52b;box-shadow:0 0 0 3px rgba(25,181,43,.2),0 4px 12px rgba(0,40,20,.14)}
+.so.on::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#19b52b;color:#fff;font:800 16px/26px system-ui,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+#bSet svg{width:26px;height:26px}
+/* backgrounds the player can choose */
+.bgx{background-image:var(--bgl,url(home/bg-garden.webp))}
+@media (orientation:portrait){.bgx{background-image:var(--bgp,url(home/bg-garden-p.webp))}}
+html[data-bg=glow] .bgx{background-image:none;background-color:#ff9d1c;inset:-10%}
+html[data-bg=glow] .bgx::after{display:none}
+html[data-bg=glow] .bgx i{display:block;position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+html[data-bg=glow] .bgx i.on{opacity:1}
+@media (max-width:520px){.top{gap:6px}.rb{width:42px;height:42px}.brand h1{font-size:22px}.brand p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -359,6 +395,7 @@ body{background:#3aa0f5}
   <div class="brand"><h1 class="fun">Mo Games</h1><p data-t="tag">Play Games the Islamic Way</p></div>
   <button class="rb" id="bMus" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 4.5 20 2v13.2a3.3 3.3 0 1 1-2-3V6.6l-7 1.6v9a3.3 3.3 0 1 1-2-3Z"/></svg></button>
   <button class="rb" id="bLang" aria-label="Language"><b>ID</b></button>
+  <button class="rb" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.500.4 1.100.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button>
 </header>
 
 <main>
@@ -519,6 +556,13 @@ body{background:#3aa0f5}
       </article>
 </div></div>
 
+<div class="st" id="st" aria-hidden="true"><div class="stb"></div><div class="stp" role="dialog" aria-modal="true" aria-label="Settings">
+  <button class="dsx" id="stX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 class="fun" data-t="sTitle">Settings</h2>
+  <h3 data-t="sBg">Background</h3><div class="sto" id="stBg"></div>
+  <h3 data-t="sChar">Your friend</h3><div class="sto" id="stCh"></div>
+</div></div>
+
 <div class="dock"><nav aria-label="Sections">
   <a href="#home" class="on" data-s="home"><span class="ic"><img src="home/nav-home.webp" alt="" draggable="false"></span><small data-t="nHome">Home</small></a>
   <a href="#games" data-s="games"><span class="ic"><img src="home/nav-games.webp" alt="" draggable="false"></span><small data-t="nGames">Games</small></a>
@@ -527,7 +571,7 @@ body{background:#3aa0f5}
 </nav></div>
 
 <script>
-const ID={isNew:'Baru',fmS:'Jatuhkan buah, gabungkan dua yang sama, sampai jadi semangka · Usia 5+',fmD:'Jatuhkan buah-buah lucu ke dalam toples. Saat dua buah yang sama bersentuhan, keduanya bergabung menjadi buah yang lebih besar, dari blueberry mungil sampai semangka. Mainkan Classic untuk skor tertinggi, atau Levels dengan batas langkah, target yang harus dicapai, dan buah beku dalam es yang perlu dibebaskan. Shake, bomb, dan hammer membantu saat toples hampir penuh. Game dimulai dengan Bismillah, gabungan besar disambut dzikir, game berhenti saat waktu salat, dan setiap ronde diakhiri dengan Alhamdulillah.',icS:'Susun es krim atau kado Lebaran dengan satu ketukan · Usia 3+',icD:'Dua game menyusun dalam satu. Di Ice Cream Drop, es krim dengan 18 rasa datang dari kiri dan kanan: ketuk untuk menjatuhkannya ke atas cone, tepat di tengah, karena menara yang miring akan bergoyang lalu roboh. Di Gift Boxes kamu menyusun kado Lebaran untuk dibagikan, dan kadonya punya empat ukuran lebar, jadi yang sempit lebih sulit diseimbangkan. Jatuhan yang pas menambah kombo, tiga kali berturut-turut membuat menara kembali tegak, dan yang berwarna emas bernilai dua kali lipat. Cukup satu ketukan. Game dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap ronde ditutup dengan Alhamdulillah. Permainannya sendiri masih berbahasa Inggris.',pzS:'Bayangan, potongan, balok, jigsaw, dan putar · Usia 3+',pzD:'Lima puzzle mudah bersama Baby Mo. Cocokkan benda dengan bayangannya, susun potongan gambar, pasang kepingan berbentuk balok, rangkai jigsaw dari 4 sampai 20 keping, dan ketuk ubin yang terputar sampai gambarnya benar. Ada delapan gambar di setiap mode, dari anak kucing di taman sampai roket di luar angkasa. Kepingan yang meleset kembali ke tempatnya, dan tangan penunjuk membantu menunjukkan jalannya. Puzzle dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap gambar yang selesai ditutup dengan Alhamdulillah.',piS:'Dua game pipa air: tarik selang atau putar pipa · Usia 5+',piD:'Dua game air dalam satu. Di Hose Rush kamu menarik selang ke soket yang tepat, membuka keran, dan mengisi semua teman sebelum waktu atau air di tangki habis, sambil memindahkan selang saat air mengalir. Di Pipe Twist kamu mengetuk pipa untuk memutarnya dan mengalirkan air ke semua teman tanpa bocor; batas ketukan baru muncul mulai level 51. 100 level Hose Rush dan 200 level Pipe Twist. Air adalah nikmat, jadi kita tidak membuangnya. Game dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap level diakhiri dengan Alhamdulillah.',fiS:'Lempar kail, sentak, dan tarik ikannya · Usia 5+',fiD:'Ayo memancing bersama Baby Mo dalam 3D! Lempar kail ke dekat ikan, tunggu umpannya dimakan, sentak, lalu gulung tanpa membuat senar putus. Memancing di lima tempat (kolam, sungai, pantai, terumbu karang, dan samudra) dengan 29 hewan, masing-masing punya umpan kesukaan, dan buku ikan yang menyimpan tangkapan terbesarmu. Ambil secukupnya untuk keranjang dan lepaskan ikan yang masih kecil. Setiap perjalanan dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap keranjang penuh ditutup dengan Alhamdulillah serta satu fakta tentang Islam. Permainannya sendiri masih berbahasa Inggris.',cA5:'Usia 5+',tag:'Bermain dengan Cara Islami',jjS:'Lari dan lompat menuju masjid · Usia 3+',jjD:'Baby Mo sedang berjalan ke masjid, dan jalannya penuh tantangan kecil. Pilih Baby Mo atau Baby Ais, lalu berlari dan melompat melewati 28 dunia dan 84 level: menunggang kuda, memanah, melempar peci istimewa, serta berenang menyeberangi laut dan sungai. Kumpulkan Koin Hasanat, sundul balok, dan capai pintu masjid. Tanpa nyawa dan tanpa game over. Level dimulai dengan Bismillah dan diakhiri dengan Alhamdulillah.',oxS:'Menyelam, kenali hewan laut, jaga terumbu karang · Usia 3+',oxD:'Menyelam bersama Baby Mo dengan kapal selam penjelajahnya! Temui sepuluh hewan terumbu karang, dari ikan badut di anemonnya sampai gurita yang bersembunyi di gua, temukan harta tersembunyi, bersihkan laut, bebaskan penyu dari jaring, dan hias akuariummu sendiri. Setiap hewan punya halaman di Buku Laut. Tanpa batas waktu dan tidak bisa kalah. Menyelam dimulai dengan Bismillah, dan setiap kebaikan diakhiri fakta tentang Islam.',learn:'Belajar',c10:'Belajar',mfS:'Pilah, hitung, cuci, dan kemas · Usia 3+',mfD:'Jalankan pabrik buah Baby Mo! Pilah menurut warna, bentuk, dan ukuran, hitung pesanan, lengkapi pola, lalu cuci, peras, dan botolkan jus untuk truk pengantar. 30 level untuk anak Kecil dan Besar, tanpa batas waktu. Sisanya masuk ke Keranjang Berbagi. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',music:'Musik',c8:'Musik',c9:'Usia 1+',bmS:'Piano, drum, rebana, angklung, dan lainnya · Usia 1+',bmD:'Mainkan piano, xilofon, glokenspil, gitar, drum, rebana, angklung, dan suling, lalu letuskan balon musik yang memainkan lagu. Ikuti tuts yang bersinar untuk belajar lagu sederhana. Musiknya berhenti saat waktu salat, dimulai dengan Bismillah, dan diakhiri dengan Alhamdulillah.',action:'Aksi',c7:'Aksi',arS:'Tarik busur, hancurkan penghalangnya · Usia 3+',arD:'Tarik busur dan hancurkan penghalang dari kaca, kayu, bata, dan batu untuk mengumpulkan harta: emas, permata, mutiara, hadiah, dan bintang. Bebaskan burung dari sangkarnya, kumpulkan koin, dan tingkatkan busur serta anak panahmu di 60 level dan 6 dunia. Sorakannya dzikir, dan setiap level diakhiri fakta tentang Islam.',puzzle:'Puzzle',nurS:'Cocokkan ubin · Usia 3+',create:'Kreasi',cdS:'Mewarnai & menggambar · Usia 3+',soon:'Segera hadir',
+const ID={sTitle:'Pengaturan',sBg:'Latar belakang',sChar:'Teman bermain',isNew:'Baru',fmS:'Jatuhkan buah, gabungkan dua yang sama, sampai jadi semangka · Usia 5+',fmD:'Jatuhkan buah-buah lucu ke dalam toples. Saat dua buah yang sama bersentuhan, keduanya bergabung menjadi buah yang lebih besar, dari blueberry mungil sampai semangka. Mainkan Classic untuk skor tertinggi, atau Levels dengan batas langkah, target yang harus dicapai, dan buah beku dalam es yang perlu dibebaskan. Shake, bomb, dan hammer membantu saat toples hampir penuh. Game dimulai dengan Bismillah, gabungan besar disambut dzikir, game berhenti saat waktu salat, dan setiap ronde diakhiri dengan Alhamdulillah.',icS:'Susun es krim atau kado Lebaran dengan satu ketukan · Usia 3+',icD:'Dua game menyusun dalam satu. Di Ice Cream Drop, es krim dengan 18 rasa datang dari kiri dan kanan: ketuk untuk menjatuhkannya ke atas cone, tepat di tengah, karena menara yang miring akan bergoyang lalu roboh. Di Gift Boxes kamu menyusun kado Lebaran untuk dibagikan, dan kadonya punya empat ukuran lebar, jadi yang sempit lebih sulit diseimbangkan. Jatuhan yang pas menambah kombo, tiga kali berturut-turut membuat menara kembali tegak, dan yang berwarna emas bernilai dua kali lipat. Cukup satu ketukan. Game dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap ronde ditutup dengan Alhamdulillah. Permainannya sendiri masih berbahasa Inggris.',pzS:'Bayangan, potongan, balok, jigsaw, dan putar · Usia 3+',pzD:'Lima puzzle mudah bersama Baby Mo. Cocokkan benda dengan bayangannya, susun potongan gambar, pasang kepingan berbentuk balok, rangkai jigsaw dari 4 sampai 20 keping, dan ketuk ubin yang terputar sampai gambarnya benar. Ada delapan gambar di setiap mode, dari anak kucing di taman sampai roket di luar angkasa. Kepingan yang meleset kembali ke tempatnya, dan tangan penunjuk membantu menunjukkan jalannya. Puzzle dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap gambar yang selesai ditutup dengan Alhamdulillah.',piS:'Dua game pipa air: tarik selang atau putar pipa · Usia 5+',piD:'Dua game air dalam satu. Di Hose Rush kamu menarik selang ke soket yang tepat, membuka keran, dan mengisi semua teman sebelum waktu atau air di tangki habis, sambil memindahkan selang saat air mengalir. Di Pipe Twist kamu mengetuk pipa untuk memutarnya dan mengalirkan air ke semua teman tanpa bocor; batas ketukan baru muncul mulai level 51. 100 level Hose Rush dan 200 level Pipe Twist. Air adalah nikmat, jadi kita tidak membuangnya. Game dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap level diakhiri dengan Alhamdulillah.',fiS:'Lempar kail, sentak, dan tarik ikannya · Usia 5+',fiD:'Ayo memancing bersama Baby Mo dalam 3D! Lempar kail ke dekat ikan, tunggu umpannya dimakan, sentak, lalu gulung tanpa membuat senar putus. Memancing di lima tempat (kolam, sungai, pantai, terumbu karang, dan samudra) dengan 29 hewan, masing-masing punya umpan kesukaan, dan buku ikan yang menyimpan tangkapan terbesarmu. Ambil secukupnya untuk keranjang dan lepaskan ikan yang masih kecil. Setiap perjalanan dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap keranjang penuh ditutup dengan Alhamdulillah serta satu fakta tentang Islam. Permainannya sendiri masih berbahasa Inggris.',cA5:'Usia 5+',tag:'Bermain dengan Cara Islami',jjS:'Lari dan lompat menuju masjid · Usia 3+',jjD:'Baby Mo sedang berjalan ke masjid, dan jalannya penuh tantangan kecil. Pilih Baby Mo atau Baby Ais, lalu berlari dan melompat melewati 28 dunia dan 84 level: menunggang kuda, memanah, melempar peci istimewa, serta berenang menyeberangi laut dan sungai. Kumpulkan Koin Hasanat, sundul balok, dan capai pintu masjid. Tanpa nyawa dan tanpa game over. Level dimulai dengan Bismillah dan diakhiri dengan Alhamdulillah.',oxS:'Menyelam, kenali hewan laut, jaga terumbu karang · Usia 3+',oxD:'Menyelam bersama Baby Mo dengan kapal selam penjelajahnya! Temui sepuluh hewan terumbu karang, dari ikan badut di anemonnya sampai gurita yang bersembunyi di gua, temukan harta tersembunyi, bersihkan laut, bebaskan penyu dari jaring, dan hias akuariummu sendiri. Setiap hewan punya halaman di Buku Laut. Tanpa batas waktu dan tidak bisa kalah. Menyelam dimulai dengan Bismillah, dan setiap kebaikan diakhiri fakta tentang Islam.',learn:'Belajar',c10:'Belajar',mfS:'Pilah, hitung, cuci, dan kemas · Usia 3+',mfD:'Jalankan pabrik buah Baby Mo! Pilah menurut warna, bentuk, dan ukuran, hitung pesanan, lengkapi pola, lalu cuci, peras, dan botolkan jus untuk truk pengantar. 30 level untuk anak Kecil dan Besar, tanpa batas waktu. Sisanya masuk ke Keranjang Berbagi. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',music:'Musik',c8:'Musik',c9:'Usia 1+',bmS:'Piano, drum, rebana, angklung, dan lainnya · Usia 1+',bmD:'Mainkan piano, xilofon, glokenspil, gitar, drum, rebana, angklung, dan suling, lalu letuskan balon musik yang memainkan lagu. Ikuti tuts yang bersinar untuk belajar lagu sederhana. Musiknya berhenti saat waktu salat, dimulai dengan Bismillah, dan diakhiri dengan Alhamdulillah.',action:'Aksi',c7:'Aksi',arS:'Tarik busur, hancurkan penghalangnya · Usia 3+',arD:'Tarik busur dan hancurkan penghalang dari kaca, kayu, bata, dan batu untuk mengumpulkan harta: emas, permata, mutiara, hadiah, dan bintang. Bebaskan burung dari sangkarnya, kumpulkan koin, dan tingkatkan busur serta anak panahmu di 60 level dan 6 dunia. Sorakannya dzikir, dan setiap level diakhiri fakta tentang Islam.',puzzle:'Puzzle',nurS:'Cocokkan ubin · Usia 3+',create:'Kreasi',cdS:'Mewarnai & menggambar · Usia 3+',soon:'Segera hadir',
 moreT:'Game lainnya segera hadir',moreS:'Insya Allah!',gH:'Game kami',gS:'Dibuat untuk Muslim cilik dan keluarganya',c1:'Puzzle',c2:'Usia 3+',c3:'EN · ID',c4:'Kreasi',c5:'Usia 3+',
 nurD:'Hubungkan ubin yang sama di 12 dunia penuh warna. Game berhenti saat waktu salat, bersorak dengan dzikir, dan mengajarkan fakta Islam setiap selesai level.',
 play:'Main',more:'Selengkapnya',cdD:'Game mewarnai dan menggambar untuk tangan mungil. Warnai masjid dan hewan dari Al-Qur\'an, menggambar bebas dengan krayon, kuas, dan spidol, lalu simpan setiap gambar di Karyaku.',
@@ -590,7 +634,7 @@ pop=function(){};
 /* every tap makes a sound: buttons pop, the big picture chimes, anything else gives a soft tick */
 document.addEventListener('pointerdown',e=>{const t=e.target;musStart();
   if(t.closest('.ci.on:not(.soon),.gl,.btn:not(.w)'))return sfx('play');
-  if(t.closest('.gq'))return sfx('open');if(t.closest('.dsx,.dsb'))return sfx('close');
+  if(t.closest('.gq,#bSet'))return sfx('open');if(t.closest('.dsx,.dsb,.stb'))return sfx('close');
   if(t.closest('.dock a'))return sfx('nav');if(t.closest('.ci'))return;
   if(t.closest('button,a,.val'))return sfx('btn');sfx('tap')},true);
 
@@ -626,7 +670,7 @@ function cfDraw(){const W=cf.clientWidth,front=cfClamp(Math.round(pos));
 function cfBtn(){const a=document.getElementById('cfP'),b=document.getElementById('cfN2');if(a)a.disabled=cur<=0;if(b)b.disabled=cur>=CN-1}
 let bgT=0,cfAnim=0;
 const bgL=[...document.querySelectorAll('#bgx i')];let bgI=0,bgK='';
-function bgSet(h,s){return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
+function bgSet(h,s){if(document.documentElement.dataset.bg!=='glow')return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
   bgI^=1;const e=bgL[bgI];e.style.background=[b(12,8,38,30,28,70),b(92,22,42,34,-32,62),b(20,58,46,36,0,40),b(88,78,40,32,22,64),b(45,100,36,28,-24,56),'linear-gradient(160deg,'+c(8,58)+','+c(-6,46)+')'].join(',');
   e.classList.add('on');bgL[bgI^1].classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c(0,52)}
 function cfStop(){if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=0}}
@@ -653,7 +697,7 @@ addEventListener('pointerup',cfEnd);addEventListener('pointercancel',cfEnd);
 cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
 cf.addEventListener('dragstart',e=>e.preventDefault());
 document.getElementById('cfP').onclick=()=>cfTo(Math.round(pos)-1);document.getElementById('cfN2').onclick=()=>cfTo(Math.round(pos)+1);
-addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
+addEventListener('keydown',e=>{if(ds.classList.contains('on')||document.getElementById('st').classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
 /* Baby Mo: tap him and he hops, shows a bubble and says Bismillah in his recorded voice */
 const moB=document.getElementById('mo'),moS=document.getElementById('mosay');let moT=0,moV=0;
 function moVoice(cb){if(moV===2)return cb();if(moV===1)return;moV=1;const a=document.createElement('script');a.src='voice/manifest.js';a.onload=()=>{const b=document.createElement('script');b.src='mo-voice.js';b.onload=()=>{moV=2;cb()};b.onerror=()=>{moV=0};document.head.appendChild(b)};a.onerror=()=>{moV=0};document.head.appendChild(a)}
@@ -662,9 +706,24 @@ function moSay(){try{if(!window.speechSynthesis)return;const u=new SpeechSynthes
 moB.addEventListener('click',()=>{moB.classList.remove('hop');void moB.offsetWidth;moB.classList.add('hop');
   moS.innerHTML=L==='id'?'<b>Bismillah!</b> Yuk, pilih game-nya.':'<b>Bismillah!</b> Pick a game to play.';moS.classList.add('on');clearTimeout(moT);moT=setTimeout(()=>moS.classList.remove('on'),2800);moVoice(moSay)});
 moB.addEventListener('animationend',e=>{if(e.animationName==='moHop')moB.classList.remove('hop')});
+/* settings: the player picks a background and which friend stands on the main menu. Add a background by adding one line to BGS */
+const BGS=[{id:'garden',en:'Garden',idn:'Taman',l:'home/bg-garden.webp',p:'home/bg-garden-p.webp'},{id:'glow',en:'Colour glow',idn:'Cahaya warna'}],
+  CHS=[{id:'mo',name:'Baby Mo',src:'home/mo-present.webp'},{id:'ais',name:'Baby Ais',src:'home/ais-cheer.webp'}];
+const stEl=document.getElementById('st'),lsG=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let bgSel=lsG('moHomeBg','garden'),chSel=lsG('moHomeChar','mo');
+function bgApply(){const b=BGS.find(x=>x.id===bgSel)||BGS[0];bgSel=b.id;document.documentElement.dataset.bg=b.id;const x=document.getElementById('bgx');
+  if(b.l){x.style.setProperty('--bgl','url('+b.l+')');x.style.setProperty('--bgp','url('+(b.p||b.l)+')')}else{bgK='';const e=ci[cur];bgSet(+e.dataset.h,+e.dataset.s)}}
+function chApply(){const c=CHS.find(x=>x.id===chSel)||CHS[0];chSel=c.id;const im=moB.querySelector('img');if(im.getAttribute('src')!==c.src)im.src=c.src;im.alt=c.name;moB.setAttribute('aria-label',c.name)}
+function stDraw(){document.getElementById('stBg').innerHTML=BGS.map(b=>'<button class="so'+(b.id===bgSel?' on':'')+'" data-k="bg" data-v="'+b.id+'" aria-pressed="'+(b.id===bgSel)+'"><span class="sth'+(b.l?'':' glow')+'"'+(b.l?' style="background-image:url('+b.l+')"':'')+'></span><b>'+(L==='id'?b.idn:b.en)+'</b></button>').join('');
+  document.getElementById('stCh').innerHTML=CHS.map(c=>'<button class="so'+(c.id===chSel?' on':'')+'" data-k="ch" data-v="'+c.id+'" aria-pressed="'+(c.id===chSel)+'"><span class="sth ch" style="background-image:url('+c.src+')"></span><b>'+c.name+'</b></button>').join('')}
+function stOpen(){stDraw();stEl.classList.add('on');stEl.setAttribute('aria-hidden','false')}
+function stClose(){stEl.classList.remove('on');stEl.setAttribute('aria-hidden','true')}
+document.getElementById('bSet').onclick=stOpen;document.getElementById('stX').onclick=stClose;stEl.querySelector('.stb').onclick=stClose;
+stEl.addEventListener('click',e=>{const b=e.target.closest('.so');if(!b)return;if(b.dataset.k==='bg'){bgSel=b.dataset.v;lsS('moHomeBg',bgSel);bgApply()}else{chSel=b.dataset.v;lsS('moHomeChar',chSel);chApply();moB.classList.remove('hop');void moB.offsetWidth;moB.classList.add('hop')}stDraw()});
+addEventListener('keydown',e=>{if(e.key==='Escape')stClose()});
 function cfLay(){cfStop();pos=Math.round(pos);cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
 addEventListener('resize',cfLay);
-cfLay();
+cfLay();bgApply();chApply();
 </script>
 </body>
 </html>
