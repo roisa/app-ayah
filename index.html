@@ -522,6 +522,7 @@ function tone(f,t,d,v,type,dest,f2){const o=AC.createOscillator(),g=AC.createGai
 let nz=null;function noise(){if(!nz){nz=AC.createBuffer(1,AC.sampleRate*.4,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nz}
 const SFX={
   tap(){tone(900,AC.currentTime,.06,.07,'sine',0,620)},
+  tick(){tone(1500,AC.currentTime,.035,.05,'triangle',0,1100)},
   btn(){const t=AC.currentTime;tone(520,t,.16,.2,'sine',0,990)},
   nav(){const t=AC.currentTime;tone(440,t,.14,.18,'sine',0,760)},
   play(){const t=AC.currentTime;tone(659,t,.14,.2,'triangle');tone(880,t+.09,.16,.2,'triangle');tone(1319,t+.18,.3,.18,'triangle')},
@@ -563,28 +564,38 @@ function cfDraw(){const W=cf.clientWidth,half=CN/2,front=((Math.round(pos)%CN)+C
   ci.forEach((e,i)=>{let d=(((i-pos)%CN)+CN)%CN;if(d>half)d-=CN;const a=Math.abs(d),lo=Math.min(5,Math.floor(a)),t=Math.min(1,a-lo),sz=S[lo]+(S[lo+1]-S[lo])*t,x=Math.sign(d)*(X[lo]+(X[lo+1]-X[lo])*t),far=a>5.4||Math.abs(x)-sz/2>W/2+20;
     e.classList.toggle('far',far);e.classList.toggle('on',i===front);if(far){e.style.opacity=0;return}
     e.style.opacity=1;e.style.zIndex=100-Math.round(a*10);e.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0) scale('+(sz/AW).toFixed(4)+')';cdm[i].style.opacity=Math.min(.34,a*.085).toFixed(3);e.tabIndex=i===front?0:-1;});
-  if(front!==cur||!cfDraw.done){cur=front;cfDraw.done=1;bgSet(+ci[cur].dataset.h,+ci[cur].dataset.s)}}
+  if(front!==cur||!cfDraw.done){if(cfDraw.done&&cfAnim)sfx('tick');cur=front;const first=!cfDraw.done;cfDraw.done=1;clearTimeout(bgT);const e=ci[cur];bgT=setTimeout(()=>bgSet(+e.dataset.h,+e.dataset.s),first?0:cfAnim?170:0)}}
+let bgT=0,cfAnim=0;
 const bgL=[...document.querySelectorAll('#bgx i')];let bgI=0,bgK='';
 function bgSet(h,s){const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
   bgI^=1;const e=bgL[bgI];e.style.background=[b(12,8,38,30,28,70),b(92,22,42,34,-32,62),b(20,58,46,36,0,40),b(88,78,40,32,22,64),b(45,100,36,28,-24,56),'linear-gradient(160deg,'+c(8,58)+','+c(-6,46)+')'].join(',');
   e.classList.add('on');bgL[bgI^1].classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c(0,52)}
-function cfTo(p,quiet){const dir=p>pos?1:-1;if(Math.round(p)!==Math.round(pos)&&!quiet)sfx('swipe',dir);pos=p;cf.classList.remove('drag');cfDraw()}
+function cfStop(){if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=0}}
+/* roll to a card: the stack keeps spinning and slows down smoothly; a longer roll takes longer to stop */
+function cfRoll(tgt){cfStop();cf.classList.add('drag');const k=Math.min(250,85+Math.abs(tgt-pos)*24);let last=performance.now();
+  const step=now=>{const dt=Math.min(48,now-last);last=now;pos+=(tgt-pos)*(1-Math.exp(-dt/k));
+    if(Math.abs(tgt-pos)<.004){pos=tgt;cfAnim=0;cfDraw();cf.classList.remove('drag');return}cfAnim=requestAnimationFrame(step);cfDraw()};cfAnim=requestAnimationFrame(step)}
+function cfTo(p,quiet){if(Math.round(p)!==Math.round(pos)&&!quiet)sfx('swipe',p>pos?1:-1);cfRoll(Math.round(p))}
 function cfGo(i){let d=(((i-Math.round(pos))%CN)+CN)%CN;if(d>CN/2)d-=CN;cfTo(Math.round(pos)+d)}
-let cd=null,cMoved=0;
-cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa')||(e.pointerType==='mouse'&&e.button))return;cd={x:e.clientX,y:e.clientY,p:Math.round(pos),on:0,t:performance.now(),id:e.pointerId};cMoved=0});
+let cd=null,cMoved=0,samp=[];
+cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa')||(e.pointerType==='mouse'&&e.button))return;const rolling=!!cfAnim;cfStop();
+  cd={x:e.clientX,y:e.clientY,p:pos,r:Math.round(pos),on:0,id:e.pointerId};cMoved=rolling?1:0;samp=[]});
 addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;
   if(!cd.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;cd.on=1;cMoved=1;cf.classList.add('drag');try{cf.setPointerCapture(cd.id)}catch(_){}}
-  pos=cd.p-dx/(AW*.62);if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
+  pos=cd.p-dx/(AW*.62);samp.push([performance.now(),pos]);if(samp.length>8)samp.shift();if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
 let cfRaf=0;
-function cfEnd(e){if(!cd||(e&&e.pointerId!==cd.id))return;const c=cd;cd=null;if(!c.on)return;const dx=(e?e.clientX:c.x)-c.x,v=dx/Math.max(1,performance.now()-c.t);
-  let tgt=Math.round(pos-v*.35);if(tgt===c.p&&Math.abs(dx)>26)tgt=c.p+(dx<0?1:-1);const from=pos;pos=c.p;const moved=tgt!==c.p;pos=from;
-  cf.classList.remove('drag');void cf.offsetWidth;if(moved)sfx('swipe',tgt>c.p?1:-1);pos=tgt;cfDraw();setTimeout(()=>cMoved=0,120)}
+function cfEnd(e){if(!cd||(e&&e.pointerId!==cd.id))return;const c=cd;cd=null;if(!c.on){if(Math.abs(pos-Math.round(pos))>.004)cfRoll(Math.round(pos));setTimeout(()=>cMoved=0,120);return}
+  const now=performance.now(),dx=(e?e.clientX:c.x)-c.x;let v=0;
+  /* speed of the finger over the last ~120 ms, in cards per millisecond */
+  if(samp.length>1&&now-samp[samp.length-1][0]<90){let a=samp[0];for(const q of samp)if(now-q[0]<=120){a=q;break}const b=samp[samp.length-1];if(b[0]-a[0]>8)v=(b[1]-a[1])/(b[0]-a[0])}
+  let tgt=Math.round(pos+Math.max(-9,Math.min(9,v*360)));if(tgt===c.r&&Math.abs(dx)>26)tgt=c.r+(dx<0?1:-1);
+  if(tgt!==c.r)sfx('swipe',tgt>c.r?1:-1);cfRoll(tgt);setTimeout(()=>cMoved=0,120)}
 addEventListener('pointerup',cfEnd);addEventListener('pointercancel',cfEnd);
 cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
 cf.addEventListener('dragstart',e=>e.preventDefault());
 document.getElementById('cfP').onclick=()=>cfTo(Math.round(pos)-1);document.getElementById('cfN2').onclick=()=>cfTo(Math.round(pos)+1);
 addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
-function cfLay(){cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
+function cfLay(){cfStop();pos=Math.round(pos);cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
 addEventListener('resize',cfLay);
 cfLay();
 </script>
