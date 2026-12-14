@@ -66,6 +66,7 @@ canvas{display:block;width:100%;height:100%}
       <img class="logo" src="img/logo.webp?v=2" alt="Mo Stack">
       <p><b>Tap</b> to drop. Pick a game:</p>
       <div class="modes"><button class="mode" id="modeIce"><img src="img/s02.webp" alt=""><span>Ice Cream Drop</span></button><button class="mode g" id="modeGift"><img src="img/b32.webp" alt=""><span>Gift Boxes</span></button></div>
+      <button class="chip" id="musicBtn" type="button">♪ Music: on</button>
       <button class="chip" id="chip" type="button">🕌 Prayer times</button>
       <a class="home" href="../">‹ Mo Games</a>
     </div>
@@ -131,6 +132,39 @@ function beep(f,d,type,vol,slide){
     g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
   }catch(e){}
+}
+
+/* ---------- background music (synthesised, original tune) ---------- */
+// 8 bars of 8 eighth-notes (MIDI numbers, 0 = rest) over C, Am, F, G. Gift Boxes plays it a tone higher, a little slower, starting from bar 5.
+const MEL=[[76,79,76,72,74,76,79,0],[81,79,76,72,76,0,74,0],[77,81,77,72,74,77,81,0],[79,77,74,71,74,0,79,0],[72,76,79,84,83,79,76,0],[81,84,81,76,79,0,76,0],[77,79,81,77,76,74,72,74],[76,0,74,0,72,0,0,0]];
+const ROOT=[48,45,41,43,48,45,41,43],MINOR=[0,1,0,0,0,1,0,0];
+let musicOn=true,mGain=null,mNext=0,mStep=0;
+try{musicOn=localStorage.getItem('mo-stack.music')!=='0'}catch(e){}
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function mNote(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(mGain);o.start(t);o.stop(t+d+.03)}
+function musicTick(){
+  if(!ac)return;
+  try{
+    if(!mGain){mGain=ac.createGain();mGain.gain.value=0;mGain.connect(ac.destination)}
+    const on=musicOn&&!muted&&!document.hidden&&!locked();
+    mGain.gain.setTargetAtTime(on?.2:0,ac.currentTime,.06);
+    if(!on||ac.state!=='running'){mNext=0;return}
+    const gift=mode==='gift',spb=60/(gift?104:116)/2,tr=gift?2:0;
+    if(mNext<ac.currentTime)mNext=ac.currentTime+.08;
+    while(mNext<ac.currentTime+.3){
+      const i=mStep%8,b=(Math.floor(mStep/8)+(gift?4:0))%8,n=MEL[b][i],r=(b===7&&i>=4?48:ROOT[b])+tr;
+      if(n){mNote(mf(n+tr),mNext,spb*1.7,'triangle',.5);mNote(mf(n+tr)*2,mNext,spb*.6,'sine',.1)}
+      if(i===0||i===4)mNote(mf(i===4?r+7:r),mNext,spb*1.8,'sine',.55);
+      if(i===2||i===6)[12,12+(MINOR[b]&&!(b===7&&i>=4)?3:4),19].forEach(k=>mNote(mf(r+k),mNext,spb*.9,'sine',.12));
+      mNext+=spb;mStep++;
+    }
+  }catch(e){}
+}
+setInterval(musicTick,80);
+function setMusic(v){
+  musicOn=v;try{localStorage.setItem('mo-stack.music',v?'1':'0')}catch(e){}
+  const b=document.getElementById('musicBtn');if(b)b.textContent='♪ Music: '+(v?'on':'off');
+  if(v){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 }
 
 /* ---------- helpers ---------- */
@@ -373,6 +407,15 @@ function drawHud(){
   ctx.fillStyle=lg(0,-14,0,14,[[0,'#ff9a1f'],[1,'#f04e00']]);ctx.fillText(score,0,1);ctx.restore();
   for(let i=0;i<3;i++)di(i<lives?'heart':'heart0',9+i*30,24,28);
   di(muted?'snd0':'snd',W-54,14,44);
+  // music button
+  {const mx=W-78,my=36,on=musicOn&&!muted;
+    ctx.fillStyle=on?'#1f9a12':'#c9560a';ctx.beginPath();ctx.arc(mx,my+1.5,18,0,7);ctx.fill();
+    ctx.fillStyle=rg(mx-6,my-8,2,mx,my,19,on?[[0,'#8df06a'],[1,'#2fc41f']]:[[0,'#ffb45e'],[1,'#ff7a12']]);ctx.beginPath();ctx.arc(mx,my,17,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(mx-5,my-9,7,3.5,-.5,0,7);ctx.fill();
+    ctx.fillStyle='#fff8ee';ctx.strokeStyle='#fff8ee';ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.ellipse(mx-5.5,my+6.5,3.8,3,-.3,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(mx+4.5,my+4.5,3.8,3,-.3,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(mx-2.2,my+6);ctx.lineTo(mx-2.2,my-6.5);ctx.lineTo(mx+7.8,my-8.5);ctx.lineTo(mx+7.8,my+4);ctx.stroke();
+    if(!on){ctx.strokeStyle='#fff8ee';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(mx-10,my-10);ctx.lineTo(mx+10,my+10);ctx.stroke()}}
   const bw=190,bx=CX-bw/2,byy=80;di('bar',bx,byy,bw);
   const p=Math.max(-1,Math.min(1,worst+Math.sin(time*1.7)*sway*4)),kx=bx+bw*.515+p*bw*.43;
   di('knob',kx-12,byy+15.5-12.5,24);
@@ -434,12 +477,14 @@ requestAnimationFrame(frame);
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
   const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;
-  if(Math.hypot(x-(W-32),y-36)<26){muted=!muted;return}
+  if(Math.hypot(x-(W-32),y-36)<24){muted=!muted;return}
+  if(Math.hypot(x-(W-78),y-36)<22){setMusic(!musicOn);return}
   drop();
 });
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(state==='play')drop();else if(state!=='topple')newGame()}});
 document.getElementById('modeIce').addEventListener('click',()=>{beep(660,.1,'triangle',.1);newGame('ice')});
 document.getElementById('modeGift').addEventListener('click',()=>{beep(660,.1,'triangle',.1);newGame('gift')});
+document.getElementById('musicBtn').addEventListener('click',()=>setMusic(!musicOn));document.getElementById('musicBtn').textContent='♪ Music: '+(musicOn?'on':'off');
 document.getElementById('menuBtn').addEventListener('click',()=>{state='menu';st=[];bodies=[];mv=null;cam=camT=0;worst=0;document.getElementById('over').hidden=true;document.getElementById('start').hidden=false});
 document.getElementById('againBtn').addEventListener('click',()=>{beep(660,.1,'triangle',.1);newGame()});
 if(window.MoPrayer){const chip=document.getElementById('chip'),sw=document.getElementById('setW'),upd=()=>{const x=MoPrayer.chip();if(x)chip.textContent='🕌 '+x};
