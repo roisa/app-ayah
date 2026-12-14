@@ -44,6 +44,7 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 .mode .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mode svg{width:12vmin;height:11vmin}
 @media (orientation:portrait){.mode{width:29vmin;height:30vmin;font-size:4.6vmin}.mode .ic{height:14vmin;width:16vmin}.mode svg{width:16vmin;height:14vmin}}
+#bMus{font-size:6.4vmin;line-height:1}#bMus.off{filter:grayscale(1);opacity:.6;text-decoration:line-through}
 .mode:active,.ib:active,.rb:active,.pic:active{transform:translateY(.5vmin) scale(.94)}
 .ib{width:13vmin;height:13vmin;min-width:48px;min-height:48px;transition:transform .08s;filter:drop-shadow(0 .8vmin .8vmin rgba(60,40,0,.3))}
 .ib img{width:100%;height:100%;object-fit:contain}
@@ -60,7 +61,7 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 <div class="scr on" id="sHome">
  <div id="top"><img class="mo" src="img/mo-cheer.webp" alt=""><img class="lg" src="img/logo.webp" alt="Mo Puzzle"></div>
  <div class="modes" id="modes"></div>
- <div class="row"><button class="ib" id="bSnd" aria-label="Sound"><img src="img/ui-sound.webp" alt=""></button><button class="rb" id="bLang" aria-label="Language">EN</button><button class="chip" id="chip" type="button">🕌 Prayer times</button></div>
+ <div class="row"><button class="ib" id="bSnd" aria-label="Sound"><img src="img/ui-sound.webp" alt=""></button><button class="rb" id="bMus" aria-label="Music">♪</button><button class="rb" id="bLang" aria-label="Language">EN</button><button class="chip" id="chip" type="button">🕌 Prayer times</button></div>
 </div>
 <div id="setW"><div id="set"></div></div>
 
@@ -150,7 +151,7 @@ const $=s=>document.querySelector(s);
 
 /* ───── save + text ───── */
 const KEY='mo-puzzle.v1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const S=Object.assign({done:{},sound:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
+const S=Object.assign({done:{},sound:true,music:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},turn:{en:'Turn',id:'Putar'},hore:{en:'Hooray!',id:'Hore!'},
  win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MashaAllah!','Great!','Yes!','Clever!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!']},start:{en:'Bismillah!',id:'Bismillah!'}};
@@ -177,6 +178,20 @@ let ac;function tone(f,t0=0,d=.15,type='sine',v=.18,f2){if(!S.sound)return;try{a
 const sfx={click:()=>tone(660,0,.07,'triangle',.14),pick:()=>tone(420,0,.09,'sine',.16,700),back:()=>tone(360,0,.2,'sine',.12,210),
  snap:()=>{tone(784,0,.12,'triangle',.2);tone(1175,.09,.22,'triangle',.2)},win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.1,.34,'triangle',.2))};
 
+/* ───── background music: a soft looping tune, synthesised (no audio file). Own on/off, separate from sound effects ───── */
+const N=n=>440*Math.pow(2,(n-69)/12),_=0;
+const TUNE=[76,_,79,_,81,79,76,_, 74,_,76,_,72,_,_,_, 76,_,79,_,81,_,84,_, 81,79,76,_,79,_,_,_,
+            84,_,81,_,79,_,76,_, 74,76,79,_,76,_,_,_, 74,_,76,_,79,76,74,_, 72,_,76,_,72,_,_,_];
+const BASS=[48,55,48,55,45,52,43,50, 41,48,48,55,43,50,48,55],STEP=.25;
+let mG,mStep=0,mNext=0;
+function mNote(f,at,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(mG);o.start(at);o.stop(at+d+.05)}
+setInterval(()=>{if(!S.music||!ac||ac.state!=='running'||document.hidden||(window.MoPrayer&&MoPrayer.locked)){mNext=0;return}
+ if(!mG){mG=ac.createGain();mG.gain.value=.5;mG.connect(ac.destination)}
+ if(mNext<ac.currentTime)mNext=ac.currentTime+.08;
+ while(mNext<ac.currentTime+.4){const n=TUNE[mStep%64];if(n){mNote(N(n),mNext,.5,'triangle',.07);mNote(N(n+12),mNext,.3,'sine',.018)}
+  if(mStep%4===0)mNote(N(BASS[(mStep/4|0)%16]),mNext,.9,'sine',.09);mStep++;mNext+=STEP}},120);
+addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}},true);
+
 /* ───── screens ───── */
 const show=id=>{['#sHome','#sPick','#sPlay'].forEach(s=>$(s).classList.toggle('on',s===id));$('#win').classList.remove('on')};
 const ICON={shadow:'<span class="ic"><img src="img/o-apple.webp" style="filter:brightness(0) opacity(.3);translate:18% 6%" alt=""><img src="img/o-apple.webp" style="translate:-12% -4%" alt=""></span>',
@@ -185,9 +200,10 @@ const ICON={shadow:'<span class="ic"><img src="img/o-apple.webp" style="filter:b
  jig:'<svg viewBox="0 0 48 44"><path fill="#fff" d="M6 12h11a6 6 0 1 1 11 0h11v10a6 6 0 1 0 0 11v9H6z"/></svg>',
  turn:'<svg viewBox="0 0 48 44"><rect x="15" y="13" width="18" height="18" rx="4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 22a16 16 0 1 1-5-11.6"/><path d="M36 2.5v9.5h-9.5"/></g></svg>'};
 function home(){$('#modes').innerHTML=MODES.map(m=>`<button class="mode" data-m="${m}" style="background:${MCOL[m]}">${ICON[m]}<span>${t(m)}</span></button>`).join('');
- $('#bSnd img').src=S.sound?'img/ui-sound.webp':'img/ui-mute.webp';$('#bLang').textContent=S.lang.toUpperCase();document.documentElement.lang=S.lang;show('#sHome')}
+ $('#bSnd img').src=S.sound?'img/ui-sound.webp':'img/ui-mute.webp';$('#bMus').classList.toggle('off',!S.music);$('#bLang').textContent=S.lang.toUpperCase();document.documentElement.lang=S.lang;show('#sHome')}
 $('#modes').onclick=e=>{const b=e.target.closest('.mode');if(b){sfx.click();pick(b.dataset.m)}};
 $('#bSnd').onclick=()=>{S.sound=!S.sound;save();sfx.click();home()};
+$('#bMus').onclick=()=>{S.music=!S.music;save();sfx.click();home()};
 $('#bLang').onclick=()=>{S.lang=S.lang==='en'?'id':'en';save();sfx.click();home()};
 function pick(m){G.mode=m;$('#pickH').textContent=t(m);
  $('#pics').innerHTML=[...Array(8)].map((_,i)=>`<button class="pic${S.done[m+i]?'':' todo'}" data-i="${i}">${m==='shadow'?SHADOWS[i].slice(0,3).map(n=>`<img class="ob" src="${OB(n)}" alt="">`).join(''):`<img class="full" src="${PICS[i]}" alt="">`}<u>${i+1}</u>${S.done[m+i]?'<b><img src="img/ui-star.webp" alt=""></b>':''}</button>`).join('');

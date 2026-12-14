@@ -16,5 +16,5 @@ Five easy puzzles with Baby Mo. Play: https://roisa.github.io/app-ayah/MoPuzzle/
 - The tray shows three pieces at a time. Wrong drops slide back. After a few quiet seconds a hand shows where a piece goes.
 - Baby Mo (`img/mo-stand|point|think|cheer.webp`) stands beside the board. The pointing pose is mirrored in code so he points at the board.
 - Starts with **Bismillah**, praises with **MashaAllah**, ends each puzzle with **Alhamdulillah**. `prayer.js` is the shared prayer pause (same `nur:settings` / `nur:prayed` storage as the other Mo games); pieces cannot be picked up while `MoPrayer.locked` is true.
-- English and Indonesian. Works in landscape and portrait. Sound is synthesised in the browser. Progress is saved on the device (`mo-puzzle.v1`).
+- English and Indonesian. Works in landscape and portrait. Sound effects and the background tune are synthesised in the browser (no audio files). The tune is a short loop in `TUNE` and `BASS` near the top of the script; the ♪ button on the home screen turns it on or off, separately from sound effects, and it pauses during the prayer pause and when the page is hidden. Progress is saved on the device (`mo-puzzle.v1`).
 - Art was made in ChatGPT and sliced from sheets: UI pieces are `img/ui-*.webp`, backgrounds `img/bg-l.jpg` and `img/bg-p.jpg`, logo `img/logo.webp`.
