@@ -326,6 +326,27 @@ body{background:#3aa0f5}
 @media (max-width:520px){.top{gap:8px}.rb{width:46px;height:46px}.brand h1{font-size:24px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}}
 :root[data-theme="dark"] .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}
+/* card text sits in the middle */
+.cinf{align-items:center;text-align:center}
+.cinf b{max-width:100%}
+/* the front card: a rainbow line runs round its edge, with a soft rainbow glow behind it */
+@property --rb{syntax:'<angle>';inherits:false;initial-value:0deg}
+.ci{overflow:visible}
+.ci.on{background:none;box-shadow:0 12px 26px rgba(0,40,10,.35)}
+.ci.on::before,.ci.on::after{content:"";display:block;position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--rb),#ff3b3b,#ff9a1f,#ffe62e,#4be04b,#2ec7ff,#5b6bff,#c94bff,#ff4fa3,#ff3b3b);animation:rbSpin 3.2s linear infinite}
+.ci.on::before{inset:-3px}
+.ci.on::after{inset:-10px;z-index:-2;filter:blur(16px);opacity:.85;box-shadow:none;border-radius:inherit}
+@keyframes rbSpin{to{--rb:360deg}}
+.cf.drag .ci.on::before,.cf.drag .ci.on::after{animation-play-state:paused}
+/* the last card: more games on the way */
+.ci.soon .cim{background:radial-gradient(circle at 50% 42%,#b9a4ff,#6a4be6 70%);display:grid;place-items:center;overflow:hidden}
+.ci.soon .cim img{position:static;inset:auto;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,10,90,.45));animation:soonBob 2.6s ease-in-out infinite}
+@keyframes soonBob{50%{transform:translateY(-5%) rotate(8deg) scale(1.05)}}
+.ci.soon .sk{position:absolute;width:9%;height:9%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ptTw 2.4s ease-in-out infinite}
+.ci.soon .sk.a{left:16%;top:18%}.ci.soon .sk.b{right:14%;top:30%;animation-delay:-.8s;width:7%;height:7%}.ci.soon .sk.c{left:24%;bottom:16%;animation-delay:-1.6s;width:6%;height:6%}
+.ci.soon .cinf b{white-space:normal;font-size:1.2em;line-height:1.08}
+.ci.soon{cursor:default}
+.cfa[disabled]{opacity:.35;pointer-events:none}
 </style>
 </head>
 <body>
@@ -358,6 +379,7 @@ body{background:#3aa0f5}
       <a class="ci" href="MoPuzzle/" aria-label="Mo Puzzle" style="--c:#ff9a1a" data-h="76" data-s="84"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Puzzle</b><small data-t="pzS">Shadows, strips, blocks, jigsaws and turns · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
       <a class="ci" href="MoStack/" aria-label="Mo Stack" style="--c:#f0527e" data-h="124" data-s="65"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Stack</b><small data-t="icS">Stack ice cream or Eid gift boxes with one tap · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
       <a class="ci" href="MoFruitMerge/" aria-label="Mo Fruit Merge" style="--c:#ff4f8b" data-h="340" data-s="100"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofruitmerge.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Fruit Merge</b><small data-t="fmS">Drop fruits, merge two alike, grow a watermelon · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <div class="ci soon" aria-label="More games on the way" style="--c:#7a5cf0" data-h="255" data-s="80"><span class="cin"><span class="cim"><i class="sk a"></i><i class="sk b"></i><i class="sk c"></i><img class="ct" src="home/nav-star.webp" alt="" draggable="false"></span><span class="cinf"><b data-t="moreT">More games on the way</b><small data-t="moreS">Insya Allah!</small></span></span><i class="cdm"></i></div>
     <button class="mo" id="mo" aria-label="Baby Mo"><img src="home/mo-present.webp" alt="Baby Mo"></button><div class="mosay" id="mosay" role="status"></div>
     <button class="cfa p" id="cfP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cfa n" id="cfN2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
@@ -567,7 +589,7 @@ function sfx(n,a){if(!au())return;try{SFX[n](a)}catch(e){}}
 pop=function(){};
 /* every tap makes a sound: buttons pop, the big picture chimes, anything else gives a soft tick */
 document.addEventListener('pointerdown',e=>{const t=e.target;musStart();
-  if(t.closest('.ci.on,.gl,.btn:not(.w)'))return sfx('play');
+  if(t.closest('.ci.on:not(.soon),.gl,.btn:not(.w)'))return sfx('play');
   if(t.closest('.gq'))return sfx('open');if(t.closest('.dsx,.dsb'))return sfx('close');
   if(t.closest('.dock a'))return sfx('nav');if(t.closest('.ci'))return;
   if(t.closest('button,a,.val'))return sfx('btn');sfx('tap')},true);
@@ -595,11 +617,13 @@ function cfSize(){const W=cf.clientWidth,H=cf.clientHeight,wide=W>=900;AW=Math.m
   /* wide screens: more cards each side, each one showing more of itself, so the row fills the width */
   CNV=wide?7:6;const shrink=wide?.1:.17,show=wide?.6:.5;
   for(let a=1,edge=AW/2;a<=CNV;a++){const sz=AW*Math.max(.38,1-shrink*a),vis=Math.min(sz*show,Math.max(W/2-edge-6,sz*.14));edge+=vis;S[a]=sz;X[a]=edge-sz/2}}
-function cfDraw(){const W=cf.clientWidth,half=CN/2,front=((Math.round(pos)%CN)+CN)%CN;
-  ci.forEach((e,i)=>{let d=(((i-pos)%CN)+CN)%CN;if(d>half)d-=CN;const a=Math.abs(d),lo=Math.min(CNV-1,Math.floor(a)),t=Math.min(1,a-lo),sz=S[lo]+(S[lo+1]-S[lo])*t,x=Math.sign(d)*(X[lo]+(X[lo+1]-X[lo])*t),far=a>CNV-.6||Math.abs(x)-sz/2>W/2+20;
+const cfClamp=p=>Math.max(0,Math.min(CN-1,p));
+function cfDraw(){const W=cf.clientWidth,front=cfClamp(Math.round(pos));
+  ci.forEach((e,i)=>{const d=i-pos,a=Math.abs(d),lo=Math.min(CNV-1,Math.floor(a)),t=Math.min(1,a-lo),sz=S[lo]+(S[lo+1]-S[lo])*t,x=Math.sign(d)*(X[lo]+(X[lo+1]-X[lo])*t),far=a>CNV-.6||Math.abs(x)-sz/2>W/2+20;
     e.classList.toggle('far',far);e.classList.toggle('on',i===front);if(far){e.style.opacity=0;return}
     e.style.opacity=1;e.style.zIndex=100-Math.round(a*10);e.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0) scale('+(sz/AW).toFixed(4)+')';cdm[i].style.opacity=Math.min(.34,a*(CNV>6?.05:.085)).toFixed(3);e.tabIndex=i===front?0:-1;});
-  if(front!==cur||!cfDraw.done){if(cfDraw.done&&cfAnim)sfx('tick');cur=front;const first=!cfDraw.done;cfDraw.done=1;clearTimeout(bgT);const e=ci[cur];bgT=setTimeout(()=>bgSet(+e.dataset.h,+e.dataset.s),first?0:cfAnim?170:0)}}
+  if(front!==cur||!cfDraw.done){if(cfDraw.done&&cfAnim)sfx('tick');cur=front;const first=!cfDraw.done;cfDraw.done=1;clearTimeout(bgT);const e=ci[cur];bgT=setTimeout(()=>bgSet(+e.dataset.h,+e.dataset.s),first?0:cfAnim?170:0);cfBtn()}}
+function cfBtn(){const a=document.getElementById('cfP'),b=document.getElementById('cfN2');if(a)a.disabled=cur<=0;if(b)b.disabled=cur>=CN-1}
 let bgT=0,cfAnim=0;
 const bgL=[...document.querySelectorAll('#bgx i')];let bgI=0,bgK='';
 function bgSet(h,s){return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
@@ -607,23 +631,23 @@ function bgSet(h,s){return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l
   e.classList.add('on');bgL[bgI^1].classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c(0,52)}
 function cfStop(){if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=0}}
 /* roll to a card: the stack keeps spinning and slows down smoothly; a longer roll takes longer to stop */
-function cfRoll(tgt){cfStop();cf.classList.add('drag');const k=Math.min(250,85+Math.abs(tgt-pos)*24);let last=performance.now();
+function cfRoll(tgt){tgt=cfClamp(tgt);cfStop();cf.classList.add('drag');const k=Math.min(250,85+Math.abs(tgt-pos)*24);let last=performance.now();
   const step=now=>{const dt=Math.min(48,now-last);last=now;pos+=(tgt-pos)*(1-Math.exp(-dt/k));
     if(Math.abs(tgt-pos)<.004){pos=tgt;cfAnim=0;cfDraw();cf.classList.remove('drag');return}cfAnim=requestAnimationFrame(step);cfDraw()};cfAnim=requestAnimationFrame(step)}
-function cfTo(p,quiet){if(Math.round(p)!==Math.round(pos)&&!quiet)sfx('swipe',p>pos?1:-1);cfRoll(Math.round(p))}
-function cfGo(i){let d=(((i-Math.round(pos))%CN)+CN)%CN;if(d>CN/2)d-=CN;cfTo(Math.round(pos)+d)}
+function cfTo(p,quiet){p=cfClamp(Math.round(p));if(p!==Math.round(pos)&&!quiet)sfx('swipe',p>pos?1:-1);cfRoll(p)}
+function cfGo(i){cfTo(i)}
 let cd=null,cMoved=0,samp=[];
 cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa,.mo')||(e.pointerType==='mouse'&&e.button))return;const rolling=!!cfAnim;cfStop();
   cd={x:e.clientX,y:e.clientY,p:pos,r:Math.round(pos),on:0,id:e.pointerId};cMoved=rolling?1:0;samp=[]});
 addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;
   if(!cd.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;cd.on=1;cMoved=1;cf.classList.add('drag');try{cf.setPointerCapture(cd.id)}catch(_){}}
-  pos=cd.p-dx/(AW*.62);samp.push([performance.now(),pos]);if(samp.length>8)samp.shift();if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
+  pos=cd.p-dx/(AW*.62);if(pos<0)pos*=.28;else if(pos>CN-1)pos=CN-1+(pos-(CN-1))*.28;samp.push([performance.now(),pos]);if(samp.length>8)samp.shift();if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
 let cfRaf=0;
 function cfEnd(e){if(!cd||(e&&e.pointerId!==cd.id))return;const c=cd;cd=null;if(!c.on){if(Math.abs(pos-Math.round(pos))>.004)cfRoll(Math.round(pos));setTimeout(()=>cMoved=0,120);return}
   const now=performance.now(),dx=(e?e.clientX:c.x)-c.x;let v=0;
   /* speed of the finger over the last ~120 ms, in cards per millisecond */
   if(samp.length>1&&now-samp[samp.length-1][0]<90){let a=samp[0];for(const q of samp)if(now-q[0]<=120){a=q;break}const b=samp[samp.length-1];if(b[0]-a[0]>8)v=(b[1]-a[1])/(b[0]-a[0])}
-  let tgt=Math.round(pos+Math.max(-9,Math.min(9,v*360)));if(tgt===c.r&&Math.abs(dx)>26)tgt=c.r+(dx<0?1:-1);
+  let tgt=Math.round(pos+Math.max(-9,Math.min(9,v*360)));if(tgt===c.r&&Math.abs(dx)>26)tgt=c.r+(dx<0?1:-1);tgt=cfClamp(tgt);
   if(tgt!==c.r)sfx('swipe',tgt>c.r?1:-1);cfRoll(tgt);setTimeout(()=>cMoved=0,120)}
 addEventListener('pointerup',cfEnd);addEventListener('pointercancel',cfEnd);
 cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
