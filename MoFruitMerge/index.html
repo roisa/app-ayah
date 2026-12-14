@@ -18,7 +18,6 @@
 <link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
 <style>
 :root{--bg:#f7e6cb;--bg2:#f0d3a8;--ink:#5a3a2a;--panel:#8c5a52;--panel-ink:#fff6e8;--jar:rgba(255,255,255,.42);--jar-edge:rgba(255,255,255,.9);--btn:#c9638a;--btn-d:#a34a6e;--bar:#cfe9c9;--chip:#fff3dc}
-@media (prefers-color-scheme:dark){:root{--bg:#2b211b;--bg2:#3a2b21;--ink:#f3e3cf;--panel:#5b3a35;--panel-ink:#fff1dc;--jar:rgba(255,255,255,.08);--jar-edge:rgba(255,255,255,.35);--btn:#b85579;--btn-d:#7f3653;--bar:#34493a;--chip:#4a382d}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:linear-gradient(180deg,var(--bg),var(--bg2)) center/cover;color:var(--ink);font-family:"Baloo 2","Nunito",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -38,7 +37,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .scores b{font-size:22px;font-variant-numeric:tabular-nums}
 .goals{display:flex;justify-content:center;gap:8px}
 .goal{display:inline-flex;align-items:center;gap:2px}
-.goal canvas{width:26px;height:26px}
+.goal canvas{width:30px;height:30px}
 .goal b{font-size:15px}
 .icon{width:40px;height:40px;border-radius:12px;background:var(--chip);font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 </style>
@@ -121,28 +120,26 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 'use strict';
 /* ============ ART SLOTS ============
    Leave a slot empty to use the built-in drawing. Fill it with an image path to use your own art.
-   Image spec: square PNG (1024×1024), transparent background, round fruit body centred and
-   about 70% of the image width; leaves and stems may reach into the margin. */
+   Image spec: square, transparent background, round fruit body centred with a diameter of
+   1/1.9 (about 53%) of the image width, so leaves and stems fit in the margin. tools are not needed:
+   the files in img/ were fitted from the 1254px originals (see README). */
 const ART = {
-  blueberry: '', raspberry: '', strawberry: '', lime: '', peach: '', orange: '', apple: '',
-  dragonfruit: '', coconut: '', pineapple: '', watermelon: '',
-  bomb: '',        // same spec as fruits
-  ice: '',         // square ice block that fills the whole image, semi-transparent
-  background: ''   // portrait image behind the whole game
+  blueberry: 'img/blueberry.webp', raspberry: 'img/raspberry.webp', strawberry: 'img/strawberry.webp', lime: 'img/lime.webp', peach: 'img/peach.webp', orange: 'img/orange.webp', apple: 'img/apple.webp', dragonfruit: 'img/dragonfruit.webp', coconut: 'img/coconut.webp', pineapple: 'img/pineapple.webp', watermelon: 'img/watermelon.webp', bomb: 'img/bomb.webp', ice: 'img/ice.webp',
+  background: 'img/bg.jpg'
 };
-const W = 360, H = 560, LINE = 92, DROP_Y = 46, G = 1900, PAD = 1.45, BOMB_R = 20;
+const W = 360, H = 560, LINE = 92, DROP_Y = 46, G = 1900, PAD = 1.9, BOMB_R = 20;
 const T = [
-  {n:'blueberry',  r:13, c:['#7f9cff','#3c55c8'], p:'#5b7cf0'},
-  {n:'raspberry',  r:18, c:['#ff7fae','#c92f6a'], p:'#f0558c'},
-  {n:'strawberry', r:24, c:['#ff7a6b','#d3302d'], p:'#ff5a4f'},
-  {n:'lime',       r:29, c:['#c6ef74','#6cb02a'], p:'#a6dc4f'},
-  {n:'peach',      r:36, c:['#ffd9dc','#f48ba0'], p:'#ffb0bb'},
-  {n:'orange',     r:44, c:['#ffc35e','#ee8410'], p:'#ffa62e'},
-  {n:'apple',      r:52, c:['#ff6a5c','#c4211e'], p:'#f4483f'},
-  {n:'dragonfruit',r:61, c:['#ff80c0','#d02c84'], p:'#f558a8'},
-  {n:'coconut',    r:71, c:['#b07d55','#6a4227'], p:'#9a6a47'},
-  {n:'pineapple',  r:83, c:['#ffe06a','#f0a614'], p:'#ffd445'},
-  {n:'watermelon', r:97, c:['#74cf5a','#2c8b34'], p:'#58b84a'}
+  {n:'blueberry',  r:13, c:['#7f9cff','#3c55c8'], p:'#2f6bff'},
+  {n:'raspberry',  r:18, c:['#ff7fae','#c92f6a'], p:'#ff2e88'},
+  {n:'strawberry', r:24, c:['#ff7a6b','#d3302d'], p:'#ff3344'},
+  {n:'lime',       r:29, c:['#c6ef74','#6cb02a'], p:'#a4f01e'},
+  {n:'peach',      r:36, c:['#ffd9dc','#f48ba0'], p:'#ff7a6e'},
+  {n:'orange',     r:44, c:['#ffc35e','#ee8410'], p:'#ff9a1e'},
+  {n:'apple',      r:52, c:['#ff6a5c','#c4211e'], p:'#f5222d'},
+  {n:'dragonfruit',r:61, c:['#ff80c0','#d02c84'], p:'#ff2d8f'},
+  {n:'coconut',    r:71, c:['#b07d55','#6a4227'], p:'#e07a1f'},
+  {n:'pineapple',  r:83, c:['#ffe06a','#f0a614'], p:'#ffd21e'},
+  {n:'watermelon', r:97, c:['#74cf5a','#2c8b34'], p:'#4fc41e'}
 ];
 const FACE = ['smile','smile','wink','happy','calm','smile','happy','wink','calm','happy','smile'];
 const tri = n => n * (n + 1) / 2;
@@ -375,14 +372,14 @@ function buildSprites() {
 }
 function drawNext() {
   const g = $('nextC').getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 72, 72);
-  g.translate(36, 40); paintFruit(g, nextT, 22);
+  g.translate(36, 39); paintFruit(g, nextT, 17.5);
 }
 function drawLadder() {
   const lw = W * scale, c = $('ladder');
   c.width = lw * dpr; c.height = 38 * dpr; c.style.width = lw + 'px'; c.style.height = '38px';
   const g = c.getContext('2d'); g.scale(dpr, dpr);
-  const stp = lw / T.length, r = Math.min(13, stp * .4);
-  T.forEach((_, t) => { g.save(); g.translate(stp * (t + .5), 21); paintFruit(g, t, r); g.restore(); });
+  const stp = lw / T.length, r = Math.min(11, stp * .36);
+  T.forEach((_, t) => { g.save(); g.translate(stp * (t + .5), 22); paintFruit(g, t, r); g.restore(); });
 }
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -427,8 +424,8 @@ function buildGoals() {
   const box = $('goals'); box.innerHTML = '';
   for (const gl of goals) {
     const el = document.createElement('span'); el.className = 'goal';
-    const c = document.createElement('canvas'); c.width = c.height = 52;
-    const g = c.getContext('2d'); g.scale(2, 2); g.translate(13, 14.5); paintFruit(g, gl.t, 9.5);
+    const c = document.createElement('canvas'); c.width = c.height = 60;
+    const g = c.getContext('2d'); g.scale(2, 2); g.translate(15, 17); paintFruit(g, gl.t, 7.8);
     gl.el = document.createElement('b'); el.append(c, gl.el); box.appendChild(el);
   }
   for (const gl of goals) gl.el.textContent = gl.left > 0 ? '×' + gl.left : '✓';
