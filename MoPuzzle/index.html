@@ -145,6 +145,7 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
  <button class="ib big" id="wNext" aria-label="Next"><img src="img/ui-next.webp" alt=""></button></div>
 </div></div>
 
+<script src="../voice/manifest.js"></script><script src="../mo-voice.js"></script><!-- one recorded voice (Baby Mo) for every spoken line -->
 <script src="prayer.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -154,7 +155,7 @@ const KEY='mo-puzzle.v1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))|
 const S=Object.assign({done:{},sound:true,music:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},turn:{en:'Turn',id:'Putar'},hore:{en:'Hooray!',id:'Hore!'},
- win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MashaAllah!','Great!','Yes!','Clever!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!']},start:{en:'Bismillah!',id:'Bismillah!'}};
+ win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MasyaAllah!','Great!','Yes!','Well done!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!','Bagus!']},start:{en:'Bismillah!',id:'Bismillah!'}};
 const t=k=>TX[k][S.lang];
 
 /* ───── CONTENT — edit here to add puzzles ─────
@@ -177,6 +178,11 @@ let ac;function tone(f,t0=0,d=.15,type='sine',v=.18,f2){if(!S.sound)return;try{a
  g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}}
 const sfx={click:()=>tone(660,0,.07,'triangle',.14),pick:()=>tone(420,0,.09,'sine',.16,700),back:()=>tone(360,0,.2,'sine',.12,210),
  snap:()=>{tone(784,0,.12,'triangle',.2);tone(1175,.09,.22,'triangle',.2)},win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.1,.34,'triangle',.2))};
+
+/* ───── spoken phrases in the Baby Mo voice (shared ../mo-voice.js clips, like the other Mo games).
+   Only lines that have a recorded clip are spoken, so the phone's own robot voice is never used. Follows the sound button. ───── */
+function voice(txt){try{if(!S.sound||!window.BMVoice||!window.speechSynthesis)return;window.BM_LANG=S.lang;if(!BMVoice.has(txt,S.lang))return;
+ const u=new SpeechSynthesisUtterance(txt);u.lang=S.lang==='id'?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* ───── background music: a soft looping tune, synthesised (no audio file). Own on/off, separate from sound effects ───── */
 const N=n=>440*Math.pow(2,(n-69)/12),_=0;
@@ -318,12 +324,12 @@ function place(d){d.placed=true;d.el.classList.add('in');put(d,d.home.x,d.home.y
  if(G.defs.every(q=>q.placed))return win();mo('cheer',900);const a=t('praise');if(Math.random()<.5)say(a[Math.random()*a.length|0]);setTimeout(fill,180)}
 function sparkle(x,y){for(let i=0;i<7;i++){const s=new Image();s.className='sp';s.src='img/ui-star.webp';const a=i/7*6.28,r=60+Math.random()*50;
   s.style.cssText=`left:${x-12}px;top:${y-12}px;--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;$('#sPlay').appendChild(s);setTimeout(()=>s.remove(),720)}}
-let sayT;function say(x){const e=$('#say');e.textContent=x;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1100)}
+let sayT;function say(x){voice(x);const e=$('#say');e.textContent=x;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1100)}
 function win(){G.done=true;S.done[G.mode+G.idx]=1;save();sfx.win();hideHand();mo('cheer');
  const col=['#FFA51F','#FFC928','#22C08D','#FF5FA8','#3FA8FF','#fff'];
  for(let i=0;i<60;i++){const c=document.createElement('div');c.className='cf';c.style.cssText=`left:${Math.random()*100}vw;background:${col[i%6]};--x:${(Math.random()-.5)*30}vw;--r:${(Math.random()-.5)*1400}deg;--d:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s`;
   document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
- const my=run_id;setTimeout(()=>{if(my===run_id&&G.done&&$('#sPlay').classList.contains('on')){$('#winH').textContent=t('win');$('#win').classList.add('on')}},1300);
+ const my=run_id;setTimeout(()=>{if(my===run_id&&G.done&&$('#sPlay').classList.contains('on')){$('#winH').textContent=t('win');$('#win').classList.add('on');voice(t('win'))}},1300);
 }
 /* helping hand after a quiet moment (fingertip is the right end of the hand picture) */
 const hand=$('#hand');let handT;
