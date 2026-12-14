@@ -273,6 +273,12 @@ footer{padding-bottom:20px}
 #bMus.off{opacity:.6}#bMus.off::after{content:"";position:absolute;width:30px;height:3px;border-radius:2px;background:#fff;transform:rotate(-45deg);box-shadow:0 1px 2px rgba(150,70,0,.5)}
 #bMus{position:relative}
 .brand{min-width:0}.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* floating light particles: soft bubbles drift up, small sparkles twinkle. Only transform and opacity move */
+.pt{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pt i{position:absolute;left:var(--x);bottom:-90px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,.22) 45%,rgba(255,255,255,.08) 66%,rgba(255,255,255,0) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);opacity:0;animation:ptRise var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+@keyframes ptRise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:var(--o)}50%{transform:translate3d(calc(var(--dx)*-.4),-62vh,0) scale(1)}88%{opacity:var(--o)}100%{transform:translate3d(var(--dx),calc(-100vh - 180px),0) scale(1.15);opacity:0}}
+.pt b{position:absolute;width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:ptTw var(--d) ease-in-out var(--dl) infinite;will-change:transform,opacity}
+@keyframes ptTw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:.85}}
 /* background glow takes the front card's main colour; two layers cross-fade */
 .bgx{position:fixed;inset:-10%;z-index:-2;pointer-events:none}
 .bgx i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
@@ -297,12 +303,8 @@ footer{padding-bottom:20px}
 </head>
 <body>
 <div class="bgx" id="bgx" aria-hidden="true"><i></i><i></i></div>
-<div class="deco" aria-hidden="true">
-  <svg class="d1" viewBox="0 0 100 100"><path d="M50 2C76 18 96 44 90 70 84 92 60 100 40 94 18 88 4 66 10 44 16 22 34 10 50 2Z"/></svg>
-  <svg class="d2" viewBox="0 0 100 100"><path d="M60 10a42 42 0 1 0 30 62A34 34 0 1 1 60 10Z"/></svg>
-  <svg class="d3" viewBox="0 0 100 100"><path d="m50 4 12 30 32 2-25 20 9 31-28-18-28 18 9-31L6 36l32-2Z"/></svg>
-  <svg class="d4" viewBox="0 0 100 100"><path d="M50 6c10 14 22 18 22 34a22 22 0 0 1-44 0C28 24 40 20 50 6Zm-40 90V60h80v36Z"/></svg>
-</div>
+<div class="pt" aria-hidden="true"><i style="--x:15%;--s:46px;--d:28s;--dl:-3s;--dx:-10vw;--o:0.46"></i><i style="--x:42%;--s:18px;--d:34s;--dl:-3s;--dx:4vw;--o:0.59"></i><i style="--x:51%;--s:18px;--d:29s;--dl:-4s;--dx:-5vw;--o:0.54"></i><i style="--x:3%;--s:60px;--d:34s;--dl:-7s;--dx:-5vw;--o:0.42"></i><i style="--x:69%;--s:14px;--d:34s;--dl:-25s;--dx:-11vw;--o:0.89"></i><i style="--x:67%;--s:14px;--d:20s;--dl:-18s;--dx:1vw;--o:0.56"></i><i style="--x:69%;--s:18px;--d:25s;--dl:-11s;--dx:-9vw;--o:0.73"></i><i style="--x:43%;--s:28px;--d:19s;--dl:-4s;--dx:6vw;--o:0.52"></i><i style="--x:59%;--s:28px;--d:33s;--dl:-27s;--dx:12vw;--o:0.63"></i><i style="--x:42%;--s:80px;--d:25s;--dl:-15s;--dx:-7vw;--o:0.43"></i><i style="--x:6%;--s:28px;--d:34s;--dl:-19s;--dx:4vw;--o:0.70"></i><i style="--x:89%;--s:46px;--d:30s;--dl:-18s;--dx:7vw;--o:0.50"></i><i style="--x:61%;--s:18px;--d:29s;--dl:-10s;--dx:12vw;--o:0.64"></i><i style="--x:49%;--s:80px;--d:17s;--dl:-4s;--dx:12vw;--o:0.40"></i><i style="--x:39%;--s:46px;--d:27s;--dl:-31s;--dx:6vw;--o:0.46"></i><i style="--x:7%;--s:18px;--d:24s;--dl:-30s;--dx:10vw;--o:0.77"></i><i style="--x:89%;--s:14px;--d:25s;--dl:-28s;--dx:-3vw;--o:0.79"></i><i style="--x:-2%;--s:46px;--d:30s;--dl:-22s;--dx:-7vw;--o:0.41"></i><i style="--x:3%;--s:80px;--d:22s;--dl:-18s;--dx:-8vw;--o:0.44"></i><i style="--x:46%;--s:60px;--d:31s;--dl:-5s;--dx:-7vw;--o:0.38"></i><i style="--x:13%;--s:36px;--d:29s;--dl:-17s;--dx:10vw;--o:0.67"></i><i style="--x:83%;--s:46px;--d:28s;--dl:-14s;--dx:-8vw;--o:0.30"></i><b style="left:22%;top:33%;--s:10px;--d:2.6s;--dl:-4.2s"></b><b style="left:26%;top:37%;--s:12px;--d:2.6s;--dl:-2.1s"></b><b style="left:50%;top:82%;--s:20px;--d:3.5s;--dl:-0.6s"></b><b style="left:68%;top:83%;--s:8px;--d:3.9s;--dl:-4.4s"></b><b style="left:90%;top:75%;--s:16px;--d:3.8s;--dl:-2.0s"></b><b style="left:64%;top:85%;--s:16px;--d:2.8s;--dl:-0.3s"></b><b style="left:29%;top:60%;--s:10px;--d:2.9s;--dl:-3.0s"></b><b style="left:16%;top:4%;--s:20px;--d:3.0s;--dl:-0.5s"></b><b style="left:49%;top:82%;--s:8px;--d:2.8s;--dl:-1.0s"></b><b style="left:51%;top:23%;--s:12px;--d:5.4s;--dl:-3.0s"></b><b style="left:63%;top:19%;--s:8px;--d:5.1s;--dl:-5.0s"></b><b style="left:62%;top:65%;--s:16px;--d:3.5s;--dl:-0.7s"></b></div>
+
 
 <header class="top" id="home">
   <a class="rb" href="#home" aria-label="Mo Games"><img src="home/mo.webp" alt=""></a>
