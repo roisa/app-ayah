@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mo Games: Play Games the Islamic Way</title>
 <meta name="description" content="Mo Games by IBRAZ Group: fun, safe games for Muslim kids and families. Start with Bismillah, pause for salah, end with Alhamdulillah. No ads, no accounts.">
-<meta name="theme-color" content="#ffa51f">
+<meta name="theme-color" content="#2f9bff">
 <meta property="og:title" content="Mo Games: Play Games the Islamic Way">
 <meta property="og:description" content="Fun, safe games for Muslim kids and families. No ads, no accounts.">
 <meta property="og:image" content="NurConnect/about/img/og-en.jpg">
@@ -280,12 +280,20 @@ footer{padding-bottom:20px}
 .pt b{position:absolute;width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:ptTw var(--d) ease-in-out var(--dl) infinite;will-change:transform,opacity}
 @keyframes ptTw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:.85}}
 /* background glow takes the front card's main colour; two layers cross-fade */
-.bgx{position:fixed;inset:-10%;z-index:-2;pointer-events:none}
-.bgx i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.bgx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#3aa0f5 url(home/bg-garden.webp) 50% 60%/cover no-repeat}
+.bgx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,140,.16),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,60,10,.22))}
+@media (orientation:portrait){.bgx{background-position:93% 50%}}
+.bgx i{display:none}
+body::before{display:none}
+body{background:#3aa0f5}
 .bgx i.on{opacity:1}
 .cf .ci{top:45%}
 @media (min-width:900px) and (min-height:500px){.cf .ci{top:46%}.top{max-width:1240px;padding-top:18px}.logo{width:68px;height:68px}.brand h1{font-size:38px}.brand p{font-size:17px}.rb{width:60px;height:60px}.dock nav{max-width:640px;padding:10px 16px}.dock .ic{width:62px;height:62px;font-size:42px}.cfa{width:56px;height:56px;margin-top:-28px}.cfa{z-index:200}.cfa.p{left:28px}.cfa.n{right:28px}}
 @media (max-height:499px){.cf{height:calc(100vh - 168px);height:calc(100svh - 168px);min-height:200px}.cf .ci{top:50%}.top{padding-top:8px}.dock .ic{width:44px;height:44px;font-size:30px}.dock nav{padding:5px 10px}}
+.brand h1,.brand p,.sh h2,.sh p,.gl b,.gl small,footer{text-shadow:0 2px 0 rgba(0,70,20,.35),0 2px 10px rgba(0,40,60,.45)}
+.rb b{text-shadow:0 1px 3px rgba(0,40,60,.6)}
+:root{--gl:rgba(255,255,255,.16);--gl2:rgba(255,255,255,.3);--gls:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.16),0 10px 28px rgba(0,50,20,.28)}
+.gl{background:linear-gradient(145deg,rgba(20,90,60,.34),rgba(20,90,60,.2))}
 /* carousel v3: portrait card = square picture + coloured info, thin frame */
 .ci,.ci.on{height:calc(var(--aw,240px)*1.36);border-radius:calc(var(--aw,240px)*.12);padding:3px;border:0;background:rgba(255,255,255,.85);font-size:calc(var(--aw,240px)/13)}
 .cin{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:calc(var(--aw,240px)*.11);overflow:hidden;background:var(--c)}
@@ -571,7 +579,7 @@ function cfDraw(){const W=cf.clientWidth,half=CN/2,front=((Math.round(pos)%CN)+C
   if(front!==cur||!cfDraw.done){if(cfDraw.done&&cfAnim)sfx('tick');cur=front;const first=!cfDraw.done;cfDraw.done=1;clearTimeout(bgT);const e=ci[cur];bgT=setTimeout(()=>bgSet(+e.dataset.h,+e.dataset.s),first?0:cfAnim?170:0)}}
 let bgT=0,cfAnim=0;
 const bgL=[...document.querySelectorAll('#bgx i')];let bgI=0,bgK='';
-function bgSet(h,s){const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
+function bgSet(h,s){return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
   bgI^=1;const e=bgL[bgI];e.style.background=[b(12,8,38,30,28,70),b(92,22,42,34,-32,62),b(20,58,46,36,0,40),b(88,78,40,32,22,64),b(45,100,36,28,-24,56),'linear-gradient(160deg,'+c(8,58)+','+c(-6,46)+')'].join(',');
   e.classList.add('on');bgL[bgI^1].classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c(0,52)}
 function cfStop(){if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=0}}
