@@ -397,6 +397,15 @@ html[data-bg=glow] .bgx i.on{opacity:1}
 /* calm mode: no particles, no rainbow motion, no swaying */
 html[data-calm="1"] .pt{display:none}
 html[data-calm="1"] .ci.on::before,html[data-calm="1"] .ci.on::after,html[data-calm="1"] .mo:not(.hop),html[data-calm="1"] .ci.soon .cim img,html[data-calm="1"] .ci.soon .sk,html[data-calm="1"] .gp{animation:none}
+/* settings panel: always dark text on a near-solid light panel, also when the phone is in dark mode */
+.stp{--ink:#2e1c0a;--ink2:#5e3f1d;color:#2e1c0a;background:rgba(255,251,243,.95);border-color:#fff}
+.stp h2{color:#2e1c0a}
+.stp h3{color:#8a4a00;font-size:19px}
+.stp .so,.stp .srow,.stp .sseg button{background:#fff;color:#2e1c0a;box-shadow:0 0 0 1.5px rgba(90,55,15,.16),0 3px 10px rgba(0,40,20,.1)}
+.stp .so.on,.stp .sseg button.on{border-color:#0a8f1c;box-shadow:0 0 0 3px rgba(10,143,28,.22)}
+.stp .srow small,.stp .snote{color:#5e3f1d}
+.stp .sw{background:#8d96a0}.stp .sw[aria-checked="true"]{background:#0a8f1c}
+.stp .ssel{border-color:rgba(90,55,15,.3);color:#2e1c0a}
 </style>
 </head>
 <body>
