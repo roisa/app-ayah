@@ -282,7 +282,7 @@ footer{padding-bottom:20px}
 /* background glow takes the front card's main colour; two layers cross-fade */
 .bgx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#3aa0f5 url(home/bg-garden.webp) 50% 60%/cover no-repeat}
 .bgx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,140,.16),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,60,10,.22))}
-@media (orientation:portrait){.bgx{background-position:93% 50%}}
+@media (orientation:portrait){.bgx{background-image:url(home/bg-garden-p.webp);background-position:50% 45%}}
 .bgx i{display:none}
 body::before{display:none}
 body{background:#3aa0f5}
@@ -294,6 +294,16 @@ body{background:#3aa0f5}
 .rb b{text-shadow:0 1px 3px rgba(0,40,60,.6)}
 :root{--gl:rgba(255,255,255,.16);--gl2:rgba(255,255,255,.3);--gls:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.16),0 10px 28px rgba(0,50,20,.28)}
 .gl{background:linear-gradient(145deg,rgba(20,90,60,.34),rgba(20,90,60,.2))}
+/* Baby Mo stands in front of the cards, bottom-left of the main menu */
+.mo{position:absolute;left:1.5%;bottom:86px;height:23vh;min-height:150px;z-index:150;display:block;padding:0;transform-origin:50% 100%;animation:moBob 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(0,50,10,.35));-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.mo img{height:100%;width:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+@keyframes moBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-2.2%) rotate(1.2deg)}}
+.mo.hop{animation:moHop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes moHop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-14%) scale(1.05,.96)}50%{transform:translateY(0) scale(.95,1.05)}72%{transform:translateY(-5%) scale(1.02,.98)}100%{transform:translateY(0) scale(1)}}
+.mosay{position:absolute;left:calc(1.5% + 8vh);bottom:calc(86px + 23vh + 6px);z-index:151;max-width:min(260px,70vw);padding:10px 16px;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.92);color:#3b2a14;font-weight:800;font-size:16px;line-height:1.25;box-shadow:0 8px 22px rgba(0,50,10,.3);opacity:0;transform:translateY(8px) scale(.92);transform-origin:0 100%;pointer-events:none;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.mosay.on{opacity:1;transform:none}
+@media (min-width:900px) and (min-height:500px){.mo{height:50vh;left:2.5%;bottom:6px}.mosay{left:calc(2.5% + 20vh);bottom:calc(6px + 46vh);font-size:19px;max-width:320px}}
+@media (max-height:499px){.mo{height:50vh;min-height:0;bottom:0;left:1%}.mosay{bottom:48vh;left:calc(1% + 18vh)}}
 /* carousel v3: portrait card = square picture + coloured info, thin frame */
 .ci,.ci.on{height:calc(var(--aw,240px)*1.36);border-radius:calc(var(--aw,240px)*.12);padding:3px;border:0;background:rgba(255,255,255,.85);font-size:calc(var(--aw,240px)/13)}
 .cin{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:calc(var(--aw,240px)*.11);overflow:hidden;background:var(--c)}
@@ -342,6 +352,7 @@ body{background:#3aa0f5}
       <a class="ci" href="MoPuzzle/" aria-label="Mo Puzzle" style="--c:#ff9a1a" data-h="76" data-s="84"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Puzzle</b><small data-t="pzS">Shadows, strips, blocks, jigsaws and turns · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
       <a class="ci" href="MoStack/" aria-label="Mo Stack" style="--c:#f0527e" data-h="124" data-s="65"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Stack</b><small data-t="icS">Stack ice cream or Eid gift boxes with one tap · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
       <a class="ci" href="MoFruitMerge/" aria-label="Mo Fruit Merge" style="--c:#ff4f8b" data-h="340" data-s="100"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofruitmerge.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Fruit Merge</b><small data-t="fmS">Drop fruits, merge two alike, grow a watermelon · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+    <button class="mo" id="mo" aria-label="Baby Mo"><img src="home/mo-present.webp" alt="Baby Mo"></button><div class="mosay" id="mosay" role="status"></div>
     <button class="cfa p" id="cfP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cfa n" id="cfN2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
 
@@ -596,7 +607,7 @@ function cfRoll(tgt){cfStop();cf.classList.add('drag');const k=Math.min(250,85+M
 function cfTo(p,quiet){if(Math.round(p)!==Math.round(pos)&&!quiet)sfx('swipe',p>pos?1:-1);cfRoll(Math.round(p))}
 function cfGo(i){let d=(((i-Math.round(pos))%CN)+CN)%CN;if(d>CN/2)d-=CN;cfTo(Math.round(pos)+d)}
 let cd=null,cMoved=0,samp=[];
-cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa')||(e.pointerType==='mouse'&&e.button))return;const rolling=!!cfAnim;cfStop();
+cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa,.mo')||(e.pointerType==='mouse'&&e.button))return;const rolling=!!cfAnim;cfStop();
   cd={x:e.clientX,y:e.clientY,p:pos,r:Math.round(pos),on:0,id:e.pointerId};cMoved=rolling?1:0;samp=[]});
 addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;
   if(!cd.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;cd.on=1;cMoved=1;cf.classList.add('drag');try{cf.setPointerCapture(cd.id)}catch(_){}}
@@ -613,6 +624,14 @@ cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(
 cf.addEventListener('dragstart',e=>e.preventDefault());
 document.getElementById('cfP').onclick=()=>cfTo(Math.round(pos)-1);document.getElementById('cfN2').onclick=()=>cfTo(Math.round(pos)+1);
 addEventListener('keydown',e=>{if(ds.classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
+/* Baby Mo: tap him and he hops, shows a bubble and says Bismillah in his recorded voice */
+const moB=document.getElementById('mo'),moS=document.getElementById('mosay');let moT=0,moV=0;
+function moVoice(cb){if(moV===2)return cb();if(moV===1)return;moV=1;const a=document.createElement('script');a.src='voice/manifest.js';a.onload=()=>{const b=document.createElement('script');b.src='mo-voice.js';b.onload=()=>{moV=2;cb()};b.onerror=()=>{moV=0};document.head.appendChild(b)};a.onerror=()=>{moV=0};document.head.appendChild(a)}
+function moSay(){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('Bismillah');u.lang=L==='id'?'id-ID':'en-US';speechSynthesis.cancel();
+  if(AC&&musG&&musTimer){const t=AC.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(.15,t,.05);musG.gain.setTargetAtTime(.55,t+1.6,.3)}speechSynthesis.speak(u)}catch(e){}}
+moB.addEventListener('click',()=>{moB.classList.remove('hop');void moB.offsetWidth;moB.classList.add('hop');
+  moS.innerHTML=L==='id'?'<b>Bismillah!</b> Yuk, pilih game-nya.':'<b>Bismillah!</b> Pick a game to play.';moS.classList.add('on');clearTimeout(moT);moT=setTimeout(()=>moS.classList.remove('on'),2800);moVoice(moSay)});
+moB.addEventListener('animationend',e=>{if(e.animationName==='moHop')moB.classList.remove('hop')});
 function cfLay(){cfStop();pos=Math.round(pos);cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
 addEventListener('resize',cfLay);
 cfLay();
