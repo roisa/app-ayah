@@ -237,6 +237,8 @@ img{-webkit-user-drag:none}
 /* saxophone, violin, ukulele */
 .vsvg{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 0 rgba(74,44,20,.22))}
 .vsvg svg,.gtr svg{width:100%;height:100%;display:block;overflow:visible}
+.vsvg img{width:100%;height:100%;display:block}
+.gtr img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .gtr svg{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 8px 0 rgba(74,44,20,.22))}
 .pad{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--k);border:4px solid var(--brown);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 rgba(74,44,20,.4);transition:transform .08s}
 .pad.down{transform:scale(.9);box-shadow:0 0 0 6px rgba(255,255,255,.75),inset 0 -3px 0 rgba(0,0,0,.18)}
@@ -486,6 +488,6 @@ img.lmasjid{display:block;width:auto;height:110px;margin:6px auto 0;animation:bo
 </div></div>
 
 <div id="toast"></div>
-<script src="game.js?v=10"></script>
+<script src="game.js?v=11"></script>
 </body>
 </html>
