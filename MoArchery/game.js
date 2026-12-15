@@ -1138,7 +1138,7 @@ function shoot(a,p){const at=G.asel;G.lastA=clampAng(a);{const lp=launchPos(clam
   if(!G.ammo[at]){const nx=G.av.find(k=>G.ammo[k]>0);if(nx){G.asel=nx;setTimeout(()=>{if(G)toast(tf('noA',{a:t('AR')[at]}))},400)}renderPicker()}renderHud()}
 
 let cheerN=0;
-function cheer(quiet){const c=document.createElement('div');const i=cheerN++%4;if(!quiet)voice(['masya1','subhan','akbar','barak'][i],t('cheer')[i]);c.className='cheer c'+(i+1);c.innerHTML=`<b>${t('cheer')[i]}</b><small>${t('cheerM')[i]}</small>`;document.body.appendChild(c);setTimeout(()=>c.remove(),1450);if(Math.random()<.6)say(t('cheer')[i])}
+function cheer(quiet){const c=document.createElement('div');const i=cheerN++%4;if(!quiet)voice(['masya1','subhan','akbar','barak'][i],t('cheer')[i]);c.className='cheer c'+(i+1);c.innerHTML=`<b>${t('cheer')[i]}</b><small>${t('cheerM')[i]}</small>`;document.body.appendChild(c);setTimeout(()=>c.remove(),1450)}
 function freeBird(b){if(!BIRDS.includes(b))return;if(prog.birds[b])return;prog.birds[b]=1;store.set('prog',prog);if(G)G.newB.push(b);setTimeout(()=>toast(tf('newB',{b:t('BD')[b]})),600)}
 /* coins fly up to the coin counter, which counts up as each one lands */
 const coinImg=(()=>{const c=document.createElement('canvas');c.width=c.height=64;coinDraw(c.getContext('2d'),32,32,28);return c.toDataURL()})();

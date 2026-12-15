@@ -1,0 +1,218 @@
+/* Mo Factory – the play scene.
+
+   Design system for this screen
+   - Sizes are in --u (1/100 of the play column's width, set by MF.Play.fit()), so the factory keeps
+     its proportions on every phone, tablet and desktop.
+   - Every machine is built the same way: a body with a top-left light gradient, an outline in a
+     darker shade of its own colour (--ol), a white shine, and a soft violet shadow underneath.
+   - Radii: --r-s for chips and pills, --r-m for panels and machines, --r-l for the order board.
+   - Type: Lilita One for every number and label. Nothing is smaller than 4u (about 15 px on a phone). */
+#play{--belt:#9aa1b5;--belt2:#454a60;--r-s:calc(var(--u,4px)*2.4);--r-m:calc(var(--u,4px)*4);--r-l:calc(var(--u,4px)*6);
+  --shadow-c:rgba(64,44,110,.22);--cream:#fff6dd;--cream2:#ffe8b3;--gold:#ffb21f;--gold2:#d98200;background:#a8cff5}
+
+/* factory hall */
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.scene-svg{position:absolute;inset:0;width:100%;height:100%}
+#play .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.2))}
+.scene .deco{position:absolute;display:block;filter:drop-shadow(0 4px 0 var(--shadow-c))}
+.scene .deco svg{width:100%;height:100%}
+.d-bunting{left:6%;right:6%;top:9.5%;aspect-ratio:4}.d-lantern{right:3%;top:17%;width:11%;aspect-ratio:1}
+.d-clock{left:3%;top:19%;width:12%;aspect-ratio:1}.d-window{right:2%;top:27%;width:15%;aspect-ratio:1}
+.d-plant{left:1%;bottom:13%;width:14%;aspect-ratio:1}.d-crescent{left:16%;top:11.5%;width:10%;aspect-ratio:1}
+
+/* ---------- header ---------- */
+.phead{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--safeT)) 12px 6px;flex:none;position:relative;z-index:9}
+.hbtn{width:54px;height:54px;flex:none;display:grid;place-items:center;transition:transform .12s;position:relative;padding:0;filter:drop-shadow(0 4px 4px var(--shadow-c))}
+.hbtn:active{transform:scale(.9)}
+.hbtn img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.psign{flex:1;min-width:0;max-width:400px;position:relative;margin:10px auto 0;min-height:46px;align-items:center;background:linear-gradient(var(--cream),var(--cream2));border:4px solid var(--gold);border-radius:18px;box-shadow:0 4px 0 var(--gold2),0 8px 12px var(--shadow-c),inset 0 2px 0 #fff;padding:13px 10px 5px;display:flex;justify-content:center}
+.psign::before,.psign::after{content:"";position:absolute;top:-22px;width:5px;height:20px;background:#8f97b8;border-radius:3px}
+.psign::before{left:16%}.psign::after{right:16%}
+.plv{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:linear-gradient(#6ec1ff,#2f93ee);color:#fff;border:2.5px solid #1b72c8;border-radius:999px;padding:1px 16px 2px;font-size:16px;line-height:1.25;white-space:nowrap;box-shadow:0 3px 0 #125fa8,inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 1.5px 0 rgba(0,0,0,.2)}
+.pname{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.pname i{width:22px;height:22px;flex:none}.pname i .hub{fill:var(--cream)}
+.pname b{font-weight:400;font-size:clamp(15px,4.3vw,22px);line-height:1.08;color:var(--brown);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:center;padding-bottom:2px}
+@media (max-width:430px){.pname i{display:none}.hbtn{width:48px;height:48px}.phead{gap:6px;padding-left:10px;padding-right:10px}.pcoin{padding-right:9px}.pcoin b{font-size:18px}.pcoin .cico{width:26px;height:26px}}
+.pcoin{display:inline-flex;align-items:center;gap:5px;flex:none;background:linear-gradient(#6b4320,#4a2c14);border:3px solid var(--yel);border-radius:999px;padding:3px 12px 3px 3px;box-shadow:0 4px 0 rgba(74,44,20,.45),0 7px 10px var(--shadow-c)}
+.pcoin .cico{width:30px;height:30px}.pcoin b{font-weight:400;font-size:20px;color:#fff;line-height:1}
+
+.pwrap{flex:1;min-height:0;display:flex;justify-content:center;padding-bottom:var(--safeB);position:relative;z-index:1}
+.pcol{--u:4px;height:100%;display:flex;flex-direction:column;position:relative}
+
+/* ---------- order board + Baby Mo ---------- */
+.porder{height:calc(var(--u)*33);display:flex;align-items:flex-end;padding:0 calc(var(--u)*1.5);flex:none;position:relative;z-index:8}
+.pmo{width:calc(var(--u)*22);height:100%;position:relative;flex:none;display:flex;align-items:flex-end;justify-content:center;z-index:2;margin-right:calc(var(--u)*-3);padding:0}
+.pmo img{height:calc(var(--u)*30);max-width:140%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*.6) var(--shadow-c));transform-origin:50% 100%;pointer-events:none}
+.pmo img.p-jump{animation:mojump .7s ease-in-out 2}
+@keyframes mojump{50%{transform:translateY(calc(var(--u)*-3)) scale(1.04)}}
+.bub{position:absolute;left:62%;bottom:88%;z-index:9;background:#fff;border:calc(var(--u)*.6) solid var(--pink);border-radius:var(--r-m);padding:calc(var(--u)*1) calc(var(--u)*2.6);font:400 calc(var(--u)*4.5)/1.15 "Lilita One",sans-serif;color:#d0257a;width:max-content;max-width:calc(var(--u)*70);opacity:0;transform:scale(.5);transform-origin:0 100%;transition:.2s cubic-bezier(.3,1.6,.5,1);pointer-events:none;box-shadow:0 calc(var(--u)*1) calc(var(--u)*1.5) var(--shadow-c);text-align:left}
+.bub.on{opacity:1;transform:scale(1)}
+.ocard{flex:1;min-width:0;height:calc(var(--u)*29);margin-bottom:calc(var(--u)*1);position:relative;display:flex;align-items:center;justify-content:center;
+  background:url(../art/f/board.webp) center/100% 100% no-repeat;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*1.4) var(--shadow-c))}
+.otab{position:absolute;left:50%;top:calc(var(--u)*.5);transform:translateX(-50%);color:#fff;font-size:calc(var(--u)*4.2);line-height:1.2;white-space:nowrap;text-shadow:0 1.5px 0 rgba(0,60,140,.45);z-index:2}
+.olines{display:flex;justify-content:space-evenly;align-items:center;width:100%;padding:calc(var(--u)*4.5) calc(var(--u)*4) 0;position:relative}
+.oline{display:flex;flex-direction:column;align-items:center;position:relative;transition:transform .2s;gap:calc(var(--u)*.4)}
+.oi{width:calc(var(--u)*12.5);height:calc(var(--u)*12.5);display:grid;place-items:center}
+.oi>*{width:100%;height:100%}.oi img{object-fit:contain}
+.onum{font:400 calc(var(--u)*5.4)/1 "Lilita One",sans-serif;color:var(--brown)}
+.onum b{font-weight:400}.onum em{font-style:normal;color:#2f7fd6}
+.oline.done .onum{color:#0e9a6f}
+.oline.done::after{content:"";position:absolute;right:calc(var(--u)*-2);top:calc(var(--u)*-1);width:calc(var(--u)*6);height:calc(var(--u)*6);background:url(../ui/ok.webp) center/contain no-repeat;animation:pop .3s}
+.pat{display:flex;gap:6%;align-items:center;justify-content:center}
+.pat i{width:26%;aspect-ratio:1;border-radius:30%;background:var(--pink);box-shadow:inset 0 calc(var(--u)*-.6) 0 rgba(0,0,0,.15)}.pat i:nth-child(2){background:var(--yel);border-radius:50%}
+.lb2{position:relative;display:block}.lb2 svg{width:100%;height:100%}.lb2 img.top{position:absolute;inset:18%;width:64%;height:64%;object-fit:contain}
+.lbp{display:grid;place-items:end center}.lbp>*{width:100%;height:100%;object-fit:contain;transform:scale(var(--sc));transform-origin:50% 90%}
+
+/* ---------- stage ---------- */
+.pcol{justify-content:center}
+.stage{flex:none;position:relative;display:flex;flex-direction:column;margin-top:calc(var(--u)*var(--gap,0))}
+.pcol.wide .stage{margin-top:0;align-self:center}
+
+/* conveyor: the belt picture in the chosen colour; fruit rides on its top surface */
+.beltrow{height:calc(var(--u)*34);display:flex;align-items:flex-end;padding:0 calc(var(--u)*1) 0 0;flex:none;position:relative}
+.hop{width:calc(var(--u)*19.5);height:calc(var(--u)*26.6);flex:none;position:relative;z-index:7;margin-right:calc(var(--u)*-4.6)}
+.hop img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*1.4) calc(var(--u)*1.2) var(--shadow-c))}
+.hop.run img{animation:rumble .18s linear infinite}
+@keyframes rumble{50%{transform:translateY(calc(var(--u)*-.4))}}
+.belt{flex:1;aspect-ratio:793/201;position:relative;background:center/100% 100% no-repeat;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*1.4) var(--shadow-c))}
+/* faint lines sliding over the top surface while the belt runs */
+.bmove{position:absolute;left:4%;right:4%;top:5%;height:25%;border-radius:calc(var(--u)*2.4) calc(var(--u)*2.4) 0 0;opacity:0;transition:opacity .2s;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 calc(var(--u)*1),transparent calc(var(--u)*1) calc(var(--u)*7.2));background-size:calc(var(--u)*7.2) 100%}
+.belt.run .bmove{opacity:.55;animation:beltu .3s linear infinite}
+@keyframes beltu{to{background-position:calc(var(--u)*7.2) 0}}
+.slots{position:absolute;left:calc(var(--u)*5);right:calc(var(--u)*2.4);bottom:calc(var(--u)*14.2);display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:calc(var(--u)*.3)}
+.slot{width:calc(var(--u)*19);height:calc(var(--u)*20);flex:none}
+.mid{flex:0 1 calc(var(--u)*var(--mid,3));min-height:calc(var(--u)*var(--mid,3));position:relative}
+
+/* ---------- targets ---------- */
+.tgts{height:calc(var(--u)*36);display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);flex:none;position:relative;z-index:2}
+.tgt{flex:1;height:100%;position:relative;transition:transform .15s,filter .15s;max-width:calc(var(--u)*30);padding:0;transform-origin:50% 100%}
+.tgt.hover{transform:scale(1.05);filter:brightness(1.08)}
+.tgt.want{animation:want .9s ease-in-out infinite}
+@keyframes want{50%{transform:scale(1.06);filter:drop-shadow(0 0 calc(var(--u)*2.4) #fff) brightness(1.1)}}
+.tgt.chomp{animation:chomp .38s}
+@keyframes chomp{35%{transform:scale(1.08,.9)}70%{transform:scale(.97,1.05)}}
+.tgt.nope{animation:shake .4s}
+
+/* sorting bin: the bin picture, the rule's icon on its white plate, the count on its dark pill.
+   --px/--py/--pw/--ph say where the plate sits in each colour's picture (percent). */
+.bin{flex:none;height:auto;width:calc(var(--u)*var(--bw,23.4));aspect-ratio:798/1087;--px:21.8;--py:29.8;--pw:55.8;--ph:35;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*1.3) var(--shadow-c))}
+.b-yellow{--px:20.3;--py:31.3;--pw:58.9;--ph:35.7}.b-green{--px:21.6;--py:31.4;--pw:56.2;--ph:35.5}.b-orange{--px:21.4;--py:30;--pw:56.9;--ph:35.7}
+.b-purple{--px:21.4;--py:29;--pw:56;--ph:34.6}.b-blue{--px:19.6;--py:31.2;--pw:59.2;--ph:35.5}
+.k2 .bin{--bw:27}.k3 .bin{--bw:26}
+.binimg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.bin .plate{position:absolute;left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--pw)*1%);height:calc(var(--ph)*1%);pointer-events:none}
+.bin .plate>*{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain}
+.bin .cnt{position:absolute;left:calc(var(--px)*1%);width:calc(var(--pw)*1%);top:calc((var(--py) + var(--ph) + 3.2)*1%);height:13.6%;display:grid;place-items:center;grid-auto-flow:column;justify-content:center;
+  color:#fff;font:400 calc(var(--u)*4.4)/1 "Lilita One",sans-serif;white-space:nowrap;pointer-events:none;text-shadow:0 1.5px 0 rgba(0,0,0,.35)}
+.cnt i{font-style:normal}
+.bin .mouth{position:absolute;left:22%;right:22%;top:4%;height:12%}
+.bin.hover,.bin.want{filter:drop-shadow(0 0 calc(var(--u)*2) #fff) brightness(1.07)}
+.bin.full .cnt{color:#b7ffcf}
+/* correct item: the bin's rim and lights flash */
+.bin.chomp .binimg{animation:binglow .42s}
+@keyframes binglow{40%{filter:brightness(1.35) drop-shadow(0 0 calc(var(--u)*2.4) #fff7b0)}}
+.cnt{background:var(--brown);color:#fff;border-radius:999px;padding:0 calc(var(--u)*3);font:400 calc(var(--u)*4.4)/1.5 "Lilita One",sans-serif;white-space:nowrap;pointer-events:none}
+.bin .cnt{background:none;padding:0;border-radius:0}
+
+
+/* packing box, share basket, machines */
+.bigbox,.share,.stn{display:grid;place-items:center;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*1.2) var(--shadow-c))}
+.bigbox>.box-img,.share>img,.stn>.stn-img{position:absolute;left:0;top:0;width:100%;height:100%}
+.share>img{object-fit:contain}
+.tgts.order{gap:calc(var(--u)*6);height:calc(var(--u)*44)}
+.tgts.order .bigbox{flex:none;width:calc(var(--u)*44);height:calc(var(--u)*35.7);align-self:flex-end;max-width:none}
+.tgts.order .share,.tgts.pattern .share{flex:none;width:calc(var(--u)*28);height:calc(var(--u)*30)}
+.bigbox .mouth,.share .mouth,.stn .mouth{position:absolute;left:30%;right:30%;top:36%;height:14%}
+.ghosts:empty{display:none}
+/* what the box still needs, shown as a row of shadows above it that fill in as items arrive */
+.ghosts{position:absolute;left:4%;right:4%;top:calc(var(--u)*-7.5);height:calc(var(--u)*9);display:flex;align-items:center;justify-content:center;gap:1.5%;pointer-events:none;background:rgba(255,255,255,.88);border-radius:999px;padding:0 4%;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*1) var(--shadow-c)}
+.ghosts i{flex:0 1 calc(var(--u)*7.4);aspect-ratio:1;display:block;filter:brightness(0);opacity:.18;transition:.2s}
+.ghosts i>*{width:100%;height:100%}
+.ghosts i.in{filter:none;opacity:1;animation:pop .3s}
+.bigbox.closed .open{opacity:0}.bigbox.closed .shut{opacity:1}
+.bigbox.closed .ghosts{opacity:0}
+.share .cnt{position:absolute;right:calc(var(--u)*-1);top:calc(var(--u)*1);margin:0;background:var(--pink);border:calc(var(--u)*.5) solid #fff}
+.stn .step{position:absolute;left:0;top:-6%;z-index:2;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:50%;background:linear-gradient(#6ec1ff,#2f93ee);border:calc(var(--u)*.6) solid #fff;font:400 calc(var(--u)*4.6)/1.3 "Lilita One",sans-serif;color:#fff;display:grid;place-items:center;box-shadow:0 calc(var(--u)*.6) 0 #125fa8}
+.stn.busy .on{opacity:1}.stn.busy .off{opacity:0}
+.stn.busy .stn-img{animation:rumble .16s linear infinite}
+.stn.ding{animation:chomp .4s}
+.tgts.produce{align-items:center}
+.tgts.produce .tgt,.outs .out{flex:none;width:calc(var(--u)*var(--tw,22));height:calc(var(--u)*var(--tw,22)*.74);max-width:none}
+.tgts.produce.k2,.outs.k2,.tgts.produce.k3,.outs.k3{--tw:28}.tgts.produce.k4,.outs.k4{--tw:23}.tgts.produce.k5,.outs.k5{--tw:18.6}
+.outs{position:absolute;left:0;right:0;bottom:calc(var(--u)*-2);height:calc(var(--u)*21);display:flex;justify-content:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5)}
+.outs .out{height:auto;position:relative}
+.out:not(.none)::after{content:"";position:absolute;left:8%;right:8%;bottom:calc(var(--u)*-1.2);aspect-ratio:240/125;background:url(../art/f/dish.webp) center/contain no-repeat;filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*.8) var(--shadow-c))}
+
+/* pattern tray */
+.tray{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:calc(var(--u)*1);padding:calc(var(--u)*1.8);background:linear-gradient(var(--cream),var(--cream2));border:calc(var(--u)*.9) solid var(--gold);border-radius:var(--r-m);box-shadow:0 calc(var(--u)*1) 0 var(--gold2),0 calc(var(--u)*2.2) calc(var(--u)*2) var(--shadow-c);height:auto;max-width:none;flex:none}
+.tray.hover,.tray.want,.tray.chomp,.tray.nope{transform:translate(-50%,-50%) scale(1.04)}
+.cell{width:min(calc(var(--u)*13),calc(var(--u)*86/var(--n)));aspect-ratio:1;background:#fff;border-radius:var(--r-s);display:grid;place-items:center;box-shadow:inset 0 calc(var(--u)*-.6) 0 rgba(74,44,110,.12)}
+.cell>*{width:86%;height:86%;object-fit:contain}
+.cell.blank{background:rgba(255,255,255,.6);border:calc(var(--u)*.5) dashed #c9a86a}
+.cell.blank b{font:400 calc(var(--u)*6)/1 "Lilita One",sans-serif;color:#c9a86a;display:grid;place-items:center}
+.cell.blank.next{border-color:var(--pink);background:#fff;animation:pulse 1s ease-in-out infinite}.cell.blank.next b{color:var(--pink)}
+.tray.full{animation:trayok .6s}
+@keyframes trayok{40%{transform:translate(-50%,-50%) scale(1.08) rotate(-2deg)}}
+
+/* ---------- delivery lane ---------- */
+.lane{height:calc(var(--u)*19);position:relative;flex:none}
+.lbelt{position:absolute;left:calc(var(--u)*2);right:calc(var(--u)*27);bottom:calc(var(--u)*1.6);aspect-ratio:677/143;display:block;background:url(../art/f/lane.webp) center/100% 100% no-repeat;filter:drop-shadow(0 calc(var(--u)*1.4) calc(var(--u)*1.2) var(--shadow-c))}
+.truck{position:absolute;right:calc(var(--u)*.5);bottom:calc(var(--u)*.6);width:calc(var(--u)*29);height:calc(var(--u)*19.5);transition:transform 1.3s cubic-bezier(.6,0,.9,.5);z-index:2}
+.truck img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*1.2) calc(var(--u)*1) var(--shadow-c))}
+.truck b{position:absolute;left:-6%;top:2%;min-width:calc(var(--u)*6.6);height:calc(var(--u)*6.6);padding:0 calc(var(--u)*1.2);border-radius:999px;background:#fff;font:400 calc(var(--u)*4.2)/1.55 "Lilita One",sans-serif;color:#0e9a6f;text-align:center;box-shadow:0 calc(var(--u)*.5) 0 rgba(0,0,0,.18)}
+.truck.bump{animation:chomp .35s}
+.truck.go{transform:translateX(120vw)}.truck.go img{animation:rumble .14s linear infinite}
+.cr{position:absolute;bottom:calc(var(--u)*10.5);width:calc(var(--u)*10);height:calc(var(--u)*7.4);margin-left:calc(var(--u)*-5);transition:transform .85s linear;animation:pop .25s;z-index:1}
+.cr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*.5) var(--shadow-c))}
+
+/* ---------- three-star bar ---------- */
+.pprog{height:calc(var(--u)*10);position:relative;flex:none;width:calc(var(--u)*62);align-self:center;display:flex;align-items:center}
+.pbar2{display:block;width:100%;height:calc(var(--u)*5);border-radius:999px;background:#5d6384;border:calc(var(--u)*.8) solid #fff;box-shadow:0 calc(var(--u)*1) calc(var(--u)*1.2) var(--shadow-c),inset 0 calc(var(--u)*.8) 0 rgba(0,0,0,.22);overflow:hidden}
+.pbar2 i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(#7af08f,#2fc45c);box-shadow:inset 0 calc(var(--u)*.7) 0 rgba(255,255,255,.5);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+.pprog em{position:absolute;top:50%;width:calc(var(--u)*9);height:calc(var(--u)*9);margin:calc(var(--u)*-4.7) 0 0 calc(var(--u)*-4.5);background:url(../art/f/star-grey.webp) center/contain no-repeat;filter:drop-shadow(0 calc(var(--u)*.5) 0 rgba(0,0,0,.18));transition:transform .25s}
+.pprog .s1{left:33.3%}.pprog .s2{left:66.6%}.pprog .s3{left:97%}
+.pprog em.on{background-image:url(../art/f/star.webp);animation:starpop .5s cubic-bezier(.3,1.8,.5,1)}
+.pprog em.lost{opacity:.55}
+@keyframes starpop{40%{transform:scale(1.45) rotate(-12deg)}}
+
+/* ---------- items ---------- */
+.items{position:absolute;inset:0;pointer-events:none;z-index:6}
+.it{position:absolute;left:0;top:0;width:calc(var(--u)*20);height:calc(var(--u)*20);margin:calc(var(--u)*-10) 0 0 calc(var(--u)*-10);pointer-events:auto;touch-action:none;cursor:grab;will-change:transform;transition:opacity .2s}
+.it.in{opacity:0}
+.vis{display:block;width:100%;height:100%;transform:scale(var(--sc));transform-origin:50% 88%;transition:transform .16s,opacity .2s,filter .16s;position:relative;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*1) calc(var(--u)*.5) var(--shadow-c))}
+.vis>img,.vis>svg{width:100%;height:100%;object-fit:contain}
+.it.held .vis{transform:scale(calc(var(--sc)*1.08))}
+.it.drag{z-index:20;cursor:grabbing}
+.it.drag .vis{transform:scale(calc(var(--sc)*1.2)) rotate(-4deg);filter:drop-shadow(0 calc(var(--u)*3.5) calc(var(--u)*1.6) rgba(64,44,110,.38))}
+.it.sel{z-index:10}
+.it.sel::before{content:"";position:absolute;inset:4%;border-radius:50%;border:calc(var(--u)*1) dashed #fff;animation:spin 5s linear infinite;filter:drop-shadow(0 0 calc(var(--u)*1) var(--pink))}
+.it.sel .vis{animation:bounce .7s ease-in-out infinite}
+.it.gone .vis{transform:scale(.15);opacity:0;transition:.24s}
+.it.wob .vis{animation:wob .45s}
+@keyframes wob{25%{transform:scale(var(--sc)) rotate(-12deg)}75%{transform:scale(var(--sc)) rotate(12deg)}}
+.it.pop .vis{animation:itpop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes itpop{from{transform:scale(.2)}}
+.spk{position:absolute;width:16%;height:16%;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.2s ease-in-out infinite}
+.spk.a{left:8%;top:14%}.spk.b{right:6%;top:30%;animation-delay:.4s;width:12%;height:12%}.spk.c{left:24%;bottom:10%;animation-delay:.8s;width:11%;height:11%}
+@keyframes twinkle{0%,100%{transform:scale(.3);opacity:.3}50%{transform:scale(1.1);opacity:1}}
+.vis.clean>img{filter:brightness(1.1) saturate(1.15)}
+.crate{position:absolute;inset:6% 0 4% 0;background:linear-gradient(#f6d39a,#e2a55c);border:calc(var(--u)*.6) solid #c98f45;border-radius:calc(var(--u)*3);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2%;padding:5%;box-shadow:inset 0 calc(var(--u)*1) 0 rgba(255,255,255,.4)}
+.crate i{width:44%;aspect-ratio:1;display:block}.crate.n1 i{width:66%}.crate.n5 i,.crate.n6 i{width:29%}
+.crate i>*{width:100%;height:100%;object-fit:contain}
+.ocard .crate,.gi .crate{position:relative;inset:auto;width:100%;height:100%}
+
+/* ---------- wide screens: order board beside the factory ---------- */
+.pcol.wide{flex-direction:row;align-items:stretch}
+.pcol.wide .porder{width:calc(var(--u)*38);height:auto;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:0 calc(var(--u)*2)}
+.pcol.wide .pmo{width:100%;height:calc(var(--u)*30);flex:none;margin:0}
+.pcol.wide .ocard{flex:none;width:100%;height:auto;aspect-ratio:910/398;padding:0;margin:0}
+.pcol.wide .oi{width:calc(var(--u)*6.6);height:calc(var(--u)*6.6)}.pcol.wide .onum{font-size:calc(var(--u)*3.4)}
+.pcol.wide .otab{font-size:calc(var(--u)*2.4);top:calc(var(--u)*.2)}
+.pcol.wide .olines{padding:calc(var(--u)*2.4) calc(var(--u)*2.5) 0}
+.pcol.wide .bub{left:16%;bottom:auto;top:calc(var(--u)*-5);max-width:calc(var(--u)*84);transform-origin:20% 100%}
+.pcol.wide .stage{width:calc(var(--u)*100);flex:none}
+@media (min-width:700px) and (min-height:700px){.hbtn{width:68px;height:68px}.psign{max-width:520px;padding:18px 16px 8px;border-radius:22px}.plv{font-size:20px;top:-17px;padding:2px 22px 3px}.pname b{font-size:28px}.pname i{width:28px;height:28px}.pcoin b{font-size:26px}.pcoin .cico{width:38px;height:38px}.pcoin{padding:4px 16px 4px 4px}.phead{padding-left:20px;padding-right:20px;gap:14px}}
+@media (max-height:480px){.phead{padding-top:calc(4px + var(--safeT));padding-bottom:2px}.hbtn{width:44px;height:44px}.psign{max-width:340px;margin-left:auto;margin-right:auto;padding:10px 10px 3px}.pname b{font-size:17px}}
+
+.calm .tgt.want,.calm .it.sel .vis,.calm .spk,.calm .hop.run img,.calm .stn.busy .stn-img,.calm .cell.blank.next{animation:none!important}

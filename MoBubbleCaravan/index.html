@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mo Bubble Caravan – Islamic Bubble Game for Kids | Mo Games</title>
+<meta name="description" content="Mo Bubble Caravan: a free Islamic bubble game for kids aged 3+. A caravan of bubbles rolls along the desert road. Shoot bubbles to make 3 of one colour and pop them before they reach the tent! Start with Bismillah, finish with Alhamdulillah. No ads, no data collected. English and Bahasa Indonesia.">
+<meta name="keywords" content="Islamic bubble game, Muslim kids game, bubble game for kids, game gelembung anak, game anak muslim, game edukasi islami, aplikasi anak islami">
+<link rel="canonical" href="https://roisa.github.io/app-ayah/MoBubbleCaravan/">
+<meta name="theme-color" content="#f0a040">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mo Bubble Caravan – Islamic Bubble Game for Kids">
+<meta property="og:description" content="Stop the rolling bubble caravan! Match 3 colours to pop them. Start with Bismillah, finish with Alhamdulillah. No ads.">
+<meta property="og:url" content="https://roisa.github.io/app-ayah/MoBubbleCaravan/">
+<meta property="og:image" content="https://roisa.github.io/app-ayah/MoBubbleCaravan/icons/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="../NurConnect/fonts/fonts.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mo Bubble Caravan","alternateName":"Mo Bubble Caravan – Karavan Gelembung Islami","url":"https://roisa.github.io/app-ayah/MoBubbleCaravan/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","inLanguage":["en","id"],"description":"Islamic bubble game for kids aged 3+. No ads, no data collected.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"IBRAZ Group (Mo Games)"}}
+</script>
+<style>
+:root{--or:#ffa51f;--ink:#3a2410;--ink2:#7a5a3a;--yel:#ffc928;--yel2:#f5a800;--pink:#ff5fa8;--grn:#22c08d;--brown:#4a2c14;
+  --shadow:0 6px 0 rgba(176,92,0,.25),0 14px 30px rgba(140,70,0,.18);--safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{background:var(--or);color:var(--ink);font:600 17px/1.4 "Baloo 2",-apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+img{-webkit-user-drag:none}
+.fun{font-family:"Lilita One","Baloo 2",sans-serif;font-weight:400;letter-spacing:.01em}
+.ar{font-family:"Baloo Bhaijaan 2","Baloo 2",sans-serif;direction:rtl}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;overflow:hidden}
+.scr.on{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.bgdeco{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.bgdeco i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+
+/* round buttons (owner's 3D icons) */
+.rb{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px var(--yel),0 5px 0 rgba(176,92,0,.25);display:grid;place-items:center;flex:none;transition:transform .15s;position:relative}
+.rb:active{transform:scale(.9)}
+.rb img.ico{width:66%;height:66%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.12))}
+.rb.mus .moff{display:none}.rb.mus.off .mon{display:none}.rb.mus.off .moff{display:block}
+.rb.mus:not(.off) img.mon{animation:note 1s ease-in-out infinite alternate}
+@keyframes note{to{transform:rotate(-10deg) scale(1.08)}}
+.rb svg{width:30px;height:30px}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(12px + var(--safeT)) 16px 8px;flex:none}
+.bar h2{color:#fff;font-size:clamp(24px,5vw,34px);text-shadow:0 3px 0 rgba(176,92,0,.35);margin-right:auto;line-height:1.1}
+.sp{flex:1}
+.hold .ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ff5fa8 var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);pointer-events:none}
+.tip{position:absolute;top:110%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:800;border-radius:10px;padding:4px 10px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+.tip.on{opacity:1}
+
+/* ---------- home ---------- */
+#home .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;color:#fff}
+#home .mo{height:clamp(100px,19vh,170px);width:auto;filter:drop-shadow(0 8px 10px rgba(120,60,0,.3));animation:wave 3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wave{50%{transform:rotate(-4deg) translateY(-6px)}}
+#home h1{font-size:clamp(36px,8.5vw,60px);line-height:1;text-shadow:0 4px 0 rgba(176,92,0,.35);margin-top:4px}
+#home h1 span{display:inline-block;animation:hop 2.4s ease-in-out infinite}
+#home h1 span:nth-child(2){animation-delay:.15s}#home h1 span:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+#home .tag{font-weight:800;opacity:.95;font-size:clamp(14px,2.4vw,18px)}
+.pchip{margin-top:8px;display:inline-block;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:700;font-size:clamp(13px,2.4vw,15px);box-shadow:0 3px 0 rgba(176,92,0,.2)}
+.pchip:empty{display:none}
+.pchip b{color:#0e9a6f}
+.pchip img{width:20px;height:20px;vertical-align:-4px}
+.modes{display:flex;justify-content:center;gap:clamp(14px,3vw,28px);padding:clamp(12px,2.6vh,26px) 16px 8px;flex-wrap:wrap}
+.mode{width:min(42vw,290px);aspect-ratio:1/1.1;background:#fff;border-radius:44px;padding:9px;box-shadow:var(--shadow);display:flex;flex-direction:column;animation:bob 2.8s ease-in-out infinite;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.mode.e{animation-delay:-1.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-1.5deg)}75%{transform:translateY(-3px) rotate(1.5deg)}}
+.mode:active{transform:scale(.95)}
+.mode .in{flex:1;border-radius:36px;position:relative;overflow:hidden;display:grid;place-items:center}
+.mode.a .in{background:linear-gradient(160deg,#4fd1a5,#13a876)}
+.mode.e .in{background:linear-gradient(160deg,#7d6bff,#4a3bd6)}
+.mode canvas{width:78%;aspect-ratio:1;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.mode .lbl{font:400 clamp(22px,4.4vw,34px)/1 "Lilita One",sans-serif;color:var(--ink);padding:10px 6px 4px;text-align:center}
+.mode .lbl small{display:block;font:800 clamp(12px,2vw,15px) "Baloo 2",sans-serif;color:var(--ink2);margin-top:2px}
+.mode .badge{position:absolute;left:10px;top:10px;background:#fff;border-radius:14px;padding:2px 10px;font:400 15px "Lilita One",sans-serif;color:#0e9a6f;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.mode .badge img{width:18px;height:18px;vertical-align:-3px}
+.mode.pick{animation:picked .55s cubic-bezier(.3,1.6,.5,1) forwards;z-index:2}
+@keyframes picked{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-3deg)}60%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1.12) rotate(0)}}
+.age{display:flex;justify-content:center;gap:0;margin:6px auto 0;background:rgba(255,255,255,.35);border-radius:999px;padding:5px;width:max-content;max-width:calc(100vw - 32px)}
+.age button{border-radius:999px;padding:8px clamp(12px,3vw,22px);font:400 clamp(16px,3.6vw,20px) "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(176,92,0,.35);transition:.2s}
+.age button small{display:block;font:800 12px/1 "Baloo 2",sans-serif;opacity:.9;text-shadow:none}
+.age button.on{background:#fff;color:#d07a00;text-shadow:none;box-shadow:0 4px 0 rgba(176,92,0,.25)}
+.homeFoot{text-align:center;padding:12px 16px calc(18px + var(--safeB))}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 22px 8px 10px;box-shadow:var(--shadow);font:400 21px "Lilita One",sans-serif;color:#c2367a;transition:transform .15s}
+.pill:active{transform:scale(.94)}
+.pill img{width:40px;height:40px;object-fit:contain}
+.legal{color:#fff;opacity:.85;font-size:13px;font-weight:700;margin-top:14px}
+@media (orientation:landscape) and (max-height:560px){#home .mo{height:84px}#home h1{font-size:36px}.mode{width:min(30vw,220px)}.modes{padding-top:8px}}
+
+/* ---------- level map ---------- */
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:16px 12px;padding:10px 16px calc(24px + var(--safeB));max-width:760px;margin:0 auto;width:100%}
+.lv{aspect-ratio:1;border-radius:30px;background:radial-gradient(circle at 35% 28%,#ffe98a,#ffc928 55%,#f5a800);box-shadow:inset 0 -6px 0 rgba(176,92,0,.25),0 5px 0 rgba(176,92,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 34px/1 "Lilita One",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(176,92,0,.45);transition:transform .15s;position:relative}
+.lv:active{transform:scale(.92)}
+.lv .st{display:flex;gap:1px;margin-top:4px}
+.lv .st i{width:17px;height:17px;background:url(ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.6) opacity(.55)}
+.lv .st i.on{filter:none}
+.lv.cur{background:radial-gradient(circle at 35% 28%,#8ff0c8,#38d39f 55%,#13a876);animation:pulse 1.6s ease-in-out infinite}
+.lv.lock{background:#fff3df;box-shadow:inset 0 -6px 0 rgba(176,92,0,.12),0 5px 0 rgba(176,92,0,.18);color:#e8c999;text-shadow:none}
+.lv.lock img{width:44%;opacity:.75}
+.lv.gift::after{content:"";position:absolute;right:-8px;top:-10px;width:34px;height:34px;background:url(ui/gift.webp) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.mapsum{color:#fff;text-align:center;font-weight:800;padding:0 16px 4px}
+.mapsum img{width:22px;height:22px;vertical-align:-5px}
+
+.mode.a .in{background:linear-gradient(160deg,#5fb8ff,#2f6bff)}
+.mode.e .in{background:linear-gradient(160deg,#c77dff,#7a3bd6)}
+
+/* ---------- game ---------- */
+/* the garden scene behind every screen */
+.scene{position:fixed;inset:0;z-index:-3;background:#7cc8ff url(art/bg-portrait.webp) center bottom/cover no-repeat}
+@media (orientation:landscape){.scene{background-image:url(art/bg-landscape.webp)}}
+.deco{position:fixed;pointer-events:none;z-index:-1;filter:drop-shadow(0 4px 6px rgba(0,60,0,.25))}
+.deco.bl{left:-14px;bottom:-10px;width:min(30vw,230px)}.deco.br{right:-14px;bottom:-10px;width:min(30vw,230px);transform:scaleX(-1)}
+.deco.vl{left:-8px;top:-8px;width:min(22vw,150px)}.deco.vr{right:-8px;top:-8px;width:min(22vw,150px)}
+.soapf{position:absolute;pointer-events:none;z-index:0;opacity:.85;animation:soapUp linear infinite}
+@keyframes soapUp{0%{transform:translate(0,0) scale(.7);opacity:0}10%{opacity:.85}90%{opacity:.85}100%{transform:translate(30px,-110vh) scale(1);opacity:0}}
+.scr .bar h2,.mapsum,#home .tag,.legal{text-shadow:0 2px 4px rgba(0,50,110,.6),0 0 2px rgba(0,50,110,.5)}
+#home .logo{display:block;width:min(88vw,500px);max-height:25vh;object-fit:contain;margin:0 auto;filter:drop-shadow(0 8px 10px rgba(0,40,90,.3));animation:wave 3s ease-in-out infinite;transform-origin:50% 90%}
+#home h1{margin:0}
+/* Mo leaning beside the logo */
+.htop{display:flex;align-items:center;justify-content:center;gap:0;width:100%;max-width:600px;margin:0 auto}
+.htop .hmo{height:min(26vh,210px);width:auto;flex:none;margin-right:-4%;filter:drop-shadow(0 6px 8px rgba(0,40,0,.3));animation:wave 3s ease-in-out infinite;transform-origin:50% 95%;position:relative;z-index:1}
+.htop h1{flex:1;min-width:0}
+#home .htop .logo{width:100%;max-width:420px;max-height:24vh}
+@media (orientation:landscape) and (max-height:560px){.htop .hmo{height:110px}#home .htop .logo{max-height:110px}}
+/* ===== Bubble Caravan (a chain of bubbles rolling along a track) ===== */
+.mode.z .in{background:linear-gradient(160deg,#ffc46b,#f07a2a)}
+.mode.z{animation-delay:-.7s}
+.mode .in img.cardart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mode .in .badge{z-index:2}
+#zgame{background:none}
+.scene.sk-caravan{background:#f3c96a url(art/caravan/bg-portrait.webp) center/cover no-repeat}
+@media (orientation:landscape){.scene.sk-caravan{background-image:url(art/caravan/bg-landscape.webp)}}
+#zBadge{position:relative;flex:none;width:clamp(46px,12vw,58px);aspect-ratio:520/509;background:url(art/caravan/badge.webp) center/contain no-repeat;display:grid;place-items:center;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+#zBadge b{font:400 clamp(20px,5.4vw,26px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px #6b3a10;paint-order:stroke fill;text-shadow:0 2px 0 #6b3a10}
+#zProg{position:relative;flex:1;max-width:300px;min-width:110px;height:auto;aspect-ratio:520/125;margin-top:10px;background:url(art/caravan/bar.webp) center/100% 100% no-repeat;display:block;gap:0}
+#zProg .fillw{position:absolute;left:12.5%;right:12.5%;top:27%;bottom:27%}
+#zFill{position:absolute;left:0;top:0;bottom:0;width:0;border:solid transparent;border-width:0 6px;border-image:url(art/caravan/bar-fill.webp) 0 46 fill / 0 6px stretch;transition:width .35s}
+#zCamel{position:absolute;bottom:38%;left:12.5%;height:150%;width:auto;transform:translateX(-50%);transition:left .35s;animation:camelBob .5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+@keyframes camelBob{to{transform:translate(-50%,-6%) rotate(-3deg)}}
+#zMoBox{height:62px}
+#zgame .bar{padding:calc(8px + var(--safeT)) 12px 4px;gap:clamp(6px,1.6vw,12px);position:relative;z-index:2}
+#zgame .rb{width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px)}
+#zProg{flex:1;max-width:280px;display:flex;align-items:center;gap:4px;min-width:90px}
+#zProg img{width:40px;height:40px;object-fit:contain;flex:none}
+#zProg i{flex:1;height:18px;border-radius:99px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 3px #4a2c14;overflow:hidden;position:relative}
+#zProg b{position:absolute;left:3px;top:3px;bottom:3px;width:0;border-radius:99px;background:linear-gradient(#8ff07c,#28b44a);transition:width .3s}
+#zMoBox{position:relative;flex:none;height:56px}
+#zMoBox .gmo{height:100%}
+#zbub{left:auto;right:10%;bottom:auto;top:100%;transform-origin:100% 0}
+#zArea{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 6px calc(6px + var(--safeB))}
+#zwrap{position:relative;flex:none}
+#zc{display:block;touch-action:none}
+/* idle hint: the cards take turns to wiggle and a hand taps on them */
+.mode{position:relative}
+.tapHand{position:absolute;right:6%;bottom:22%;width:clamp(54px,14vw,84px);z-index:3;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.mode.nudge{animation:nudge 1.6s ease-in-out infinite!important;box-shadow:0 0 0 6px #fff7a0,0 0 26px 10px rgba(255,236,120,.9),var(--shadow)}
+.mode.nudge .tapHand{animation:handTap 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:scale(1) rotate(0)}12%{transform:scale(1.07) rotate(-3deg)}24%{transform:scale(1.07) rotate(3deg)}36%{transform:scale(1.04) rotate(-1deg)}48%{transform:scale(1) rotate(0)}}
+@keyframes handTap{0%{opacity:0;transform:translate(30px,40px) rotate(-14deg)}20%{opacity:1;transform:translate(0,0) rotate(-14deg)}35%{transform:translate(0,0) rotate(-14deg) scale(.82)}50%{opacity:1;transform:translate(0,0) rotate(-14deg) scale(1)}70%,100%{opacity:0;transform:translate(12px,18px) rotate(-14deg)}}
+@media (prefers-reduced-motion:reduce){.mode.nudge,.mode.nudge .tapHand{animation:none}.mode.nudge .tapHand{opacity:1}}
+.howto{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:16px auto 0;padding:0 12px;max-width:520px}
+.howto .mp{height:clamp(120px,22vh,170px);width:auto;flex:none;filter:drop-shadow(0 6px 6px rgba(0,40,0,.3))}
+.htips{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
+.htip{display:flex;align-items:center;gap:6px;height:50px;padding:0 18px 0 6px;background:center/100% 100% no-repeat;font:400 clamp(16px,4vw,19px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:1px rgba(74,44,20,.6);paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap}
+.htip img{width:42px;height:42px;object-fit:contain;flex:none}
+.htip.p{background-image:url(art/badge-purple.webp)}.htip.g{background-image:url(art/badge-green.webp)}.htip.o{background-image:url(art/badge-orange.webp)}
+#game{background:none}
+/* world backgrounds (until the owner's art for each world arrives) */
+.scene.sk-jewel,.world.sk-jewel{background:radial-gradient(120% 80% at 50% 10%,#9a7bff 0%,#5236c4 45%,#1e1260 100%)}
+.scene.sk-dino,.world.sk-dino{background:linear-gradient(180deg,#ffe0a0 0%,#ffb35c 40%,#d9803e 70%,#6f9a3c 100%)}
+.scene.sk-fruit,.world.sk-fruit{background:linear-gradient(180deg,#c4f3ff 0%,#a8e886 50%,#4fae3c 100%)}
+.scene.sk-ocean,.world.sk-ocean{background:linear-gradient(180deg,#9aeaff 0%,#2ea8e8 40%,#1460b0 80%,#0b3a78 100%)}
+.scene.sk-space,.world.sk-space{background:radial-gradient(130% 90% at 30% 10%,#5a48c0 0%,#241c78 50%,#0b0930 100%)}
+.world.sk-classic{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(120,220,120,.45))}
+.scene:not(.sk-classic)~.deco{display:none}
+/* world map */
+#worlds{max-width:620px;margin:0 auto;padding:4px 14px calc(30px + var(--safeB))}
+.world{position:relative;border-radius:36px;margin:0 0 22px;padding:12px 12px 6px;box-shadow:0 6px 0 rgba(0,40,80,.18),inset 0 0 0 4px rgba(255,255,255,.5);overflow:hidden}
+.wh{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border-radius:26px;padding:6px 14px 6px 6px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.wh canvas{width:66px;height:66px;flex:none}
+.wh b{display:block;font:400 clamp(20px,5vw,26px)/1.05 "Lilita One",sans-serif;color:var(--ink)}
+.wh small{display:block;font-weight:800;color:var(--ink2);font-size:13px}
+.wh .ws{margin-left:auto;font:400 18px "Lilita One",sans-serif;color:#d07a00;white-space:nowrap}
+.wh .ws img{width:22px;height:22px;vertical-align:-4px}
+.path{position:relative;height:calc(10 * 82px + 20px)}
+.path i.dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.path .lv{position:absolute;width:72px;height:72px;margin-left:-36px}
+.world.lock .path,.world.lock .wh canvas{filter:grayscale(.8) opacity(.6)}
+.wlock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:24px;padding:10px 18px;text-align:center;font:400 18px "Lilita One",sans-serif;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18);z-index:2;width:max-content;max-width:80%}
+.wlock img{width:44px;height:44px;display:block;margin:0 auto 4px}
+/* ===== the owner's UI kit (art/ui) ===== */
+/* world backgrounds behind the board */
+.scene.sk-jewel{background:#4a2fb8 url(art/skins/jewel/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-dino{background:#9bd06a url(art/skins/dino/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-fruit{background:#8ed06a url(art/skins/fruit/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-ocean{background:#2ea8e8 url(art/skins/ocean/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-space{background:#241c78 url(art/skins/space/bg-portrait.webp) center bottom/cover no-repeat}
+@media (orientation:landscape){.scene.sk-jewel{background-image:url(art/skins/jewel/bg-landscape.webp)}.scene.sk-dino{background-image:url(art/skins/dino/bg-landscape.webp)}
+ .scene.sk-fruit{background-image:url(art/skins/fruit/bg-landscape.webp)}.scene.sk-ocean{background-image:url(art/skins/ocean/bg-landscape.webp)}.scene.sk-space{background-image:url(art/skins/space/bg-landscape.webp)}}
+/* world map: one painted map per world, level buttons on its stepping stones */
+#worlds{max-width:520px;padding:6px 12px calc(30px + var(--safeB))}
+.world{background:none!important;box-shadow:none;padding:0;border-radius:0;overflow:visible;margin:0 0 26px}
+.wban{position:relative;width:94%;margin:0 auto;aspect-ratio:700/188;background:url(art/ui/banner.webp) center/100% 100% no-repeat;z-index:3;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.wban b{font:400 clamp(20px,5.6vw,30px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px #8a1c1c;paint-order:stroke fill;text-shadow:0 3px 0 #8a1c1c;margin-top:-4%;padding:0 24%;text-align:center}
+.wban img.em{position:absolute;left:-3%;top:50%;transform:translateY(-58%);width:24%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.wban .ws{position:absolute;right:-2%;top:50%;transform:translateY(-60%);background:#fff;border-radius:999px;padding:3px 10px 3px 4px;font:400 16px "Lilita One",sans-serif;color:#d07a00;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:2px}
+.wban .ws img{width:24px;height:24px}
+.wmap{position:relative;width:100%;aspect-ratio:2/3;margin-top:-7%;border-radius:30px;background:center/cover no-repeat;box-shadow:0 0 0 5px #fff3d6,0 0 0 8px var(--brown),0 10px 0 6px rgba(0,40,80,.25)}
+.world.lock .wmap{filter:grayscale(.75) brightness(.85)}
+.world .path{display:none}
+.lvn{position:absolute;width:15.5%;aspect-ratio:200/209;transform:translate(-50%,-66%);background:center/contain no-repeat;display:grid;place-items:center;padding-bottom:4%;
+  font:400 clamp(20px,5.4vw,30px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px rgba(74,44,20,.85);paint-order:stroke fill;text-shadow:0 3px 0 rgba(74,44,20,.6);transition:transform .15s}
+.lvn:active{transform:translate(-50%,-66%) scale(.9)}
+.lvn.open{background-image:url(art/ui/lv-open.webp)}.lvn.done{background-image:url(art/ui/lv-done.webp)}.lvn.lock{background-image:url(art/ui/lv-lock.webp);color:transparent;-webkit-text-stroke:0;text-shadow:none}
+.lvn.cur{background-image:url(art/ui/lv-cur.webp);animation:curGlow 1.4s ease-in-out infinite}
+@keyframes curGlow{0%,100%{filter:drop-shadow(0 0 4px #fff7a0) drop-shadow(0 0 10px #c8ff5a)}50%{filter:drop-shadow(0 0 10px #fff7a0) drop-shadow(0 0 22px #9dff3a)}}
+.lvn .st{position:absolute;left:50%;bottom:-24%;transform:translateX(-50%);display:flex;gap:0}
+.lvn .st i{width:clamp(14px,4vw,20px);aspect-ratio:1;background:url(art/ui/star-s-empty.webp) center/contain no-repeat}
+.lvn .st i:nth-child(2){margin-top:4px}
+.lvn .st i.on{background-image:url(art/ui/star-s.webp)}
+.lvn .pin{position:absolute;left:50%;bottom:92%;width:60%;aspect-ratio:200/253;background:url(art/ui/lv-pin.webp) center/contain no-repeat;transform:translateX(-50%);animation:pin 1s ease-in-out infinite;pointer-events:none}
+@keyframes pin{50%{transform:translate(-50%,-22%)}}
+.wlock{z-index:4;background:none;border:solid transparent;border-width:22px 20px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 22px 20px stretch;border-radius:0;box-shadow:none;padding:2px 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.padeco{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-62%);background:url(art/crescent.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));pointer-events:none}
+/* popups fit on small phones */
+.ov .btns{flex-wrap:nowrap;gap:8px}
+#winMap,#winAgain,#overHome{width:58px;height:58px;flex:none}
+.ov .btns .bigbtn{font-size:clamp(18px,4.6vw,22px);padding:12px 2px 16px;white-space:nowrap}
+.ov .box .mo{height:96px}
+@media (max-height:760px){.ov .box .mo{height:70px}.ov .box .fact{margin-top:8px;padding:6px 10px}.ov .box .fact p{font-size:13px}.box .stars3 i{width:50px;height:50px}.box .stars3 i:nth-child(2){width:58px;height:58px}}
+/* skin cards: the painted card with the bubbles on it, the name underneath */
+.sk{background:none!important;padding:0}
+.sk .skc{display:block;aspect-ratio:260/254;background:url(art/ui/card.webp) center/100% 100% no-repeat;padding:13%;position:relative}
+.sk .skc canvas{width:100%;margin:0}
+.sk.on .skc{background-image:url(art/ui/card-on.webp)}
+.sk.lock .skc{background-image:url(art/ui/card-lock.webp)}
+.sk b{margin-top:4px}
+.sk.on::after{right:-4%;top:-6%;width:30%}
+/* popups: the painted panel, stretched like a picture frame */
+.ov .box{background:none;border-radius:0;box-shadow:none;border:solid transparent;border-width:34px 32px 34px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 34px 32px 34px stretch;padding:14px 10px 10px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.ov .box .x{right:-14px;top:-18px}
+.ov.lockov .box{border:solid transparent;border-width:34px 32px 34px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 34px 32px 34px stretch}
+button.bigbtn{background:none;box-shadow:none;border:solid transparent;border-width:0 30px;border-image:url(art/ui/pill-green.webp) 0 100 fill / 0 30px stretch;padding:16px 8px 20px;text-shadow:0 2px 0 rgba(0,70,20,.45)}
+button.bigbtn.y{background:none;box-shadow:none;border-image-source:url(art/ui/pill-yellow.webp);color:#6b3a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+button.bigbtn.sm{border-width:0 24px;border-image-width:0 24px;padding:12px 6px 15px}
+#winMap,#winAgain,#overHome{width:68px;height:68px;border-radius:0;box-shadow:none;background:center/contain no-repeat}
+#winMap{background-image:url(art/ui/btn-map.webp)}#winAgain{background-image:url(art/ui/btn-again.webp)}#overHome{background-image:url(art/ui/btn-home.webp)}
+#winMap>*,#winAgain>*,#overHome>*{display:none}
+.box .stars3 i{background-image:url(art/ui/star-b-empty.webp);filter:none;opacity:.85}
+.box .stars3 i.on{background-image:url(art/ui/star-b.webp);opacity:1}
+/* bubble skins */
+.skins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.sk{border-radius:0;background:url(art/ui/card.webp) center/100% 100% no-repeat;padding:12% 6% 10%;box-shadow:none;position:relative;transition:transform .15s}
+.sk:active{transform:scale(.95)}
+.sk canvas{width:84%;aspect-ratio:1;display:block;margin:0 auto}
+.sk b{display:block;font:400 15px/1.1 "Lilita One",sans-serif;color:var(--ink)}
+.sk.on{background-image:url(art/ui/card-on.webp)}
+.sk.on::after{content:"";position:absolute;right:-6%;top:-8%;width:34%;aspect-ratio:1;background:url(art/ui/check.webp) center/contain no-repeat}
+.sk.lock{background-image:url(art/ui/card-lock.webp)}
+.sk.lock canvas{opacity:0}
+.sk .lk{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.sk .lk img{display:none}
+.unl{margin-top:10px;background:#efe9ff;border-radius:22px;padding:8px 12px;display:flex;align-items:center;gap:10px;text-align:left;color:#5b3bd6;font-weight:800}
+.unl canvas{width:56px;height:56px;flex:none}
+.age{background:rgba(0,70,140,.28)!important}
+#lvlChip{display:none!important}
+#sign{position:relative;flex:none;height:74px;width:71px}
+#sign img{height:100%;width:auto;display:block}
+#sign b{position:absolute;left:4%;right:4%;top:9%;height:40%;display:grid;place-items:center;text-align:center;font:400 22px/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px #6b3a10;paint-order:stroke fill;text-shadow:0 2px 0 #6b3a10;transition:transform .15s}
+#sign b.lvl{font-size:13px;line-height:1.05}
+#sign b.bump{transform:scale(1.18)}
+#game .bar{padding:calc(8px + var(--safeT)) 12px 4px;gap:clamp(6px,1.6vw,12px)}
+#game .rb{width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px)}
+.chipL{background:#fff;border-radius:999px;padding:4px 16px;font:400 clamp(17px,4vw,22px) "Lilita One",sans-serif;color:#d07a00;box-shadow:0 4px 0 rgba(176,92,0,.25);white-space:nowrap}
+.best{display:flex;align-items:center;gap:4px;font:400 clamp(18px,4.4vw,24px) "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(176,92,0,.4)}
+.best img{width:30px;height:30px}
+#playArea{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0 8px calc(6px + var(--safeB))}
+#playIn{display:flex;flex-direction:column;align-items:center;gap:6px}
+#hud{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-height:52px;width:100%}
+#goals{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.goal{display:flex;align-items:center;gap:2px;background:#fff;border-radius:22px;padding:3px 12px 3px 6px;box-shadow:0 4px 0 rgba(176,92,0,.25);font:400 22px "Lilita One",sans-serif;color:var(--ink);transition:transform .15s}
+.goal img{width:36px;height:36px;object-fit:contain}
+.goal.bump{transform:scale(1.2)}
+.goal.done{background:#d6f7ea;color:#0e9a6f}
+.goal.done b::before{content:"✓"}
+.goal.done b span{display:none}
+#bwrap{position:relative;flex:none;background:url(art/frame.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,40,0,.35))}
+#bc{position:absolute;display:block;touch-action:none}
+#moBox{position:absolute;pointer-events:none}
+.gmo{height:100%;width:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 100%}
+.gmo.yay{animation:yay .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes yay{30%{transform:translateY(-14px) rotate(-6deg) scale(1.08)}60%{transform:translateY(0) rotate(4deg)}}
+.bub{position:absolute;left:55%;bottom:92%;background:#fff;border-radius:18px;padding:4px 12px;font:400 17px "Lilita One",sans-serif;color:#0e9a6f;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.2);opacity:0;transform:scale(.6);transform-origin:0 100%;transition:.25s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:3}
+.bub.on{opacity:1;transform:scale(1)}
+/* landscape: the buttons become a column on the left, goals next to the board */
+#game.land{flex-direction:row}
+#game.land #gbar{flex-direction:column;padding:calc(8px + var(--safeT)) 6px calc(8px + var(--safeB)) calc(8px + env(safe-area-inset-left,0px));justify-content:flex-start}
+#game.land #gbar .sp{flex:1}
+#game.land .chipL{padding:4px 10px;font-size:17px}
+#game.land #playIn{flex-direction:row;gap:16px;align-items:center}
+#game.land #hud{flex-direction:column;width:auto;min-width:96px;max-width:20vw}
+#game.land #goals{flex-direction:column}
+.cheer{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;z-index:4;white-space:nowrap}
+.cheer b{display:block;font:400 clamp(34px,9vw,58px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 5px 0 var(--brown),0 10px 18px rgba(0,0,0,.35);animation:cheer 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+.cheer small{display:block;font:800 clamp(15px,3.6vw,20px) "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.6);animation:cheer 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+.cheer.c1 b{color:#7df0c2}.cheer.c2 b{color:#ffe14a}.cheer.c3 b{color:#ff9ad5}.cheer.c4 b{color:#9fe2ff}
+@keyframes cheer{0%{transform:scale(.3);opacity:0}18%{transform:scale(1.12);opacity:1}30%{transform:scale(1)}75%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-30px)}}
+.pts{position:absolute;pointer-events:none;font:400 24px "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:1.5px var(--brown);paint-order:stroke fill;text-shadow:0 3px 0 var(--brown);animation:pts 1s ease-out forwards;z-index:13;transform:translate(-50%,-50%)}
+@keyframes pts{0%{opacity:0;margin-top:10px}20%{opacity:1}100%{opacity:0;margin-top:-50px}}
+#hint{position:fixed;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:15;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+#fx{position:fixed;left:0;top:0;pointer-events:none;z-index:12}
+#bc.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+/* computer mouse: a cartoon pointing hand */
+@media (pointer:fine){html,body,html *{cursor:url(icons/cursor-hand.png) 18 1,pointer;cursor:-webkit-image-set(url(icons/cursor-hand.png) 1x,url(icons/cursor-hand@2x.png) 2x) 18 1,pointer}}
+.tapfx{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:60}
+.tapfx i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
+.tapfx i.st{width:13px;height:13px;left:-6.5px;top:-6.5px;border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes spark{0%{transform:translate(0,0) scale(.3);opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r,0deg));opacity:0}}
+.tapfx b{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:4px solid #ffc928;animation:tapring .5s ease-out forwards}
+@keyframes tapring{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tapfx em{position:absolute;left:-32px;top:-2px;width:56px;height:56px;transform-origin:58% 3%;animation:taphand .8s ease-out forwards;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+@keyframes taphand{0%{transform:translate(16px,22px) rotate(-14deg);opacity:0}22%{transform:translate(0,0) rotate(-14deg);opacity:1}38%{transform:translate(0,0) rotate(-14deg) scale(.82)}55%{transform:translate(0,0) rotate(-14deg) scale(1);opacity:1}100%{transform:translate(8px,14px) rotate(-14deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tapfx{display:none}.mode{animation:none}}
+
+/* ---------- overlays ---------- */
+.ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(58,36,16,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ov.on{display:grid}
+.box{background:#fff;border-radius:40px;padding:22px 20px 20px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow);position:relative;animation:pop .35s cubic-bezier(.3,1.6,.5,1);max-height:calc(100dvh - 32px);overflow-y:auto}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.box .mo{height:110px;margin:-6px auto 0;animation:bounce 1s ease-in-out infinite;display:block}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.box h3{font:400 clamp(28px,7vw,40px)/1.05 "Lilita One",sans-serif;color:#d07a00;margin:6px 0 2px}
+.box .arb{font-size:clamp(30px,7vw,44px);color:var(--grn);font-weight:800;line-height:1.3}
+.box p{color:var(--ink2);font-weight:700}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;background:linear-gradient(180deg,#38d39f,#13a876);color:#fff;border-radius:999px;padding:14px 28px;font:400 clamp(20px,5vw,26px) "Lilita One",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15),0 6px 0 rgba(0,90,60,.3);transition:transform .15s;animation:pulse 1.8s ease-in-out infinite}
+.bigbtn:active{transform:scale(.94)}
+.bigbtn img{width:30px;height:30px}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.bigbtn[disabled]{filter:grayscale(.7);opacity:.6;animation:none}
+.bigbtn.sm{font-size:18px;padding:10px 20px;margin-top:10px;animation:none}
+.bigbtn.y{background:linear-gradient(180deg,#ffd84a,#ffb800);color:#6b3a00;box-shadow:inset 0 -5px 0 rgba(176,92,0,.2),0 6px 0 rgba(176,92,0,.3)}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btns .rb{width:64px;height:64px}
+.btns .bigbtn{margin-top:0}
+.fact{margin-top:12px;background:#fff6e0;border-radius:22px;padding:10px 14px;text-align:left}
+.fact b{color:#d07a00;font:400 17px "Lilita One",sans-serif}
+.fact p{font-size:15px;color:var(--ink)}
+.stars3{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
+.stars3 i{width:62px;height:62px;background:url(ui/star.webp) center/contain no-repeat;filter:grayscale(1) brightness(1.5) opacity(.35);transform:scale(.8)}
+.stars3 i:nth-child(2){margin-top:-14px;width:72px;height:72px}
+.stars3 i.on{filter:none;animation:starIn .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes starIn{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1)}}
+.bigscore{font:400 54px/1 "Lilita One",sans-serif;color:#ff8a00;margin-top:6px}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#ff8ac7,#ff5fa8);color:#fff;font:400 20px "Lilita One",sans-serif;padding:5px 20px;border-radius:999px;margin-top:6px;animation:pulse 1.2s ease-in-out infinite}
+.unl{margin-top:10px;background:#efe9ff;border-radius:22px;padding:8px 12px;display:flex;align-items:center;gap:10px;text-align:left;color:#5b3bd6;font-weight:800}
+.unl canvas{width:56px;height:56px;flex:none}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#fff1d6;display:grid;place-items:center;z-index:2}
+.x img{width:24px;height:24px}
+/* prayer pause */
+.lockov{z-index:50;background:linear-gradient(180deg,rgba(14,80,60,.88),rgba(10,50,40,.92))}
+.lockov .box{border:6px solid #b8f0d8}
+.lrib{display:inline-block;background:linear-gradient(180deg,#38d39f,#13a876);color:#fff;font:400 18px "Lilita One",sans-serif;padding:6px 20px;border-radius:999px;margin-top:-4px}
+img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bounce 1.6s ease-in-out infinite}
+.lcount{margin-top:10px;font-weight:800;color:#0e9a6f;font-size:17px}
+.setbox{text-align:left}
+.setbox h3{text-align:center}
+.fld{margin-top:14px}
+.fld label{display:block;font-weight:800;color:var(--ink);margin-bottom:6px}
+.fld small{display:block;color:var(--ink2);font-size:12px;margin-top:6px}
+.fld select,.fld input{width:100%;font:700 16px "Baloo 2",sans-serif;padding:10px 12px;border-radius:14px;border:3px solid #ffe2b8;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.ll{display:none;gap:8px;margin-top:8px}.ll.on{display:flex}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:8px 0;border-radius:14px;background:#fff6e0;font-weight:800;box-shadow:inset 0 0 0 3px #ffe2b8}
+.seg button.on{background:#ffc928;box-shadow:inset 0 0 0 3px #f5a800}
+.ptimes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.ptimes div{background:#fff6e0;border-radius:14px;padding:6px 2px;font-size:13px;font-weight:700;color:var(--ink2)}
+.ptimes div b{display:block;font:400 18px "Lilita One",sans-serif;color:var(--ink)}
+.ptimes div.now{background:#d6f7ea;box-shadow:inset 0 0 0 3px #38d39f}
+#gate .hb{position:relative;width:110px;height:110px;border-radius:50%;margin:16px auto 4px;background:radial-gradient(circle at 35% 30%,#ffe066,var(--yel) 55%,var(--yel2));display:grid;place-items:center;box-shadow:0 6px 0 rgba(176,92,0,.3);touch-action:none}
+#gate .hb img{width:60px;height:60px;pointer-events:none}
+#gate .hb .ring{inset:-8px}
+#toast{position:fixed;left:50%;bottom:calc(40px + var(--safeB));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* ===== Mo Bubble Caravan home ===== */
+.ctitle{margin:0;display:flex;flex-direction:column;align-items:flex-start;line-height:.9;text-align:left;animation:wave 3s ease-in-out infinite;transform-origin:50% 90%}
+.ctitle small{font:400 clamp(24px,6vw,38px)/1 "Lilita One",sans-serif;color:#ffd23f;-webkit-text-stroke:2px #7a3a0c;paint-order:stroke fill;text-shadow:0 3px 0 #7a3a0c}
+.ctitle span{font:400 clamp(38px,10.5vw,68px)/.95 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:3px #7a3a0c;paint-order:stroke fill;text-shadow:0 5px 0 #7a3a0c,0 10px 16px rgba(80,30,0,.35)}
+#home .htop .hmo{height:min(24vh,200px)}
+#home .tag,.legal{text-shadow:0 2px 4px rgba(110,50,0,.7),0 0 2px rgba(110,50,0,.6)}
+.mode.z{width:min(76vw,360px);aspect-ratio:1/.92}
+.mode.z .in .badge{color:#c05a10}
+.age{background:rgba(140,70,0,.3)!important}
+#winMap{background-image:url(art/ui/btn-home.webp)}
+.ctitle{position:relative;z-index:2}
+@media (orientation:landscape) and (max-height:560px){
+ #home .scroll{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"hero card" "age card" "foot foot";align-content:center;align-items:center;column-gap:12px}
+ #home .hero{grid-area:hero}#home .modes{grid-area:card;padding:4px 8px}#home .age{grid-area:age}#home .homeFoot{grid-area:foot}
+ .mode.z{width:min(40vw,62vh)}.mode.z .lbl{font-size:clamp(18px,3vw,24px);white-space:nowrap;padding-top:6px}.ctitle span{font-size:clamp(30px,5vw,44px)}.ctitle small{font-size:22px}#home .htop .hmo{height:min(30vh,130px)}}
+</style>
+<script src="../voice/manifest.js"></script><script src="../mo-voice.js"></script><!-- one recorded voice (Baby Mo / Algenib) for every spoken line -->
+</head>
+<body>
+<div class="scene sk-caravan" aria-hidden="true"></div>
+
+<!-- HOME -->
+<section id="home" class="scr on">
+  <div class="bar">
+    <a class="rb" href="../" aria-label="Mo Games"><img class="ico" src="ui/games.webp" alt="" draggable="false"></a>
+    <span class="sp"></span>
+    <button class="rb" id="setBtn" aria-label="Settings"><img class="ico" src="ui/gear.webp" alt="" draggable="false"></button>
+    <button class="rb" id="langBtn" aria-label="Language"><img class="ico" id="langIco" src="ui/lang-en.webp" alt="" draggable="false"></button>
+    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+    <button class="rb" id="sndBtn" aria-label="Sound"><img class="ico" id="sndIco" src="ui/sound-on.webp" alt="" draggable="false"></button>
+  </div>
+  <div class="scroll">
+    <div class="hero">
+      <div class="htop"><img class="hmo" src="art/caravan/mo-ride.webp" alt=""><h1 class="ctitle" aria-label="Mo Bubble Caravan"><small>Mo</small><span data-t="car">Bubble Caravan</span></h1></div>
+      <p class="tag" data-t="tag">Play Games the Islamic Way</p>
+      <p class="pchip" id="pchip"></p>
+    </div>
+    <div class="modes">
+      <button class="mode z" id="goCar"><img class="tapHand" src="ui/hand.webp" alt="">
+        <span class="in"><img class="cardart" src="art/caravan/card.webp" alt=""><span class="badge" id="carBadge"></span></span>
+        <span class="lbl"><span id="carPlay"></span><small data-t="carS">Stop the rolling bubbles!</small></span>
+      </button>
+    </div>
+    <div class="age" id="age">
+      <button data-a="little"><span data-t="little">Little</span><small data-t="littleS">Ages 3+</small></button>
+      <button data-a="big"><span data-t="big">Big Kid</span><small data-t="bigS">Ages 6+</small></button>
+    </div>
+    <div class="homeFoot">
+      <p class="legal" data-t="legal">No ads · No data collected · Works offline</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUBBLE CARAVAN -->
+<section id="zgame" class="scr">
+  <div class="bar" id="zbar">
+    <button class="rb" id="zHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <div id="zBadge"><b id="zChip"></b></div>
+    <div id="zProg"><div class="fillw"><i id="zFill"></i></div><img id="zCamel" src="art/caravan/camel-hud.webp" alt=""></div>
+    <div id="zMoBox"><img class="gmo" id="zmo" src="art/caravan/mo-ride.webp" alt=""><span class="bub" id="zbub"></span></div>
+    <button class="rb mus" aria-label="Music"><img class="ico mon" src="ui/music-on.webp" alt="" draggable="false"><img class="ico moff" src="ui/music-off.webp" alt="" draggable="false"></button>
+    <button class="rb hold" id="zRestart" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg><span class="ring"></span><span class="tip" data-t="holdR">Hold to start again</span></button>
+  </div>
+  <div id="zArea"><div id="zwrap"><canvas id="zc"></canvas></div></div>
+</section>
+
+<canvas id="fx"></canvas>
+<img id="hint" src="ui/hand.webp" alt="">
+
+<!-- BISMILLAH -->
+<div class="ov" id="bism"><div class="box">
+  <img class="mo" src="../home/mo.webp" alt="">
+  <div class="arb ar">بِسْمِ اللَّهِ</div>
+  <p data-t="bismS">Say Bismillah before we start</p>
+  <p id="bismGoal" style="margin-top:6px"></p>
+  <button class="bigbtn" id="bismBtn"><img src="ui/play.webp" alt=""><span data-t="bismB">Bismillah!</span></button>
+</div></div>
+
+<!-- LEVEL WIN -->
+<div class="ov" id="win"><div class="box">
+  <img class="mo" src="../home/mo.webp" alt="">
+  <div class="arb ar">الْحَمْدُ لِلَّهِ</div>
+  <h3 data-t="alh">Alhamdulillah!</h3>
+  <p id="winSub"></p>
+  <div class="stars3" id="winStars"><i></i><i></i><i></i></div>
+  <div id="winUnl"></div>
+  <div class="fact"><b data-t="dyk">Did you know?</b><p id="winFact"></p></div>
+  <div class="btns">
+    <button class="rb" id="winMap" aria-label="Levels"><svg viewBox="0 0 24 24"><g fill="#ffc928" stroke="#4a2c14" stroke-width="1.2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></svg></button>
+    <button class="rb" id="winAgain" aria-label="Play again"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35A7.96 7.96 0 0 0 12 4Z" fill="#ff8a00" stroke="#4a2c14" stroke-width=".8"/></svg></button>
+    <button class="bigbtn" id="winNext"><span data-t="next">Next</span><img src="ui/play.webp" alt=""></button>
+  </div>
+</div></div>
+
+<!-- STUCK / GAME OVER -->
+<div class="ov" id="over"><div class="box">
+  <img class="mo" src="../home/mo.webp" alt="">
+  <div class="arb ar" id="overAr">الْحَمْدُ لِلَّهِ</div>
+  <h3 id="overT"></h3>
+  <p id="overP"></p>
+  <div id="overScore"></div>
+  <div class="fact" id="overFactBox"><b data-t="dyk">Did you know?</b><p id="overFact"></p></div>
+  <div class="btns">
+    <button class="rb" id="overHome" aria-label="Home"><img class="ico" src="ui/home.webp" alt="" draggable="false"></button>
+    <button class="bigbtn y" id="overSave"><span data-t="space">Make space</span></button>
+    <button class="bigbtn" id="overAgain"><span data-t="again">Play again</span></button>
+  </div>
+</div></div>
+
+<!-- PRAYER PAUSE -->
+<div class="ov lockov" id="lock"><div class="box">
+  <div class="lrib" id="lockRib">Time to pray</div>
+  <img class="lmasjid" src="ui/masjid.webp" alt="">
+  <div class="arb ar">حَيَّ عَلَى الصَّلَاةِ</div>
+  <h3 id="lockTitle"></h3>
+  <p id="lockBody"></p>
+  <div class="lcount" id="lockCount"></div>
+  <button class="bigbtn" id="bPrayed" style="animation:none"></button>
+</div></div>
+
+<!-- SETTINGS (parents) -->
+<div class="ov" id="settings"><div class="box setbox">
+  <button class="x" id="sClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="setT">For parents</h3>
+  <div class="fld"><label data-t="city">City</label><select id="citySel"></select>
+    <div class="ll" id="llRow"><input id="latIn" inputmode="decimal" placeholder="-7.98"><input id="lngIn" inputmode="decimal" placeholder="112.63"></div></div>
+  <div class="fld"><label data-t="wait">Prayer pause lasts at least</label><div class="seg" id="segWait"></div></div>
+  <div class="fld"><label data-t="today">Prayer times today</label><div class="ptimes" id="ptimes"></div><small data-t="method">Kemenag RI method</small></div>
+  <button class="bigbtn sm" id="bPreview" data-t="preview">Preview the prayer pause</button>
+</div></div>
+
+<!-- PARENT GATE -->
+<div class="ov" id="gate"><div class="box">
+  <button class="x" id="gClose" aria-label="Close"><img src="ui/close.webp" alt=""></button>
+  <h3 data-t="gateT">For grown-ups</h3>
+  <p data-t="gateS">Hold the button for 3 seconds</p>
+  <div class="hb hold" id="gHold"><img src="ui/lock.webp" alt=""><span class="ring"></span></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('mobc.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mobc.'+k,JSON.stringify(v))}catch(e){}}};
+/* Bubble Caravan used to live inside Mo Bubble Shot: keep the stages a child already opened there */
+try{['car','zhint','age'].forEach(k=>{if(localStorage.getItem('mobc.'+k)==null){const v=localStorage.getItem('mobs.'+k);if(v!=null)localStorage.setItem('mobc.'+k,v)}})}catch(e){}
+const DPR=()=>Math.min(3,window.devicePixelRatio||1);
+
+/* =================================================================
+   Text (EN / ID)
+   ================================================================= */
+const TXT={
+en:{tag:'Play Games the Islamic Way',play:'Play',adv:'Adventure',advS:'60 levels in 6 worlds',end:'Endless',endS:'Pop as many as you can',little:'Little',littleS:'Ages 3+',big:'Big Kid',bigS:'Ages 6+',
+ legal:'No ads · No data collected · Works offline',
+ level:'Level {n}',holdR:'Hold to start again',bismS:'Say Bismillah before we start',bismB:'Bismillah!',collect:'Free:',
+ alh:'Alhamdulillah!',dyk:'Did you know?',next:'Next',again:'Play again',space:'Make space',retry:'Try again',
+ lvlDone:'Level {n} complete!',allDone:'You finished every level, MasyaAllah!',
+ overT:'Oh no, too low!',tryP:"The bubbles reached the line. Let's try this level again!",overP:'Great game! The bubbles reached the line.',stuckP:"The bubbles reached the line. Let's make some room!",
+ newBest:'New best!',best:'Best: {n}',cleanT:'All clean!',makeSpace:"Let's make space!",
+ cheer:['MasyaAllah!','SubhanAllah!','Allahu Akbar!','Barakallah!'],
+ cheerM:['How wonderful!','Glory be to Allah!','Allah is the Greatest!','May Allah bless you!'],
+ car:'Bubble Caravan',carS:'Stop the rolling bubbles!',stage:'Stage {n}',carDone:'Stage {n} complete!',carHint:'Match 3 colours to pop!',hurry:'Hurry, hurry!',pushBack:'Push back',carOverP:'The bubbles reached the hole. Let\'s push them back!',carTryP:'The bubbles reached the hole. Let\'s try this stage again!',carBack:'Let\'s push them back!',skins:'Bubble skins',skinsS:'Finish a world to unlock its bubbles',newSkin:'New bubble skin: {s}!',worldOpen:'{w} is now open!',lockedW:'Finish {w} first',levelsR:'Levels {a}–{b}',W:['Green Garden','Jewel Cave','Dino Valley','Fruit Orchard','Ocean Deep','Starry Space'],tip1:'Aim carefully',tip2:'Match colours',tip3:'Free the treasures',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Aim, then let go!',swapHint:'Tap to swap',rainbow:'Rainbow bubble!',newRow:'Here come more bubbles!',
+ pray:'Time to pray',lockT:'It is time for {p}',lockB:"Let's stop for a moment and pray {p} first, at the masjid or at home. Your game will wait for you.",lockWait:'The button opens in {m}',lockReady:'Done praying? Tap the button.',prayed:'I have prayed {p}',taq:'Taqabbalallahu minna wa minkum',sayPray:'It is time to pray {p}.',
+ setT:'For parents',city:'City',customCity:'Custom location',wait:'Prayer pause lasts at least',today:'Prayer times today',preview:'Preview the prayer pause',method:'Kemenag RI method · Fajr 20° · Isha 18° · +2 min',nextP:'Next',
+ P:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},gateT:'For grown-ups',gateS:'Hold the button for 3 seconds',
+ lockedLv:'Finish the level before to open this one'},
+id:{tag:'Bermain dengan Cara Islami',play:'Main',adv:'Petualangan',advS:'60 level di 6 dunia',end:'Tanpa Batas',endS:'Letuskan sebanyak-banyaknya',little:'Kecil',littleS:'Usia 3+',big:'Besar',bigS:'Usia 6+',
+ legal:'Tanpa iklan · Tanpa pengumpulan data · Bisa offline',
+ level:'Level {n}',holdR:'Tahan untuk mulai lagi',bismS:'Ucapkan Bismillah sebelum mulai',bismB:'Bismillah!',collect:'Bebaskan:',
+ alh:'Alhamdulillah!',dyk:'Tahukah kamu?',next:'Lanjut',again:'Main lagi',space:'Buat ruang',retry:'Coba lagi',
+ lvlDone:'Level {n} selesai!',allDone:'Semua level sudah selesai, MasyaAllah!',
+ overT:'Yah, terlalu rendah!',tryP:'Gelembungnya sampai ke garis. Ayo coba level ini sekali lagi!',overP:'Permainan yang hebat! Gelembungnya sampai ke garis.',stuckP:'Gelembungnya sampai ke garis. Ayo buat ruang!',
+ newBest:'Rekor baru!',best:'Rekor: {n}',cleanT:'Bersih semua!',makeSpace:'Ayo buat ruang!',
+ cheer:['MasyaAllah!','SubhanAllah!','Allahu Akbar!','Barakallah!'],
+ cheerM:['Indah sekali!','Maha Suci Allah!','Allah Maha Besar!','Semoga Allah memberkahimu!'],
+ car:'Karavan Gelembung',carS:'Hentikan gelembung yang menggelinding!',stage:'Tahap {n}',carDone:'Tahap {n} selesai!',carHint:'Cocokkan 3 warna untuk meletuskan!',hurry:'Ayo cepat!',pushBack:'Dorong mundur',carOverP:'Gelembungnya sampai ke lubang. Ayo dorong mundur!',carTryP:'Gelembungnya sampai ke lubang. Ayo coba tahap ini lagi!',carBack:'Ayo dorong mundur!',skins:'Gaya gelembung',skinsS:'Selesaikan satu dunia untuk membuka gelembungnya',newSkin:'Gaya gelembung baru: {s}!',worldOpen:'{w} sekarang terbuka!',lockedW:'Selesaikan {w} dulu',levelsR:'Level {a}–{b}',W:['Taman Hijau','Gua Permata','Lembah Dino','Kebun Buah','Laut Dalam','Luar Angkasa'],tip1:'Bidik dengan teliti',tip2:'Cocokkan warna',tip3:'Bebaskan hartanya',sayBism:'Bismillah',sayAlh:'Alhamdulillah!',aimHint:'Bidik, lalu lepaskan!',swapHint:'Ketuk untuk tukar',rainbow:'Gelembung pelangi!',newRow:'Gelembung baru datang!',
+ pray:'Waktunya sholat',lockT:'Sudah masuk waktu {p}',lockB:'Berhenti sebentar, ayo sholat {p} dulu, di masjid atau di rumah. Permainanmu akan menunggu.',lockWait:'Tombol terbuka dalam {m}',lockReady:'Sudah sholat? Ketuk tombolnya.',prayed:'Aku sudah sholat {p}',taq:'Taqabbalallahu minna wa minkum',sayPray:'Waktunya sholat {p}.',
+ setT:'Untuk orang tua',city:'Kota',customCity:'Lokasi kustom',wait:'Jeda sholat minimal',today:'Jadwal sholat hari ini',preview:'Coba jeda sholat',method:'Metode Kemenag RI · Subuh 20° · Isya 18° · ihtiyat +2 menit',nextP:'Berikutnya',
+ P:{fajr:'Subuh',sunrise:'Terbit',dhuhr:'Dzuhur',asr:'Ashar',maghrib:'Maghrib',isha:'Isya'},gateT:'Untuk orang tua',gateS:'Tahan tombol selama 3 detik',
+ lockedLv:'Selesaikan level sebelumnya untuk membuka level ini'}};
+let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return /^id\b|^id-/i.test(navigator.language||'')?'id':'en'})());
+let soundOn=store.get('sound',true),musicPref=store.get('music',true);
+let age=store.get('age','little');
+const t=k=>TXT[lang][k]??TXT.en[k];
+const tf=(k,v)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+
+/* "Did you know?" facts, one after each level (and after an endless game) */
+const FACTS=[
+ ['Muslims pray five times a day: Fajr, Dhuhr, Asr, Maghrib and Isha.','Umat Islam sholat lima kali sehari: Subuh, Dzuhur, Ashar, Maghrib, dan Isya.'],
+ ['When we pray, we face the Kaaba in Makkah. This direction is called the qibla.','Saat sholat, kita menghadap Ka\'bah di Makkah. Arah ini disebut kiblat.'],
+ ['The Qur\'an was first sent down in the month of Ramadan. (Surah Al-Baqarah 2:185)','Al-Qur\'an pertama kali diturunkan pada bulan Ramadan. (QS Al-Baqarah: 185)'],
+ ['The first word of the Qur\'an sent to Prophet Muhammad ﷺ was "Iqra", which means "Read!" (Surah Al-\'Alaq 96:1)','Kata pertama Al-Qur\'an yang diturunkan kepada Nabi Muhammad ﷺ adalah "Iqra", artinya "Bacalah!" (QS Al-\'Alaq: 1)'],
+ ['The Qur\'an has 114 surahs.','Al-Qur\'an memiliki 114 surah.'],
+ ['Al-Fatihah is the first surah of the Qur\'an. We read it in every rakaat of salah.','Al-Fatihah adalah surah pertama dalam Al-Qur\'an. Kita membacanya di setiap rakaat sholat.'],
+ ['Prophet Muhammad ﷺ taught us to say Bismillah and eat with our right hand.','Nabi Muhammad ﷺ mengajarkan kita membaca Bismillah dan makan dengan tangan kanan.'],
+ ['Smiling at your brother or sister is a sadaqah (a good deed). (Hadith, Tirmidhi)','Tersenyum kepada saudaramu adalah sedekah. (Hadits riwayat Tirmidzi)'],
+ ['Islam has five pillars: the shahadah, salah, zakat, fasting in Ramadan and hajj.','Rukun Islam ada lima: syahadat, sholat, zakat, puasa Ramadan, dan haji.'],
+ ['Masjid Nabawi, the Prophet\'s masjid, is in the city of Madinah.','Masjid Nabawi, masjid Nabi ﷺ, berada di kota Madinah.'],
+ ['Prophet Nuh built a big ark, just as Allah told him to. (Surah Hud 11:37)','Nabi Nuh membuat bahtera besar sesuai perintah Allah. (QS Hud: 37)'],
+ ['Prophet Yunus prayed to Allah from inside a big fish, and Allah saved him. (Surah Al-Anbiya 21:87-88)','Nabi Yunus berdoa kepada Allah dari dalam perut ikan besar, lalu Allah menyelamatkannya. (QS Al-Anbiya: 87-88)'],
+ ['Prophet Sulaiman heard an ant warn the other ants, and he smiled. (Surah An-Naml 27:18-19)','Nabi Sulaiman mendengar seekor semut memperingatkan semut lainnya, lalu beliau tersenyum. (QS An-Naml: 18-19)'],
+ ['Eid al-Fitr comes after Ramadan. Eid al-Adha comes in the month of Dhul Hijjah.','Idul Fitri datang setelah Ramadan. Idul Adha datang di bulan Dzulhijjah.'],
+ ['Before salah we make wudu: we wash our face and hands, wipe our head and wash our feet. (Surah Al-Ma\'idah 5:6)','Sebelum sholat kita berwudu: membasuh wajah dan tangan, mengusap kepala, dan membasuh kaki. (QS Al-Ma\'idah: 6)'],
+ ['Zamzam water comes from a well in Makkah, close to the Kaaba.','Air Zamzam berasal dari sumur di Makkah, dekat Ka\'bah.'],
+ ['The Islamic months follow the moon. A new month begins when the new crescent moon (hilal) is seen.','Bulan Islam mengikuti bulan di langit. Bulan baru dimulai saat hilal (bulan sabit) terlihat.'],
+ ['Allah has the most beautiful names, like Ar-Rahman, the Most Merciful. (Surah Al-A\'raf 7:180)','Allah memiliki nama-nama yang indah (Asmaul Husna), seperti Ar-Rahman, Yang Maha Pengasih. (QS Al-A\'raf: 180)'],
+ ['Ayat al-Kursi is verse 255 of Surah Al-Baqarah.','Ayat Kursi adalah ayat ke-255 Surah Al-Baqarah.'],
+ ['Surah Al-Ikhlas teaches us that Allah is One. (Surah 112)','Surah Al-Ikhlas mengajarkan bahwa Allah itu Esa. (QS Al-Ikhlas)'],
+ ['There is a surah named after the bee: An-Nahl. Allah taught the bee how to make honey. (Surah An-Nahl 16:68-69)','Ada surah bernama lebah: An-Nahl. Allah mengajari lebah membuat madu. (QS An-Nahl: 68-69)'],
+ ['"Alhamdulillah" means "All praise is for Allah". We say it to thank Allah.','"Alhamdulillah" artinya "Segala puji bagi Allah". Kita mengucapkannya untuk bersyukur kepada Allah.'],
+ ['Prophet Ibrahim and his son Ismail built the Kaaba. (Surah Al-Baqarah 2:127)','Nabi Ibrahim dan putranya Ismail membangun Ka\'bah. (QS Al-Baqarah: 127)'],
+ ['"SubhanAllah" means "Glory be to Allah" and "Allahu Akbar" means "Allah is the Greatest".','"SubhanAllah" artinya "Maha Suci Allah" dan "Allahu Akbar" artinya "Allah Maha Besar".'],
+ ['Friday is called Jumu\'ah. It is a special day for Muslims, with the Jumu\'ah prayer at the masjid. (Surah Al-Jumu\'ah 62:9)','Hari Jumat adalah hari istimewa bagi umat Islam, dengan sholat Jumat di masjid. (QS Al-Jumu\'ah: 9)'],
+ ['Allah tells us to be kind and gentle to our parents. (Surah Al-Isra 17:23)','Allah memerintahkan kita berbuat baik dan lembut kepada orang tua. (QS Al-Isra: 23)'],
+ ['The Prophet ﷺ liked to break his fast with dates.','Nabi ﷺ suka berbuka puasa dengan kurma.'],
+ ['"Assalamu\'alaikum" means "Peace be upon you". We answer "Wa\'alaikumussalam".','"Assalamu\'alaikum" artinya "Semoga keselamatan untukmu". Kita menjawab "Wa\'alaikumussalam".'],
+ ['Masjid Al-Aqsa in Jerusalem is one of the three masjids the Prophet ﷺ told us to visit.','Masjid Al-Aqsa di Yerusalem adalah salah satu dari tiga masjid yang dianjurkan Nabi ﷺ untuk dikunjungi.'],
+ ['Allah made the camel strong enough to walk for days in the desert. Allah asks us to think about how it was made. (Surah Al-Ghashiyah 88:17)','Allah menjadikan unta kuat berjalan berhari-hari di gurun. Allah mengajak kita memperhatikan bagaimana ia diciptakan. (QS Al-Ghasyiyah: 17)']];
+const fact=i=>FACTS[((i%FACTS.length)+FACTS.length)%FACTS.length][lang==='id'?1:0];
+
+/* =================================================================
+   Sound (synthesised, no files)
+   ================================================================= */
+let AC=null,noiseBuf=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate;noiseBuf=AC.createBuffer(1,n,n);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,dur,type='sine',vol=.15,when=0,slide=0){const a=ac();if(!a||!soundOn)return;const t0=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+function noise(freq,dur,vol,when=0,type='bandpass',q=1.2){const a=ac();if(!a||!soundOn)return;const t0=a.currentTime+when,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.005);g.gain.exponentialRampToValueAtTime(.001,t0+dur);s.connect(f).connect(g).connect(a.destination);s.start(t0,Math.random()*.5);s.stop(t0+dur+.05)}
+const PENT=[0,2,4,7,9];
+const mnote=i=>440*Math.pow(2,(72+PENT[i%5]+12*Math.floor(i/5)-69)/12);
+const sfx={
+ tap(){tone(660,.08,'triangle',.12)},
+ bad(){tone(240,.16,'sine',.12,0,170)},
+ shoot(){tone(330,.16,'triangle',.12,0,760);noise(2600,.16,.08,0,'highpass',.8)},
+ bounce(){tone(1040,.05,'triangle',.07)},
+ land(){tone(210,.12,'triangle',.2,0,120);noise(1600,.04,.1)},
+ pop(i){const f=mnote(Math.min(14,4+i));tone(f,.12,'sine',.11,0,f*1.5);noise(4200,.05,.06,0,'bandpass',2)},
+ drop(){tone(760,.24,'triangle',.07,0,300)},
+ swap(){tone(620,.07,'triangle',.1);tone(880,.08,'triangle',.1,.06)},
+ row(){tone(150,.35,'triangle',.18,0,100);noise(500,.3,.08,0,'lowpass',.7)},
+ rainbow(){[0,1,2,3,4,5].forEach(i=>tone(mnote(5+i),.16,'sine',.08,i*.05))},
+ item(){tone(1320,.14,'sine',.12,0,1980);tone(1980,.18,'sine',.07,.07,2640)},
+ win(){[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.14,i*.11));tone(1568,.6,'sine',.08,.45)},
+ over(){[523,440,392,330].forEach((f,i)=>tone(f,.3,'triangle',.11,i*.13))},
+ bism(){[392,523,659].forEach((f,i)=>tone(f,.4,'sine',.12,i*.09))}};
+
+/* background music: an original tune made for Mo Bubble Shot (and Mo Bubble Caravan) and played by the game itself
+   (no audio files, so no copyright or licence issues). 100 bpm, G - Em - C - D, marimba melody,
+   plucked bass, soft pad, light shaker. */
+const MUS={bpm:100,on:false,t0:0,step:0,timer:0,gain:null};
+const MN=n=>440*Math.pow(2,(n-69)/12);
+const MEL=[
+ 67,0,71,0,74,0,71,74, 76,0,74,0,71,0,0,0,
+ 69,0,71,0,74,0,76,0,  74,0,71,0,69,0,0,0,
+ 72,0,71,0,69,0,67,0,  64,0,67,0,69,0,71,0,
+ 74,0,71,0,69,0,71,0,  67,0,0,0,62,0,0,0];
+const MCH=[[43,[59,62,67]],[40,[59,64,67]],[48,[60,64,67]],[50,[57,62,66]]];
+function mOsc(f,t,d,v,type){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MUS.gain);o.start(t);o.stop(t+d+.05)}
+function mMarimba(n,t){const f=MN(n);mOsc(f,t,.45,.15,'sine');mOsc(f*4,t,.08,.035,'sine');mOsc(f*2,t,.15,.03,'triangle')}
+function mPad(ns,t,d){ns.forEach(n=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.value=MN(n);lp.type='lowpass';lp.frequency.value=1200;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.016,t+.25);g.gain.setValueAtTime(.016,t+d-.3);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(lp);lp.connect(g);g.connect(MUS.gain);o.start(t);o.stop(t+d+.05)})}
+function mHit(t,freq,v,d){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(MUS.gain);s.start(t,Math.random()*.5);s.stop(t+d+.02)}
+function mSchedule(){if(!AC||AC.state!=='running'||!MUS.on)return;const e=60/MUS.bpm/2;if(MUS.t0<AC.currentTime)MUS.t0=AC.currentTime+.05;
+  while(MUS.t0<AC.currentTime+.35){const s=MUS.step%64,tt=MUS.t0,bar=Math.floor(s/8),beat=s%8;
+    if(MEL[s])mMarimba(MEL[s],tt);
+    const [bass,ch]=MCH[Math.floor(bar/2)%4];
+    if(beat===0||beat===4)mOsc(MN(beat===4?bass+7:bass),tt,.32,.12,'triangle');
+    if(beat===0&&bar%2===0)mPad(ch,tt,e*16);
+    mHit(tt,7000,beat%2?.035:.018,.04);
+    MUS.t0+=e;MUS.step++}}
+const musVol=()=>cur==='zgame'?.17:.3;
+function musicOn(){const a=ac();if(!a||!musicPref||MUS.on||document.hidden||window.praying)return;MUS.on=true;
+  MUS.gain=a.createGain();MUS.gain.gain.setValueAtTime(.0001,a.currentTime);MUS.gain.gain.exponentialRampToValueAtTime(musVol(),a.currentTime+1.2);MUS.gain.connect(a.destination);
+  MUS.t0=a.currentTime+.1;MUS.step=0;mSchedule();MUS.timer=setInterval(mSchedule,90)}
+function musicOff(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);const g=MUS.gain;
+  try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5)}catch(e){}
+  setTimeout(()=>{try{g.disconnect()}catch(e){}},700)}
+function musicLevel(){if(MUS.on&&MUS.gain){const g=MUS.gain.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(Math.max(.0001,g.value),AC.currentTime);g.exponentialRampToValueAtTime(musVol(),AC.currentTime+.6)}}
+function renderMus(){document.querySelectorAll('.rb.mus').forEach(b=>{b.classList.toggle('off',!musicPref);b.setAttribute('aria-pressed',musicPref)})}
+document.querySelectorAll('.rb.mus').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();musicPref=!musicPref;store.set('music',musicPref);renderMus();if(musicPref)musicOn();else musicOff()}));
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const a=ac();if(!a)return;const p=a.resume&&a.resume();if(p&&p.then)p.then(musicOn).catch(()=>{});musicOn()},true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicOff();else if(musicPref)setTimeout(musicOn,300)});
+setInterval(()=>{if(!AC||!musicPref||document.hidden)return;if(AC.state!=='running'){try{AC.resume()}catch(e){}}if(!MUS.on&&AC.state==='running')musicOn()},1500);
+/* voice (the device's text-to-speech) */
+const TTS='speechSynthesis' in window;let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+if(TTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}}
+function say(text){if(!TTS||!soundOn)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const L=lang==='id'?'id':'en';u.lang=L==='id'?'id-ID':'en-US';const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(L));if(v)u.voice=v;u.rate=.95;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}}
+
+/* =================================================================
+   Bubbles: colours, drawing, treasures
+   ================================================================= */
+const COLS=['#ff4f5e','#ffd23f','#3fcf5a','#2e9bff','#a35bff','#ff9a1f'];
+const RB=9;            // the rainbow bubble (matches any colour)
+const OUT='#4a2c14';
+const hexRgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const mix=(h,k)=>{const c=hexRgb(h);return 'rgb('+c.map(v=>Math.round(k>=0?v+(255-v)*k:v*(1+k))).join(',')+')'};
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function star8(x,cx,cy,r){x.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,rad=i%2?r*.62:r;x.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}x.closePath()}
+function star5(x,cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rad=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}x.closePath()}
+const ITEMS=['star','moon','lantern','palm','masjid','camel'];
+const itemImg={};ITEMS.forEach(id=>{const i=new Image();i.src='items/'+id+'.webp';i.onload=()=>{sprites.clear();renderHomeArt()};itemImg[id]=i});
+/* one glossy bubble, size s, top-left 0,0 */
+function paintBubble(x,s,col,it){
+  const lw=Math.max(1.4,s*.06),r=s/2-lw/2-s*.02,cx=s/2,cy=s/2;
+  x.lineJoin='round';
+  if(col===RB){
+    for(let i=0;i<6;i++){x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,i*Math.PI/3-Math.PI/2,(i+1)*Math.PI/3-Math.PI/2+.02);x.closePath();x.fillStyle=COLS[i];x.fill()}
+    const g=x.createRadialGradient(cx-r*.3,cy-r*.35,r*.05,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(.5,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.18)');
+    x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=g;x.fill();
+    star5(x,cx,cy+r*.04,r*.48);x.fillStyle='#fff';x.fill();x.lineWidth=lw*.7;x.strokeStyle=OUT;x.stroke();
+  }else{
+    const c=COLS[col]||'#ccc';
+    const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);g.addColorStop(0,mix(c,.6));g.addColorStop(.55,c);g.addColorStop(1,mix(c,-.32));
+    x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=g;x.fill();
+    if(it){x.beginPath();x.arc(cx,cy,r*.74,0,7);x.fillStyle='rgba(255,255,255,.55)';x.fill();
+      const im=itemImg[it];if(im&&im.complete&&im.naturalWidth){const p=r*.72;x.drawImage(im,cx-p,cy-p,p*2,p*2)}}
+  }
+  x.beginPath();x.arc(cx,cy,r,0,7);x.lineWidth=lw;x.strokeStyle=OUT;x.stroke();
+  x.beginPath();x.ellipse(cx-r*.36,cy-r*.44,r*.3,r*.17,-.6,0,7);x.fillStyle='rgba(255,255,255,.8)';x.fill();
+  x.beginPath();x.arc(cx+r*.42,cy+r*.36,r*.07,0,7);x.fillStyle='rgba(255,255,255,.5)';x.fill();
+}
+/* the owner's art (bubbles, launcher, Mo) */
+const ART={};['b0','b1','b2','b3','b4','b5','b-rainbow'].forEach(k=>{const i=new Image();i.onload=()=>{i.ok=1;sprites.clear();if(typeof renderHomeArt==='function')renderHomeArt()};i.src='art/'+k+'.webp';ART[k]=i});
+const artB=col=>{const i=ART[col===RB?'b-rainbow':'b'+col];return i&&i.ok?i:null};
+/* ---------- worlds and bubble skins ----------
+   Each world of 10 levels has its own skin. The classic skin uses the owner's art; the others are drawn
+   in code until their art arrives (add the skin id to SKIN_ART and put b0..b5.webp in art/skins/<id>/). */
+const SKINS=['classic','jewel','dino','fruit','ocean','space'];
+const SKIN_ART={jewel:1,dino:1,fruit:1,ocean:1,space:1};   // the owner's bubble art in art/skins/<id>/b0..b5.webp
+const skinImg={};
+function skinB(sk,col){if(col===RB||sk==='classic')return artB(col);if(!SKIN_ART[sk])return null;
+  const k=sk+col;let i=skinImg[k];if(!i){i=new Image();i.onload=()=>{i.ok=1;sprites.clear()};i.src='art/skins/'+sk+'/b'+col+'.webp';skinImg[k]=i}return i.ok?i:null}
+let skin='classic';
+function setScene(sk){const sc=document.querySelector('.scene');SKINS.forEach(k=>sc.classList.toggle('sk-'+k,k===sk));sc.classList.toggle('sk-caravan',sk==='caravan')}
+const sprites=new Map();
+function sprite(col,it,s,sk=skin){
+  const d=DPR(),px=Math.max(4,Math.round(s*d)),k=sk+'|'+col+'|'+(it||'')+'|'+px;let c=sprites.get(k);
+  if(!c){c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d'),ab=it?artB(col):skinB(sk,col);
+    if(ab){x.drawImage(ab,0,0,px,px);if(it){const r=px/2;x.beginPath();x.arc(r,r,r*.66,0,7);x.fillStyle='rgba(255,255,255,.6)';x.fill();const im=itemImg[it];if(im&&im.complete&&im.naturalWidth){const q=r*.64;x.drawImage(im,r-q,r-q,q*2,q*2)}
+      x.beginPath();x.ellipse(r*.66,r*.5,r*.26,r*.13,-.6,0,7);x.fillStyle='rgba(255,255,255,.55)';x.fill()}}
+    else if(sk!=='classic'&&col!==RB&&!it)paintSkin(x,px,col,sk);   // treasure bubbles stay plain colour so the colour is easy to see
+    else paintBubble(x,px,col,it);if(sprites.size>400)sprites.clear();sprites.set(k,c)}
+  return c}
+
+/* skins drawn in code: jewels, dino eggs, fruits, fish and planets */
+function paintSkin(x,s,col,sk){
+  const c=COLS[col],cx=s/2,cy=s/2,lw=Math.max(1.4,s*.06),r=s/2-lw/2-s*.02;x.lineJoin='round';x.lineCap='round';
+  const out=()=>{x.lineWidth=lw;x.strokeStyle=OUT;x.stroke()};
+  const gloss=(gx,gy,k=1)=>{x.beginPath();x.ellipse(gx,gy,r*.26*k,r*.14*k,-.6,0,7);x.fillStyle='rgba(255,255,255,.8)';x.fill()};
+  const rad=(x0,y0,rr)=>{const g=x.createRadialGradient(x0-rr*.35,y0-rr*.4,rr*.1,x0,y0,rr);g.addColorStop(0,mix(c,.55));g.addColorStop(.55,c);g.addColorStop(1,mix(c,-.35));return g};
+  if(sk==='jewel'){
+    const P=(R,a0)=>[...Array(8)].map((_,i)=>[cx+Math.cos(a0+i*Math.PI/4)*R,cy+Math.sin(a0+i*Math.PI/4)*R]);
+    const o=P(r,Math.PI/8),t=P(r*.5,Math.PI/8);
+    for(let i=0;i<8;i++){const j=(i+1)%8,mid=Math.PI/8+i*Math.PI/4+Math.PI/8,sh=Math.cos(mid+Math.PI*.75);
+      x.beginPath();x.moveTo(...o[i]);x.lineTo(...o[j]);x.lineTo(...t[j]);x.lineTo(...t[i]);x.closePath();x.fillStyle=mix(c,sh>0?.45*sh:.4*sh);x.fill()}
+    x.beginPath();t.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();const g=x.createLinearGradient(cx-r*.5,cy-r*.5,cx+r*.5,cy+r*.5);g.addColorStop(0,mix(c,.5));g.addColorStop(1,mix(c,.05));x.fillStyle=g;x.fill();
+    x.lineWidth=Math.max(1,lw*.35);x.strokeStyle='rgba(255,255,255,.45)';for(let i=0;i<8;i++){x.beginPath();x.moveTo(...o[i]);x.lineTo(...t[i]);x.stroke()}
+    x.beginPath();t.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();x.stroke();
+    x.beginPath();o.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();out();
+    const sp=(X,Y,R)=>{x.beginPath();x.moveTo(X,Y-R);x.quadraticCurveTo(X,Y,X+R,Y);x.quadraticCurveTo(X,Y,X,Y+R);x.quadraticCurveTo(X,Y,X-R,Y);x.quadraticCurveTo(X,Y,X,Y-R);x.fillStyle='#fff';x.fill()};
+    sp(cx-r*.28,cy-r*.3,r*.22);sp(cx+r*.3,cy+r*.28,r*.1);return}
+  if(sk==='dino'){
+    const ey=cy+r*.04,rx=r*.88,ry=r*.97;const egg=()=>{x.beginPath();x.moveTo(cx,ey-ry);x.bezierCurveTo(cx+rx*1.05,ey-ry,cx+rx*1.1,ey+ry*.55,cx,ey+ry);x.bezierCurveTo(cx-rx*1.1,ey+ry*.55,cx-rx*1.05,ey-ry,cx,ey-ry);x.closePath()};
+    egg();const g=x.createLinearGradient(cx-rx,ey-ry,cx+rx,ey+ry);g.addColorStop(0,mix(c,.7));g.addColorStop(1,mix(c,.15));x.fillStyle=g;x.fill();
+    x.save();egg();x.clip();x.fillStyle=mix(c,-.12);[[-.35,-.35,.2],[.3,-.1,.25],[-.2,.35,.24],[.35,.55,.16],[-.05,-.72,.12]].forEach(([a,b,q])=>{x.beginPath();x.arc(cx+a*rx,ey+b*ry,q*r,0,7);x.fill()});
+    x.fillStyle='rgba(0,0,0,.08)';x.fillRect(cx,ey-ry,rx*1.2,ry*2);x.restore();
+    egg();out();x.beginPath();x.moveTo(cx-rx*.55,ey-ry*.25);[[-.35,-.38],[-.18,-.2],[0,-.36],[.18,-.18]].forEach(([a,b])=>x.lineTo(cx+a*rx,ey+b*ry));x.lineWidth=lw*.6;x.strokeStyle=OUT;x.stroke();
+    gloss(cx-rx*.35,ey-ry*.5,.8);return}
+  if(sk==='fruit'){
+    const fy=cy+r*.08,fr=r*.86;const body=()=>{x.beginPath();if(col===1)x.ellipse(cx,fy,fr,fr*.84,0,0,7);else x.arc(cx,fy,fr,0,7)};
+    body();x.fillStyle=rad(cx,fy,fr);x.fill();
+    x.save();body();x.clip();
+    if(col===2){x.strokeStyle=mix(c,-.4);x.lineWidth=r*.12;for(let i=-2;i<=2;i++){x.beginPath();x.ellipse(cx+i*fr*.42,fy,fr*.18,fr*1.1,0,0,7);x.stroke()}}
+    if(col===5||col===1){x.fillStyle=mix(c,-.15);for(let i=0;i<14;i++){const a=i*2.4,q=fr*(.25+(i%4)*.18);x.beginPath();x.arc(cx+Math.cos(a)*q,fy+Math.sin(a)*q,r*.035,0,7);x.fill()}}
+    x.restore();body();out();
+    if(col===3){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.1:r*.22;x.lineTo(cx+Math.cos(a)*q,fy-fr*.72+Math.sin(a)*q)}x.closePath();x.fillStyle=mix(c,-.45);x.fill()}
+    else{x.beginPath();x.moveTo(cx,fy-fr*.75);x.quadraticCurveTo(cx+r*.05,fy-fr*1.05,cx+r*.12,fy-fr*1.12);x.lineWidth=lw*1.1;x.strokeStyle='#7a4a1c';x.stroke();
+      if(col!==4){x.beginPath();x.ellipse(cx+r*.36,fy-fr*.96,r*.28,r*.13,-.5,0,7);x.fillStyle='#4cc23a';x.fill();x.lineWidth=lw*.7;x.strokeStyle=OUT;x.stroke()}}
+    gloss(cx-fr*.4,fy-fr*.35);return}
+  if(sk==='ocean'){
+    x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle='rgba(190,240,255,.55)';x.fill();out();
+    const bx2=cx-r*.12,by=cy+r*.04,br=r*.6;
+    x.beginPath();x.moveTo(bx2+br*.75,by);x.lineTo(bx2+br*1.45,by-br*.6);x.lineTo(bx2+br*1.45,by+br*.6);x.closePath();x.fillStyle=mix(c,-.15);x.fill();x.lineWidth=lw*.8;x.strokeStyle=OUT;x.stroke();
+    x.beginPath();x.moveTo(bx2-br*.2,by-br*.9);x.quadraticCurveTo(bx2+br*.2,by-br*1.45,bx2+br*.55,by-br*.75);x.fillStyle=mix(c,-.15);x.fill();x.stroke();
+    x.beginPath();x.ellipse(bx2,by,br,br*.88,0,0,7);x.fillStyle=rad(bx2,by,br);x.fill();x.stroke();
+    x.beginPath();x.arc(bx2-br*.42,by-br*.18,br*.24,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=lw*.5;x.stroke();
+    x.beginPath();x.arc(bx2-br*.46,by-br*.16,br*.12,0,7);x.fillStyle=OUT;x.fill();
+    x.beginPath();x.arc(bx2-br*.5,by+br*.25,br*.16,.2,Math.PI-.2);x.lineWidth=lw*.6;x.stroke();
+    x.beginPath();x.arc(cx+r*.55,cy-r*.55,r*.1,0,7);x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=lw*.5;x.stroke();
+    gloss(cx-r*.42,cy-r*.55,.8);return}
+  if(sk==='space'){
+    const ring=col===1||col===4,pr=ring?r*.66:r*.82;
+    const half=(a0,a1)=>{x.save();x.translate(cx,cy);x.rotate(-.35);x.beginPath();x.ellipse(0,0,r*.98,r*.3,0,a0,a1);x.lineWidth=r*.16;x.strokeStyle=OUT;x.stroke();x.lineWidth=r*.09;x.strokeStyle=mix(c,.5);x.stroke();x.restore()};
+    if(ring)half(Math.PI,Math.PI*2);
+    x.beginPath();x.arc(cx,cy,pr,0,7);x.fillStyle=rad(cx,cy,pr);x.fill();
+    x.save();x.clip();
+    if(ring){x.fillStyle=mix(c,-.15);x.fillRect(cx-pr,cy-pr*.15,pr*2,pr*.18);x.fillRect(cx-pr,cy+pr*.3,pr*2,pr*.12)}
+    else{x.fillStyle=mix(c,-.22);[[.3,.25,.22],[-.35,.35,.14],[.05,-.4,.12]].forEach(([a,b,q])=>{x.beginPath();x.arc(cx+a*pr,cy+b*pr,q*pr,0,7);x.fill()})}
+    x.restore();x.beginPath();x.arc(cx,cy,pr,0,7);out();
+    if(ring)half(0,Math.PI);
+    gloss(cx-pr*.38,cy-pr*.42,.8);return}
+}
+
+let G=null;   // (the Bubble Shot board; not in this game)
+const fx=$('#fx'),fxx=fx.getContext('2d');
+/* =================================================================
+   Drawing
+   ================================================================= */
+let pops=[],drops=[],parts=[],flys=[];
+function drawBubble(x,col,it,cx,cy,s){if(col==null)return;const sp=sprite(col,it,s);x.drawImage(sp,cx-s/2,cy-s/2,s,s)}
+/* overlay canvas: particles and treasures flying to the counters */
+function drawFx(now){
+  const d=DPR(),x=fxx;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of parts){const k=(now-p.t0)/p.life;if(k<0)continue;
+    const tt=(now-p.t0)/1000;const px=p.x+p.vx*tt,py=p.y+p.vy*tt+p.g*tt*tt;x.globalAlpha=Math.max(0,1-k);
+    if(p.star){x.save();x.translate(px,py);x.rotate(p.r+tt*4);star8(x,0,0,p.s);x.fillStyle=p.c;x.fill();x.restore()}
+    else if(p.conf){x.save();x.translate(px,py);x.rotate(p.r+tt*6);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()}
+    else{x.beginPath();x.arc(px,py,p.s/2,0,7);x.fillStyle=p.c;x.fill()}}
+  x.globalAlpha=1;parts=parts.filter(p=>now-p.t0<p.life);
+  for(const f of flys){const k=(now-f.t0)/f.d;const im=itemImg[f.id];if(k<0)continue;
+    const e=k<1?1-Math.pow(1-k,2):1;const px=f.x0+(f.x1-f.x0)*e,py=f.y0+(f.y1-f.y0)*e-Math.sin(e*Math.PI)*120;const s=f.s*(1+.4*Math.sin(e*Math.PI));
+    if(im.complete)x.drawImage(im,px-s/2,py-s/2,s,s);if(k>=1&&!f.done){f.done=1;f.cb()}}
+  flys=flys.filter(f=>!f.done);
+}
+function burst(sx,sy,col,n){const c=col===RB?'#ffd23f':(COLS[col]||'#ffd23f');for(let i=0;i<n;i++){const a=Math.random()*6.283,v=100+Math.random()*240;
+  parts.push({x:sx,y:sy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-140,g:520,s:4+Math.random()*7,c:i%3?c:'#fff6c8',star:i%4===0,r:Math.random()*6,t0:performance.now(),life:550+Math.random()*350})}}
+function confetti(){const W=innerWidth,H=innerHeight,cols=['#ff3b30','#ffd60a','#1fa64a','#3fc6f5','#9b4bf0','#ff5fa8','#ff8a00'];const t0=performance.now();
+  for(let i=0;i<150;i++)parts.push({x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*900,vy:-Math.random()*900-200,g:900,s:Math.random()*8+7,c:cols[i%cols.length],conf:1,r:Math.random()*6,t0:t0+Math.random()*200,life:2600})}
+let fxDirty=false;
+function loop(now){requestAnimationFrame(loop);
+  if(cur==='zgame'&&Z){zUpdate(now);zDraw(now)}else zLast=0;
+  if(parts.length||flys.length||fxDirty){drawFx(now);fxDirty=!!(parts.length||flys.length)}}
+requestAnimationFrame(loop);
+let cheerN=0;
+function hideHint(){}
+$('#overHome').onclick=()=>{ov('over',false);goHome()};
+/* =================================================================
+   Screens, navigation (house button = main menu; no swipe-back inside the game)
+   ================================================================= */
+function ov(id,on){$('#'+id).classList.toggle('on',on)}
+let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2000)}
+let cur='home';
+function show(s,push=true){
+  document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===s));cur=s;try{musicLevel()}catch(e){}
+  if(s!=='zgame')fxxClear()
+  if(push){try{history.pushState({s,i:((history.state&&history.state.i)||0)+1},'')}catch(e){}}
+}
+function fxxClear(){parts=[];flys=[];fxDirty=true}
+try{history.replaceState({s:'home',i:0},'')}catch(e){}
+let btnNav=false;
+window.addEventListener('popstate',e=>{
+  if(!btnNav&&cur!=='home'){try{history.pushState({s:cur,i:((e.state&&e.state.i)||0)+1},'')}catch(_){}return}
+  btnNav=false;['bism','win','over','gate'].forEach(id=>ov(id,false));
+  const s=(e.state&&e.state.s)||'home';if(s==='zgame'&&!Z){show('home',false);return}
+  show(s,false);if(s==='home')renderHome();
+});
+function goBack(){if(history.state&&history.state.s!=='home'){btnNav=true;history.back()}else show('home')}
+function goHome(){const i=(history.state&&history.state.i)||0;if(i>0&&history.state.s!=='home'){btnNav=true;history.go(-i)}else{show('home',false);renderHome()}}
+document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>{sfx.tap();goBack()}));
+$('#zHome').onclick=()=>{sfx.tap();ov('bism',false);goHome()};
+document.addEventListener('touchstart',e=>{if(cur!=='zgame'||!e.touches.length)return;const x=e.touches[0].clientX;if((x<28||x>innerWidth-28)&&!e.target.closest('button'))e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+/* hold-to-confirm buttons */
+function holdable(el,ms,done,onTap){
+  let tm=0,start=0,raf=0;const ring=el.querySelector('.ring'),tip=el.querySelector('.tip');
+  const stop=()=>{cancelAnimationFrame(raf);tm=0;ring&&ring.style.setProperty('--p','0%')};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();start=performance.now();tm=1;
+    const step=now=>{if(!tm)return;const p=Math.min(1,(now-start)/ms);ring&&ring.style.setProperty('--p',(p*100)+'%');if(p>=1){stop();done();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>{if(tm&&performance.now()-start<300){onTap&&onTap();if(tip){tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),1500)}}stop()}));
+}
+0&&holdable($('#restartBtn'),1000,()=>{sfx.tap();if(!G)return;if(G.mode==='end'){store.set('endless_'+age,null);startGame('end')}else startGame('adv',G.level)});
+/* =================================================================
+   Bubble Caravan: a chain of bubbles rolls along a track towards a hole.
+   Shoot bubbles into the chain; 3 or more of one colour together pop and the chain
+   in front rolls back to close the gap (and may pop again: a combo).
+   Board is 18 x 24 bubble units (a bubble has radius 1), like the main game.
+   ================================================================= */
+let ZW=18,ZH=24;const ZD=2,ZMOUTH=2.2;   // 24 x 18 in landscape (the tracks are turned sideways)
+let Z=null,ZU=20,zTrack=null;
+const zc=$('#zc'),zx=zc.getContext('2d');
+let zProgDone=store.get('car',{open:1,best:0});
+/* the owner's Bubble Caravan art (art/caravan) */
+const CAR={};['road-sand','road-stone','road-gold','cave-sand','cave-stone','tent','turret-base','turret-barrel','turret-cup','camel-walk1','camel-walk2','camel-push','camel-jump'].forEach(k=>{
+  const i=new Image();i.onload=()=>{i.ok=1;if(cur==='zgame'&&Z&&k.startsWith('road'))zLayout()};i.src='art/caravan/'+k+'.webp';CAR[k]=i});
+const ROADS=['road-sand','road-stone','road-gold'],CAVES=['cave-sand','cave-stone','cave-sand'];
+function chaikin(pts,it){for(let k=0;k<it;k++){const o=[pts[0]];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(pts[pts.length-1]);pts=o}return pts}
+/* the tracks (they leave room around the launcher) */
+function zPath(kind,mirror,land){
+  let pts,sh;
+  if(kind==='spiral'){sh=[9,12.4];pts=[[-3,12.4]];const T=1.12;for(let i=0;i<=160;i++){const t=i/160,a=Math.PI+t*T*2*Math.PI,rx=8-3.3*t,ry=10.9-5.8*t;pts.push([9+rx*Math.cos(a),12.4+ry*Math.sin(a)])}}
+  else if(kind==='snake'){sh=[9,21.2];pts=chaikin([[-3,2.4],[15.6,2.4],[15.6,6.9],[2.4,6.9],[2.4,11.4],[15.6,11.4],[15.6,15.9],[4.2,15.9]],4)}
+  else{sh=[9,12.5];pts=chaikin([[-3,1.6],[16.4,1.6],[16.4,22.4],[1.6,22.4],[1.6,5.4],[13.6,5.4],[13.6,19.4],[4.6,19.4],[4.6,10.2]],4)}
+  if(mirror){pts=pts.map(([x,y])=>[18-x,y]);sh=[18-sh[0],sh[1]]}
+  if(land){pts=pts.map(([x,y])=>[y,x]);sh=[sh[1],sh[0]]}   // same track, turned sideways: lengths stay the same
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  return{pts,cum,L:cum[cum.length-1],sh,kind,mirror,land}}
+function zPos(s){const P=Z.path,c=P.cum;if(s<=0)return P.pts[0];if(s>=P.L)return P.pts[P.pts.length-1];
+  let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<=s)lo=m;else hi=m}
+  const k=(s-c[lo])/((c[hi]-c[lo])||1),a=P.pts[lo],b=P.pts[hi];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+const zVisible=b=>b.ds>zEntry()-.3;   // bubbles still inside the cave can't be seen or hit
+/* ---------- start a stage ---------- */
+function zStart(stage){
+  const little=age==='little',kinds=['spiral','snake','square'];
+  const kind=kinds[(stage-1)%3],mirror=Math.floor((stage-1)/3)%2===1;
+  const k=little?(stage<=3?3:stage<=8?4:5):(stage<=2?4:stage<=6?5:6);
+  const n=little?Math.min(60,26+3*(stage-1)):Math.min(100,38+4*(stage-1));
+  Z={stage,k,total:n,score:0,shots:0,cleared:0,ended:false,busy:true,rescued:false,back:0,maxHead:0,pend:null,shot:null,pops:[],aim:-Math.PI/2,aimOn:false,aiming:null,tick:0,
+     speed:little?Math.min(1.4,.75+.04*(stage-1)):Math.min(2.8,1.45+.08*(stage-1)),rush:9,path:null,ch:[],cur:0,next:0};
+  Z.path=zPath(kind,mirror,innerWidth>innerHeight*1.15);
+  // the chain: index 0 is the tail (still in the tunnel), the last one is the head
+  let prev=-1,prev2=-2;for(let i=0;i<n;i++){let c;
+    if(prev>=0&&Math.random()<.4&&prev!==prev2)c=prev;else{do{c=Math.floor(Math.random()*k)}while(c===prev&&prev===prev2)}
+    Z.ch.push({c});prev2=prev;prev=c}
+  Z.base=-(n-1)*ZD-1;Z.ch.forEach((b,i)=>b.ds=Z.base+i*ZD);
+  Z.cur=zPick();Z.next=zPick();
+  Z.road=(stage-1)%3;skin=eskin();setScene('caravan');sprites.clear();
+  $('#zChip').textContent=stage;$('#zBadge').setAttribute('aria-label',tf('stage',{n:stage}));zProgress();
+  show('zgame');zLayout();
+  $('#bismGoal').textContent=t('carHint');ov('bism',true);
+}
+function zPick(){const vis=Z.ch.filter(zVisible),pool=(vis.length?vis:Z.ch).map(b=>b.c);
+  if(!pool.length)return Math.floor(Math.random()*Z.k);
+  // little ones often get a colour that is at the front of the chain
+  if(age==='little'&&vis.length&&Math.random()<.5){const front=vis.slice(-8);return front[Math.floor(Math.random()*front.length)].c}
+  return pool[Math.floor(Math.random()*pool.length)]}
+function zProgress(){const k=(Z.total-Z.ch.length)/Z.total;$('#zFill').style.width=`max(12px,${(k*100).toFixed(1)}%)`;$('#zCamel').style.left=`calc(12.5% + ${(k*75).toFixed(1)}%)`}
+/* ---------- layout ---------- */
+function zLayout(){if(!Z)return;
+  const land=innerWidth>innerHeight*1.15;if(Z.path.land!==land)Z.path=zPath(Z.path.kind,Z.path.mirror,land);Z.path.entry=null;
+  ZW=land?24:18;ZH=land?18:24;
+  const area=$('#zArea'),aw=area.clientWidth-12,ah=area.clientHeight-8,d=DPR();
+  ZU=Math.max(8,Math.min(aw/ZW,ah/ZH,48));const cw=ZW*ZU,ch=ZH*ZU;
+  zc.width=Math.round(cw*d);zc.height=Math.round(ch*d);zc.style.width=cw+'px';zc.style.height=ch+'px';
+  fx.width=Math.round(innerWidth*d);fx.height=Math.round(innerHeight*d);fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';
+  sprites.clear();zTrack=zMakeTrack(cw,ch,d)}
+addEventListener('resize',()=>{if(cur==='zgame')zLayout()});
+addEventListener('orientationchange',()=>setTimeout(()=>{if(cur==='zgame')zLayout()},250));
+function zMakeTrack(cw,ch,d){const c=document.createElement('canvas');c.width=Math.round(cw*d);c.height=Math.round(ch*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const s0=zEntry()-.6,P=Z.path.pts.filter((q,i)=>Z.path.cum[i]>=s0),line=()=>{x.beginPath();P.forEach(([px,py],i)=>i?x.lineTo(px*ZU,py*ZU):x.moveTo(px*ZU,py*ZU))};
+  x.lineJoin='round';x.lineCap='round';
+  // soft shadow under the road
+  x.save();x.translate(0,ZU*.3);line();x.lineWidth=ZU*3.1;x.strokeStyle='rgba(90,50,0,.28)';x.stroke();x.restore();
+  const T=CAR[ROADS[Z.road]];
+  if(T&&T.ok){const RW=2.9,k=T.height/RW,step=.18,L=Z.path.L;   // k: texture pixels per bubble unit
+    for(let s=s0;s<L;s+=step){const [px,py]=zPos(s),[ax,ay]=zPos(Math.max(0,s-.25)),[bx,by]=zPos(Math.min(L,s+.25));
+      const ang=Math.atan2(by-ay,bx-ax),sw=Math.min(T.width-1,step*k*1.7);let sx=(s*k)%T.width;if(sx+sw>T.width)sx=T.width-sw;
+      x.save();x.translate(px*ZU,py*ZU);x.rotate(ang);x.drawImage(T,sx,0,sw,T.height,-step*ZU*.85,-RW*ZU/2,step*ZU*1.7,RW*ZU);x.restore()}}
+  else{line();x.lineWidth=ZU*2.75;x.strokeStyle=OUT;x.stroke();line();x.lineWidth=ZU*2.35;x.strokeStyle='#f3d18f';x.stroke()}
+  return c}
+/* where the road comes onto the board (the cave sits there) */
+function zEntry(){if(Z.path.entry!=null)return Z.path.entry;let s=0;for(;s<Z.path.L;s+=.2){const [px,py]=zPos(s);if(px>1.7&&py>1.5&&px<ZW-1.7&&py<ZH-.6)break}return Z.path.entry=s}   // the whole cave fits on the board
+/* ---------- update ---------- */
+let zLast=0;
+function zUpdate(now){
+  const dt=Math.min(.05,(now-(zLast||now))/1000);zLast=now;if(!Z)return;
+  const n=Z.ch.length,L=Z.path.L,run=!Z.busy&&!Z.ended&&!window.praying;
+  if(run&&n){const head=Z.base+(n-1)*ZD;let v=Z.speed;
+    if(Z.back>0){v=-Math.max(6,Z.back*2);Z.back=Math.max(0,Z.back+v*dt)}
+    else if(head<L*.2)v=Z.rush;else if(head>L*.85)v*=.6;
+    Z.base+=v*dt;Z.maxHead=Math.max(Z.maxHead,head/L);
+    if(head>L*.8&&now-Z.tick>800){Z.tick=now;tone(880,.06,'square',.04)}}
+  const k=Math.min(1,dt*12);Z.ch.forEach((b,i)=>{const t=Z.base+i*ZD;b.ds+=(t-b.ds)*k});
+  if(run&&Z.shot)zFly(dt);
+  if(Z.pend&&now>=Z.pend.at&&!window.praying){const p=Z.pend;Z.pend=null;zCombo(p.i,p.combo)}
+  const m=Z.ch.length;   // the chain may have changed above
+  if(run&&m&&Z.ch[m-1].ds>=L-.3)zReached();
+  if(!Z.ended&&!m&&!Z.shot&&!Z.pend){Z.ended=true;setTimeout(zWin,700)}
+}
+/* ---------- shooting ---------- */
+function zMouth(){const [sx,sy]=Z.path.sh;return[sx+Math.cos(Z.aim)*ZMOUTH,sy+Math.sin(Z.aim)*ZMOUTH]}
+function zHitAt(x,y){let best=-1,bd=1.85*1.85;Z.ch.forEach((b,i)=>{if(!zVisible(b))return;const [px,py]=zPos(b.ds),d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;best=i}});return best}
+function zShoot(){if(!Z||Z.shot||Z.busy||Z.ended||window.praying)return;const [mx,my]=zMouth();
+  Z.shot={x:mx,y:my,dx:Math.cos(Z.aim),dy:Math.sin(Z.aim),c:Z.cur};Z.cur=Z.next;Z.next=zPick();Z.shots++;sfx.shoot()}
+function zFly(dt){const s=Z.shot;let dist=34*dt;
+  while(dist>0){const st=Math.min(.25,dist);dist-=st;s.x+=s.dx*st;s.y+=s.dy*st;
+    if(s.x<-2||s.y<-2||s.x>ZW+2||s.y>ZH+2){Z.shot=null;return}
+    const j=zHitAt(s.x,s.y);if(j>=0){zInsert(j,s);Z.shot=null;return}}}
+function zInsert(j,s){
+  const b=Z.ch[j],[fx2,fy2]=zPos(b.ds+ZD*.5),[bx2,by2]=zPos(b.ds-ZD*.5);
+  const front=(fx2-s.x)**2+(fy2-s.y)**2<(bx2-s.x)**2+(by2-s.y)**2,k=front?j+1:j;
+  const c=s.c===RB?b.c:s.c;
+  Z.ch.splice(k,0,{c,ds:b.ds+(front?ZD*.5:-ZD*.5),fly:{x:s.x,y:s.y,t0:performance.now()}});
+  sfx.land();if(s.c===RB)sfx.rainbow();
+  const r=zRun(k);if(r[1]-r[0]+1>=3)zPop(r[0],r[1],0);else if(Z.cur!==RB&&Z.next!==RB&&Math.random()<.02)Z.next=RB;
+  Z.cur=zValid(Z.cur);Z.next=zValid(Z.next)}
+function zValid(c){if(c===RB)return c;const vis=Z.ch.filter(zVisible);if(!vis.length||vis.some(b=>b.c===c))return c;return zPick()}
+function zRun(i){const c=Z.ch[i].c;let lo=i,hi=i;while(lo>0&&Z.ch[lo-1].c===c&&zVisible(Z.ch[lo-1]))lo--;while(hi<Z.ch.length-1&&Z.ch[hi+1].c===c)hi++;return[lo,hi]}
+function zPop(lo,hi,combo){
+  const now=performance.now(),cnt=hi-lo+1;
+  for(let i=lo;i<=hi;i++){const b=Z.ch[i],[px,py]=zPos(b.ds),dl=(i-lo)*45;Z.pops.push({x:px,y:py,c:b.c,t0:now+dl,d:300});
+    setTimeout(()=>{sfx.pop(i-lo+combo*2);const [sx,sy]=zToScreen(px,py);burst(sx,sy,b.c,8);fxDirty=true},dl)}
+  Z.ch.splice(lo,cnt);Z.cleared+=cnt;Z.score+=cnt*10*(combo+1);zProgress();
+  if(combo>=1||cnt>=5){zCheer(Math.min(3,combo+(cnt>=5?1:0)))}
+  if((combo>=1||cnt>=6)&&Z.next!==RB&&Z.cur!==RB){Z.next=RB;zSay(t('rainbow'))}
+  // the chain in front rolls back to close the gap; if the colours meet, they may pop too
+  if(lo>0&&lo<Z.ch.length&&Z.ch[lo-1].c===Z.ch[lo].c)Z.pend={i:lo,at:now+380,combo:combo+1}}
+function zCombo(i,combo){if(!Z||i<=0||i>=Z.ch.length)return;const r=zRun(i);if(r[1]-r[0]+1>=3)zPop(r[0],r[1],combo)}
+function zCheer(i){const w=t('cheer')[i];const e=document.createElement('div');e.className='cheer c'+(1+(cheerN++%4));e.innerHTML=`<b>${w}</b><small>${t('cheerM')[i]}</small>`;
+  $('#zwrap').appendChild(e);setTimeout(()=>e.remove(),1300);zYay();if(i>=1)say(w)}
+function zYay(){const m=$('#zmo');m.classList.remove('yay');void m.offsetWidth;m.classList.add('yay');m.src='art/caravan/mo-cheer.webp';clearTimeout(zYay.t);zYay.t=setTimeout(()=>m.src='art/caravan/mo-ride.webp',1100)}
+function zSay(txt){const b=$('#zbub');b.textContent=txt;b.classList.add('on');clearTimeout(zSay.t);zSay.t=setTimeout(()=>b.classList.remove('on'),1800)}
+const zToScreen=(ux,uy)=>{const r=zc.getBoundingClientRect();return[r.left+ux*ZU,r.top+uy*ZU]};
+/* ---------- the bubbles reach the hole ---------- */
+function zReached(){if(Z.back>0)return;
+  if(age==='little'){Z.back=Z.path.L*.35;zSay(t('carBack'));say(t('carBack'));sfx.row();return}
+  Z.busy=true;sfx.over();
+  if(!Z.rescued){zOver(true);return}
+  Z.ended=true;zOver(false)}
+function zOver(canSave){
+  $('#overAr').style.display=canSave?'none':'';$('#overT').textContent=t('overT');
+  $('#overP').textContent=canSave?t('carOverP'):t('carTryP');
+  $('#overSave').style.display=canSave?'':'none';$('#overSave').querySelector('span').textContent=t('pushBack');
+  $('#overAgain').querySelector('span').textContent=t('retry');$('#overAgain').style.display=canSave?'none':'';
+  $('#overScore').innerHTML='';$('#overFactBox').style.display=canSave?'none':'';$('#overFact').textContent=fact(Math.floor(Math.random()*FACTS.length));
+  ov('over',true)}
+function zWin(){
+  const n=Z.stage,st=Z.maxHead<.6?3:Z.maxHead<.8?2:1;
+  zProgDone.open=Math.max(zProgDone.open,n+1);zProgDone.best=Math.max(zProgDone.best,n);store.set('car',zProgDone);
+  sfx.win();say(t('sayAlh'));confetti();fxDirty=true;zYay();
+  $('#winSub').textContent=tf('carDone',{n});
+  const is=$('#winStars').children;[...is].forEach((i,k)=>{i.className='';if(k<st)setTimeout(()=>{i.className='on';tone(880+k*220,.25,'triangle',.12)},400+k*300)});
+  $('#winFact').textContent=fact(n+7);$('#winUnl').innerHTML='';$('#winNext').style.display='';$('#win .mo').src='art/caravan/mo-cheer.webp';ov('win',true)}
+/* ---------- drawing ---------- */
+function zDraw(now){
+  const d=DPR(),x=zx,cw=ZW*ZU,ch=ZH*ZU;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,cw,ch);if(!Z)return;
+  if(zTrack)x.drawImage(zTrack,0,0,cw,ch);
+  const S=ZU*2,L=Z.path.L,[ex,ey]=zPos(L),n=Z.ch.length,danger=n&&Z.ch[n-1].ds>L*.8,sE=zEntry();
+  // the chain
+  for(const b of Z.ch){if(!zVisible(b))continue;let [px,py]=zPos(b.ds);
+    if(b.fly){const k=(now-b.fly.t0)/120;if(k<1){px=b.fly.x+(px-b.fly.x)*k;py=b.fly.y+(py-b.fly.y)*k}else b.fly=null}
+    const a=Math.min(1,(b.ds-sE+.3)/1.2);x.globalAlpha=Math.max(0,a);drawBubble(x,b.c,null,px*ZU,py*ZU,S);x.globalAlpha=1}
+  for(const p of Z.pops){if(now<p.t0)continue;const k=(now-p.t0)/p.d;if(k>=1)continue;const s=S*(k<.3?1+k:1.3*(1-(k-.3)/.7));x.globalAlpha=k<.5?1:1-(k-.5)/.5;drawBubble(x,p.c,null,p.x*ZU,p.y*ZU,Math.max(1,s));x.globalAlpha=1}
+  Z.pops=Z.pops.filter(p=>now<p.t0+p.d);
+  // the baby camel pushes the last bubble of the chain
+  if(n&&Z.ch[0].ds>sE+.5&&CAR['camel-walk1'].ok){const cs=Z.ch[0].ds-2.3,[cx,cy]=zPos(cs),[qx]=zPos(cs+.5);
+    const im=Z.ended?CAR['camel-jump']:danger?CAR['camel-push']:(Math.floor(now/230)%2?CAR['camel-walk1']:CAR['camel-walk2']),h=ZU*2.7,w=h*im.width/im.height;
+    x.save();x.translate(cx*ZU,cy*ZU-ZU*.6);if(qx<cx)x.scale(-1,1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+  // the cave where the bubbles come from, and the tent they roll to
+  const cave=CAR[CAVES[Z.road]];if(cave.ok){const [cx,cy]=zPos(sE),w=ZU*3.5,h=w*cave.height/cave.width;x.drawImage(cave,cx*ZU-w/2,cy*ZU-h*.72,w,h)}
+  const tent=CAR.tent;if(tent.ok){const w=ZU*3.8,h=w*tent.height/tent.width;x.save();
+    if(danger){x.shadowColor=`rgba(255,40,40,${.6+.4*Math.sin(now/120)})`;x.shadowBlur=ZU*1.4}x.drawImage(tent,ex*ZU-w/2,ey*ZU-h*.8,w,h);x.restore()}
+  // aiming dots up to the first bubble they would hit
+  const [sx,sy]=Z.path.sh;
+  if(Z.aimOn&&!Z.shot&&!Z.busy){let [px,py]=zMouth();const dx=Math.cos(Z.aim),dy=Math.sin(Z.aim),max=age==='little'?40:9;let k=0;
+    for(let t2=1;t2<max;t2+=1.1){px+=dx*1.1;py+=dy*1.1;if(px<0||py<0||px>ZW||py>ZH||zHitAt(px,py)>=0)break;
+      x.globalAlpha=Math.min(1,(max-t2)/3);x.beginPath();x.arc(px*ZU,py*ZU,ZU*.24,0,7);x.fillStyle=Z.cur===RB?COLS[k++%6]:COLS[Z.cur];x.fill();x.lineWidth=Math.max(1.2,ZU*.07);x.strokeStyle='#fff';x.stroke()}
+    x.globalAlpha=1}
+  // the launcher turns all the way round
+  const B=CAR['turret-base'],T=CAR['turret-barrel'],X=sx*ZU,Y=sy*ZU;
+  if(B.ok&&T.ok){const bw=ZU*3.4,bh=bw*B.height/B.width;x.save();x.shadowColor='rgba(80,40,0,.35)';x.shadowBlur=ZU*.5;x.shadowOffsetY=ZU*.2;x.drawImage(B,X-bw/2,Y-bh/2,bw,bh);x.restore();
+    const tw=ZU*1.55,th=tw*T.height/T.width;x.save();x.translate(X,Y);x.rotate(Z.aim+Math.PI/2);x.drawImage(T,-tw/2,-th+ZU*.55,tw,th);x.restore()}
+  if(!Z.shot){const [mx,my]=zMouth();drawBubble(x,Z.cur,null,mx*ZU,my*ZU,S*(1+.03*Math.sin(now/300)))}
+  const [nx,ny]=zNextXY(),cup=CAR['turret-cup'];if(cup.ok){const w=ZU*1.75;x.drawImage(cup,nx*ZU-w/2,ny*ZU-w/2,w,w*cup.height/cup.width)}else{x.beginPath();x.arc(nx*ZU,ny*ZU,ZU*.85,0,7);x.fillStyle='rgba(255,255,255,.45)';x.fill()}
+  drawBubble(x,Z.next,null,nx*ZU,ny*ZU,ZU*1.2);
+  if(Z.shot)drawBubble(x,Z.shot.c,null,Z.shot.x*ZU,Z.shot.y*ZU,S);
+}
+const zNextXY=()=>{const [sx,sy]=Z.path.sh;return[sx+2.1>ZW-1.2?sx-2.1:sx+2.1,sy+1.6>ZH-1.2?sy-1.6:sy+1.6]};
+/* ---------- touch / mouse ---------- */
+function zUnits(e){const r=zc.getBoundingClientRect();return[(e.clientX-r.left)/ZU,(e.clientY-r.top)/ZU]}
+function zAim(ux,uy){const [sx,sy]=Z.path.sh;if(Math.hypot(ux-sx,uy-sy)<.6)return;Z.aim=Math.atan2(uy-sy,ux-sx)}
+const zCan=()=>Z&&!Z.busy&&!Z.ended&&!window.praying;
+zc.addEventListener('pointerdown',e=>{if(!zCan())return;e.preventDefault();const [ux,uy]=zUnits(e),[sx,sy]=Z.path.sh,[nx,ny]=zNextXY();
+  if(Math.hypot(ux-nx,uy-ny)<1.2||Math.hypot(ux-sx,uy-sy)<1.3){if(!Z.shot){[Z.cur,Z.next]=[Z.next,Z.cur];sfx.swap()}return}
+  Z.aiming=e.pointerId;Z.aimOn=true;zAim(ux,uy);try{zc.setPointerCapture(e.pointerId)}catch(_){}});
+zc.addEventListener('pointermove',e=>{if(!Z||Z.busy)return;if(Z.aiming===e.pointerId||(e.pointerType==='mouse'&&Z.aiming==null)){const [ux,uy]=zUnits(e);Z.aimOn=true;zAim(ux,uy)}});
+zc.addEventListener('pointerup',e=>{if(!Z||Z.aiming!==e.pointerId)return;Z.aiming=null;if(e.pointerType!=='mouse')Z.aimOn=false;if(zCan())zShoot()});
+zc.addEventListener('pointercancel',e=>{if(Z&&Z.aiming===e.pointerId){Z.aiming=null;Z.aimOn=false}});
+/* ---------- buttons ---------- */
+$('#zHome').onclick=()=>{sfx.tap();ov('bism',false);goHome()};
+holdable($('#zRestart'),1000,()=>{sfx.tap();if(!Z)return;['over','win'].forEach(i=>ov(i,false));zStart(Z.stage)});
+/* the shared popups know which game they belong to */
+const zHere=()=>!!Z;
+{const wrap=(id,fn)=>{const old=$(id).onclick;$(id).onclick=e=>{if(zHere()){fn(e);return}old&&old(e)}};
+ wrap('#bismBtn',()=>{ov('bism',false);sfx.bism();say(t('sayBism'));Z.busy=false;zLast=0;if(!store.get('zhint',0)){store.set('zhint',1);setTimeout(()=>zSay(t('aimHint')),600)}});
+ wrap('#winNext',()=>{ov('win',false);zStart(Z.stage+1)});
+ wrap('#winAgain',()=>{ov('win',false);zStart(Z.stage)});
+ wrap('#winMap',()=>{ov('win',false);Z=null;goHome()});
+ wrap('#overSave',()=>{ov('over',false);Z.rescued=true;Z.back=Z.path.L*.4;Z.busy=false;sfx.row()});
+ wrap('#overAgain',()=>{ov('over',false);zStart(Z.stage)})}
+
+/* ---------- home ---------- */
+const eskin=()=>'classic';
+function renderHomeArt(){}
+/* idle hint on the main menu: after a few quiet seconds the Play card wiggles and a hand taps on it */
+let idleT=0,idleI=0;
+function stopNudge(){clearTimeout(idleT);clearInterval(idleI);document.querySelectorAll('.mode.nudge').forEach(m=>m.classList.remove('nudge'))}
+function armNudge(){stopNudge();if(cur!=='home')return;idleT=setTimeout(()=>{if(cur!=='home'||document.querySelector('.ov.on'))return;$('#goCar').classList.add('nudge')},4000)}
+['pointerdown','keydown','wheel'].forEach(ev=>document.addEventListener(ev,()=>{if(cur==='home')armNudge();else stopNudge()},true));
+document.addEventListener('scroll',()=>{if(cur==='home')armNudge()},true);
+function renderHome(){
+  armNudge();setScene('caravan');
+  $('#carPlay').textContent=t('play')+' · '+tf('stage',{n:zProgDone.open||1});
+  $('#carBadge').innerHTML=`<img src="art/caravan/camel-hud.webp" alt=""> ${zProgDone.best}`;
+  document.querySelectorAll('#age button').forEach(b=>b.classList.toggle('on',b.dataset.a===age));
+}
+$('#age').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;age=b.dataset.a;store.set('age',age);sfx.tap();renderHome()});
+let picking=false;
+function pickMode(btn,go){if(picking)return;picking=true;btn.classList.add('pick');sfx.tap();setTimeout(()=>{btn.classList.remove('pick');picking=false;go()},420)}
+$('#goCar').onclick=e=>pickMode(e.currentTarget,()=>zStart(zProgDone.open||1));
+
+/* ---------- language, sound ---------- */
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});$('#langIco').src='ui/lang-'+lang+'.webp';renderHome()}
+function renderSnd(){$('#sndIco').src=soundOn?'ui/sound-on.webp':'ui/sound-off.webp'}
+$('#langBtn').onclick=()=>{lang=lang==='en'?'id':'en';store.set('lang',lang);try{localStorage.setItem('moLang',lang)}catch(e){}applyLang();sfx.tap()};
+$('#sndBtn').onclick=()=>{soundOn=!soundOn;store.set('sound',soundOn);renderSnd();sfx.tap()};
+
+/* parent gate: hold for 3 seconds */
+let gateFn=null;
+function gate(fn){gateFn=fn;ov('gate',true)}
+holdable($('#gHold'),3000,()=>{ov('gate',false);const f=gateFn;gateFn=null;f&&f()});
+$('#gClose').onclick=()=>{ov('gate',false);gateFn=null};
+
+/* tap effect: a pointing hand and a little firework (not on the board or the tray, where pieces are dragged) */
+const FX_COLS=['#ff3b30','#ff8a00','#ffd60a','#1fa64a','#3fc6f5','#2f5bea','#9b4bf0','#ff5fa8'];
+function tapFx(x,y,hand){
+  const w=document.createElement('div');w.className='tapfx';w.style.left=x+'px';w.style.top=y+'px';
+  let h='<b></b>';const n=14;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.4,d=34+Math.random()*30,c=FX_COLS[(Math.random()*FX_COLS.length)|0];
+    h+=`<i class="${i%3===0?'st':''}" style="--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d).toFixed(1)}px;--r:${(Math.random()*360)|0}deg;background:${c};animation-delay:${(Math.random()*60)|0}ms"></i>`}
+  if(hand)h+=`<em><img src="ui/hand.webp" alt="" style="width:100%;height:100%"></em>`;
+  w.innerHTML=h;document.body.appendChild(w);setTimeout(()=>w.remove(),900);
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#zc'))return;tapFx(e.clientX,e.clientY,e.pointerType!=='mouse')},true);
+
+/* =================================================================
+   Prayer pause (same calculation as Nur Connect and Mo Color & Draw: Kemenag RI, Fajr 20°, Isha 18°,
+   Asr Shafi'i, +2 min ihtiyat). Worked out on the device; nothing is sent anywhere. The city and the
+   "I have prayed" record are shared with the other Mo games (nur:settings, nur:prayed).
+   ================================================================= */
+const CITIES=[
+['malang','Malang',-7.9797,112.6304,'Asia/Jakarta'],['jakarta','Jakarta',-6.2088,106.8456,'Asia/Jakarta'],['bandung','Bandung',-6.9175,107.6191,'Asia/Jakarta'],
+['semarang','Semarang',-6.9667,110.4167,'Asia/Jakarta'],['yogyakarta','Yogyakarta',-7.7956,110.3695,'Asia/Jakarta'],['surabaya','Surabaya',-7.2575,112.7521,'Asia/Jakarta'],
+['medan','Medan',3.5952,98.6722,'Asia/Jakarta'],['bandaaceh','Banda Aceh',5.5483,95.3238,'Asia/Jakarta'],['palembang','Palembang',-2.9761,104.7754,'Asia/Jakarta'],
+['pekanbaru','Pekanbaru',0.5071,101.4478,'Asia/Jakarta'],['pontianak','Pontianak',-0.0263,109.3425,'Asia/Jakarta'],['banjarmasin','Banjarmasin',-3.3194,114.5908,'Asia/Makassar'],
+['balikpapan','Balikpapan',-1.2379,116.8529,'Asia/Makassar'],['makassar','Makassar',-5.1477,119.4327,'Asia/Makassar'],['denpasar','Denpasar',-8.6705,115.2126,'Asia/Makassar'],
+['mataram','Mataram',-8.5833,116.1167,'Asia/Makassar'],['manado','Manado',1.4748,124.8421,'Asia/Makassar'],['ambon','Ambon',-3.6954,128.1814,'Asia/Jayapura'],
+['jayapura','Jayapura',-2.5337,140.7181,'Asia/Jayapura'],['kl','Kuala Lumpur',3.139,101.6869,'Asia/Kuala_Lumpur'],['singapore','Singapore',1.3521,103.8198,'Asia/Singapore'],
+['bsb','Bandar Seri Begawan',4.9031,114.9398,'Asia/Brunei'],['makkah','Makkah',21.3891,39.8579,'Asia/Riyadh'],['madinah','Madinah',24.5247,39.5692,'Asia/Riyadh'],
+['dubai','Dubai',25.2048,55.2708,'Asia/Dubai'],['istanbul','Istanbul',41.0082,28.9784,'Europe/Istanbul'],['custom','',0,0,'']];
+const nurGet=(k,d)=>{try{const v=localStorage.getItem('nur:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const nurSet=(k,v)=>{try{localStorage.setItem('nur:'+k,JSON.stringify(v))}catch(e){}};
+const PS=(()=>{const n=nurGet('settings',{})||{};const o=Object.assign({city:n.city,lat:n.lat,lng:n.lng,wait:n.wait||10},store.get('prayer',{}));
+  if(n.city)Object.assign(o,{city:n.city,lat:n.lat,lng:n.lng});
+  if(!o.city){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}const c=CITIES.find(x=>x[4]===tz);o.city=c?c[0]:'malang'}
+  return o})();
+function savePS(){store.set('prayer',PS);const n=nurGet('settings',null);if(n){n.city=PS.city;n.lat=PS.lat;n.lng=PS.lng;nurSet('settings',n)}pCache={}}
+const R2D=180/Math.PI,D2R=Math.PI/180,sn=d=>Math.sin(d*D2R),cs=d=>Math.cos(d*D2R),tn=d=>Math.tan(d*D2R),fix=(a,b)=>a-b*Math.floor(a/b);
+function julian(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-.00000036*D;
+  const RA=Math.atan2(cs(e)*sn(L),cs(L))*R2D/15;return{decl:Math.asin(sn(e)*sn(L))*R2D,eqt:q/15-fix(RA,24)}}
+function prayerTimes(y,m,d,lat,lng){
+  const jd=julian(y,m,d)-lng/(15*24),mid=p=>fix(12-sunPos(jd+p).eqt,24);
+  const ang=(a,p,ccw)=>{const dc=sunPos(jd+p).decl,n=mid(p),T=Math.acos((-sn(a)-sn(dc)*sn(lat))/(cs(dc)*cs(lat)))*R2D/15;return n+(ccw?-T:T)};
+  const asr=p=>{const dc=sunPos(jd+p).decl,a=-Math.atan(1/(1+tn(Math.abs(lat-dc))))*R2D;return ang(a,p)};
+  let h={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
+  for(let i=0;i<2;i++){const p=k=>h[k]/24;h={fajr:ang(20,p('fajr'),1),sunrise:ang(.833,p('sunrise'),1),dhuhr:mid(p('dhuhr')),asr:asr(p('asr')),maghrib:ang(.833,p('maghrib')),isha:ang(18,p('isha'))}}
+  const base=Date.UTC(y,m-1,d),out={};
+  for(const k in h){const adj=k==='sunrise'?-2/60:2/60;out[k]=isFinite(h[k])?base+(h[k]-lng/15+adj)*3600e3:null}
+  return out}
+function cityInfo(){const c=CITIES.find(x=>x[0]===PS.city)||CITIES[0];
+  if(c[0]==='custom'){let tz='UTC';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){}return{name:t('customCity'),lat:+PS.lat||0,lng:+PS.lng||0,tz}}
+  return{name:c[1],lat:c[2],lng:c[3],tz:c[4]}}
+function localYMD(tz,off){const s=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()));
+  const [y,m,d]=s.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d+(off||0)));return[dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()]}
+const fmtT=(ms,tz)=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date(ms));
+let pCache={};
+function sched(off){const c=cityInfo(),ymd=localYMD(c.tz,off),k=PS.city+PS.lat+PS.lng+ymd.join('-');if(!pCache[k])pCache[k]={key:ymd.join('-'),t:prayerTimes(ymd[0],ymd[1],ymd[2],c.lat,c.lng)};return pCache[k]}
+const FIVE=['fajr','dhuhr','asr','maghrib','isha'];
+function activePrayer(now){const td=sched(0),T0=td.t;
+  if(T0.fajr&&now<T0.fajr){const yd=sched(-1);return yd.t.isha?{p:'isha',start:yd.t.isha,key:yd.key+':isha'}:null}
+  if(T0.sunrise&&now<T0.sunrise)return{p:'fajr',start:T0.fajr,key:td.key+':fajr'};
+  let a=null;for(const p of ['dhuhr','asr','maghrib','isha'])if(T0[p]&&now>=T0[p])a={p,start:T0[p],key:td.key+':'+p};return a}
+function nextPrayer(now){const td=sched(0).t;for(const p of FIVE)if(td[p]&&td[p]>now)return{p,at:td[p]};return{p:'fajr',at:sched(1).t.fajr}}
+const prayedNow=()=>nurGet('prayed',{})||{};
+function markPrayed(key){const pr=prayedNow();pr[key]=1;const keep={},today=sched(0).key,yest=sched(-1).key;for(const k in pr)if(k.startsWith(today)||k.startsWith(yest))keep[k]=1;nurSet('prayed',keep)}
+function dur(ms){const m=Math.max(0,Math.ceil(ms/60000)),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`}
+const pn=p=>t('P')[p];
+let lock=null,lastCheck=0;window.praying=false;
+function tickPrayer(now){
+  if(now-lastCheck>5000||lock){if(!lock||!lock.demo){lastCheck=now;const a=activePrayer(now);
+    if(a&&!prayedNow()[a.key]){if(!lock||lock.key!==a.key){lock={...a,demo:false};openLock()}}else if(lock)closeLock(false)}}
+  if(lock)renderLock(now);
+  if(cur==='home')renderChip(now);
+}
+function bell(){[[1046,0],[784,.35],[1046,.7]].forEach(([f,w])=>{tone(f,1.6,'sine',.16,w);tone(f*2.01,.8,'sine',.04,w)})}
+function openLock(){
+  window.praying=true;musicOff();try{speechSynthesis.cancel()}catch(e){}
+  if(Z){Z.aiming=null;Z.aimOn=false}
+  ov('lock',true);bell();const pName=pn(lock.p);setTimeout(()=>{if(lock)say(tf('sayPray',{p:pName}))},900);renderLock(Date.now());
+}
+function renderLock(now){const p=pn(lock.p);$('#lockRib').textContent=t('pray');$('#lockTitle').textContent=tf('lockT',{p});$('#lockBody').textContent=tf('lockB',{p});
+  const ready=lock.demo?lock.readyAt:lock.start+(+PS.wait||10)*60000,rem=ready-now,b=$('#bPrayed');b.textContent='✓ '+tf('prayed',{p});
+  if(rem>0){b.disabled=true;const s=Math.ceil(rem/1000);$('#lockCount').textContent=tf('lockWait',{m:Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}else{b.disabled=false;$('#lockCount').textContent=t('lockReady')}}
+function closeLock(thanks){ov('lock',false);lock=null;window.praying=false;
+  if(thanks){say(t('taq'));toast(t('taq'));confetti();fxDirty=true;sfx.win()}
+  setTimeout(()=>{if(musicPref)musicOn()},1500);renderChip(Date.now())}
+$('#bPrayed').onclick=()=>{if(!lock||$('#bPrayed').disabled)return;if(!lock.demo)markPrayed(lock.key);closeLock(true);lastCheck=0};
+function renderChip(now){try{const a=activePrayer(now),nx=nextPrayer(now),c=cityInfo();
+  $('#pchip').innerHTML=(a&&prayedNow()[a.key]?'✓ '+pn(a.p)+' · ':'')+`<img src="ui/masjid.webp" alt=""> ${t('nextP')}: <b>${pn(nx.p)}</b> ${nx.at?fmtT(nx.at,c.tz):'—'} · ${nx.at?dur(nx.at-now):''} · ${c.name}`}catch(e){}}
+function renderSettings(){
+  $('#citySel').innerHTML=CITIES.map(c=>`<option value="${c[0]}"${c[0]===PS.city?' selected':''}>${c[0]==='custom'?t('customCity'):c[1]}</option>`).join('');
+  $('#llRow').classList.toggle('on',PS.city==='custom');$('#latIn').value=PS.lat||'';$('#lngIn').value=PS.lng||'';
+  $('#segWait').innerHTML=[5,10,15,20].map(m=>`<button data-v="${m}" class="${+PS.wait===m?'on':''}">${m} min</button>`).join('');
+  const now=Date.now(),T0=sched(0).t,c=cityInfo(),a=activePrayer(now);
+  $('#ptimes').innerHTML=FIVE.map(p=>`<div class="${a&&a.p===p&&a.key.startsWith(sched(0).key)?'now':''}"><b>${T0[p]?fmtT(T0[p],c.tz):'—'}</b>${pn(p)}</div>`).join('');
+}
+$('#setBtn').onclick=()=>gate(()=>{renderSettings();ov('settings',true)});
+$('#sClose').onclick=()=>{ov('settings',false);lastCheck=0;renderChip(Date.now())};
+$('#citySel').onchange=e=>{PS.city=e.target.value;savePS();renderSettings()};
+['latIn','lngIn'].forEach(id=>$('#'+id).addEventListener('change',()=>{PS.lat=$('#latIn').value.trim();PS.lng=$('#lngIn').value.trim();savePS();renderSettings()}));
+$('#segWait').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;PS.wait=+b.dataset.v;savePS();renderSettings()});
+$('#bPreview').onclick=()=>{ov('settings',false);lock={p:'asr',demo:true,readyAt:Date.now()+10000,key:'demo'};openLock()};
+setInterval(()=>tickPrayer(Date.now()),1000);
+
+/* start */
+$('#bism .mo').src='art/mo-dua.webp';$('#lock .lmasjid').src='art/mo-dua.webp';$('#lock .lmasjid').style.cssText='width:auto;height:120px';
+renderSnd();renderMus();applyLang();setTimeout(()=>tickPrayer(Date.now()),300);
+document.fonts&&document.fonts.ready.then(()=>renderHome());
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* for automated tests only */
+window.__mbz={get Z(){return Z},zStart,zShoot,zPos,zHitAt,setAim(a){Z.aim=a}};
+</script>
+</body>
+</html>

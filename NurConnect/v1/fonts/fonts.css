@@ -1,74 +1,183 @@
-/* Self-hosted Google Fonts (SIL Open Font License), from @fontsource 5.3.0 */
-/* lilita-one-latin-ext-400-normal */
+/* Mo Games font system: Fredoka (SIL Open Font License), self-hosted from @fontsource/fredoka.
+   Every game asks for 'Lilita One' (titles) and 'Baloo 2' (text) by name. Those two names now point at
+   Fredoka, so all games change together without touching their code, including text drawn on canvas.
+   size-adjust and the ascent/descent overrides keep each name close to the width and line height of the
+   font it replaced, so buttons and labels that were sized for the old fonts still fit.
+   Arabic stays on Baloo Bhaijaan 2. */
+/* Fredoka 400 -> fredoka-latin-ext-400-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fredoka-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* Fredoka 400 -> fredoka-latin-400-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fredoka-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Fredoka 500 -> fredoka-latin-ext-500-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fredoka-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* Fredoka 500 -> fredoka-latin-500-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fredoka-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Fredoka 600 -> fredoka-latin-ext-600-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fredoka-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* Fredoka 600 -> fredoka-latin-600-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fredoka-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Fredoka 700 -> fredoka-latin-ext-700-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fredoka-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+/* Fredoka 700 -> fredoka-latin-700-normal */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fredoka-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Lilita One 400 -> fredoka-latin-ext-700-normal */
 @font-face {
   font-family: 'Lilita One';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url(lilita-one-latin-ext-400-normal.woff2) format('woff2');
+  src: url(fredoka-latin-ext-700-normal.woff2) format('woff2');
+  size-adjust: 95%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* lilita-one-latin-400-normal */
+/* Lilita One 400 -> fredoka-latin-700-normal */
 @font-face {
   font-family: 'Lilita One';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url(lilita-one-latin-400-normal.woff2) format('woff2');
+  src: url(fredoka-latin-700-normal.woff2) format('woff2');
+  size-adjust: 95%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* baloo-2-latin-ext-600-normal */
+/* Baloo 2 600 -> fredoka-latin-ext-500-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url(baloo-2-latin-ext-600-normal.woff2) format('woff2');
+  src: url(fredoka-latin-ext-500-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* baloo-2-latin-600-normal */
+/* Baloo 2 600 -> fredoka-latin-500-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url(baloo-2-latin-600-normal.woff2) format('woff2');
+  src: url(fredoka-latin-500-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* baloo-2-latin-ext-700-normal */
+/* Baloo 2 700 -> fredoka-latin-ext-600-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 700;
-  src: url(baloo-2-latin-ext-700-normal.woff2) format('woff2');
+  src: url(fredoka-latin-ext-600-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* baloo-2-latin-700-normal */
+/* Baloo 2 700 -> fredoka-latin-600-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 700;
-  src: url(baloo-2-latin-700-normal.woff2) format('woff2');
+  src: url(fredoka-latin-600-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* baloo-2-latin-ext-800-normal */
+/* Baloo 2 800 -> fredoka-latin-ext-700-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 800;
-  src: url(baloo-2-latin-ext-800-normal.woff2) format('woff2');
+  src: url(fredoka-latin-ext-700-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* baloo-2-latin-800-normal */
+/* Baloo 2 800 -> fredoka-latin-700-normal */
 @font-face {
   font-family: 'Baloo 2';
   font-style: normal;
   font-display: swap;
   font-weight: 800;
-  src: url(baloo-2-latin-800-normal.woff2) format('woff2');
+  src: url(fredoka-latin-700-normal.woff2) format('woff2');
+  size-adjust: 93%;
+  ascent-override: 108%;
+  descent-override: 52%;
+  line-gap-override: 0%;
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 /* baloo-bhaijaan-2-arabic-700-normal */

@@ -217,9 +217,8 @@ img{-webkit-user-drag:none}
 .sk.on::after{right:-4%;top:-6%;width:30%}
 /* popups: the painted panel, stretched like a picture frame */
 .ov .box{background:none;border-radius:0;box-shadow:none;border:solid transparent;border-width:34px 32px 34px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 34px 32px 34px stretch;padding:14px 10px 10px;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
-.ov .box::before{content:"";position:absolute;left:50%;top:-56px;width:120px;height:68px;transform:translateX(-50%);background:url(art/ui/panel-crescent.webp) center/contain no-repeat;pointer-events:none}
 .ov .box .x{right:-14px;top:-18px}
-.ov.lockov .box{border:solid transparent;border-width:34px 32px 34px}
+.ov.lockov .box{border:solid transparent;border-width:34px 32px 34px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 34px 32px 34px stretch}
 button.bigbtn{background:none;box-shadow:none;border:solid transparent;border-width:0 30px;border-image:url(art/ui/pill-green.webp) 0 100 fill / 0 30px stretch;padding:16px 8px 20px;text-shadow:0 2px 0 rgba(0,70,20,.45)}
 button.bigbtn.y{background:none;box-shadow:none;border-image-source:url(art/ui/pill-yellow.webp);color:#6b3a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 button.bigbtn.sm{border-width:0 24px;border-image-width:0 24px;padding:12px 6px 15px}
@@ -364,6 +363,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #toast{position:fixed;left:50%;bottom:calc(40px + var(--safeB));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<script src="../voice/manifest.js"></script><script src="../mo-voice.js"></script><!-- one recorded voice (Baby Mo / Algenib) for every spoken line -->
 </head>
 <body>
 <div class="scene" aria-hidden="true"></div>
@@ -1156,7 +1156,7 @@ function startGame(mode,level,resume){
 }
 $('#bismBtn').onclick=()=>{ov('bism',false);sfx.bism();say(t('sayBism'));if(!G)return;G.busy=false;afterMove();
   if(!store.get('hinted',0))setTimeout(showHint,900)};
-function levelWin(){
+function levelWin(){$('#win .mo').src='art/mo-jump.webp';
   const n=G.level,st=G.shots<=G.par?3:G.shots<=G.par*1.5?2:1;
   prog.stars[n]=Math.max(prog.stars[n]||0,st);prog.open=Math.max(prog.open,Math.min(LEVELS,n+1));store.set('prog',prog);
   sfx.win();say(t('sayAlh'));confetti();fxDirty=true;moYay();
@@ -1174,7 +1174,7 @@ $('#winNext').onclick=()=>{ov('win',false);startGame('adv',G.level+1)};
 $('#winAgain').onclick=()=>{ov('win',false);startGame('adv',G.level)};
 $('#winMap').onclick=()=>{ov('win',false);G=null;openMap()};
 function showOver(canSave){
-  const end=G.mode==='end';
+  const end=G.mode==='end';$('#overSave').querySelector('span').textContent=t('space');
   $('#overAr').style.display=canSave?'none':'';
   $('#overT').textContent=canSave?t('overT'):(end?t('alh'):t('overT'));
   $('#overP').textContent=canSave?t('stuckP'):(end?t('overP'):t('tryP'));

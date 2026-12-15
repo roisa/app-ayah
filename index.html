@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mo Games: Play Games the Islamic Way</title>
 <meta name="description" content="Mo Games by IBRAZ Group: fun, safe games for Muslim kids and families. Start with Bismillah, pause for salah, end with Alhamdulillah. No ads, no accounts.">
-<meta name="theme-color" content="#ffa51f">
+<meta name="theme-color" content="#2f9bff">
 <meta property="og:title" content="Mo Games: Play Games the Islamic Way">
 <meta property="og:description" content="Fun, safe games for Muslim kids and families. No ads, no accounts.">
 <meta property="og:image" content="NurConnect/about/img/og-en.jpg">
@@ -157,148 +157,336 @@ footer a{text-decoration:underline}
   section{padding-top:44px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- home v3: centre-focus carousel of all games + big game cards ---- */
+.cf{position:relative;height:calc(100vh - 110px);height:calc(100svh - 110px);min-height:360px;margin-top:12px;overflow:hidden;touch-action:pan-y}
+.ci{position:absolute;left:50%;top:50%;display:block;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 5px 0 rgba(176,92,0,.25),0 10px 20px rgba(140,70,0,.18);transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.9,.3,1),width .5s cubic-bezier(.2,.9,.3,1),height .5s cubic-bezier(.2,.9,.3,1),opacity .3s,border-radius .5s;will-change:transform}
+.ci.far{opacity:0;pointer-events:none;transition:none}
+.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ci .cc{opacity:0;transition:opacity .35s}
+.ci.on{border-radius:40px;border:7px solid #fff;box-shadow:var(--shadow);z-index:2}
+.ci.on .cc[src]{opacity:1}
+.ci .gp{opacity:0;transform:scale(.4);transition:.3s;width:56px;height:56px;right:10px;bottom:10px;border-width:4px}
+.ci .gp svg{width:24px;height:24px}
+.ci.on .gp{opacity:1;transform:none;animation:pulse 2.2s ease-in-out infinite}
+.cfa{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(176,92,0,.25);display:none;place-items:center;z-index:3}
+.cfa svg{width:22px;height:22px;stroke:#e98a00;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.cfa.p{left:16px}.cfa.n{right:16px}.cfa.n svg{transform:scaleX(-1)}.cfa:active{transform:scale(.9)}
+@media (hover:hover) and (min-width:7px){.cfa{display:grid}}
+.cfc{display:flex;align-items:center;gap:12px;max-width:560px;margin:10px auto 0;padding:0 22px;color:#fff;text-shadow:0 2px 0 rgba(176,92,0,.35)}
+.cfc div{flex:1;min-width:0}
+.cfc b{display:block;font-size:clamp(24px,6.400vw,30px);line-height:1.05}
+.cfc small{display:block;font-weight:800;font-size:14px;line-height:1.25;opacity:.96;min-height:2.500em}
+#cfK{flex:none;font:400 17px "Lilita One",sans-serif;background:rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;text-shadow:none}
+section#games{padding-top:40px}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.gc{position:relative;min-width:0}
+.gl{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:34px;padding:8px 8px 12px;box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.gl:active{transform:scale(.95)}
+.gi{position:relative;display:block;aspect-ratio:1;border-radius:27px;overflow:hidden;background:#ffe2ae}
+.gi img{width:100%;height:100%;object-fit:cover}
+.gp{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe066,var(--yel) 55%,var(--yel2));border:3px solid #fff;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.gp svg{width:18px;height:18px;fill:#fff;margin-left:3px;filter:drop-shadow(0 1px 0 rgba(176,92,0,.5))}
+.gl b{font:400 clamp(18px,4.8vw,22px)/1.08 "Lilita One",sans-serif;padding:10px 6px 2px}
+.gl small{font-size:13px;font-weight:700;line-height:1.25;color:var(--ink2);padding:0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gq{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);color:#b86a00;font:italic 800 18px/1 Georgia,serif;box-shadow:0 2px 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.gq:active{transform:scale(.88)}
+.gc.soon{border:4px dashed rgba(255,255,255,.75);border-radius:34px;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;padding:14px 10px}
+.gc.soon .gi{background:none;aspect-ratio:auto;font-size:52px;overflow:visible}
+.gc.soon b{font:400 19px/1.1 "Lilita One",sans-serif;margin-top:6px}.gc.soon small{font-weight:800}
+@media (min-width:640px){.gg{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media (min-width:900px){.gg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1150px){.gg{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* game details sheet */
+.ds{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .3s}
+.ds.on{visibility:visible;transition:none}
+.dsb{position:absolute;inset:0;background:rgba(70,35,0,.5);opacity:0;transition:opacity .3s}
+.ds.on .dsb{opacity:1}
+.dsp{position:absolute;left:50%;bottom:0;width:min(560px,100%);max-height:86vh;overflow-y:auto;transform:translate(-50%,104%);transition:transform .34s cubic-bezier(.2,.9,.3,1);padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.ds.on .dsp{transform:translate(-50%,0)}
+.dsp .game[hidden]{display:none}
+.dsp .game{border-radius:36px 36px 30px 30px;padding-top:26px}
+.dsx{position:absolute;right:22px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff1d6;display:grid;place-items:center}
+.dsx svg{width:20px;height:20px;stroke:#a35a00;stroke-width:4;stroke-linecap:round;fill:none}
+@media (max-width:520px){
+  .values{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 10px;scrollbar-width:none}
+  .values::-webkit-scrollbar{display:none}
+  .values .val{flex:0 0 68%;scroll-snap-align:center}
+  section{padding-top:36px}
+}
+
+/* ---- glass look ---- */
+:root{--gl:rgba(255,255,255,.2);--gl2:rgba(255,255,255,.34);--glb:rgba(255,255,255,.62);--glf:blur(18px) saturate(1.7);
+  --gls:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.16),0 10px 28px rgba(150,70,0,.22)}
+body{background:#ff9d1c}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;background:
+  radial-gradient(38% 30% at 12% 8%,#ffe36a 0,rgba(255,227,106,0) 70%),
+  radial-gradient(42% 34% at 92% 22%,#ff7fae 0,rgba(255,127,174,0) 70%),
+  radial-gradient(46% 36% at 20% 58%,#ff6a00 0,rgba(255,106,0,0) 72%),
+  radial-gradient(40% 32% at 88% 78%,#ffd23f 0,rgba(255,210,63,0) 70%),
+  radial-gradient(36% 28% at 45% 100%,#ff5f8f 0,rgba(255,95,143,0) 70%),
+  linear-gradient(160deg,#ffb02e,#ff8a12)}
+.deco svg{fill:rgba(255,255,255,.2)}
+.gls,.rb,.cfa,.cfc,.gl,.gq,.sh .ic,.dock nav,.ci.on,.gc.soon{background:linear-gradient(145deg,var(--gl2),var(--gl) 45%,rgba(255,255,255,.12));-webkit-backdrop-filter:var(--glf);backdrop-filter:var(--glf);border:1.5px solid var(--glb);box-shadow:var(--gls)}
+.rb{box-shadow:var(--gls)}.rb b{color:#fff;text-shadow:0 1px 2px rgba(150,70,0,.5)}.rb svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(150,70,0,.5))}
+.cfa svg{stroke:#fff}
+/* featured carousel */
+.ci{border-radius:26px;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(150,70,0,.25)}
+.ci.on{border-radius:46px;border:1.5px solid var(--glb);padding:0}
+.ci{box-shadow:0 10px 24px rgba(120,50,0,.35)}.ci.on{z-index:10}
+.ci.on img{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:36px}
+.ci.on::after{content:"";position:absolute;inset:9px;border-radius:36px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,0) 32%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.ci .gp,.gp{right:18px;bottom:18px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.25)}
+.gp{right:8px;bottom:8px}
+.gp svg{fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.cfc{border-radius:30px;padding:12px 14px 12px 20px;margin:12px 16px 0;max-width:528px;text-shadow:0 1px 3px rgba(150,70,0,.45)}
+@media (min-width:592px){.cfc{margin-left:auto;margin-right:auto}}
+#cfK{background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.6)}
+/* game cards */
+.gl{border-radius:36px;padding:9px 9px 13px;color:#fff}
+.gi{border-radius:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.gl b{text-shadow:0 1px 3px rgba(150,70,0,.5)}
+.gl small{color:#fff;opacity:.95;text-shadow:0 1px 2px rgba(150,70,0,.4)}
+.gq{color:#fff;border:1.5px solid rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.4);background:linear-gradient(145deg,rgba(255,255,255,.5),rgba(255,255,255,.2))}
+.gc.soon{border:1.5px dashed rgba(255,255,255,.8)}
+.sh .ic{text-shadow:none}
+/* frosted panels: parents list and the game details sheet */
+.panel{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 1.5px 0 #fff,0 14px 34px rgba(150,70,0,.22)}
+.dsb{background:rgba(90,40,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.val{border:1.5px solid rgba(255,255,255,.45);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 24px rgba(150,70,0,.2)}
+/* floating glass dock */
+.dock{padding:0 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock nav{border-radius:40px;padding:8px 10px 8px;align-items:center}
+.dock a{width:auto;flex:1}
+.dock .ic{width:54px;height:54px;font-size:36px;border-radius:50%}
+.dock small{display:none}
+.dock a.on .ic{transform:scale(1.12);background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:inset 0 1.5px 0 #fff,0 6px 14px rgba(150,70,0,.25);border-radius:50%}
+footer{padding-bottom:20px}
+/* carousel v2: every slide is the same box and only its transform changes, so swipes stay smooth */
+.ci,.ci.on{width:var(--aw,260px);height:var(--aw,260px);border-radius:17%;padding:0;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 22px rgba(120,50,0,.3);transform-origin:50% 50%;transition:transform .5s cubic-bezier(.22,.85,.3,1),opacity .3s;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cf.drag .ci{transition:none}
+.ci.far{transition:none}
+.ci img,.ci.on img{inset:3.2%;width:93.6%;height:93.6%;border-radius:15%}
+.ci.on::after{inset:3.2%;border-radius:15%}
+.cdm{position:absolute;inset:0;background:#4a2000;opacity:0;pointer-events:none;border-radius:inherit}
+.ci .gp{right:8%;bottom:8%}
+#bMus.off{opacity:.6}#bMus.off::after{content:"";position:absolute;width:30px;height:3px;border-radius:2px;background:#fff;transform:rotate(-45deg);box-shadow:0 1px 2px rgba(150,70,0,.5)}
+#bMus{position:relative}
+.brand{min-width:0}.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* floating light particles: soft bubbles drift up, small sparkles twinkle. Only transform and opacity move */
+.pt{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pt i{position:absolute;left:var(--x);bottom:-90px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,.22) 45%,rgba(255,255,255,.08) 66%,rgba(255,255,255,0) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);opacity:0;animation:ptRise var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+@keyframes ptRise{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:var(--o)}50%{transform:translate3d(calc(var(--dx)*-.4),-62vh,0) scale(1)}88%{opacity:var(--o)}100%{transform:translate3d(var(--dx),calc(-100vh - 180px),0) scale(1.15);opacity:0}}
+.pt b{position:absolute;width:var(--s);height:var(--s);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:ptTw var(--d) ease-in-out var(--dl) infinite;will-change:transform,opacity}
+@keyframes ptTw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:.85}}
+/* background glow takes the front card's main colour; two layers cross-fade */
+.bgx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#3aa0f5 url(home/bg-garden.webp) 50% 60%/cover no-repeat}
+.bgx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,140,.16),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,60,10,.22))}
+@media (orientation:portrait){.bgx{background-image:url(home/bg-garden-p.webp);background-position:50% 45%}}
+.bgx i{display:none}
+body::before{display:none}
+body{background:#3aa0f5}
+.bgx i.on{opacity:1}
+.cf .ci{top:45%}
+@media (min-width:900px) and (min-height:500px){.cf .ci{top:46%}.top{max-width:1240px;padding-top:18px}.logo{width:68px;height:68px}.brand h1{font-size:38px}.brand p{font-size:17px}.rb{width:60px;height:60px}.dock nav{max-width:640px;padding:10px 16px}.dock .ic{width:62px;height:62px;font-size:42px}.cfa{width:56px;height:56px;margin-top:-28px}.cfa{z-index:200}.cfa.p{left:28px}.cfa.n{right:28px}}
+@media (max-height:499px){.cf{height:calc(100vh - 168px);height:calc(100svh - 168px);min-height:200px}.cf .ci{top:50%}.top{padding-top:8px}.dock .ic{width:44px;height:44px;font-size:30px}.dock nav{padding:5px 10px}}
+.brand h1,.brand p,.sh h2,.sh p,.gl b,.gl small,footer{text-shadow:0 2px 0 rgba(0,70,20,.35),0 2px 10px rgba(0,40,60,.45)}
+.rb b{text-shadow:0 1px 3px rgba(0,40,60,.6)}
+:root{--gl:rgba(255,255,255,.16);--gl2:rgba(255,255,255,.3);--gls:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 14px rgba(255,255,255,.16),0 10px 28px rgba(0,50,20,.28)}
+.gl{background:linear-gradient(145deg,rgba(20,90,60,.34),rgba(20,90,60,.2))}
+/* Baby Mo stands in front of the cards, bottom-left of the main menu */
+.mo{position:absolute;left:1.5%;bottom:86px;height:23vh;min-height:150px;z-index:150;display:block;padding:0;transform-origin:50% 100%;animation:moBob 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 8px rgba(0,50,10,.35));-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.mo img{height:100%;width:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+@keyframes moBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-2.2%) rotate(1.2deg)}}
+.mo.hop{animation:moHop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes moHop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-14%) scale(1.05,.96)}50%{transform:translateY(0) scale(.95,1.05)}72%{transform:translateY(-5%) scale(1.02,.98)}100%{transform:translateY(0) scale(1)}}
+.mosay{position:absolute;left:calc(1.5% + 8vh);bottom:calc(86px + 23vh + 6px);z-index:151;max-width:min(260px,70vw);padding:10px 16px;border-radius:22px 22px 22px 6px;background:rgba(255,255,255,.92);color:#3b2a14;font-weight:800;font-size:16px;line-height:1.25;box-shadow:0 8px 22px rgba(0,50,10,.3);opacity:0;transform:translateY(8px) scale(.92);transform-origin:0 100%;pointer-events:none;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.mosay.on{opacity:1;transform:none}
+@media (min-width:900px) and (min-height:500px){.mo{height:50vh;left:2.5%;bottom:6px}.mosay{left:calc(2.5% + 20vh);bottom:calc(6px + 46vh);font-size:19px;max-width:320px}}
+@media (max-height:499px){.mo{height:50vh;min-height:0;bottom:0;left:1%}.mosay{bottom:48vh;left:calc(1% + 18vh)}}
+/* bottom bar: picture icons */
+.sh .ic img{width:84%;height:84%;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(0,40,10,.3))}
+.dock .ic{filter:none}
+.dock .ic img{width:92%;height:92%;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(0,40,10,.35));transition:transform .25s cubic-bezier(.3,1.6,.5,1);-webkit-user-drag:none}
+.dock a.on .ic img{width:80%;height:80%}
+.dock a:not(.on):active .ic img{transform:scale(.9)}
+/* carousel v3: portrait card = square picture + coloured info, thin frame */
+.ci,.ci.on{height:calc(var(--aw,240px)*1.36);border-radius:calc(var(--aw,240px)*.12);padding:3px;border:0;background:rgba(255,255,255,.85);font-size:calc(var(--aw,240px)/13)}
+.cin{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:calc(var(--aw,240px)*.11);overflow:hidden;background:var(--c)}
+.cim{position:relative;display:block;flex:none;width:100%;aspect-ratio:1;background:#ffe2ae}
+.ci img,.ci.on img{inset:0;width:100%;height:100%;border-radius:0}
+.ci.on::after{display:none}
+.cinf{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 7%;color:#fff;min-height:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.08))}
+.cinf b{font:400 1.34em/1.05 "Lilita One",sans-serif;text-shadow:0 .06em 0 rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cinf small{font-size:.8em;font-weight:800;line-height:1.2;opacity:.96;margin-top:.25em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ci .gp{right:5%;bottom:auto;top:calc(var(--aw,240px)*.88);transform:translateY(-50%) scale(.5);width:calc(var(--aw,240px)*.21);height:calc(var(--aw,240px)*.21);background:radial-gradient(circle at 35% 30%,#ffe066,#ffc928 55%,#f5a800);border:3px solid #fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.ci.on .gp{transform:translateY(-50%);animation:none}
+.ci .gp svg{width:42%;height:42%}
+.cdm{border-radius:calc(var(--aw,240px)*.12)}
+@media (max-width:520px){.top{gap:8px}.rb{width:46px;height:46px}.brand h1{font-size:24px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}}
+:root[data-theme="dark"] .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}
+/* card text sits in the middle */
+.cinf{align-items:center;text-align:center}
+.cinf b{max-width:100%}
+/* the front card: a rainbow line runs round its edge, with a soft rainbow glow behind it */
+@property --rb{syntax:'<angle>';inherits:false;initial-value:0deg}
+.ci{overflow:visible}
+.ci.on{background:none;box-shadow:0 12px 26px rgba(0,40,10,.35)}
+.ci.on::before,.ci.on::after{content:"";display:block;position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--rb),#ff3b3b,#ff9a1f,#ffe62e,#4be04b,#2ec7ff,#5b6bff,#c94bff,#ff4fa3,#ff3b3b);animation:rbSpin 3.2s linear infinite}
+.ci.on::before{inset:-3px}
+.ci.on::after{inset:-10px;z-index:-2;filter:blur(16px);opacity:.85;box-shadow:none;border-radius:inherit}
+@keyframes rbSpin{to{--rb:360deg}}
+.cf.drag .ci.on::before,.cf.drag .ci.on::after{animation-play-state:paused}
+/* the last card: more games on the way */
+.ci.soon .cim{background:radial-gradient(circle at 50% 42%,#b9a4ff,#6a4be6 70%);display:grid;place-items:center;overflow:hidden}
+.ci.soon .cim img{position:static;inset:auto;width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(30,10,90,.45));animation:soonBob 2.6s ease-in-out infinite}
+@keyframes soonBob{50%{transform:translateY(-5%) rotate(8deg) scale(1.05)}}
+.ci.soon .sk{position:absolute;width:9%;height:9%;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ptTw 2.4s ease-in-out infinite}
+.ci.soon .sk.a{left:16%;top:18%}.ci.soon .sk.b{right:14%;top:30%;animation-delay:-.8s;width:7%;height:7%}.ci.soon .sk.c{left:24%;bottom:16%;animation-delay:-1.6s;width:6%;height:6%}
+.ci.soon .cinf b{white-space:normal;font-size:1.2em;line-height:1.08}
+.ci.soon{cursor:default}
+.cfa[disabled]{opacity:.35;pointer-events:none}
+/* play button: glass, in the bottom-right corner of the picture */
+.ci .gp{left:auto;right:5%;bottom:auto;top:calc(var(--aw,240px)*.83 - 6px);width:calc(var(--aw,240px)*.2);height:calc(var(--aw,240px)*.2);transform:translateY(-50%) scale(.5);background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);border:2px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -6px 10px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.3)}
+.ci.on .gp{transform:translateY(-50%);animation:none}
+.ci .gp svg{width:40%;height:40%;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* keep the cards' stacking inside the slider so sheets and the bottom bar always sit above them */
+.cf{isolation:isolate}
+/* settings */
+.st{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .3s}
+.st.on{visibility:visible;transition:none}
+.stb{position:absolute;inset:0;background:rgba(0,30,60,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.st.on .stb{opacity:1}
+.stp{position:absolute;left:50%;bottom:0;width:min(560px,100% - 20px);max-height:88vh;overflow-y:auto;transform:translate(-50%,104%);transition:transform .34s cubic-bezier(.2,.9,.3,1);margin-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:22px 20px 24px;border-radius:36px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1.5px 0 #fff,0 14px 34px rgba(0,40,20,.3);color:var(--ink)}
+.st.on .stp{transform:translate(-50%,0)}
+.stp h2{font-size:28px;margin:0 50px 6px 4px}
+.stp h3{font:400 18px "Lilita One",sans-serif;margin:16px 4px 10px;color:var(--ink2)}
+.sto{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.so{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 8px 10px;border-radius:24px;background:rgba(255,255,255,.7);border:3px solid transparent;box-shadow:0 4px 12px rgba(0,40,20,.14);font:inherit;color:inherit;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.so:active{transform:scale(.95)}
+.so .sth{display:block;width:100%;aspect-ratio:4/3;border-radius:16px;background:#cfe9ff center/cover no-repeat}
+.so .sth.ch{background-size:contain;background-position:50% 100%;background-color:#d9f3d0}
+.so .sth.glow{background:radial-gradient(40% 40% at 20% 20%,#ffe36a,transparent 70%),radial-gradient(45% 45% at 85% 30%,#ff7fae,transparent 70%),radial-gradient(50% 50% at 30% 80%,#7a5cf0,transparent 72%),linear-gradient(160deg,#ffb02e,#ff6a8a)}
+.so b{font:400 16px "Lilita One",sans-serif}
+.so.on{border-color:#19b52b;box-shadow:0 0 0 3px rgba(25,181,43,.2),0 4px 12px rgba(0,40,20,.14)}
+.so.on::after{content:"✓";position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:#19b52b;color:#fff;font:800 16px/26px system-ui,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+#bSet svg{width:26px;height:26px}
+/* backgrounds the player can choose */
+.bgx{background-image:var(--bgl,url(home/bg-garden.webp))}
+@media (orientation:portrait){.bgx{background-image:var(--bgp,url(home/bg-garden-p.webp))}}
+html[data-bg=glow] .bgx{background-image:none;background-color:#ff9d1c;inset:-10%}
+html[data-bg=glow] .bgx::after{display:none}
+html[data-bg=glow] .bgx i{display:block;position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+html[data-bg=glow] .bgx i.on{opacity:1}
+@media (max-width:520px){.top{gap:6px}.rb{width:42px;height:42px}.brand h1{font-size:22px}.brand p{font-size:12px}}
+/* settings rows, switches, language and city */
+.stp .dsx{position:sticky;top:0;float:right;right:auto;margin:-6px -6px 0 8px;box-shadow:0 2px 8px rgba(0,40,20,.2)}
+.stp h2{margin-right:0}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.7);box-shadow:0 3px 10px rgba(0,40,20,.1);font-weight:800;font-size:16.5px}
+.srow+.srow{margin-top:8px}
+.srow small{display:block;font-weight:700;font-size:13px;color:var(--ink2);line-height:1.25;margin-top:2px}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;background:#c9cfd6;position:relative;transition:background .2s;box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-checked="true"]{background:#19b52b}.sw[aria-checked="true"]::after{transform:translateX(24px)}
+.sseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sseg button{padding:12px 8px;border-radius:20px;background:rgba(255,255,255,.7);border:3px solid transparent;box-shadow:0 3px 10px rgba(0,40,20,.1);font:400 16.5px "Lilita One",sans-serif;color:inherit}
+.sseg button.on{border-color:#19b52b;box-shadow:0 0 0 3px rgba(25,181,43,.2)}
+.ssel{width:100%;padding:12px 14px;border-radius:20px;border:2px solid rgba(0,0,0,.12);background:#fff;font:800 16.5px "Baloo 2",sans-serif;color:#3b2a14}
+.snote{font-size:13.5px;font-weight:700;color:var(--ink2);margin:6px 4px 0}
+/* calm mode: no particles, no rainbow motion, no swaying */
+html[data-calm="1"] .pt{display:none}
+html[data-calm="1"] .ci.on::before,html[data-calm="1"] .ci.on::after,html[data-calm="1"] .mo:not(.hop),html[data-calm="1"] .ci.soon .cim img,html[data-calm="1"] .ci.soon .sk,html[data-calm="1"] .gp{animation:none}
+/* settings panel: always dark text on a near-solid light panel, also when the phone is in dark mode */
+.stp{--ink:#2e1c0a;--ink2:#5e3f1d;color:#2e1c0a;background:rgba(255,251,243,.95);border-color:#fff}
+.stp h2{color:#2e1c0a}
+.stp h3{color:#8a4a00;font-size:19px}
+.stp .so,.stp .srow,.stp .sseg button{background:#fff;color:#2e1c0a;box-shadow:0 0 0 1.5px rgba(90,55,15,.16),0 3px 10px rgba(0,40,20,.1)}
+.stp .so.on,.stp .sseg button.on{border-color:#0a8f1c;box-shadow:0 0 0 3px rgba(10,143,28,.22)}
+.stp .srow small,.stp .snote{color:#5e3f1d}
+.stp .sw{background:#8d96a0}.stp .sw[aria-checked="true"]{background:#0a8f1c}
+.stp .ssel{border-color:rgba(90,55,15,.3);color:#2e1c0a}
+/* background blur: 0 to 10 in settings, 1 by default */
+.bgx{filter:blur(var(--bgb,2.4px));inset:calc(var(--bgb,2.4px)*-2.5)}
+html[data-bg=glow] .bgx{inset:-10%}
+.stp .sblur{margin-bottom:12px;gap:12px}
+.sblur span{flex:none}
+.sblur input{flex:1;min-width:0;height:34px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
+.sblur input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,10%),#c3c9cf var(--f,10%))}
+.sblur input::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,10%),#c3c9cf var(--f,10%))}
+.sblur input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid #0a8f1c;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.sblur input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #0a8f1c;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.sblur output{flex:none;width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+/* a long game name gets a slightly smaller title so it fits on one line */
+.cinf b.lg{font-size:1.1em}
 </style>
 </head>
 <body>
-<div class="deco" aria-hidden="true">
-  <svg class="d1" viewBox="0 0 100 100"><path d="M50 2C76 18 96 44 90 70 84 92 60 100 40 94 18 88 4 66 10 44 16 22 34 10 50 2Z"/></svg>
-  <svg class="d2" viewBox="0 0 100 100"><path d="M60 10a42 42 0 1 0 30 62A34 34 0 1 1 60 10Z"/></svg>
-  <svg class="d3" viewBox="0 0 100 100"><path d="m50 4 12 30 32 2-25 20 9 31-28-18-28 18 9-31L6 36l32-2Z"/></svg>
-  <svg class="d4" viewBox="0 0 100 100"><path d="M50 6c10 14 22 18 22 34a22 22 0 0 1-44 0C28 24 40 20 50 6Zm-40 90V60h80v36Z"/></svg>
-</div>
+<div class="bgx" id="bgx" aria-hidden="true"><i></i><i></i></div>
+<div class="pt" aria-hidden="true"><i style="--x:15%;--s:46px;--d:28s;--dl:-3s;--dx:-10vw;--o:0.46"></i><i style="--x:42%;--s:18px;--d:34s;--dl:-3s;--dx:4vw;--o:0.59"></i><i style="--x:51%;--s:18px;--d:29s;--dl:-4s;--dx:-5vw;--o:0.54"></i><i style="--x:3%;--s:60px;--d:34s;--dl:-7s;--dx:-5vw;--o:0.42"></i><i style="--x:69%;--s:14px;--d:34s;--dl:-25s;--dx:-11vw;--o:0.89"></i><i style="--x:67%;--s:14px;--d:20s;--dl:-18s;--dx:1vw;--o:0.56"></i><i style="--x:69%;--s:18px;--d:25s;--dl:-11s;--dx:-9vw;--o:0.73"></i><i style="--x:43%;--s:28px;--d:19s;--dl:-4s;--dx:6vw;--o:0.52"></i><i style="--x:59%;--s:28px;--d:33s;--dl:-27s;--dx:12vw;--o:0.63"></i><i style="--x:42%;--s:80px;--d:25s;--dl:-15s;--dx:-7vw;--o:0.43"></i><i style="--x:6%;--s:28px;--d:34s;--dl:-19s;--dx:4vw;--o:0.70"></i><i style="--x:89%;--s:46px;--d:30s;--dl:-18s;--dx:7vw;--o:0.50"></i><i style="--x:61%;--s:18px;--d:29s;--dl:-10s;--dx:12vw;--o:0.64"></i><i style="--x:49%;--s:80px;--d:17s;--dl:-4s;--dx:12vw;--o:0.40"></i><i style="--x:39%;--s:46px;--d:27s;--dl:-31s;--dx:6vw;--o:0.46"></i><i style="--x:7%;--s:18px;--d:24s;--dl:-30s;--dx:10vw;--o:0.77"></i><i style="--x:89%;--s:14px;--d:25s;--dl:-28s;--dx:-3vw;--o:0.79"></i><i style="--x:-2%;--s:46px;--d:30s;--dl:-22s;--dx:-7vw;--o:0.41"></i><i style="--x:3%;--s:80px;--d:22s;--dl:-18s;--dx:-8vw;--o:0.44"></i><i style="--x:46%;--s:60px;--d:31s;--dl:-5s;--dx:-7vw;--o:0.38"></i><i style="--x:13%;--s:36px;--d:29s;--dl:-17s;--dx:10vw;--o:0.67"></i><i style="--x:83%;--s:46px;--d:28s;--dl:-14s;--dx:-8vw;--o:0.30"></i><b style="left:22%;top:33%;--s:10px;--d:2.6s;--dl:-4.2s"></b><b style="left:26%;top:37%;--s:12px;--d:2.6s;--dl:-2.1s"></b><b style="left:50%;top:82%;--s:20px;--d:3.5s;--dl:-0.6s"></b><b style="left:68%;top:83%;--s:8px;--d:3.9s;--dl:-4.4s"></b><b style="left:90%;top:75%;--s:16px;--d:3.8s;--dl:-2.0s"></b><b style="left:64%;top:85%;--s:16px;--d:2.8s;--dl:-0.3s"></b><b style="left:29%;top:60%;--s:10px;--d:2.9s;--dl:-3.0s"></b><b style="left:16%;top:4%;--s:20px;--d:3.0s;--dl:-0.5s"></b><b style="left:49%;top:82%;--s:8px;--d:2.8s;--dl:-1.0s"></b><b style="left:51%;top:23%;--s:12px;--d:5.4s;--dl:-3.0s"></b><b style="left:63%;top:19%;--s:8px;--d:5.1s;--dl:-5.0s"></b><b style="left:62%;top:65%;--s:16px;--d:3.5s;--dl:-0.7s"></b></div>
+
 
 <header class="top" id="home">
   <a class="rb" href="#home" aria-label="Mo Games"><img src="home/mo.webp" alt=""></a>
   <div class="brand"><h1 class="fun">Mo Games</h1><p data-t="tag">Play Games the Islamic Way</p></div>
-  <button class="rb" id="bLang" aria-label="Language"><b>ID</b></button>
-  <a class="rb" href="#parents" aria-label="For parents"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></svg></a>
+  <button class="rb" id="bMus" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 4.5 20 2v13.2a3.3 3.3 0 1 1-2-3V6.6l-7 1.6v9a3.3 3.3 0 1 1-2-3Z"/></svg></button>
+  <button class="rb" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.500.4 1.100.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button>
 </header>
 
 <main>
-  <div class="shelf" id="shelf">
-    <a class="big" href="NurConnect/" aria-label="Play Nur Connect">
-      <div class="in">
-        <img class="bg" src="home/nur-hero.webp" alt="">
-        <img class="logo" src="NurConnect/assets/ui/logo.webp" alt="Nur Connect">
-        <span class="tag"><img src="NurConnect/assets/ui/app-icon.webp" alt="">🧩 <span data-t="puzzle">Puzzle</span></span>
-        <div class="name">Nur Connect<small data-t="nurS">Match tiles · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <div class="grid4">
-      <a class="mini" href="NurConnect/" aria-label="Play Nur Connect"><img src="home/boy.webp" alt=""></a>
-      <a class="mini" href="NurConnect/" aria-label="Play Nur Connect"><img src="home/kaaba.webp" alt=""></a>
-      <a class="mini" href="NurConnect/" aria-label="Play Nur Connect"><img src="home/cat.webp" alt=""></a>
-      <a class="mini" href="NurConnect/" aria-label="Play Nur Connect"><img src="home/sheep.webp" alt=""></a>
-    </div>
-    <a class="big" href="MoColorAndDraw/" aria-label="Play Mo Color and Draw">
-      <div class="in cd">
-        <div class="art"><span>🎨</span><span>🖍️</span><span>🌈</span></div>
-        <span class="tag">✏️ <span data-t="create">Create</span></span>
-        <div class="name">Mo Color &amp; Draw<small data-t="cdS">Color and draw · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoBlockPop/" aria-label="Play Mo Block Pop">
-      <div class="in">
-        <img class="bg" src="home/blockpop.webp" alt="">
-        <span class="tag">🧱 <span data-t="puzzle">Puzzle</span></span>
-        <div class="name">Mo Block Pop<small data-t="bpS">Drag, fill a line, pop · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoBlockGo/" aria-label="Play Mo Block Go!">
-      <div class="in">
-        <img class="bg" src="home/blockgo.webp" alt="">
-        <span class="tag">🧱 <span data-t="puzzle">Puzzle</span></span>
-        <div class="name">Mo Block Go!<small data-t="bgS">Slide each block to its door · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoFashionShow/" aria-label="Play Mo Fashion Show">
-      <div class="in">
-        <img class="bg" src="MoFashionShow/icons/card.webp" alt="">
-        <span class="tag">👗 <span data-t="dressup">Dress-up</span></span>
-        <div class="name">Mo Fashion Show<small data-t="fsS">Dress up and walk the runway · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoBubbleShot/" aria-label="Play Mo Bubble Shot">
-      <div class="in">
-        <img class="bg" src="home/bubbleshot.webp" alt="">
-        <span class="tag">🫧 <span data-t="puzzle">Puzzle</span></span>
-        <div class="name">Mo Bubble Shot<small data-t="bsS">Aim, shoot, pop the same colours · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="MoArchery/" aria-label="Play Mo Archery">
-      <div class="in">
-        <img class="bg" src="MoArchery/icons/card.webp" alt="">
-        <span class="tag">🏹 <span data-t="action">Action</span></span>
-        <div class="name">Mo Archery<small data-t="arS">Pull back the bow, break the barriers · Ages 3+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <a class="big" href="BabyMoMusic/" aria-label="Play Baby Mo Music">
-      <div class="in">
-        <img class="bg" src="BabyMoMusic/icons/card.webp" alt="">
-        <span class="tag">🎵 <span data-t="music">Music</span></span>
-        <div class="name">Baby Mo Music<small data-t="bmS">Piano, drums, rebana, angklung and more · Ages 1+</small></div>
-      </div>
-      <span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span>
-    </a>
-    <div class="more"><div><em>🎁</em><b data-t="moreT">More games on the way</b><span data-t="moreS">Insya Allah!</span></div></div>
+  <div class="cf" id="cf">
+      <a class="ci" href="NurConnect/" aria-label="Nur Connect" style="--c:#7a3ff0" data-h="270" data-s="65"><span class="cin"><span class="cim"><img class="ct" src="home/ic/nurconnect.webp" alt="" draggable="false"></span><span class="cinf"><b>Nur Connect</b><small data-t="nurS">Match tiles · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoColorAndDraw/" aria-label="Mo Color &amp; Draw" style="--c:#ff6a8a" data-h="32" data-s="90"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mocoloranddraw.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Color &amp; Draw</b><small data-t="cdS">Color and draw · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoBlockPop/" aria-label="Mo Block Pop" style="--c:#5b3bd6" data-h="270" data-s="67"><span class="cin"><span class="cim"><img class="ct" src="home/ic/moblockpop.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Block Pop</b><small data-t="bpS">Drag, fill a line, pop · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoBlockGo/" aria-label="Mo Block Go!" style="--c:#12a08f" data-h="172" data-s="60"><span class="cin"><span class="cim"><img class="ct" src="home/ic/moblockgo.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Block Go!</b><small data-t="bgS">Slide each block to its door · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoFashionShow/" aria-label="Mo Fashion Show" style="--c:#e04aa6" data-h="330" data-s="74"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofashionshow.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Fashion Show</b><small data-t="fsS">Dress up and walk the runway · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoBubbleShot/" aria-label="Mo Bubble Shot" style="--c:#2a86f0" data-h="154" data-s="55"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mobubbleshot.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Bubble Shot</b><small data-t="bsS">Aim, shoot, pop the same colours · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoBubbleCaravan/" aria-label="Mo Bubble Caravan" style="--c:#e8862a" data-h="30" data-s="80"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mobubblecaravan.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Bubble Caravan</b><small data-t="bcS">Stop the rolling bubble caravan · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoArchery/" aria-label="Mo Archery" style="--c:#ff8a00" data-h="37" data-s="90"><span class="cin"><span class="cim"><img class="ct" src="home/ic/moarchery.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Archery</b><small data-t="arS">Pull back the bow, break the barriers · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="BabyMoMusic/" aria-label="Baby Mo Music" style="--c:#1fae22" data-h="51" data-s="84"><span class="cin"><span class="cim"><img class="ct" src="home/ic/babymomusic.webp" alt="" draggable="false"></span><span class="cinf"><b>Baby Mo Music</b><small data-t="bmS">Piano, drums, rebana, angklung and more · Ages 1+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoFactory/" aria-label="Mo Factory" style="--c:#f29100" data-h="37" data-s="86"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofactory.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Factory</b><small data-t="mfS">Sort, count, wash and pack · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoOceanExplorer/" aria-label="Mo Ocean Explorer" style="--c:#1f74e8" data-h="207" data-s="88"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mooceanexplorer.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Ocean Explorer</b><small data-t="oxS">Dive, discover sea animals, care for the reef · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoJourney/" aria-label="Journey to Jannah" style="--c:#22a83a" data-h="110" data-s="62"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mojourney.webp" alt="" draggable="false"></span><span class="cinf"><b>Journey to Jannah</b><small data-t="jjS">Run and jump to the masjid · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoFishing/" aria-label="Mo Fishing" style="--c:#1697a8" data-h="173" data-s="55"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofishing.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Fishing</b><small data-t="fiS">Throw the hook, strike and reel in the fish · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoPipe/" aria-label="Mo Pipe" style="--c:#14a63a" data-h="118" data-s="90"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mopipe.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Pipe</b><small data-t="piS">Two water pipe games: drag hoses or turn pipes · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoPuzzle/" aria-label="Mo Puzzle" style="--c:#ff9a1a" data-h="76" data-s="84"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mopuzzle.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Puzzle</b><small data-t="pzS">Shadows, strips, blocks, jigsaws and turns · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoStack/" aria-label="Mo Stack" style="--c:#f0527e" data-h="124" data-s="65"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mostack.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Stack</b><small data-t="icS">Stack ice cream or Eid gift boxes with one tap · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoFruitMerge/" aria-label="Mo Fruit Merge" style="--c:#ff4f8b" data-h="340" data-s="100"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mofruitmerge.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Fruit Merge</b><small data-t="fmS">Drop fruits, merge two alike, grow a watermelon · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="SnakesAndLadders/" aria-label="Snakes and Ladders" style="--c:#2fae5a" data-h="140" data-s="58"><span class="cin"><span class="cim"><img class="ct" src="home/ic/snakesandladders.webp" alt="" draggable="false"></span><span class="cinf"><b class="lg">Snakes and Ladders</b><small data-t="slS">Roll the dice, climb the ladders, mind the snakes · Ages 3+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <a class="ci" href="MoSnake/" aria-label="Mo Snake" style="--c:#3f3bd8" data-h="241" data-s="67"><span class="cin"><span class="cim"><img class="ct" src="home/ic/mosnake.webp" alt="" draggable="false"></span><span class="cinf"><b>Mo Snake</b><small data-t="msS">Grow your snake, dodge the others, top the leaderboard · Ages 5+</small></span><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><i class="cdm"></i></a>
+      <div class="ci soon" aria-label="More games on the way" style="--c:#7a5cf0" data-h="255" data-s="80"><span class="cin"><span class="cim"><i class="sk a"></i><i class="sk b"></i><i class="sk c"></i><img class="ct" src="home/nav-star.webp" alt="" draggable="false"></span><span class="cinf"><b data-t="moreT">More games on the way</b><small data-t="moreS">Insya Allah!</small></span></span><i class="cdm"></i></div>
+    <button class="mo" id="mo" aria-label="Baby Mo"><img src="home/mo-present.webp" alt="Baby Mo"></button><div class="mosay" id="mosay" role="status"></div>
+    <button class="cfa p" id="cfP" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="cfa n" id="cfN2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
-  <div class="track" aria-hidden="true"><i id="thumb"></i></div>
 
   <section id="games">
-    <div class="sh"><span class="ic">🎮</span><div><h2 class="fun" data-t="gH">Our games</h2><p data-t="gS">Made for little Muslims and their families</p></div></div>
-    <div class="games">
-      <article class="panel game">
-        <div class="hd"><img src="NurConnect/assets/ui/app-icon.webp" alt=""><div><h3>Nur Connect</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="nurD">Connect matching tiles across 12 colourful worlds. The game pauses for salah, cheers with dzikir, and teaches a fact about Islam after every level.</p>
-        <div class="btns"><a class="btn" href="NurConnect/">▶ <span data-t="play">Play</span></a><a class="btn w" href="NurConnect/about/" data-t="more">Learn more</a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><span class="ico">🎨</span><div><h3>Mo Color &amp; Draw</h3><div class="chips"><span data-t="c4">Create</span><span data-t="c5">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="cdD">A coloring and drawing game for little hands. Color masjids and animals from the Qur'an, draw freely with crayons, brushes and markers, and keep every picture in My Art.</p>
-        <div class="btns"><a class="btn" href="MoColorAndDraw/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="MoBlockPop/icons/icon-192.png" alt=""><div><h3>Mo Block Pop</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="bpD">Drag colourful blocks onto the board, fill a row or column and pop! Collect moons, stars and lanterns in 30 levels, or play endless. Cheers are dzikir, and every level ends with a fact about Islam.</p>
-        <div class="btns"><a class="btn" href="MoBlockPop/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="MoBlockGo/icons/icon-192.png" alt=""><div><h3>Mo Block Go!</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="bgD">Slide each colourful block to the door of its own colour and help every block go home. Levels for Little and Big Kids, plus Endless puzzles. Cheers are dzikir, and every level ends with a fact about Islam.</p>
-        <div class="btns"><a class="btn" href="MoBlockGo/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="MoFashionShow/icons/icon-192.png" alt=""><div><h3>Mo Fashion Show</h3><div class="chips"><span data-t="c6">Dress-up</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="fsD">Dress up cute friends in modest outfits: hijab, kopiah, gamis, baju koko, kebaya and batik. Pick a theme like Eid, school or a rainy day, walk the runway and earn new clothes. No shop, no ads. Cheers are dzikir, and every show ends with a fact about Islam.</p>
-        <div class="btns"><a class="btn" href="MoFashionShow/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="MoBubbleShot/icons/icon-192.png" alt=""><div><h3>Mo Bubble Shot</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="bsD">Aim the launcher and shoot bubbles. When a bubble touches the same colour, they pop! Travel through 60 levels in 6 worlds (garden, jewel cave, dino valley, fruit orchard, ocean and space), each with its own bubbles, or play endless. Cheers are dzikir, and every level ends with a fact about Islam.</p>
-        <div class="btns"><a class="btn" href="MoBubbleShot/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="MoArchery/icons/icon-192.png" alt=""><div><h3>Mo Archery</h3><div class="chips"><span data-t="c7">Action</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="arD">Pull back the bow and break barriers of glass, wood, brick and stone to collect treasures: gold, jewels, pearls, gifts and stars. Free the birds from their cages, earn coins and upgrade your bow and arrows, in 60 levels across 6 worlds. Cheers are dzikir, and every level ends with a fact about Islam.</p>
-        <div class="btns"><a class="btn" href="MoArchery/">▶ <span data-t="play">Play</span></a></div>
-      </article>
-      <article class="panel game">
-        <div class="hd"><img src="BabyMoMusic/icons/icon-192.png" alt=""><div><h3>Baby Mo Music</h3><div class="chips"><span data-t="c8">Music</span><span data-t="c9">Ages 1+</span><span data-t="c3">EN · ID</span></div></div></div>
-        <p data-t="bmD">Play the piano, xylophone, glockenspiel, guitar, drums, rebana, angklung and suling, and pop music balloons that play a song. Follow the shining key to learn simple songs. The music pauses for salah, starts with Bismillah and ends with Alhamdulillah.</p>
-        <div class="btns"><a class="btn" href="BabyMoMusic/">▶ <span data-t="play">Play</span></a></div>
-      </article>
+    <div class="sh"><span class="ic"><img src="home/nav-games.webp" alt="" draggable="false"></span><div><h2 class="fun" data-t="gH">Our games</h2><p data-t="gS">Made for little Muslims and their families</p></div></div>
+    <div class="gg">
+      <div class="gc"><a class="gl" href="NurConnect/" aria-label="Play Nur Connect"><span class="gi"><img src="home/ic/nurconnect.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Nur Connect</b><small data-t="nurS">Match tiles · Ages 3+</small></a><button class="gq" data-d="nurconnect" aria-label="About Nur Connect">i</button></div>
+      <div class="gc"><a class="gl" href="MoColorAndDraw/" aria-label="Play Mo Color &amp; Draw"><span class="gi"><img src="home/ic/mocoloranddraw.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Color &amp; Draw</b><small data-t="cdS">Color and draw · Ages 3+</small></a><button class="gq" data-d="mocoloranddraw" aria-label="About Mo Color &amp; Draw">i</button></div>
+      <div class="gc"><a class="gl" href="MoBlockPop/" aria-label="Play Mo Block Pop"><span class="gi"><img src="home/ic/moblockpop.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Block Pop</b><small data-t="bpS">Drag, fill a line, pop · Ages 3+</small></a><button class="gq" data-d="moblockpop" aria-label="About Mo Block Pop">i</button></div>
+      <div class="gc"><a class="gl" href="MoBlockGo/" aria-label="Play Mo Block Go!"><span class="gi"><img src="home/ic/moblockgo.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Block Go!</b><small data-t="bgS">Slide each block to its door · Ages 3+</small></a><button class="gq" data-d="moblockgo" aria-label="About Mo Block Go!">i</button></div>
+      <div class="gc"><a class="gl" href="MoFashionShow/" aria-label="Play Mo Fashion Show"><span class="gi"><img src="home/ic/mofashionshow.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Fashion Show</b><small data-t="fsS">Dress up and walk the runway · Ages 3+</small></a><button class="gq" data-d="mofashionshow" aria-label="About Mo Fashion Show">i</button></div>
+      <div class="gc"><a class="gl" href="MoBubbleShot/" aria-label="Play Mo Bubble Shot"><span class="gi"><img src="home/ic/mobubbleshot.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Bubble Shot</b><small data-t="bsS">Aim, shoot, pop the same colours · Ages 3+</small></a><button class="gq" data-d="mobubbleshot" aria-label="About Mo Bubble Shot">i</button></div>
+      <div class="gc"><a class="gl" href="MoBubbleCaravan/" aria-label="Play Mo Bubble Caravan"><span class="gi"><img src="home/ic/mobubblecaravan.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Bubble Caravan</b><small data-t="bcS">Stop the rolling bubble caravan · Ages 3+</small></a><button class="gq" data-d="mobubblecaravan" aria-label="About Mo Bubble Caravan">i</button></div>
+      <div class="gc"><a class="gl" href="MoArchery/" aria-label="Play Mo Archery"><span class="gi"><img src="home/ic/moarchery.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Archery</b><small data-t="arS">Pull back the bow, break the barriers · Ages 3+</small></a><button class="gq" data-d="moarchery" aria-label="About Mo Archery">i</button></div>
+      <div class="gc"><a class="gl" href="BabyMoMusic/" aria-label="Play Baby Mo Music"><span class="gi"><img src="home/ic/babymomusic.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Baby Mo Music</b><small data-t="bmS">Piano, drums, rebana, angklung and more · Ages 1+</small></a><button class="gq" data-d="babymomusic" aria-label="About Baby Mo Music">i</button></div>
+      <div class="gc"><a class="gl" href="MoFactory/" aria-label="Play Mo Factory"><span class="gi"><img src="home/ic/mofactory.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Factory</b><small data-t="mfS">Sort, count, wash and pack · Ages 3+</small></a><button class="gq" data-d="mofactory" aria-label="About Mo Factory">i</button></div>
+      <div class="gc"><a class="gl" href="MoOceanExplorer/" aria-label="Play Mo Ocean Explorer"><span class="gi"><img src="home/ic/mooceanexplorer.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Ocean Explorer</b><small data-t="oxS">Dive, discover sea animals, care for the reef · Ages 3+</small></a><button class="gq" data-d="mooceanexplorer" aria-label="About Mo Ocean Explorer">i</button></div>
+      <div class="gc"><a class="gl" href="MoJourney/" aria-label="Play Journey to Jannah"><span class="gi"><img src="home/ic/mojourney.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Journey to Jannah</b><small data-t="jjS">Run and jump to the masjid · Ages 3+</small></a><button class="gq" data-d="mojourney" aria-label="About Journey to Jannah">i</button></div>
+      <div class="gc"><a class="gl" href="MoFishing/" aria-label="Play Mo Fishing"><span class="gi"><img src="home/ic/mofishing.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Fishing</b><small data-t="fiS">Throw the hook, strike and reel in the fish · Ages 5+</small></a><button class="gq" data-d="mofishing" aria-label="About Mo Fishing">i</button></div>
+      <div class="gc"><a class="gl" href="MoPipe/" aria-label="Play Mo Pipe"><span class="gi"><img src="home/ic/mopipe.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Pipe</b><small data-t="piS">Two water pipe games: drag hoses or turn pipes · Ages 5+</small></a><button class="gq" data-d="mopipe" aria-label="About Mo Pipe">i</button></div>
+      <div class="gc"><a class="gl" href="MoPuzzle/" aria-label="Play Mo Puzzle"><span class="gi"><img src="home/ic/mopuzzle.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Puzzle</b><small data-t="pzS">Shadows, strips, blocks, jigsaws and turns · Ages 3+</small></a><button class="gq" data-d="mopuzzle" aria-label="About Mo Puzzle">i</button></div>
+      <div class="gc"><a class="gl" href="MoStack/" aria-label="Play Mo Stack"><span class="gi"><img src="home/ic/mostack.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Stack</b><small data-t="icS">Stack ice cream or Eid gift boxes with one tap · Ages 3+</small></a><button class="gq" data-d="mostack" aria-label="About Mo Stack">i</button></div>
+      <div class="gc"><a class="gl" href="MoFruitMerge/" aria-label="Play Mo Fruit Merge"><span class="gi"><img src="home/ic/mofruitmerge.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Fruit Merge</b><small data-t="fmS">Drop fruits, merge two alike, grow a watermelon · Ages 5+</small></a><button class="gq" data-d="mofruitmerge" aria-label="About Mo Fruit Merge">i</button></div>
+      <div class="gc"><a class="gl" href="SnakesAndLadders/" aria-label="Play Snakes and Ladders"><span class="gi"><img src="home/ic/snakesandladders.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Snakes and Ladders</b><small data-t="slS">Roll the dice, climb the ladders, mind the snakes · Ages 3+</small></a><button class="gq" data-d="snakesandladders" aria-label="About Snakes and Ladders">i</button></div>
+      <div class="gc"><a class="gl" href="MoSnake/" aria-label="Play Mo Snake"><span class="gi"><img src="home/ic/mosnake.webp" alt="" loading="lazy"><i class="gp"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg></i></span><b>Mo Snake</b><small data-t="msS">Grow your snake, dodge the others, top the leaderboard · Ages 5+</small></a><button class="gq" data-d="mosnake" aria-label="About Mo Snake">i</button></div>
+      <div class="gc soon"><span class="gi">🎁</span><b data-t="moreT">More games on the way</b><small data-t="moreS">Insya Allah!</small></div>
     </div>
   </section>
 
   <section id="about">
-    <div class="sh"><span class="ic">⭐</span><div><h2 class="fun" data-t="aH">Play games the Islamic way</h2><p data-t="aS">Every Mo Games game is built on five habits</p></div></div>
+    <div class="sh"><span class="ic"><img src="home/nav-star.webp" alt="" draggable="false"></span><div><h2 class="fun" data-t="aH">Play games the Islamic way</h2><p data-t="aS">Every Mo Games game is built on five habits</p></div></div>
     <div class="values">
       <div class="val" style="background:linear-gradient(160deg,#22c08d,#0e9a6f)"><span class="ar">الصلاة</span><em>🕌</em><h3 data-t="v1">Salah comes first</h3><p data-t="v1p">Games pause at prayer time and wait for you.</p></div>
       <div class="val" style="background:linear-gradient(160deg,#9f7bff,#6a2fe0)"><span class="ar">ذكر</span><em>📿</em><h3 data-t="v2">Remember Allah</h3><p data-t="v2p">Cheers are dzikir: MasyaAllah, SubhanAllah!</p></div>
@@ -309,7 +497,7 @@ footer a{text-decoration:underline}
   </section>
 
   <section id="parents">
-    <div class="sh"><span class="ic">👨‍👩‍👧</span><div><h2 class="fun" data-t="pH">For parents</h2><p data-t="pS">Screen time you can feel good about</p></div></div>
+    <div class="sh"><span class="ic"><img src="home/nav-parents.webp" alt="" draggable="false"></span><div><h2 class="fun" data-t="pH">For parents</h2><p data-t="pS">Screen time you can feel good about</p></div></div>
     <div class="panel">
       <ul class="promise">
         <li><i>🚫</i><div><b data-t="p1">No ads</b><span data-t="p1p">No banners, pop-ups or videos to skip.</span></div></li>
@@ -326,15 +514,131 @@ footer a{text-decoration:underline}
 
 <footer>© 2026 Mo Games by IBRAZ Group · <a href="NurConnect/privacy/" data-t="priv">Privacy</a> · <a href="NurConnect/support/" data-t="sup">Support</a></footer>
 
+<div class="ds" id="ds" aria-hidden="true"><div class="dsb"></div><div class="dsp" role="dialog" aria-modal="true"><button class="dsx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <article class="panel game" id="d-nurconnect" hidden>
+        <div class="hd"><img src="NurConnect/assets/ui/app-icon.webp" alt=""><div><h3>Nur Connect</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="nurD">Connect matching tiles across 12 colourful worlds. The game pauses for salah, cheers with dzikir, and teaches a fact about Islam after every level.</p>
+        <div class="btns"><a class="btn" href="NurConnect/">▶ <span data-t="play">Play</span></a><a class="btn w" href="NurConnect/about/" data-t="more">Learn more</a></div>
+      </article>
+      <article class="panel game" id="d-mocoloranddraw" hidden>
+        <div class="hd"><span class="ico">🎨</span><div><h3>Mo Color &amp; Draw</h3><div class="chips"><span data-t="c4">Create</span><span data-t="c5">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="cdD">A coloring and drawing game for little hands. Color masjids and animals from the Qur'an, draw freely with crayons, brushes and markers, and keep every picture in My Art.</p>
+        <div class="btns"><a class="btn" href="MoColorAndDraw/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-moblockpop" hidden>
+        <div class="hd"><img src="MoBlockPop/icons/icon-192.png" alt=""><div><h3>Mo Block Pop</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="bpD">Drag colourful blocks onto the board, fill a row or column and pop! Collect moons, stars and lanterns in 30 levels, or play endless. Cheers are dzikir, and every level ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoBlockPop/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-moblockgo" hidden>
+        <div class="hd"><img src="MoBlockGo/icons/icon-192.png" alt=""><div><h3>Mo Block Go!</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="bgD">Slide each colourful block to the door of its own colour and help every block go home. Levels for Little and Big Kids, plus Endless puzzles. Cheers are dzikir, and every level ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoBlockGo/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mofashionshow" hidden>
+        <div class="hd"><img src="MoFashionShow/icons/icon-192.png" alt=""><div><h3>Mo Fashion Show</h3><div class="chips"><span data-t="c6">Dress-up</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="fsD">Dress up cute friends in modest outfits: hijab, kopiah, gamis, baju koko, kebaya and batik. Pick a theme like Eid, school or a rainy day, walk the runway and earn new clothes. No shop, no ads. Cheers are dzikir, and every show ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoFashionShow/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mobubbleshot" hidden>
+        <div class="hd"><img src="MoBubbleShot/icons/icon-192.png" alt=""><div><h3>Mo Bubble Shot</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="bsD">Aim the launcher and shoot bubbles. When a bubble touches the same colour, they pop! Travel through 60 levels in 6 worlds (garden, jewel cave, dino valley, fruit orchard, ocean and space), each with its own bubbles, or play endless. Cheers are dzikir, and every level ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoBubbleShot/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mobubblecaravan" hidden>
+        <div class="hd"><img src="MoBubbleCaravan/icons/icon-192.png" alt=""><div><h3>Mo Bubble Caravan</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="bcD">A caravan of bubbles rolls along the desert road towards the tent. Shoot bubbles into the line: 3 of the same colour pop, and the camel pushes the rest back. Each stage has a new road. Cheers are dzikir, and every stage ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoBubbleCaravan/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-moarchery" hidden>
+        <div class="hd"><img src="MoArchery/icons/icon-192.png" alt=""><div><h3>Mo Archery</h3><div class="chips"><span data-t="c7">Action</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="arD">Pull back the bow and break barriers of glass, wood, brick and stone to collect treasures: gold, jewels, pearls, gifts and stars. Free the birds from their cages, earn coins and upgrade your bow and arrows, in 60 levels across 6 worlds. Cheers are dzikir, and every level ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoArchery/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-babymomusic" hidden>
+        <div class="hd"><img src="BabyMoMusic/icons/icon-192.png" alt=""><div><h3>Baby Mo Music</h3><div class="chips"><span data-t="c8">Music</span><span data-t="c9">Ages 1+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="bmD">Play the piano, xylophone, glockenspiel, guitar, drums, rebana, angklung and suling, and pop music balloons that play a song. Follow the shining key to learn simple songs. The music pauses for salah, starts with Bismillah and ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="BabyMoMusic/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mofactory" hidden>
+        <div class="hd"><img src="MoFactory/icons/icon-192.png" alt=""><div><h3>Mo Factory – Build &amp; Sort!</h3><div class="chips"><span data-t="c10">Learn</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="mfD">Run Baby Mo's fruit factory! Sort by colour, shape and size, count out orders, finish patterns, then wash, squeeze and bottle juice for the delivery truck. 30 levels for Little and Big Kids, with no timers. What is left over goes in the Share Basket. Cheers are dzikir, and every level ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoFactory/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mooceanexplorer" hidden>
+        <div class="hd"><img src="MoOceanExplorer/icons/icon-192.png" alt=""><div><h3>Mo Ocean Explorer</h3><div class="chips"><span data-t="c10">Learn</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="oxD">Dive with Baby Mo in his explorer sub! Meet ten reef animals, from a clownfish in its anemone to an octopus hiding in a cave, find hidden treasure, clean the sea, free a turtle from a net and decorate your own aquarium. Every animal has a page in the Ocean Book. No timers and no way to lose. Dives start with Bismillah, and every good deed ends with a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoOceanExplorer/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mojourney" hidden>
+        <div class="hd"><img src="MoJourney/icons/icon-192.png" alt=""><div><h3>Baby Mo &amp; Baby Ais: Journey to Jannah</h3><div class="chips"><span data-t="c10">Learn</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="jjD">Baby Mo is walking to the masjid, and the road is full of little challenges. Choose Baby Mo or Baby Ais, then run and jump through 28 worlds and 84 levels: ride a horse, shoot arrows, throw the special hat and swim across the sea and the river. Collect Hasanat Tokens, bump the blocks and reach the masjid door. No lives and no game over. Levels start with Bismillah and end with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoJourney/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mofishing" hidden>
+        <div class="hd"><img src="MoFishing/icons/icon-192.png" alt=""><div><h3>Mo Fishing</h3><div class="chips"><span data-t="c7">Action</span><span data-t="cA5">Ages 5+</span><span>EN</span></div></div></div>
+        <p data-t="fiD">Go fishing with Baby Mo in 3D! Throw the hook near a fish, wait for the bite, strike, then reel it in without snapping the line. Fish in five places (pond, river, beach, coral reef and ocean) with 29 animals to find, each with its favourite bait, and a fish book that keeps your biggest catch. Take only what the basket needs and let the small ones go. Trips start with Bismillah, cheers are dzikir, the game pauses for salah, and every full basket ends with Alhamdulillah and a fact about Islam.</p>
+        <div class="btns"><a class="btn" href="MoFishing/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mopipe" hidden>
+        <div class="hd"><img src="MoPipe/icons/icon-192.png?v=2" alt=""><div><h3>Mo Pipe</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="cA5">Ages 5+</span><span>EN</span></div></div></div>
+        <p data-t="piD">Two water games in one. In Hose Rush you drag the hoses to the right sockets, open the tap and fill every friend before the clock or the tank runs out, moving hoses while the water runs. In Pipe Twist you tap the pipes to turn them and bring water to every friend with no leaks; a tap limit only arrives from level 51. 100 levels of Hose Rush and 200 of Pipe Twist. Water is a gift, so we do not waste it. Games start with Bismillah, pause for salah, and every level ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoPipe/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mopuzzle" hidden>
+        <div class="hd"><img src="MoPuzzle/icons/icon-192.png" alt=""><div><h3>Mo Puzzle</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="pzD">Five easy puzzles with Baby Mo. Match each object to its shadow, put picture strips in order, fit block-shaped pieces, build real jigsaws from 4 to 20 pieces, and tap the turned tiles until the picture is the right way up. Eight pictures in every mode, from a kitten in the garden to a rocket in space. Pieces that miss slide back, and a helping hand shows the way. Puzzles start with Bismillah, pause for salah, and every finished picture ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoPuzzle/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mostack" hidden>
+        <div class="hd"><img src="MoStack/icons/icon-192.png?v=2" alt=""><div><h3>Mo Stack</h3><div class="chips"><span data-t="c7">Action</span><span data-t="c2">Ages 3+</span><span>EN</span></div></div></div>
+        <p data-t="icD">Two stacking games in one. In Ice Cream Drop, scoops in 18 flavours slide in from the left and the right: tap to drop each one onto the cone, right in the middle, because a lopsided tower leans, wobbles and tips over. In Gift Boxes you stack Eid gifts to share, and the boxes come in four widths, so the narrow ones are harder to balance. Perfect drops build a combo, three in a row steady the tower, and golden pieces score double. Everything is one tap. Games start with Bismillah, cheers are dzikir, the game pauses for salah, and every round ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoStack/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mofruitmerge" hidden>
+        <div class="hd"><img src="MoFruitMerge/icons/icon-192.png" alt=""><div><h3>Mo Fruit Merge</h3><div class="chips"><span data-t="c1">Puzzle</span><span data-t="cA5">Ages 5+</span><span>EN</span></div></div></div>
+        <p data-t="fmD">Drop cute fruits into the jar. When two of the same fruit touch they merge into a bigger one, from a tiny blueberry all the way up to a watermelon. Play Classic for a high score, or Levels with a move limit, goals to reach and fruits frozen in ice to set free. Shake, bomb and hammer help when the jar gets full. Games start with Bismillah, big merges are cheered with dzikir, the game pauses for salah, and every round ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoFruitMerge/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-snakesandladders" hidden>
+        <div class="hd"><img src="SnakesAndLadders/icons/icon-192.png" alt=""><div><h3>Snakes and Ladders</h3><div class="chips"><span data-t="cBd">Board game</span><span data-t="c2">Ages 3+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="slD">The classic family board game. Roll the 3D dice and race from square 1 to square 100: ladders lift you up, snakes slide you back down. Play with the computer, or pass the phone around with 2 to 4 players. A six rolls again, and you need the exact number to finish. Games start with Bismillah, ladders are cheered with MasyaAllah, the game pauses for salah, and every game ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="SnakesAndLadders/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+      <article class="panel game" id="d-mosnake" hidden>
+        <div class="hd"><img src="MoSnake/icons/icon-192.png" alt=""><div><h3>Mo Snake</h3><div class="chips"><span data-t="c7">Action</span><span data-t="cA5">Ages 5+</span><span data-t="c3">EN · ID</span></div></div></div>
+        <p data-t="msD">Steer your snake around a big arena, eat to grow longer and climb the leaderboard. Make the other snakes bump into your body, and take care not to bump into theirs. Pick your own name, body colour and head. Games start with Bismillah, a good move is cheered with MasyaAllah, the game pauses for salah, and every game ends with Alhamdulillah.</p>
+        <div class="btns"><a class="btn" href="MoSnake/">▶ <span data-t="play">Play</span></a></div>
+      </article>
+</div></div>
+
+<div class="st" id="st" aria-hidden="true"><div class="stb"></div><div class="stp" role="dialog" aria-modal="true" aria-label="Settings">
+  <button class="dsx" id="stX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 class="fun" data-t="sTitle">Settings</h2>
+  <h3 data-t="sBg">Background</h3><div class="srow sblur"><span data-t="sBlur">Background blur</span><input type="range" id="stBlur" min="0" max="10" step="1" value="1" aria-label="Background blur"><output id="stBlurV">1</output></div><div class="sto" id="stBg"></div>
+  <h3 data-t="sChar">Your friend</h3><div class="sto" id="stCh"></div>
+  <h3 data-t="sSnd">Sound</h3>
+  <div class="srow"><span data-t="sMus">Music</span><button class="sw" id="swMus" role="switch" aria-checked="true" aria-label="Music"></button></div>
+  <div class="srow"><span data-t="sSfx">Tap sounds</span><button class="sw" id="swSfx" role="switch" aria-checked="true" aria-label="Tap sounds"></button></div>
+  <div class="srow"><span data-t="sVoice">Baby Mo's voice</span><button class="sw" id="swVoice" role="switch" aria-checked="true" aria-label="Baby Mo's voice"></button></div>
+  <h3 data-t="sLang">Language</h3>
+  <div class="sseg" id="stLang"><button data-v="en">English</button><button data-v="id">Bahasa Indonesia</button></div>
+  <h3 data-t="sCity">Prayer city</h3>
+  <select class="ssel" id="stCity" aria-label="Prayer city"></select>
+  <p class="snote" data-t="sCityN">Used by every game for the prayer pause.</p>
+  <h3 data-t="sCalmH">Motion</h3>
+  <div class="srow"><span><span data-t="sCalm">Calm mode</span><small data-t="sCalmN">Turns off bubbles, rainbow motion and swaying.</small></span><button class="sw" id="swCalm" role="switch" aria-checked="false" aria-label="Calm mode"></button></div>
+</div></div>
+
 <div class="dock"><nav aria-label="Sections">
-  <a href="#home" class="on" data-s="home"><span class="ic">🏠</span><small data-t="nHome">Home</small></a>
-  <a href="#games" data-s="games"><span class="ic">🎮</span><small data-t="nGames">Games</small></a>
-  <a href="#about" data-s="about"><span class="ic">⭐</span><small data-t="nAbout">About</small></a>
-  <a href="#parents" data-s="parents"><span class="ic">👨‍👩‍👧</span><small data-t="nParents">Parents</small></a>
+  <a href="#home" class="on" data-s="home"><span class="ic"><img src="home/nav-home.webp" alt="" draggable="false"></span><small data-t="nHome">Home</small></a>
+  <a href="#games" data-s="games"><span class="ic"><img src="home/nav-games.webp" alt="" draggable="false"></span><small data-t="nGames">Games</small></a>
+  <a href="#about" data-s="about"><span class="ic"><img src="home/nav-star.webp" alt="" draggable="false"></span><small data-t="nAbout">About</small></a>
+  <a href="#parents" data-s="parents"><span class="ic"><img src="home/nav-parents.webp" alt="" draggable="false"></span><small data-t="nParents">Parents</small></a>
 </nav></div>
 
 <script>
-const ID={tag:'Bermain dengan Cara Islami',music:'Musik',c8:'Musik',c9:'Usia 1+',bmS:'Piano, drum, rebana, angklung, dan lainnya · Usia 1+',bmD:'Mainkan piano, xilofon, glokenspil, gitar, drum, rebana, angklung, dan suling, lalu letuskan balon musik yang memainkan lagu. Ikuti tuts yang bersinar untuk belajar lagu sederhana. Musiknya berhenti saat waktu salat, dimulai dengan Bismillah, dan diakhiri dengan Alhamdulillah.',action:'Aksi',c7:'Aksi',arS:'Tarik busur, hancurkan penghalangnya · Usia 3+',arD:'Tarik busur dan hancurkan penghalang dari kaca, kayu, bata, dan batu untuk mengumpulkan harta: emas, permata, mutiara, hadiah, dan bintang. Bebaskan burung dari sangkarnya, kumpulkan koin, dan tingkatkan busur serta anak panahmu di 60 level dan 6 dunia. Sorakannya dzikir, dan setiap level diakhiri fakta tentang Islam.',puzzle:'Puzzle',nurS:'Cocokkan ubin · Usia 3+',create:'Kreasi',cdS:'Mewarnai & menggambar · Usia 3+',soon:'Segera hadir',
+const ID={msS:'Panjangkan ularmu, hindari yang lain, jadi nomor satu · Usia 5+',msD:'Kendalikan ularmu di arena yang luas, makan supaya makin panjang dan naik ke papan peringkat. Buat ular lain menabrak badanmu, dan hati-hati jangan menabrak badan mereka. Pilih sendiri nama, warna badan dan kepala ularmu. Permainan dimulai dengan Bismillah, gerakan bagus disambut MasyaAllah, permainan berhenti saat waktu salat, dan setiap permainan diakhiri dengan Alhamdulillah.',slS:'Lempar dadu, naik tangga, awas ular · Usia 3+',slD:'Permainan papan keluarga yang klasik: ular tangga. Lempar dadu 3D dan berlomba dari kotak 1 sampai kotak 100: tangga membawamu naik, ular membuatmu meluncur turun. Main lawan komputer, atau bergantian dengan 2 sampai 4 pemain. Dapat enam boleh lempar lagi, dan butuh angka yang pas untuk sampai. Game dimulai dengan Bismillah, naik tangga disambut MasyaAllah, game berhenti sejenak untuk salat, dan setiap permainan diakhiri dengan Alhamdulillah.',cBd:'Permainan papan',sBlur:'Blur latar belakang',sSnd:'Suara',sMus:'Musik',sSfx:'Suara ketukan',sVoice:'Suara Baby Mo',sLang:'Bahasa',sCity:'Kota untuk waktu salat',sCityN:'Dipakai semua game untuk jeda salat.',sCalmH:'Gerakan',sCalm:'Mode tenang',sCalmN:'Mematikan gelembung, gerak pelangi, dan goyangan.',sTitle:'Pengaturan',sBg:'Latar belakang',sChar:'Teman bermain',isNew:'Baru',fmS:'Jatuhkan buah, gabungkan dua yang sama, sampai jadi semangka · Usia 5+',fmD:'Jatuhkan buah-buah lucu ke dalam toples. Saat dua buah yang sama bersentuhan, keduanya bergabung menjadi buah yang lebih besar, dari blueberry mungil sampai semangka. Mainkan Classic untuk skor tertinggi, atau Levels dengan batas langkah, target yang harus dicapai, dan buah beku dalam es yang perlu dibebaskan. Shake, bomb, dan hammer membantu saat toples hampir penuh. Game dimulai dengan Bismillah, gabungan besar disambut dzikir, game berhenti saat waktu salat, dan setiap ronde diakhiri dengan Alhamdulillah.',icS:'Susun es krim atau kado Lebaran dengan satu ketukan · Usia 3+',icD:'Dua game menyusun dalam satu. Di Ice Cream Drop, es krim dengan 18 rasa datang dari kiri dan kanan: ketuk untuk menjatuhkannya ke atas cone, tepat di tengah, karena menara yang miring akan bergoyang lalu roboh. Di Gift Boxes kamu menyusun kado Lebaran untuk dibagikan, dan kadonya punya empat ukuran lebar, jadi yang sempit lebih sulit diseimbangkan. Jatuhan yang pas menambah kombo, tiga kali berturut-turut membuat menara kembali tegak, dan yang berwarna emas bernilai dua kali lipat. Cukup satu ketukan. Game dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap ronde ditutup dengan Alhamdulillah. Permainannya sendiri masih berbahasa Inggris.',pzS:'Bayangan, potongan, balok, jigsaw, dan putar · Usia 3+',pzD:'Lima puzzle mudah bersama Baby Mo. Cocokkan benda dengan bayangannya, susun potongan gambar, pasang kepingan berbentuk balok, rangkai jigsaw dari 4 sampai 20 keping, dan ketuk ubin yang terputar sampai gambarnya benar. Ada delapan gambar di setiap mode, dari anak kucing di taman sampai roket di luar angkasa. Kepingan yang meleset kembali ke tempatnya, dan tangan penunjuk membantu menunjukkan jalannya. Puzzle dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap gambar yang selesai ditutup dengan Alhamdulillah.',piS:'Dua game pipa air: tarik selang atau putar pipa · Usia 5+',piD:'Dua game air dalam satu. Di Hose Rush kamu menarik selang ke soket yang tepat, membuka keran, dan mengisi semua teman sebelum waktu atau air di tangki habis, sambil memindahkan selang saat air mengalir. Di Pipe Twist kamu mengetuk pipa untuk memutarnya dan mengalirkan air ke semua teman tanpa bocor; batas ketukan baru muncul mulai level 51. 100 level Hose Rush dan 200 level Pipe Twist. Air adalah nikmat, jadi kita tidak membuangnya. Game dimulai dengan Bismillah, berhenti sejenak saat waktu sholat, dan setiap level diakhiri dengan Alhamdulillah.',fiS:'Lempar kail, sentak, dan tarik ikannya · Usia 5+',fiD:'Ayo memancing bersama Baby Mo dalam 3D! Lempar kail ke dekat ikan, tunggu umpannya dimakan, sentak, lalu gulung tanpa membuat senar putus. Memancing di lima tempat (kolam, sungai, pantai, terumbu karang, dan samudra) dengan 29 hewan, masing-masing punya umpan kesukaan, dan buku ikan yang menyimpan tangkapan terbesarmu. Ambil secukupnya untuk keranjang dan lepaskan ikan yang masih kecil. Setiap perjalanan dimulai dengan Bismillah, pujiannya berupa dzikir, permainan berhenti saat waktu sholat, dan setiap keranjang penuh ditutup dengan Alhamdulillah serta satu fakta tentang Islam. Permainannya sendiri masih berbahasa Inggris.',cA5:'Usia 5+',tag:'Bermain dengan Cara Islami',jjS:'Lari dan lompat menuju masjid · Usia 3+',jjD:'Baby Mo sedang berjalan ke masjid, dan jalannya penuh tantangan kecil. Pilih Baby Mo atau Baby Ais, lalu berlari dan melompat melewati 28 dunia dan 84 level: menunggang kuda, memanah, melempar peci istimewa, serta berenang menyeberangi laut dan sungai. Kumpulkan Koin Hasanat, sundul balok, dan capai pintu masjid. Tanpa nyawa dan tanpa game over. Level dimulai dengan Bismillah dan diakhiri dengan Alhamdulillah.',oxS:'Menyelam, kenali hewan laut, jaga terumbu karang · Usia 3+',oxD:'Menyelam bersama Baby Mo dengan kapal selam penjelajahnya! Temui sepuluh hewan terumbu karang, dari ikan badut di anemonnya sampai gurita yang bersembunyi di gua, temukan harta tersembunyi, bersihkan laut, bebaskan penyu dari jaring, dan hias akuariummu sendiri. Setiap hewan punya halaman di Buku Laut. Tanpa batas waktu dan tidak bisa kalah. Menyelam dimulai dengan Bismillah, dan setiap kebaikan diakhiri fakta tentang Islam.',learn:'Belajar',c10:'Belajar',mfS:'Pilah, hitung, cuci, dan kemas · Usia 3+',mfD:'Jalankan pabrik buah Baby Mo! Pilah menurut warna, bentuk, dan ukuran, hitung pesanan, lengkapi pola, lalu cuci, peras, dan botolkan jus untuk truk pengantar. 30 level untuk anak Kecil dan Besar, tanpa batas waktu. Sisanya masuk ke Keranjang Berbagi. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',music:'Musik',c8:'Musik',c9:'Usia 1+',bmS:'Piano, drum, rebana, angklung, dan lainnya · Usia 1+',bmD:'Mainkan piano, xilofon, glokenspil, gitar, drum, rebana, angklung, dan suling, lalu letuskan balon musik yang memainkan lagu. Ikuti tuts yang bersinar untuk belajar lagu sederhana. Musiknya berhenti saat waktu salat, dimulai dengan Bismillah, dan diakhiri dengan Alhamdulillah.',action:'Aksi',c7:'Aksi',arS:'Tarik busur, hancurkan penghalangnya · Usia 3+',arD:'Tarik busur dan hancurkan penghalang dari kaca, kayu, bata, dan batu untuk mengumpulkan harta: emas, permata, mutiara, hadiah, dan bintang. Bebaskan burung dari sangkarnya, kumpulkan koin, dan tingkatkan busur serta anak panahmu di 60 level dan 6 dunia. Sorakannya dzikir, dan setiap level diakhiri fakta tentang Islam.',puzzle:'Puzzle',nurS:'Cocokkan ubin · Usia 3+',create:'Kreasi',cdS:'Mewarnai & menggambar · Usia 3+',soon:'Segera hadir',
 moreT:'Game lainnya segera hadir',moreS:'Insya Allah!',gH:'Game kami',gS:'Dibuat untuk Muslim cilik dan keluarganya',c1:'Puzzle',c2:'Usia 3+',c3:'EN · ID',c4:'Kreasi',c5:'Usia 3+',
 nurD:'Hubungkan ubin yang sama di 12 dunia penuh warna. Game berhenti saat waktu salat, bersorak dengan dzikir, dan mengajarkan fakta Islam setiap selesai level.',
 play:'Main',more:'Selengkapnya',cdD:'Game mewarnai dan menggambar untuk tangan mungil. Warnai masjid dan hewan dari Al-Qur\'an, menggambar bebas dengan krayon, kuas, dan spidol, lalu simpan setiap gambar di Karyaku.',
@@ -344,31 +648,22 @@ v4:'Akhiri dengan Alhamdulillah',v4p:'Setiap menang ditutup dengan syukur kepada
 pH:'Untuk orang tua',pS:'Waktu layar yang bikin tenang',p1:'Tanpa iklan',p1p:'Tidak ada banner, pop-up, atau video yang harus dilewati.',p2:'Tanpa akun, tanpa pengumpulan data',p2p:'Progres tersimpan di perangkat anak.',
 p3:'Tanpa chat, tanpa orang asing',p3p:'Tidak ada fitur sosial atau pemain online.',p4:'Sesuai usia',p4p:'Mode lembut untuk si kecil, tantangan seru untuk anak besar.',
 p5:'Jeda salat bawaan',p5p:'Momen alami untuk berhenti, peregangan, dan salat bersama.',p6:'Bahasa Inggris & Indonesia',p6p:'Kalimat Arab selalu disertai artinya.',
-contact:'Ada pertanyaan atau ide? Kami senang mendengarnya.',bpS:'Geser, penuhi baris, letuskan · Usia 3+',bsS:'Bidik, tembak, letuskan warna yang sama · Usia 3+',bsD:'Bidik peluncurnya dan tembakkan gelembung. Saat gelembung menyentuh warna yang sama, semuanya meletus! Jelajahi 60 level di 6 dunia (taman, gua permata, lembah dino, kebun buah, laut, dan luar angkasa), masing-masing dengan gelembungnya sendiri, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bgS:'Geser balok ke pintunya · Usia 3+',dressup:'Dandan',c6:'Dandan',fsS:'Berdandan dan berjalan di catwalk · Usia 3+',fsD:'Dandani teman-teman lucu dengan baju yang sopan: jilbab, kopiah, gamis, baju koko, kebaya, dan batik. Pilih tema seperti Lebaran, sekolah, atau hari hujan, berjalan di catwalk, dan dapatkan baju baru. Tanpa toko, tanpa iklan. Sorakannya dzikir, dan setiap pentas ditutup dengan fakta tentang Islam.',bgD:'Geser setiap balok warna-warni ke pintu yang warnanya sama, dan bantu semua balok pulang. Level untuk anak Kecil dan Besar, plus teka-teki Tanpa Batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bpD:'Geser balok warna-warni ke papan, penuhi satu baris atau kolom, lalu letuskan! Kumpulkan bulan, bintang, dan lentera di 30 level, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',priv:'Privasi',sup:'Bantuan',nHome:'Beranda',nGames:'Game',nAbout:'Tentang',nParents:'Orang tua'};
+contact:'Ada pertanyaan atau ide? Kami senang mendengarnya.',bpS:'Geser, penuhi baris, letuskan · Usia 3+',bsS:'Bidik, tembak, letuskan warna yang sama · Usia 3+',bcS:'Hentikan karavan gelembung yang menggelinding · Usia 3+',bcD:'Karavan gelembung menggelinding di jalan gurun menuju tenda. Tembakkan gelembung ke barisannya: 3 warna yang sama meletus, dan untanya mendorong sisanya mundur. Setiap tahap punya jalan baru. Sorakannya dzikir, dan setiap tahap ditutup dengan fakta tentang Islam.',bsD:'Bidik peluncurnya dan tembakkan gelembung. Saat gelembung menyentuh warna yang sama, semuanya meletus! Jelajahi 60 level di 6 dunia (taman, gua permata, lembah dino, kebun buah, laut, dan luar angkasa), masing-masing dengan gelembungnya sendiri, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bgS:'Geser balok ke pintunya · Usia 3+',dressup:'Dandan',c6:'Dandan',fsS:'Berdandan dan berjalan di catwalk · Usia 3+',fsD:'Dandani teman-teman lucu dengan baju yang sopan: jilbab, kopiah, gamis, baju koko, kebaya, dan batik. Pilih tema seperti Lebaran, sekolah, atau hari hujan, berjalan di catwalk, dan dapatkan baju baru. Tanpa toko, tanpa iklan. Sorakannya dzikir, dan setiap pentas ditutup dengan fakta tentang Islam.',bgD:'Geser setiap balok warna-warni ke pintu yang warnanya sama, dan bantu semua balok pulang. Level untuk anak Kecil dan Besar, plus teka-teki Tanpa Batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bpD:'Geser balok warna-warni ke papan, penuhi satu baris atau kolom, lalu letuskan! Kumpulkan bulan, bintang, dan lentera di 30 level, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',priv:'Privasi',sup:'Bantuan',nHome:'Beranda',nGames:'Game',nAbout:'Tentang',nParents:'Orang tua'};
 const els=[...document.querySelectorAll('[data-t]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 let L='en';
 function setLang(l){L=l;document.documentElement.lang=l;els.forEach(e=>{const v=l==='id'?ID[e.dataset.t]:e.dataset.en;if(v!=null)e.innerHTML=v});
-  document.querySelector('#bLang b').textContent=l==='id'?'EN':'ID';
+  if(window.stReady)stSync();
   document.title=l==='id'?'Mo Games: Bermain dengan Cara Islami':'Mo Games: Play Games the Islamic Way';try{localStorage.setItem('moLang',l)}catch(e){}}
 let s0=null;try{s0=localStorage.getItem('moLang')}catch(e){}
 setLang(new URLSearchParams(location.search).get('lang')||s0||((navigator.language||'').startsWith('id')?'id':'en'));
-document.getElementById('bLang').onclick=()=>{pop(660);setLang(L==='en'?'id':'en')};
+
 
 /* little pop sound on taps */
 let ac=null;
 function pop(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
   o.type='sine';o.frequency.setValueAtTime(f||520,t);o.frequency.exponentialRampToValueAtTime((f||520)*1.9,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
-document.querySelectorAll('.big,.mini,.dock a,.btn,.rb').forEach(e=>e.addEventListener('pointerdown',()=>pop(e.classList.contains('dock')?440:560)));
-
-/* shelf scroll thumb */
-const sh=document.getElementById('shelf'),th=document.getElementById('thumb');
-function thumb(){const m=sh.scrollWidth-sh.clientWidth;th.style.left=(m>0?sh.scrollLeft/m:0)*(150-22)+'px'}
-sh.addEventListener('scroll',thumb,{passive:true});thumb();
-/* drag to scroll with a mouse */
-let dn=null;sh.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,l:sh.scrollLeft,m:0}});
-addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dn.x;if(Math.abs(d)>4){dn.m=1;sh.style.scrollSnapType='none';sh.scrollLeft=dn.l-d}});
-addEventListener('pointerup',()=>{if(dn){sh.style.scrollSnapType='';if(dn.m){const stop=e=>{e.preventDefault();e.stopPropagation()};sh.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>sh.removeEventListener('click',stop,{capture:true}),50)}}dn=null});
+document.querySelectorAll('.ci,.cfa,.gl,.gq,.dock a,.btn,.rb').forEach(e=>e.addEventListener('pointerdown',()=>pop(e.classList.contains('dock')?440:560)));
 
 /* dock highlights the section on screen */
 const tabs=[...document.querySelectorAll('.dock a')];
@@ -377,6 +672,148 @@ const secs=['home','games','about','parents'].map(id=>document.getElementById(id
 function spy(){const y=innerHeight*.45;let cur='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s.id});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='parents';act(cur)}
 addEventListener('scroll',spy,{passive:true});spy();
+
+/* game details: the "i" on a card opens its description */
+const ds=document.getElementById('ds');let dOpen=null;
+function dShow(id){dOpen&&(dOpen.hidden=true);dOpen=document.getElementById('d-'+id);if(!dOpen)return;dOpen.hidden=false;ds.classList.add('on');ds.setAttribute('aria-hidden','false');ds.querySelector('.dsp').scrollTop=0}
+function dHide(){ds.classList.remove('on');ds.setAttribute('aria-hidden','true')}
+document.querySelectorAll('.gq').forEach(b=>b.onclick=()=>dShow(b.dataset.d));
+ds.querySelector('.dsb').onclick=dHide;ds.querySelector('.dsx').onclick=dHide;addEventListener('keydown',e=>{if(e.key==='Escape')dHide()});
+
+/* sound: one audio context for taps, swipes and the background tune */
+let AC=null,musG=null,sfxG=null;
+function au(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();sfxG=AC.createGain();sfxG.gain.value=.9;sfxG.connect(AC.destination);musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination)}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,v,type,dest,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(dest||sfxG);o.start(t);o.stop(t+d+.03)}
+let nz=null;function noise(){if(!nz){nz=AC.createBuffer(1,AC.sampleRate*.4,AC.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nz}
+const SFX={
+  tap(){tone(900,AC.currentTime,.06,.07,'sine',0,620)},
+  tick(){tone(1500,AC.currentTime,.035,.05,'triangle',0,1100)},
+  btn(){const t=AC.currentTime;tone(520,t,.16,.2,'sine',0,990)},
+  nav(){const t=AC.currentTime;tone(440,t,.14,.18,'sine',0,760)},
+  play(){const t=AC.currentTime;tone(659,t,.14,.2,'triangle');tone(880,t+.09,.16,.2,'triangle');tone(1319,t+.18,.3,.18,'triangle')},
+  open(){const t=AC.currentTime;tone(392,t,.2,.16,'sine',0,784)},
+  close(){const t=AC.currentTime;tone(700,t,.16,.14,'sine',0,350)},
+  swipe(dir){const t=AC.currentTime,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=noise();f.type='bandpass';f.Q.value=1.4;
+    f.frequency.setValueAtTime(dir>0?500:2600,t);f.frequency.exponentialRampToValueAtTime(dir>0?2600:500,t+.22);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+    n.connect(f).connect(g).connect(sfxG);n.start(t);n.stop(t+.3);tone(dir>0?660:520,t+.04,.12,.08,'sine',0,dir>0?880:392)}};
+let sfxOn=true,voiceOn=true;try{sfxOn=localStorage.getItem('moHomeSfx')!=='0';voiceOn=localStorage.getItem('moHomeVoice')!=='0'}catch(e){}
+function sfx(n,a){if(!sfxOn||!au())return;try{SFX[n](a)}catch(e){}}
+pop=function(){};
+/* every tap makes a sound: buttons pop, the big picture chimes, anything else gives a soft tick */
+document.addEventListener('pointerdown',e=>{const t=e.target;musStart();
+  if(t.closest('.ci.on:not(.soon),.gl,.btn:not(.w)'))return sfx('play');
+  if(t.closest('.gq,#bSet'))return sfx('open');if(t.closest('.dsx,.dsb,.stb'))return sfx('close');
+  if(t.closest('.dock a'))return sfx('nav');if(t.closest('.ci'))return;
+  if(t.closest('button,a,.val'))return sfx('btn');sfx('tap')},true);
+
+/* background tune: a gentle marimba loop made in code, 8 bars */
+const MEL=[72,0,76,79,76,0,72,0, 69,0,72,76,72,0,69,0, 77,0,76,72,69,0,72,0, 74,0,71,74,79,0,0,0, 84,0,79,76,79,0,76,0, 81,0,76,72,76,0,72,0, 77,76,72,69,72,0,74,0, 76,0,74,0,72,0,0,0],
+  CH=[[48,64,67],[45,64,69],[41,60,65],[43,62,67],[48,64,67],[45,64,69],[41,60,65],[43,62,67]],STEP=.29,hz=m=>440*Math.pow(2,(m-69)/12);
+let musOn=true,musT=0,musI=0,musTimer=null;try{musOn=localStorage.getItem('moHomeMusic')!=='0'}catch(e){}
+function musTick(){if(!AC)return;while(musT<AC.currentTime+.35){const i=musI%64,b=i>>3,t=musT;
+    if(MEL[i]){tone(hz(MEL[i]),t,.42,.16,'sine',musG);tone(hz(MEL[i])*4,t,.09,.03,'sine',musG)}
+    if(i%8===0){CH[b].slice(1).forEach(n=>tone(hz(n),t,STEP*8,.035,'triangle',musG));tone(hz(CH[b][0]),t,.5,.13,'sine',musG)}
+    if(i%8===4)tone(hz(CH[b][0]+7),t,.4,.09,'sine',musG);
+    if(i%2===1)tone(6500,t,.03,.012,'square',musG);
+    musT+=STEP;musI++}}
+function musStart(){if(!musOn||musTimer||!au())return;musT=AC.currentTime+.08;musG.gain.cancelScheduledValues(AC.currentTime);musG.gain.setValueAtTime(.0001,AC.currentTime);musG.gain.exponentialRampToValueAtTime(.55,AC.currentTime+1.2);musTimer=setInterval(musTick,90);musTick()}
+function musStop(){if(!musTimer)return;clearInterval(musTimer);musTimer=null;if(AC){musG.gain.cancelScheduledValues(AC.currentTime);musG.gain.setTargetAtTime(.0001,AC.currentTime,.08)}}
+const bMus=document.getElementById('bMus');function musUI(){bMus.classList.toggle('off',!musOn);bMus.setAttribute('aria-pressed',musOn)}
+bMus.onclick=()=>{musOn=!musOn;try{localStorage.setItem('moHomeMusic',musOn?'1':'0')}catch(e){}musUI();musOn?musStart():musStop();if(window.stReady)stSync()};musUI();
+document.addEventListener('visibilitychange',()=>{document.hidden?musStop():0});addEventListener('pagehide',musStop);
+
+/* featured: every game in one stacked carousel. The pictures follow your finger; tap a side picture or use the arrows; tap the front one to play */
+const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length,cdm=ci.map(e=>e.querySelector('.cdm'));let cur=0,pos=0,AW=260,S=[],X=[];
+let CNV=6;
+function cfSize(){const W=cf.clientWidth,H=cf.clientHeight,wide=W>=900;AW=Math.min(W*.74,(H-(innerHeight<500?14:wide?140:122))/1.36,620);cf.style.setProperty('--aw',AW+'px');S=[AW];X=[0];
+  /* wide screens: more cards each side, each one showing more of itself, so the row fills the width */
+  CNV=wide?7:6;const shrink=wide?.1:.17,show=wide?.6:.5;
+  for(let a=1,edge=AW/2;a<=CNV;a++){const sz=AW*Math.max(.38,1-shrink*a),vis=Math.min(sz*show,Math.max(W/2-edge-6,sz*.14));edge+=vis;S[a]=sz;X[a]=edge-sz/2}}
+const cfClamp=p=>Math.max(0,Math.min(CN-1,p));
+function cfDraw(){const W=cf.clientWidth,front=cfClamp(Math.round(pos));
+  ci.forEach((e,i)=>{const d=i-pos,a=Math.abs(d),lo=Math.min(CNV-1,Math.floor(a)),t=Math.min(1,a-lo),sz=S[lo]+(S[lo+1]-S[lo])*t,x=Math.sign(d)*(X[lo]+(X[lo+1]-X[lo])*t),far=a>CNV-.6||Math.abs(x)-sz/2>W/2+20;
+    e.classList.toggle('far',far);e.classList.toggle('on',i===front);if(far){e.style.opacity=0;return}
+    e.style.opacity=1;e.style.zIndex=100-Math.round(a*10);e.style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0) scale('+(sz/AW).toFixed(4)+')';cdm[i].style.opacity=Math.min(.34,a*(CNV>6?.05:.085)).toFixed(3);e.tabIndex=i===front?0:-1;});
+  if(front!==cur||!cfDraw.done){if(cfDraw.done&&cfAnim)sfx('tick');cur=front;const first=!cfDraw.done;cfDraw.done=1;clearTimeout(bgT);const e=ci[cur];bgT=setTimeout(()=>bgSet(+e.dataset.h,+e.dataset.s),first?0:cfAnim?170:0);cfBtn()}}
+function cfBtn(){const a=document.getElementById('cfP'),b=document.getElementById('cfN2');if(a)a.disabled=cur<=0;if(b)b.disabled=cur>=CN-1}
+let bgT=0,cfAnim=0;
+const bgL=[...document.querySelectorAll('#bgx i')];let bgI=0,bgK='';
+function bgSet(h,s){if(document.documentElement.dataset.bg!=='glow')return;const k=h+'_'+s;if(k===bgK)return;bgK=k;const c=(dh,l,a)=>'hsl('+((h+dh+360)%360)+' '+s+'% '+l+'%'+(a!=null?' / '+a:'')+')',b=(x,y,w,ht,dh,l)=>'radial-gradient('+w+'% '+ht+'% at '+x+'% '+y+'%,'+c(dh,l)+' 0,'+c(dh,l,0)+' 70%)';
+  bgI^=1;const e=bgL[bgI];e.style.background=[b(12,8,38,30,28,70),b(92,22,42,34,-32,62),b(20,58,46,36,0,40),b(88,78,40,32,22,64),b(45,100,36,28,-24,56),'linear-gradient(160deg,'+c(8,58)+','+c(-6,46)+')'].join(',');
+  e.classList.add('on');bgL[bgI^1].classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c(0,52)}
+function cfStop(){if(cfAnim){cancelAnimationFrame(cfAnim);cfAnim=0}}
+/* roll to a card: the stack keeps spinning and slows down smoothly; a longer roll takes longer to stop */
+function cfRoll(tgt){tgt=cfClamp(tgt);cfStop();cf.classList.add('drag');const k=Math.min(250,85+Math.abs(tgt-pos)*24);let last=performance.now();
+  const step=now=>{const dt=Math.min(48,now-last);last=now;pos+=(tgt-pos)*(1-Math.exp(-dt/k));
+    if(Math.abs(tgt-pos)<.004){pos=tgt;cfAnim=0;cfDraw();cf.classList.remove('drag');return}cfAnim=requestAnimationFrame(step);cfDraw()};cfAnim=requestAnimationFrame(step)}
+function cfTo(p,quiet){p=cfClamp(Math.round(p));if(p!==Math.round(pos)&&!quiet)sfx('swipe',p>pos?1:-1);cfRoll(p)}
+function cfGo(i){cfTo(i)}
+let cd=null,cMoved=0,samp=[];
+cf.addEventListener('pointerdown',e=>{if(e.target.closest('.cfa,.mo')||(e.pointerType==='mouse'&&e.button))return;const rolling=!!cfAnim;cfStop();
+  cd={x:e.clientX,y:e.clientY,p:pos,r:Math.round(pos),on:0,id:e.pointerId};cMoved=rolling?1:0;samp=[]});
+addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y;
+  if(!cd.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;cd.on=1;cMoved=1;cf.classList.add('drag');try{cf.setPointerCapture(cd.id)}catch(_){}}
+  pos=cd.p-dx/(AW*.62);if(pos<0)pos*=.28;else if(pos>CN-1)pos=CN-1+(pos-(CN-1))*.28;samp.push([performance.now(),pos]);if(samp.length>8)samp.shift();if(!cfRaf)cfRaf=requestAnimationFrame(()=>{cfRaf=0;cfDraw()})},{passive:true});
+let cfRaf=0;
+function cfEnd(e){if(!cd||(e&&e.pointerId!==cd.id))return;const c=cd;cd=null;if(!c.on){if(Math.abs(pos-Math.round(pos))>.004)cfRoll(Math.round(pos));setTimeout(()=>cMoved=0,120);return}
+  const now=performance.now(),dx=(e?e.clientX:c.x)-c.x;let v=0;
+  /* speed of the finger over the last ~120 ms, in cards per millisecond */
+  if(samp.length>1&&now-samp[samp.length-1][0]<90){let a=samp[0];for(const q of samp)if(now-q[0]<=120){a=q;break}const b=samp[samp.length-1];if(b[0]-a[0]>8)v=(b[1]-a[1])/(b[0]-a[0])}
+  let tgt=Math.round(pos+Math.max(-9,Math.min(9,v*360)));if(tgt===c.r&&Math.abs(dx)>26)tgt=c.r+(dx<0?1:-1);tgt=cfClamp(tgt);
+  if(tgt!==c.r)sfx('swipe',tgt>c.r?1:-1);cfRoll(tgt);setTimeout(()=>cMoved=0,120)}
+addEventListener('pointerup',cfEnd);addEventListener('pointercancel',cfEnd);
+cf.addEventListener('click',e=>{const a=e.target.closest('.ci');if(!a)return;if(cMoved){e.preventDefault();return}const i=ci.indexOf(a);if(i!==cur){e.preventDefault();cfGo(i)}});
+cf.addEventListener('dragstart',e=>e.preventDefault());
+document.getElementById('cfP').onclick=()=>cfTo(Math.round(pos)-1);document.getElementById('cfN2').onclick=()=>cfTo(Math.round(pos)+1);
+addEventListener('keydown',e=>{if(ds.classList.contains('on')||document.getElementById('st').classList.contains('on'))return;if(e.key==='ArrowRight')cfTo(Math.round(pos)+1);if(e.key==='ArrowLeft')cfTo(Math.round(pos)-1)});
+/* Baby Mo: tap him and he hops, shows a bubble and says Bismillah in his recorded voice */
+const moB=document.getElementById('mo'),moS=document.getElementById('mosay');let moT=0,moV=0;
+function moVoice(cb){if(moV===2)return cb();if(moV===1)return;moV=1;const a=document.createElement('script');a.src='voice/manifest.js';a.onload=()=>{const b=document.createElement('script');b.src='mo-voice.js';b.onload=()=>{moV=2;cb()};b.onerror=()=>{moV=0};document.head.appendChild(b)};a.onerror=()=>{moV=0};document.head.appendChild(a)}
+function moSay(){try{if(!voiceOn||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance('Bismillah');u.lang=L==='id'?'id-ID':'en-US';speechSynthesis.cancel();
+  if(AC&&musG&&musTimer){const t=AC.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(.15,t,.05);musG.gain.setTargetAtTime(.55,t+1.6,.3)}speechSynthesis.speak(u)}catch(e){}}
+moB.addEventListener('click',()=>{moB.classList.remove('hop');void moB.offsetWidth;moB.classList.add('hop');
+  moS.innerHTML=L==='id'?'<b>Bismillah!</b> Yuk, pilih game-nya.':'<b>Bismillah!</b> Pick a game to play.';moS.classList.add('on');clearTimeout(moT);moT=setTimeout(()=>moS.classList.remove('on'),2800);moVoice(moSay)});
+moB.addEventListener('animationend',e=>{if(e.animationName==='moHop')moB.classList.remove('hop')});
+/* settings: the player picks a background and which friend stands on the main menu. Add a background by adding one line to BGS */
+const BGS=[{id:'garden',en:'Garden',idn:'Taman',l:'home/bg-garden.webp',p:'home/bg-garden-p.webp',t:'home/bg-garden-t.webp'},{id:'mosques',en:'Holy Mosques',idn:'Masjid Suci',l:'home/bg-mosques.webp',p:'home/bg-mosques-p.webp',t:'home/bg-mosques-t.webp'},{id:'space',en:'Space',idn:'Luar angkasa',l:'home/bg-space.webp',p:'home/bg-space-p.webp',t:'home/bg-space-t.webp'},{id:'dino',en:'Dino Valley',idn:'Lembah Dino',l:'home/bg-dino.webp',p:'home/bg-dino-p.webp',t:'home/bg-dino-t.webp'},{id:'harbour',en:'Harbour',idn:'Pelabuhan',l:'home/bg-harbour.webp',p:'home/bg-harbour-p.webp',t:'home/bg-harbour-t.webp'},{id:'blossom',en:'Blossom Garden',idn:'Taman Bunga',l:'home/bg-blossom.webp',p:'home/bg-blossom-p.webp',t:'home/bg-blossom-t.webp'},{id:'rainbow',en:'Rainbow Clouds',idn:'Awan Pelangi',l:'home/bg-rainbow.webp',p:'home/bg-rainbow-p.webp',t:'home/bg-rainbow-t.webp'},{id:'glow',en:'Colour glow',idn:'Cahaya warna'}],
+  CHS=[{id:'mo',name:'Baby Mo',src:'home/mo-present.webp'},{id:'ais',name:'Baby Ais',src:'home/ais-present.webp'}];
+const stEl=document.getElementById('st'),lsG=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let bgSel=lsG('moHomeBg','garden'),chSel=lsG('moHomeChar','mo');
+function bgApply(){const b=BGS.find(x=>x.id===bgSel)||BGS[0];bgSel=b.id;document.documentElement.dataset.bg=b.id;const x=document.getElementById('bgx');
+  if(b.l){x.style.setProperty('--bgl','url('+b.l+')');x.style.setProperty('--bgp','url('+(b.p||b.l)+')')}else{bgK='';const e=ci[cur];bgSet(+e.dataset.h,+e.dataset.s)}}
+function chApply(){const c=CHS.find(x=>x.id===chSel)||CHS[0];chSel=c.id;const im=moB.querySelector('img');if(im.getAttribute('src')!==c.src)im.src=c.src;im.alt=c.name;moB.setAttribute('aria-label',c.name)}
+function stDraw(){document.getElementById('stBg').innerHTML=BGS.map(b=>'<button class="so'+(b.id===bgSel?' on':'')+'" data-k="bg" data-v="'+b.id+'" aria-pressed="'+(b.id===bgSel)+'"><span class="sth'+(b.l?'':' glow')+'"'+(b.l?' style="background-image:url('+(b.t||b.l)+')"':'')+'></span><b>'+(L==='id'?b.idn:b.en)+'</b></button>').join('');
+  document.getElementById('stCh').innerHTML=CHS.map(c=>'<button class="so'+(c.id===chSel?' on':'')+'" data-k="ch" data-v="'+c.id+'" aria-pressed="'+(c.id===chSel)+'"><span class="sth ch" style="background-image:url('+c.src+')"></span><b>'+c.name+'</b></button>').join('')}
+function stOpen(){stSync();stDraw();stEl.classList.add('on');stEl.setAttribute('aria-hidden','false')}
+function stClose(){stEl.classList.remove('on');stEl.setAttribute('aria-hidden','true')}
+document.getElementById('bSet').onclick=stOpen;document.getElementById('stX').onclick=stClose;stEl.querySelector('.stb').onclick=stClose;
+stEl.addEventListener('click',e=>{const b=e.target.closest('.so');if(!b)return;if(b.dataset.k==='bg'){bgSel=b.dataset.v;lsS('moHomeBg',bgSel);bgApply()}else{chSel=b.dataset.v;lsS('moHomeChar',chSel);chApply();moB.classList.remove('hop');void moB.offsetWidth;moB.classList.add('hop')}stDraw()});
+addEventListener('keydown',e=>{if(e.key==='Escape')stClose()});
+/* settings: sound, language, the prayer city every game shares (nur:settings), and calm mode */
+const CITY=[['malang','Malang','Asia/Jakarta'],['jakarta','Jakarta','Asia/Jakarta'],['bandung','Bandung','Asia/Jakarta'],['semarang','Semarang','Asia/Jakarta'],['yogyakarta','Yogyakarta','Asia/Jakarta'],['surabaya','Surabaya','Asia/Jakarta'],['medan','Medan','Asia/Jakarta'],['bandaaceh','Banda Aceh','Asia/Jakarta'],['palembang','Palembang','Asia/Jakarta'],['pekanbaru','Pekanbaru','Asia/Jakarta'],['pontianak','Pontianak','Asia/Jakarta'],['banjarmasin','Banjarmasin','Asia/Makassar'],['balikpapan','Balikpapan','Asia/Makassar'],['makassar','Makassar','Asia/Makassar'],['denpasar','Denpasar','Asia/Makassar'],['mataram','Mataram','Asia/Makassar'],['manado','Manado','Asia/Makassar'],['ambon','Ambon','Asia/Jayapura'],['jayapura','Jayapura','Asia/Jayapura'],['kl','Kuala Lumpur','Asia/Kuala_Lumpur'],['singapore','Singapore','Asia/Singapore'],['bsb','Bandar Seri Begawan','Asia/Brunei'],['makkah','Makkah','Asia/Riyadh'],['madinah','Madinah','Asia/Riyadh'],['dubai','Dubai','Asia/Dubai'],['istanbul','Istanbul','Europe/Istanbul']];
+function nurSettings(){try{const o=JSON.parse(localStorage.getItem('nur:settings')||'null');return o&&typeof o==='object'?o:null}catch(e){return null}}
+function cityNow(){const n=nurSettings();if(n&&n.city)return n.city;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}const c=CITY.find(x=>x[2]===tz);return c?c[0]:'malang'}
+function citySet(v){const n=nurSettings()||{};n.city=v;try{localStorage.setItem('nur:settings',JSON.stringify(n))}catch(e){}}
+let calmOn=lsG('moHomeCalm','0')==='1';
+/* 0 to 10; a value saved on the old 0 to 100 scale is converted once */
+let blurV=parseInt(lsG('moHomeBlur10',''),10);if(isNaN(blurV)){const o=parseInt(lsG('moHomeBlur',''),10);blurV=isNaN(o)?1:Math.round(o/10)}blurV=Math.max(0,Math.min(10,blurV));
+function blurApply(){document.documentElement.style.setProperty('--bgb',(blurV*2.4).toFixed(1)+'px');const r=document.getElementById('stBlur');r.value=blurV;r.style.setProperty('--f',blurV*10+'%');document.getElementById('stBlurV').textContent=blurV}
+document.getElementById('stBlur').oninput=e=>{blurV=+e.target.value;lsS('moHomeBlur10',blurV);blurApply()};
+function calmApply(){document.documentElement.dataset.calm=calmOn?'1':'0'}
+const swSet=(id,on)=>document.getElementById(id).setAttribute('aria-checked',on?'true':'false');
+function stSync(){swSet('swMus',musOn);swSet('swSfx',sfxOn);swSet('swVoice',voiceOn);swSet('swCalm',calmOn);
+  document.querySelectorAll('#stLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===L));
+  const s=document.getElementById('stCity'),cur=cityNow();s.innerHTML=(cur==='custom'?'<option value="custom" selected>'+(L==='id'?'Lokasi sendiri':'Custom location')+'</option>':'')+CITY.map(c=>'<option value="'+c[0]+'"'+(c[0]===cur?' selected':'')+'>'+c[1]+'</option>').join('');
+  if(stEl.classList.contains('on'))stDraw()}
+document.getElementById('swMus').onclick=()=>bMus.onclick();
+document.getElementById('swSfx').onclick=()=>{sfxOn=!sfxOn;lsS('moHomeSfx',sfxOn?'1':'0');stSync();if(sfxOn)sfx('btn')};
+document.getElementById('swVoice').onclick=()=>{voiceOn=!voiceOn;lsS('moHomeVoice',voiceOn?'1':'0');stSync()};
+document.getElementById('swCalm').onclick=()=>{calmOn=!calmOn;lsS('moHomeCalm',calmOn?'1':'0');calmApply();stSync()};
+document.getElementById('stLang').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==L)setLang(b.dataset.v)};
+document.getElementById('stCity').onchange=e=>citySet(e.target.value);
+function cfLay(){cfStop();pos=Math.round(pos);cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
+addEventListener('resize',cfLay);
+cfLay();bgApply();blurApply();chApply();calmApply();window.stReady=1;stSync();
 </script>
 </body>
 </html>
