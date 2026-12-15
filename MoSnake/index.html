@@ -14,7 +14,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#0d4f63;touch-action:none;overscroll-behavior:none}
 body{font-family:Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font-family:inherit;cursor:pointer;border:0}
 .hud{position:fixed;pointer-events:none;text-shadow:0 2px 0 rgba(10,40,70,.55)}
 #score{top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:44px;font-weight:700;line-height:1;text-align:center}
@@ -39,6 +39,16 @@ button{font-family:inherit;cursor:pointer;border:0}
 .row div{flex:1;background:#fff;border-radius:14px;padding:8px 4px;font-size:13px;font-weight:600}
 .row div b{display:block;font-size:26px;color:var(--moO)}
 .lnk{display:inline-block;margin-top:12px;color:var(--ink);font-weight:600;font-size:15px;background:none}
+.card.wide{max-width:780px;display:flex;gap:22px;align-items:center;max-height:calc(100vh - 16px);overflow:auto}
+.col{flex:1;min-width:0}
+@media(max-width:620px){.card.wide{flex-direction:column;gap:10px}}
+#pv{width:260px;height:80px;max-width:100%}
+#nameI{font-family:inherit;font-size:17px;font-weight:600;text-align:center;border:2px solid #e2d6c0;border-radius:12px;padding:6px 10px;width:200px;max-width:100%;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
+.pick{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:9px}
+.pick button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #dccfb6;padding:0;background:#fff;overflow:hidden}
+.pick button.on{box-shadow:0 0 0 4px var(--moO)}
+.pick canvas{width:100%;height:100%;display:block;pointer-events:none}
+.lab{font-size:13px;font-weight:600;opacity:.7;margin-top:10px}
 #langB{margin-top:10px;background:#fff;border-radius:12px;padding:6px 14px;font-weight:600;color:var(--ink);font-size:14px}
 </style>
 </head>
@@ -49,12 +59,20 @@ button{font-family:inherit;cursor:pointer;border:0}
 <div id="toast" class="hud"></div>
 <button id="snd" aria-label="Sound">🔊</button>
 
-<div id="start" class="ov on"><div class="card">
+<div id="start" class="ov on"><div class="card wide">
+ <div class="col">
   <h1>Mo Snake</h1>
   <p id="tTip"></p>
   <button class="big" id="playB"></button>
   <p id="tHint" style="margin:14px 0 0;font-size:14px;opacity:.8"></p>
   <button id="langB"></button>
+ </div>
+ <div class="col">
+  <canvas id="pv" width="520" height="160"></canvas><br>
+  <input id="nameI" maxlength="12" autocomplete="off" spellcheck="false">
+  <div class="lab" id="lBody"></div><div class="pick" id="bodyP"></div>
+  <div class="lab" id="lHead"></div><div class="pick" id="headP"></div>
+ </div>
 </div></div>
 
 <div id="over" class="ov"><div class="card">
@@ -66,7 +84,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   </div>
   <p id="rBest"></p>
   <button class="big" id="againB"></button>
-  <a class="lnk" href="../" id="homeL">Mo Games</a>
+  <button class="lnk" id="custB"></button> · <a class="lnk" href="../" id="homeL">Mo Games</a>
 </div></div>
 
 <script src="../voice/manifest.js"></script>
@@ -84,14 +102,15 @@ const angDiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 
 /* ---------- language ---------- */
 const STR={
- en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!'},
- id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!'}};
+ en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',head:'Head',name:'Your name',cust:'Change my snake'},
+ id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',head:'Kepala',name:'Namamu',cust:'Ganti ularku'}};
 let lang='id';try{if(localStorage.getItem('bm_lang')==='en')lang='en'}catch(e){}
 let T=STR[lang];
 function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.lang=lang;
  $('playB').textContent=T.play;$('tTip').textContent=T.tip;$('tHint').textContent=T.hint;$('langB').textContent='🌐 '+T.lang;
  $('lScore').textContent=T.score;$('lKos').textContent=T.kos;$('lRank').textContent=T.rank;$('againB').textContent=T.again;
- if(player)player.name=T.you}
+ $('lBody').textContent=T.body;$('lHead').textContent=T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
+ if(player)player.name=myName()}
 $('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
 
 /* ---------- sound + voice ---------- */
@@ -104,6 +123,7 @@ function beep(f,d,type,vol,slide){if(!sound)return;const a=audio();if(!a)return;
 let lastEat=0;
 function sEat(){const n=performance.now();if(n-lastEat<70)return;lastEat=n;beep(rnd(620,820),.08,'sine',.05,1100)}
 function sKO(){beep(520,.12,'triangle',.1);setTimeout(()=>beep(780,.18,'triangle',.1),110);setTimeout(()=>beep(1040,.25,'triangle',.1),230)}
+function sWarn(){beep(880,.09,'square',.05);setTimeout(()=>beep(880,.09,'square',.05),130)}
 function sDie(){beep(380,.5,'sawtooth',.09,70)}
 function speak(t){if(!sound||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=lang==='id'?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function sndBtn(){$('snd').textContent=sound?'🔊':'🔇'}
@@ -123,7 +143,16 @@ const SKINS=[
  {c:['#ff5a5a','#ffd23f'],n:3},{c:['#3fa7ff','#bfe6ff'],n:2},{c:['#b46bff','#ff8ad8'],n:4},{c:['#ffffff','#ffd9e6'],n:3},
  {c:['#ff9a3c','#fff1c9','#ff9a3c','#7a4a22'],n:2},{c:['#2bd6c4','#1b8fd8'],n:5},{c:['#ffd400','#3a3a3a'],n:2},{c:['#ff7ab0'],n:1},
  {c:['#ff3d3d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff'],n:1},{c:['#8a5a3c','#c9955e'],n:3},{c:['#5b6cff','#22e0ff'],n:3},{c:['#9be15d','#f9f871'],n:2}];
-const MO_SKIN={c:['#00aa0c','#00aa0c','#7be02a','#ff6a00'],n:2};          // player: Baby Mo colours
+const MO_SKIN={c:['#00aa0c','#00aa0c','#7be02a','#ff6a00'],n:2};          // Baby Mo colours (the default)
+/* personalisation: body colours and head styles the player can pick */
+const BODIES=[MO_SKIN,{c:['#ff6a00','#ffd23f'],n:2},{c:['#ff4d4d','#ff9a9a'],n:3},{c:['#ff7ab0','#ffd1e3'],n:2},{c:['#b46bff','#e0c2ff'],n:3},
+ {c:['#3fa7ff','#bfe6ff'],n:2},{c:['#2bd6c4','#b8fff2'],n:3},{c:['#ffffff','#e8eef5'],n:2},{c:['#ffd400','#3a3a3a'],n:2},{c:['#ff9a3c','#ff9a3c','#3a2a1a'],n:1},
+ {c:['#8a5a3c','#d9a86c'],n:3},{c:['#ff3d3d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff'],n:1}];
+const HEADS=['plain','cat','bunny','bear','crown','peci','bow','shades'];
+const BOT_HEADS=['plain','plain','plain','cat','bunny','bear'];
+let cust={body:0,head:0,name:''};try{const c=JSON.parse(localStorage.getItem('mosnake:cust')||'null');if(c){cust.body=(c.body|0)%BODIES.length;cust.head=(c.head|0)%HEADS.length;cust.name=String(c.name||'').slice(0,12)}}catch(e){}
+const saveCust=()=>{try{localStorage.setItem('mosnake:cust',JSON.stringify(cust))}catch(e){}};
+const myName=()=>cust.name.trim()||T.you;
 const FOODC=['#ff4d6d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff','#ff7ad9','#2bd6c4'];
 const NAMES=['Ais','Ibra','Zaid','Hana','Yusuf','Salma','Umar','Aisha','Bilal','Maryam','Hamza','Zahra','Idris','Sofia','Adam','Layla','Musa','Fatih','Kiko','Nuh','Rayyan','Safa','Dani','Mika'];
 
@@ -140,7 +169,7 @@ function freePos(minD){for(let i=0;i<40;i++){const[x,y]=randPos(R*.78);let ok=tr
 function freeName(){const used=new Set(snakes.filter(s=>s.alive).map(s=>s.name));const free=NAMES.filter(n=>!used.has(n));return (free.length?free:NAMES)[Math.random()*(free.length||NAMES.length)|0]}
 function makeSnake(bot,score){const[x,y]=freePos(bot?420:620),a=rnd(0,TAU);
  const s={bot,x,y,a,ta:a,score,kos:0,alive:true,boost:false,age:0,segs:[],bx0:x,bx1:x,by0:y,by1:y,rank:0,topRank:99,
-  name:bot?freeName():T.you,skin:bot?SKINS[Math.random()*SKINS.length|0]:MO_SKIN,
+  name:bot?freeName():myName(),skin:bot?SKINS[Math.random()*SKINS.length|0]:BODIES[cust.body],head:bot?BOT_HEADS[Math.random()*BOT_HEADS.length|0]:HEADS[cust.head],
   skill:rnd(.72,.97),think:rnd(0,.15),goalA:a,mode:'roam',modeT:0,prey:null,boostAcc:0,deadT:0};
  const n=segN(s),sp=rad(s)*.5;for(let i=0;i<n;i++)s.segs.push({x:x-Math.cos(a)*sp*i,y:y-Math.sin(a)*sp*i});return s}
 function botScore(fresh){if(fresh)return Math.floor(rnd(10,70));const r=Math.random();return Math.floor(r<.55?rnd(10,90):r<.85?rnd(90,320):rnd(320,760))}
@@ -152,7 +181,7 @@ function kill(s,by){if(!s.alive)return;s.alive=false;s.deadT=0;
  const sg=s.segs,cnt=Math.ceil(sg.length/2),v=Math.max(1,s.score*.6/cnt),r=rad(s);
  for(let i=0;i<sg.length;i+=2)addFood(sg[i].x+rnd(-r,r)*.6,sg[i].y+rnd(-r,r)*.6,v,s.skin.c[(i/s.skin.n|0)%s.skin.c.length],45);
  if(by&&by.alive){by.kos++;if(by===player){sKO();toast(T.praise+' +1 KO');speak('MasyaAllah');buzz(40)}}
- if(s===player){sDie();buzz(180);state='dead';overAt=time+1.3}}
+ if(s===player){sDie();buzz(180);speak('Astaghfirullah');toast('Astaghfirullah…');state='dead';overAt=time+2.2}}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- bot brain ---------- */
@@ -221,6 +250,17 @@ function step(dt){time+=dt;
    if(a.x<b.bx0-m||a.x>b.bx1+m||a.y<b.by0-m||a.y>b.by1+m)continue;
    const sg=b.segs;let hit=false;for(let j=0;j<sg.length;j++){const dx=sg[j].x-a.x,dy=sg[j].y-a.y;if(dx*dx+dy*dy<m*m){hit=true;break}}
    if(hit){kill(a,b);break}}}
+ // warn the player when the head is close to a body (or the wall) in front of it
+ dangerT=Math.max(0,dangerT-dt);
+ if(player&&player.alive&&player.age>2){const p=player,r=rad(p);let near=false;
+  const dc=Math.hypot(p.x,p.y);if(dc>R-r-120&&Math.abs(angDiff(p.a,Math.atan2(p.y,p.x)))<1.3)near=true;
+  if(!near)for(const b of snakes){if(b===p||!b.alive)continue;const m=r+rad(b)+78;
+   if(p.x<b.bx0-m||p.x>b.bx1+m||p.y<b.by0-m||p.y>b.by1+m)continue;
+   const sg=b.segs;for(let j=0;j<sg.length;j+=2){const dx=sg[j].x-p.x,dy=sg[j].y-p.y;
+    if(dx*dx+dy*dy<m*m&&Math.abs(angDiff(p.a,Math.atan2(dy,dx)))<1.5){near=true;break}}
+   if(near)break}
+  if(near){dangerT=.4;if(time>warnBeep){warnBeep=time+.75;sWarn();buzz(25)}
+   if(time>warnSay){warnSay=time+4.5;const w=T.warn[Math.random()*T.warn.length|0];speak(w);toast('⚠️ '+w)}}}
  // bots come back, the player's remains leave the list
  for(let i=snakes.length-1;i>=0;i--){const s=snakes[i];if(!s.alive&&s.deadT>(s.bot?2.2:.1)){if(s.bot)snakes[i]=makeSnake(true,botScore(true));else snakes.splice(i,1)}}
  // ranks
@@ -229,7 +269,7 @@ function step(dt){time+=dt;
  if(state==='dead'&&time>=overAt)showOver();
  lbT-=dt;if(lbT<=0){lbT=.4;drawLB(live)}
 }
-let lbT=0;
+let lbT=0,dangerT=0,warnBeep=0,warnSay=0;
 function drawLB(live){let h='';const esc=t=>t.replace(/[<&]/g,'');
  live.slice(0,9).forEach((s,i)=>{h+='<div'+(s===player?' class="me"':'')+'><b>'+(i?i+1:'👑')+'</b><span>'+esc(s.name)+'</span><i>'+Math.floor(s.score)+'</i></div>'});
  if(player&&player.alive&&player.rank>9)h+='<div class="me"><b>'+player.rank+'</b><span>'+esc(player.name)+'</span><i>'+Math.floor(player.score)+'</i></div>';
@@ -253,7 +293,7 @@ cv.addEventListener('pointermove',e=>{
   if(j.mag>60){j.ox=j.x-dx/j.mag*60;j.oy=j.y-dy/j.mag*60}}});       // the base follows the thumb
 function up(e){if(e.pointerType==='mouse'){inp.mdown=false;return}if(inp.joy&&inp.joy.id===e.pointerId)inp.joy=null;if(inp.boostId===e.pointerId)inp.boostId=null}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-addEventListener('keydown',e=>{inp.keys[e.key]=true;if(e.key===' ')e.preventDefault()});addEventListener('keyup',e=>{inp.keys[e.key]=false});
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;inp.keys[e.key]=true;if(e.key===' ')e.preventDefault()});addEventListener('keyup',e=>{inp.keys[e.key]=false});
 addEventListener('contextmenu',e=>e.preventDefault());
 
 /* ---------- drawing ---------- */
@@ -265,6 +305,25 @@ function makeTile(){const s=document.createElement('canvas');s.width=s.height=16
  [[40,40,26],[120,120,26]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fill()});
  g.fillStyle='rgba(255,255,255,.1)';[[120,40,12],[40,120,12]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,TAU);g.fill()});
  return ctx.createPattern(s,'repeat')}
+/* head with its accessory; drawn facing +x, then turned */
+function drawHead(g,x,y,a,hr,col,head){g.save();g.translate(x,y);g.rotate(a);g.scale(hr,hr);
+ const tri=(ax,ay,bx,by,cx,cy,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(cx,cy);g.closePath();g.fill()};
+ const circ=(cx,cy,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill()};
+ const ell=(cx,cy,rx,ry,rot,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(cx,cy,rx,ry,rot,0,TAU);g.fill()};
+ const dark=mix(col,0,.25);
+ for(const sd of[-1,1]){
+  if(head==='cat'){tri(.25,sd*.72,-.62,sd*.6,-.3,sd*1.38,dark);tri(.05,sd*.8,-.42,sd*.74,-.27,sd*1.16,'#ffb3c7')}
+  else if(head==='bunny'){ell(-1.0,sd*.5,.78,.27,sd*-.22,dark);ell(-1.0,sd*.5,.55,.13,sd*-.22,'#ffb3c7')}
+  else if(head==='bear'){circ(-.3,sd*.88,.4,dark);circ(-.3,sd*.88,.2,'#ffd9b3')}}
+ g.drawImage(ball(col),-1,-1,2,2);
+ if(head==='shades'){g.fillStyle='#14202b';g.fillRect(.3,-.5,.16,1);for(const sd of[-1,1]){circ(.4,sd*.46,.36,'#14202b');circ(.5,sd*.36,.09,'rgba(255,255,255,.7)')}}
+ else for(const sd of[-1,1]){circ(.38,sd*.46,.34,'#fff');circ(.5,sd*.46,.19,'#14202b');circ(.56,sd*.4,.06,'#fff')}
+ if(head==='crown'){g.fillStyle='#ffd21f';g.strokeStyle='#c98a00';g.lineWidth=.06;g.beginPath();
+  [[-.05,-.5],[-.05,.5],[-.7,.55],[-.38,.27],[-.78,0],[-.38,-.27],[-.7,-.55]].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.stroke();
+  circ(-.2,0,.08,'#ff4d6d');circ(-.2,.3,.06,'#3fa7ff');circ(-.2,-.3,.06,'#3fa7ff')}
+ else if(head==='peci'){ell(-.32,0,.5,.66,0,'#1b1b22');ell(-.32,0,.34,.5,0,'#2c2c38');ell(-.4,-.12,.12,.2,0,'rgba(255,255,255,.14)')}
+ else if(head==='bow'){tri(-.3,.62,-.75,.3,-.8,.95,'#ff5fa2');tri(-.3,.62,.12,.42,.02,1.02,'#ff5fa2');circ(-.3,.62,.15,'#ff8fc0')}
+ g.restore()}
 function drawSnake(s,vx0,vy0,vx1,vy1){const r=rad(s),sg=s.segs,sk=s.skin,m=r+8;
  if(s.bx1<vx0-m||s.bx0>vx1+m||s.by1<vy0-m||s.by0>vy1+m)return;
  const blink=s.age<2&&Math.floor(s.age*8)%2===0;if(blink)ctx.globalAlpha=.55;
@@ -272,11 +331,7 @@ function drawSnake(s,vx0,vy0,vx1,vy1){const r=rad(s),sg=s.segs,sk=s.skin,m=r+8;
  for(let i=sg.length-1;i>=0;i--){const p=sg[i];if(p.x<vx0-m||p.x>vx1+m||p.y<vy0-m||p.y>vy1+m)continue;ctx.drawImage(shadow,p.x-r+r*.12,p.y-r+r*.28,d,d)}
  for(let i=sg.length-1;i>=1;i--){const p=sg[i];if(p.x<vx0-m||p.x>vx1+m||p.y<vy0-m||p.y>vy1+m)continue;
   ctx.drawImage(ball(sk.c[(i/sk.n|0)%sk.c.length]),p.x-r,p.y-r,d,d)}
- // head
- const hr=r*1.12,ca=Math.cos(s.a),sa=Math.sin(s.a);ctx.drawImage(ball(sk.c[0]),s.x-hr,s.y-hr,hr*2,hr*2);
- for(const sd of[-1,1]){const ex=s.x+ca*hr*.38-sa*sd*hr*.46,ey=s.y+sa*hr*.38+ca*sd*hr*.46;
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,hr*.34,0,TAU);ctx.fill();
-  ctx.fillStyle='#14202b';ctx.beginPath();ctx.arc(ex+ca*hr*.12,ey+sa*hr*.12,hr*.19,0,TAU);ctx.fill()}
+ const hr=r*1.12;drawHead(ctx,s.x,s.y,s.a,hr,sk.c[0],s.head);
  ctx.globalAlpha=1;
  // name (+ crown for the leader)
  const fs=Math.max(13,r*.8);ctx.font='600 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';
@@ -304,6 +359,8 @@ function draw(){
  for(const s of order)drawSnake(s,vx0,vy0,vx1,vy1);
  // ---- screen-space HUD ----
  ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(dangerT>0&&state==='play'){const gr=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.38,cw/2,ch/2,Math.max(cw,ch)*.62);
+  gr.addColorStop(0,'rgba(255,40,40,0)');gr.addColorStop(1,'rgba(255,40,40,'+(.42*Math.min(1,dangerT/.25)).toFixed(3)+')');ctx.fillStyle=gr;ctx.fillRect(0,0,cw,ch)}
  if(state==='play'||state==='dead'){
   // minimap
   const mr=38,mx=62+mr,my=14+mr;ctx.fillStyle='rgba(20,70,120,.42)';ctx.beginPath();ctx.arc(mx,my,mr,0,TAU);ctx.fill();
@@ -331,6 +388,22 @@ function showOver(){state='over';const p=player,sc=Math.floor(p.score);
  if(sc>best){best=sc;try{localStorage.setItem('mosnake:best',best)}catch(e){}}
  $('rScore').textContent=sc;$('rKos').textContent=p.kos;$('rRank').textContent=p.topRank;$('rBest').textContent=T.best+': '+best;
  hud(false);$('over').classList.add('on');speak('Alhamdulillah')}
+/* personalisation pickers on the start card */
+function drawPreview(){const c=$('pv'),g=c.getContext('2d'),sk=BODIES[cust.body];g.clearRect(0,0,c.width,c.height);
+ for(let i=15;i>=1;i--){const x=400-i*23,y=84+Math.sin(i*.55)*20;g.drawImage(shadow,x-30+4,y-30+9,60,60)}
+ for(let i=15;i>=1;i--){const x=400-i*23,y=84+Math.sin(i*.55)*20;g.drawImage(ball(sk.c[(i/sk.n|0)%sk.c.length]),x-30,y-30,60,60)}
+ drawHead(g,400,84,0,34,sk.c[0],HEADS[cust.head])}
+function buildPickers(){const bp=$('bodyP'),hp=$('headP');bp.innerHTML='';hp.innerHTML='';
+ BODIES.forEach((sk,i)=>{const b=document.createElement('button');const n=sk.c.length;
+  b.style.background='linear-gradient(90deg,'+sk.c.map((c,k)=>c+' '+(k/n*100)+'%,'+c+' '+((k+1)/n*100)+'%').join(',')+')';
+  if(i===cust.body)b.className='on';b.onclick=()=>{cust.body=i;saveCust();buildPickers()};bp.appendChild(b)});
+ HEADS.forEach((h,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=76;
+  drawHead(c.getContext('2d'),38,44,-Math.PI/2,19,BODIES[cust.body].c[0],h);b.appendChild(c);b.setAttribute('aria-label',h);
+  if(i===cust.head)b.className='on';b.onclick=()=>{cust.head=i;saveCust();buildPickers()};hp.appendChild(b)});
+ drawPreview()}
+$('nameI').value=cust.name;$('nameI').oninput=e=>{cust.name=e.target.value.slice(0,12);saveCust()};
+$('custB').onclick=()=>{$('over').classList.remove('on');$('start').classList.add('on');state='menu'};
+buildPickers();
 $('playB').onclick=start;$('againB').onclick=start;
 
 let last=0,acc=0;const DT=1/60;
