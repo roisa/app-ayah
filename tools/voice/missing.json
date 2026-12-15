@@ -40,6 +40,16 @@
   "batch": 1
  },
  {
+  "id": "mo-bf87fbf9",
+  "key": "en|roll again",
+  "lang": "en",
+  "text": "Roll again!",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 2
+ },
+ {
   "id": "mo-a4266145",
   "key": "en|six",
   "lang": "en",
@@ -108,6 +118,16 @@
    "SnakesAndLadders"
   ],
   "batch": 1
+ },
+ {
+  "id": "mo-b396c7a7",
+  "key": "id|lempar lagi",
+  "lang": "id",
+  "text": "Lempar lagi!",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 2
  },
  {
   "id": "mo-e55daba9",

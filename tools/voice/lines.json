@@ -7570,5 +7570,17 @@
 "lang": "id",
 "text": "Alhamdulillah",
 "when": "a player reaches square 100"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Roll again!",
+"when": "the pin stops on a bonus tile"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Lempar lagi!",
+"when": "the pin stops on a bonus tile"
 }
 ]
