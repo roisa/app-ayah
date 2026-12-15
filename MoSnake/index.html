@@ -61,7 +61,10 @@ button{font-family:inherit;cursor:pointer;border:0}
 #pv{width:208px;height:64px;max-width:100%}
 #nameI{font-family:inherit;font-size:17px;font-weight:600;text-align:center;border:2px solid #e2d6c0;border-radius:12px;padding:6px 10px;width:200px;max-width:100%;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
 .pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
-#headP button{width:38px;height:38px}
+#headP button{width:44px;height:44px}
+.tabs{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.tabs button{background:#fff;border-radius:12px;padding:5px 16px;font-weight:600;font-size:14px;color:var(--ink);opacity:.6}
+.tabs button.on{opacity:1;box-shadow:0 0 0 3px var(--moO)}
 .card.wide .col+.col{flex:1.35}
 @media(max-height:460px){.card.wide{padding:12px 18px}.card.wide h1{font-size:32px}}
 .pick button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #dccfb6;padding:0;background:#fff;overflow:hidden}
@@ -91,9 +94,11 @@ button{font-family:inherit;cursor:pointer;border:0}
  <div class="col">
   <canvas id="pv" width="520" height="160"></canvas><br>
   <input id="nameI" maxlength="12" autocomplete="off" spellcheck="false">
-  <div class="lab" id="lBody"></div><div class="pick" id="bodyP"></div>
+  <div class="tabs"><button id="tabB" class="on"></button><button id="tabH"></button></div>
+  <div id="secB"><div class="pick" id="bodyP"></div>
   <div class="mixr" id="mixR"><span class="lab" id="lMix" style="margin:0"></span><input type="color" id="mixA"><input type="color" id="mixB"><button data-n="1">▮▯</button><button data-n="3">▮▮▯▯</button><button data-n="0">▮▮▮</button></div>
-  <div class="lab" id="lHead"></div><div class="pick" id="headP"></div>
+  </div>
+  <div id="secH" hidden><div class="pick" id="headP"></div></div>
  </div>
 </div></div>
 
@@ -139,7 +144,7 @@ function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.la
  $('playB').textContent=T.play;$('tTip').textContent=T.tip;$('tHint').textContent=T.hint;$('langB').textContent='🌐 '+T.lang;
  $('lScore').textContent=T.score;$('lKos').textContent=T.kos;$('lRank').textContent=T.rank;$('againB').textContent=T.again;
  $('lMix').textContent=T.mix;$('tSet').textContent='⚙️ '+T.set;$('lWorld').textContent=T.world;$('setOk').textContent=T.done;if(window.buildSet)buildSet();
- $('lBody').textContent=T.body;$('lHead').textContent=T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
+ $('tabB').textContent='🎨 '+T.body;$('tabH').textContent='🙂 '+T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
  if(player)player.name=myName()}
 $('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
 
@@ -227,11 +232,12 @@ const BODIES=[MO_SKIN,{c:['#ff6a00','#ffd23f'],n:2},{c:['#ff4d4d','#ff9a9a'],n:3
  {c:['#1c1c22','#39ff88'],n:3},{c:['#ffc83d','#fff6d6'],n:3},{c:['#1d3b8f','#7be0c3'],n:2},{c:['#ff5a7a','#ff5a7a','#2bb24c'],n:2},
  {c:['#0e7bd8','#22d3ee','#a5f3fc'],n:2},{c:['#ff5e62','#ff9966','#ffd56b'],n:2},{c:['#1f7a3a','#6cc24a','#c9e265'],n:2},
  {c:['#2a1a5e','#6b3fd4','#ff7ad9'],n:2},{c:['#ff7ad9','#b46bff','#3fa7ff'],n:2},{c:['#e8f7ff','#9bd8ff'],n:3}];
-const HEADS=['plain','cat','bunny','bear','crown','peci','bow','shades'];
-const BOT_HEADS=['plain','plain','plain','cat','bunny','bear'];
+const HEADS=['plain','cat','bunny','bear','panda','tiger','lion','fox','frog','chick','penguin','dragon','unicorn','robot','bee','monster','crown','peci','bow','shades'];
+const OLD_HEADS=['plain','cat','bunny','bear','crown','peci','bow','shades'];          // saves made before the list grew
+const BOT_HEADS=['plain','plain','plain','plain','cat','bunny','bear','panda','tiger','lion','fox','frog','chick','penguin','dragon','bee'];
 const HEXC=/^#[0-9a-f]{6}$/i;
-let cust={body:0,head:0,name:'',c1:'#ff6a00',c2:'#00aa0c',n:1};try{const c=JSON.parse(localStorage.getItem('mosnake:cust')||'null');if(c){cust.body=c.body<0?-1:(c.body|0)%BODIES.length;if(HEXC.test(c.c1))cust.c1=c.c1;if(HEXC.test(c.c2))cust.c2=c.c2;cust.n=[0,1,3].includes(c.n)?c.n:1;cust.head=(c.head|0)%HEADS.length;cust.name=String(c.name||'').slice(0,12)}}catch(e){}
-const saveCust=()=>{try{localStorage.setItem('mosnake:cust',JSON.stringify(cust))}catch(e){}};
+let cust={body:0,head:0,name:'',c1:'#ff6a00',c2:'#00aa0c',n:1};try{const c=JSON.parse(localStorage.getItem('mosnake:cust')||'null');if(c){cust.body=c.body<0?-1:(c.body|0)%BODIES.length;if(HEXC.test(c.c1))cust.c1=c.c1;if(HEXC.test(c.c2))cust.c2=c.c2;cust.n=[0,1,3].includes(c.n)?c.n:1;{const hn=HEADS.includes(c.headName)?c.headName:OLD_HEADS[c.head|0]||'plain';cust.head=HEADS.indexOf(hn)}cust.name=String(c.name||'').slice(0,12)}}catch(e){}
+const saveCust=()=>{cust.headName=HEADS[cust.head];try{localStorage.setItem('mosnake:cust',JSON.stringify(cust))}catch(e){}};
 const mySkin=()=>cust.body<0?(cust.n?{c:[cust.c1,cust.c2],n:cust.n}:{c:[cust.c1],n:1}):BODIES[cust.body];
 const myName=()=>cust.name.trim()||T.you;
 const FOODC=['#ff4d6d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff','#ff7ad9','#2bd6c4'];
@@ -403,25 +409,62 @@ const WORLDS=[
 let world=0;try{world=(+localStorage.getItem('mosnake:world')||0)%WORLDS.length}catch(e){}
 function tileCanvas(w){const s=document.createElement('canvas');s.width=s.height=160;const g=s.getContext('2d');g.fillStyle=w.base;g.fillRect(0,0,160,160);w.draw(g);return s}
 function makeTile(){document.body.style.background=document.documentElement.style.background=WORLDS[world].out;return ctx.createPattern(tileCanvas(WORLDS[world]),'repeat')}
-/* head with its accessory; drawn facing +x, then turned */
-function drawHead(g,x,y,a,hr,col,head){g.save();g.translate(x,y);g.rotate(a);g.scale(hr,hr);
+/* heads: all drawn in code, facing +x, 1 unit = head radius. Each head+colour is painted once into a
+   small sprite and then just stamped, so 18 snakes cost 18 drawImage calls per frame. */
+function paintHead(g,col,head){
  const tri=(ax,ay,bx,by,cx,cy,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(cx,cy);g.closePath();g.fill()};
  const circ=(cx,cy,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill()};
  const ell=(cx,cy,rx,ry,rot,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(cx,cy,rx,ry,rot,0,TAU);g.fill()};
- const dark=mix(col,0,.25);
- for(const sd of[-1,1]){
-  if(head==='cat'){tri(.25,sd*.72,-.62,sd*.6,-.3,sd*1.38,dark);tri(.05,sd*.8,-.42,sd*.74,-.27,sd*1.16,'#ffb3c7')}
-  else if(head==='bunny'){ell(-1.0,sd*.5,.78,.27,sd*-.22,dark);ell(-1.0,sd*.5,.55,.13,sd*-.22,'#ffb3c7')}
-  else if(head==='bear'){circ(-.3,sd*.88,.4,dark);circ(-.3,sd*.88,.2,'#ffd9b3')}}
- g.drawImage(ball(col),-1,-1,2,2);
- if(head==='shades'){g.fillStyle='#14202b';g.fillRect(.3,-.5,.16,1);for(const sd of[-1,1]){circ(.4,sd*.46,.36,'#14202b');circ(.5,sd*.36,.09,'rgba(255,255,255,.7)')}}
- else for(const sd of[-1,1]){circ(.38,sd*.46,.34,'#fff');circ(.5,sd*.46,.19,'#14202b');circ(.56,sd*.4,.06,'#fff')}
+ const line=(x1,y1,x2,y2,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ const both=f=>{f(-1);f(1)},clip=f=>{g.save();g.beginPath();g.arc(0,0,1,0,TAU);g.clip();f();g.restore()};
+ const dark=mix(col,0,.25),lite=mix(col,1,.55),K='#14202b',PK='#ffb3c7',BEAK='#ff9a1f';
+ let base=col,eyes=true;
+ // ---- behind the head
+ switch(head){
+  case'cat':case'tiger':both(d=>{tri(.25,d*.72,-.62,d*.6,-.3,d*1.38,dark);tri(.05,d*.8,-.42,d*.74,-.27,d*1.16,PK)});break;
+  case'fox':both(d=>{tri(.3,d*.7,-.7,d*.55,-.38,d*1.5,dark);tri(-.22,d*1.08,-.52,d*1.0,-.38,d*1.5,K)});break;
+  case'bunny':both(d=>{ell(-1.0,d*.5,.78,.27,d*-.22,dark);ell(-1.0,d*.5,.55,.13,d*-.22,PK)});break;
+  case'bear':both(d=>{circ(-.3,d*.88,.4,dark);circ(-.3,d*.88,.2,'#ffd9b3')});break;
+  case'panda':base='#ffffff';both(d=>circ(-.3,d*.88,.4,K));break;
+  case'lion':for(let i=0;i<14;i++){const a=i/14*TAU;circ(Math.cos(a)*1.02-.12,Math.sin(a)*1.02,.32,i%2?'#b5651d':'#8f4a14')}break;
+  case'frog':both(d=>circ(.25,d*.66,.46,dark));break;
+  case'chick':circ(-1.02,0,.22,BEAK);circ(-.9,.28,.18,BEAK);circ(-.9,-.28,.18,BEAK);tri(.78,-.28,.78,.28,1.42,0,BEAK);break;
+  case'penguin':base='#2b2f3a';tri(.78,-.26,.78,.26,1.4,0,BEAK);break;
+  case'dragon':both(d=>tri(-.15,d*.5,-.5,d*.88,-1.3,d*.78,'#f3e2b3'));break;
+  case'unicorn':both(d=>tri(.02,d*.75,-.45,d*.66,-.3,d*1.18,lite));circ(-.98,0,.3,'#ff7ad9');circ(-.82,.42,.26,'#b46bff');circ(-.82,-.42,.26,'#3fa7ff');break;
+  case'robot':line(-.6,0,-1.3,0,.1,'#8b95a1');circ(-1.36,0,.17,'#ff4d4d');both(d=>circ(0,d*1.02,.17,'#9aa4b0'));break;
+  case'bee':both(d=>{line(.6,d*.3,1.35,d*.55,.08,K);circ(1.38,d*.56,.12,K)});break;
+  case'monster':both(d=>tri(-.05,d*.72,-.5,d*.6,-.45,d*1.32,'#fff1c9'));break}
+ g.drawImage(ball(base),-1,-1,2,2);
+ // ---- on the head
+ switch(head){
+  case'cat':circ(.93,0,.1,'#ff7a9c');both(d=>{line(.78,d*.22,1.12,d*.7,.035,'rgba(20,32,43,.5)');line(.7,d*.32,.9,d*.92,.035,'rgba(20,32,43,.5)')});break;
+  case'tiger':clip(()=>{tri(-1,-.13,-1,.13,-.38,0,K);both(d=>{tri(-.62,d*1,-.3,d*1,-.36,d*.45,K);tri(-.08,d*1,.2,d*1,.06,d*.66,K)})});circ(.72,0,.3,'#fff6e0');circ(.9,0,.11,K);break;
+  case'bunny':circ(.93,0,.09,'#ff7a9c');break;
+  case'bear':circ(.66,0,.33,'#ffe6c7');circ(.86,0,.12,K);break;
+  case'panda':both(d=>ell(.36,d*.48,.4,.5,d*.5,K));circ(.9,0,.11,K);break;
+  case'lion':circ(.7,0,.3,'#fff1d6');circ(.88,0,.12,'#6b3a12');break;
+  case'fox':clip(()=>both(d=>ell(.62,d*.78,.5,.34,d*-.5,'#fff')));circ(.95,0,.12,K);break;
+  case'frog':eyes=false;both(d=>{circ(.27,d*.66,.34,'#fff');circ(.38,d*.66,.19,K);circ(.44,d*.6,.06,'#fff');circ(.9,d*.14,.05,K)});break;
+  case'penguin':clip(()=>ell(.42,0,.66,.74,0,'#fff'));break;
+  case'dragon':eyes=false;tri(-.95,0,-.58,-.15,-.58,.15,dark);tri(-.52,0,-.15,-.15,-.15,.15,dark);
+   both(d=>{circ(.38,d*.46,.32,'#ffe14d');ell(.42,d*.46,.22,.075,0,K);circ(.92,d*.16,.055,K)});break;
+  case'unicorn':tri(.3,-.17,.3,.17,1.32,0,'#ffd21f');line(.55,-.11,.55,.11,.045,'#c98a00');line(.8,-.075,.8,.075,.045,'#c98a00');break;
+  case'robot':eyes=false;both(d=>{g.fillStyle='#0b2530';g.fillRect(.14,d*.46-.3,.54,.6);g.fillStyle='#3ff5ff';g.fillRect(.24,d*.46-.19,.34,.38)});line(.9,-.2,.9,.2,.06,'rgba(20,32,43,.6)');break;
+  case'bee':clip(()=>{g.fillStyle=K;g.fillRect(-.8,-1,.28,2);g.fillRect(-.3,-1,.22,2)});break;
+  case'monster':eyes=false;circ(.36,0,.52,'#fff');circ(.5,0,.27,K);circ(.59,-.09,.08,'#fff');both(d=>tri(.95,d*.3,.8,d*.16,.82,d*.42,'#fff'));break;
+  case'shades':eyes=false;g.fillStyle=K;g.fillRect(.3,-.5,.16,1);both(d=>{circ(.4,d*.46,.36,K);circ(.5,d*.36,.09,'rgba(255,255,255,.7)')});break}
+ if(eyes)both(d=>{circ(.38,d*.46,.34,'#fff');circ(.5,d*.46,.19,K);circ(.56,d*.4,.06,'#fff')});
  if(head==='crown'){g.fillStyle='#ffd21f';g.strokeStyle='#c98a00';g.lineWidth=.06;g.beginPath();
   [[-.05,-.5],[-.05,.5],[-.7,.55],[-.38,.27],[-.78,0],[-.38,-.27],[-.7,-.55]].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.stroke();
   circ(-.2,0,.08,'#ff4d6d');circ(-.2,.3,.06,'#3fa7ff');circ(-.2,-.3,.06,'#3fa7ff')}
- else if(head==='peci'){ell(-.32,0,.5,.66,0,'#1b1b22');ell(-.32,0,.34,.5,0,'#2c2c38');ell(-.4,-.12,.12,.2,0,'rgba(255,255,255,.14)')}
- else if(head==='bow'){tri(-.3,.62,-.75,.3,-.8,.95,'#ff5fa2');tri(-.3,.62,.12,.42,.02,1.02,'#ff5fa2');circ(-.3,.62,.15,'#ff8fc0')}
- g.restore()}
+ else if(head==='peci'){ell(-.48,0,.5,.74,0,'#15151b');ell(-.5,0,.36,.58,0,'#2b2b36');g.strokeStyle='#ffd21f';g.lineWidth=.06;g.beginPath();g.ellipse(-.48,0,.44,.67,0,0,TAU);g.stroke();ell(-.6,-.18,.1,.2,0,'rgba(255,255,255,.16)')}
+ else if(head==='bow'){tri(-.3,.62,-.75,.3,-.8,.95,'#ff5fa2');tri(-.3,.62,.12,.42,.02,1.02,'#ff5fa2');circ(-.3,.62,.15,'#ff8fc0')}}
+let headSprites={};
+const HS=192,HU=40;                                   // sprite size and pixels per unit (covers ±2.4 units for ears and horns)
+function headSprite(head,col){const k=head+col;let s=headSprites[k];if(s)return s;s=document.createElement('canvas');s.width=s.height=HS;
+ const g=s.getContext('2d');g.translate(HS/2,HS/2);g.scale(HU,HU);paintHead(g,col,head);return headSprites[k]=s}
+function drawHead(g,x,y,a,hr,col,head){const w=HS/HU*hr;g.save();g.translate(x,y);g.rotate(a);g.drawImage(headSprite(head,col),-w/2,-w/2,w,w);g.restore()}
 function drawSnake(s,vx0,vy0,vx1,vy1){const r=rad(s),sg=s.segs,sk=s.skin,m=r+8;
  if(s.bx1<vx0-m||s.bx0>vx1+m||s.by1<vy0-m||s.by0>vy1+m)return;
  const blink=s.age<2&&Math.floor(s.age*8)%2===0;if(blink)ctx.globalAlpha=.55;
@@ -496,16 +539,17 @@ function buildPickers(){const bp=$('bodyP'),hp=$('headP');bp.innerHTML='';hp.inn
   b.style.background='linear-gradient(90deg,'+sk.c.map((c,k)=>c+' '+(k/n*100)+'%,'+c+' '+((k+1)/n*100)+'%').join(',')+')';
   if(i===cust.body)b.className='on';b.onclick=()=>{cust.body=i;saveCust();buildPickers()};bp.appendChild(b)});
  HEADS.forEach((h,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=76;
-  drawHead(c.getContext('2d'),38,44,-Math.PI/2,19,mySkin().c[0],h);b.appendChild(c);b.setAttribute('aria-label',h);
+  drawHead(c.getContext('2d'),38,42,-Math.PI/2,15,mySkin().c[0],h);b.appendChild(c);b.setAttribute('aria-label',h);
   if(i===cust.head)b.className='on';b.onclick=()=>{cust.head=i;saveCust();buildPickers()};hp.appendChild(b)});
  const mr=$('mixR');mr.classList.toggle('on',cust.body<0);$('mixA').value=cust.c1;$('mixB').value=cust.c2;
  mr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',cust.body<0&&+b.dataset.n===cust.n));
  drawPreview()}
 let mixT=0;
 function mixSet(){const a=$('mixA').value,b=$('mixB').value;for(const k of[cust.c1,cust.c2])if(k!==a&&k!==b)delete sprites[k];   // keep the sprite cache small
- cust.c1=a;cust.c2=b;cust.body=-1;saveCust();drawPreview();clearTimeout(mixT);mixT=setTimeout(buildPickers,250)}
+ headSprites={};cust.c1=a;cust.c2=b;cust.body=-1;saveCust();drawPreview();clearTimeout(mixT);mixT=setTimeout(buildPickers,250)}
 $('mixA').oninput=$('mixB').oninput=mixSet;
 $('mixR').querySelectorAll('button').forEach(b=>b.onclick=()=>{cust.n=+b.dataset.n;cust.body=-1;saveCust();buildPickers()});
+const tab=h=>{$('secB').hidden=h;$('secH').hidden=!h;$('tabB').classList.toggle('on',!h);$('tabH').classList.toggle('on',h)};$('tabB').onclick=()=>tab(false);$('tabH').onclick=()=>tab(true);
 $('nameI').value=cust.name;$('nameI').oninput=e=>{cust.name=e.target.value.slice(0,12);saveCust()};
 $('custB').onclick=()=>{$('over').classList.remove('on');$('start').classList.add('on');state='menu'};
 buildPickers();
