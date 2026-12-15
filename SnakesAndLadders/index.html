@@ -104,7 +104,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #board{width:100%;height:100%;display:block;border-radius:12px;background:var(--cream);overflow:visible}
 /* the tile a pin is standing on: bigger, with a moving rainbow line */
 .mk{transform-box:fill-box;transform-origin:center;transform:scale(1.2);animation:mkpop .45s cubic-bezier(.3,1.6,.5,1)}
-.mk rect{fill:rgba(255,255,255,.5);stroke:url(#rb);stroke-width:9;filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}
+.mk rect{fill:rgba(255,255,255,.5);stroke-width:10}.mk rect.mo{fill:none;stroke:rgba(40,30,10,.45);stroke-width:15;filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}
 @keyframes mkpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.34);opacity:1}100%{transform:scale(1.2)}}
 /* big moments: ladder celebration and snake shock */
 .ban{position:fixed;left:50%;top:36%;z-index:9;pointer-events:none;text-align:center;font-weight:700;font-size:30px;white-space:nowrap;animation:banin 2.1s forwards}
@@ -201,12 +201,12 @@ button{font-family:inherit;cursor:pointer;border:0}
 const T={
  en:{vsCom:"Play with Computer",vsFam:"Play with Family",players:"Players",bismTxt:"Let's say Bismillah before we play!",again:"Play again",home:"Home",
      board:"Board",bSmall:"Small · 30",bBig:"Big · 100",howBtn:"❓ How to play",pickT:"Choose your pin",playBtn:"Play ▶",howT:"How to play",howOk:"OK, let's play!",
-     h1:"Tap the dice",h2:"Hop and count the steps",h3:"Ladder: climb up!",h4:"Snake: slide down",h5:"Gold tile: roll again",h6:"First to the star wins",startT:"START",pinCat:"Cat",pinSheep:"Sheep",
+     h1:"Tap the dice",h2:"Hop and count the steps",h3:"Ladder: climb up!",h4:"Snake: slide down",h5:"Gold tile: roll again",h6:"First to the star wins",startT:"START",
      you:"You",com:"Com",p:"Player",turn:n=>`${n}: tap the dice!`,comTurn:"Computer is rolling…",rolled:(n,v)=>`${n} rolled ${v}`,
      ladder:"Alhamdulillah, yeayy! Up the ladder! 🪜",snake:"Astaghfirullah! A snake! 🐍",banUp:"Alhamdulillah, yeayy!",banDn:"Astaghfirullah!",six:"A six! Roll again 🎉",bonus:"Bonus tile! Roll again 🎲",banBonus:"Roll again!",exact:n=>`Need exactly ${n} to finish`,wins:n=>`${n} reached the star first!`},
  id:{vsCom:"Main lawan Komputer",vsFam:"Main bareng Keluarga",players:"Pemain",bismTxt:"Yuk baca Bismillah dulu sebelum main!",again:"Main lagi",home:"Beranda",
      board:"Papan",bSmall:"Kecil · 30",bBig:"Besar · 100",howBtn:"❓ Cara main",pickT:"Pilih pionmu",playBtn:"Main ▶",howT:"Cara main",howOk:"Oke, ayo main!",
-     h1:"Ketuk dadunya",h2:"Lompat sambil berhitung",h3:"Tangga: naik!",h4:"Ular: meluncur turun",h5:"Kotak emas: lempar lagi",h6:"Yang pertama sampai bintang menang",startT:"MULAI",pinCat:"Kucing",pinSheep:"Domba",
+     h1:"Ketuk dadunya",h2:"Lompat sambil berhitung",h3:"Tangga: naik!",h4:"Ular: meluncur turun",h5:"Kotak emas: lempar lagi",h6:"Yang pertama sampai bintang menang",startT:"MULAI",
      you:"Kamu",com:"Kom",p:"Pemain",turn:n=>`${n}: ketuk dadunya!`,comTurn:"Komputer melempar dadu…",rolled:(n,v)=>`${n} dapat ${v}`,
      ladder:"Alhamdulillah, yeayy! Naik tangga! 🪜",snake:"Astaghfirullah! Ada ular! 🐍",banUp:"Alhamdulillah, yeayy!",banDn:"Astaghfirullah!",six:"Dapat enam! Lempar lagi 🎉",bonus:"Kotak bonus! Lempar lagi 🎲",banBonus:"Lempar lagi!",exact:n=>`Butuh pas ${n} untuk sampai`,wins:n=>`${n} sampai di bintang duluan!`}
 };
@@ -277,18 +277,25 @@ function buildBoard(){
 
 /* ---------- game state ---------- */
 const COLORS=['#2f7df6','#ef4444','#22b455','#f5b800'],OFF=[[-17,-6],[17,-6],[-17,22],[17,22]];
-const S={mode:'com',n:2,players:[],turn:0,busy:false,over:false,pins:['mo','ais','cat','sheep']};
+const S={mode:'com',n:2,players:[],turn:0,busy:false,over:false,pins:['mo','ais','adam','hawa']};
 /* pins the players choose from (round pictures in img/, taken from the Mo Games home art for now) */
-const PINS=['mo','ais','cat','sheep'],pinName=id=>({mo:'Baby Mo',ais:'Baby Ais',cat:L().pinCat,sheep:L().pinSheep})[id];
+const PINS=['mo','ais','adam','hawa'],pinName=id=>({mo:'Baby Mo',ais:'Baby Ais',adam:'Adam',hawa:'Hawa'})[id];
+/* each pin's own colours: [main, stripe]. The pin, its chip, the tiles it passes and the moving stripe line on the tile it stands on all use them */
+const THEME={mo:['#ff6a00','#00aa0c'],ais:['#ff5fa8','#9b5cf0'],adam:['#2f7df6','#ffffff'],hawa:['#ffd400','#fff1a0']};
+const pc=i=>THEME[S.pins[i]][0];
 const nameFor=i=>S.mode==='com'?(i?L().com:L().you):pinName(S.pins[i]);
 let gameId=0;
 function start(){
   gameId++;S.players=[];S.turn=0;S.busy=false;S.over=false;buildBoard();
   const n=S.mode==='com'?2:S.n;
+  const defs=$('board').querySelector('defs');
+  for(let i=0;i<n;i++){const[c1,c2]=THEME[S.pins[i]],lg=el('linearGradient',{id:'st'+i,gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:36,y2:36,spreadMethod:'repeat'},defs);
+    el('stop',{offset:0,"stop-color":c1},lg);el('stop',{offset:.5,"stop-color":c1},lg);el('stop',{offset:.5,"stop-color":c2},lg);el('stop',{offset:1,"stop-color":c2},lg);
+    el('animateTransform',{attributeName:'gradientTransform',type:'translate',from:'0 0',to:'36 36',dur:'0.7s',repeatCount:'indefinite'},lg)}
   for(let i=0;i<n;i++){const g=el('g',{},$('tokens'));
     el('ellipse',{cx:0,cy:14,rx:20,ry:7,fill:'rgba(0,0,0,.28)'},g);
-    el('path',{d:'M0 16 L-13 -6 L13 -6Z',fill:COLORS[i],stroke:'#fff',"stroke-width":3,"stroke-linejoin":'round'},g);
-    el('circle',{cx:0,cy:-26,r:29,fill:COLORS[i],stroke:'#fff',"stroke-width":4},g);
+    el('path',{d:'M0 16 L-13 -6 L13 -6Z',fill:pc(i),stroke:'#fff',"stroke-width":3,"stroke-linejoin":'round'},g);
+    el('circle',{cx:0,cy:-26,r:29,fill:pc(i),stroke:'#fff',"stroke-width":4},g);
     const im=el('image',{x:-24,y:-50,width:48,height:48,"clip-path":'url(#cp)',preserveAspectRatio:'xMidYMid slice'},g);im.setAttribute('href','img/'+S.pins[i]+'.webp');
     const p={i,pos:1,g,x:0,y:0,cpu:S.mode==='com'&&i===1,name:nameFor(i)};S.players.push(p);place(p,1)}
   drawPlayers();face(1);say(turnMsg());$('dice').classList.remove('wait');
@@ -296,7 +303,7 @@ function start(){
 function target(p,n){const[x,y]=xy(n);return[x+OFF[p.i][0],y+OFF[p.i][1]]}
 function setXY(p,x,y,lift=0){p.x=x;p.y=y;p.g.setAttribute('transform',`translate(${x} ${y-lift})`)}
 function showMark(p){hideMark(p);const[x,y]=xy(p.pos),g=el('g',{transform:`translate(${x} ${y})`},$('marks')),k=el('g',{class:'mk'},g);
-  el('rect',{x:-50,y:-50,width:100,height:100,rx:14},k);const t=el('text',{x:-42,y:-22,"font-size":26,"font-weight":700,fill:'#3a2a12',"font-family":'Fredoka,sans-serif'},k);t.textContent=p.pos;p.mark=g}
+  el('rect',{class:'mo',x:-50,y:-50,width:100,height:100,rx:14},k);el('rect',{x:-50,y:-50,width:100,height:100,rx:14,stroke:`url(#st${p.i})`},k);const t=el('text',{x:-42,y:-22,"font-size":26,"font-weight":700,fill:'#3a2a12',"font-family":'Fredoka,sans-serif'},k);t.textContent=p.pos;p.mark=g}
 function hideMark(p){if(p.mark){p.mark.remove();p.mark=null}}
 function passFx(n,col){const[x,y]=xy(n),m=$('marks'),r=el('rect',{class:'ps',x:x-50,y:y-50,width:100,height:100,rx:14,fill:col,stroke:'#fff',"stroke-width":6},m);
   setTimeout(()=>r.remove(),600);
@@ -305,7 +312,7 @@ function place(p,n){const[x,y]=target(p,n);setXY(p,x,y)}
 function tween(ms,fn){return new Promise(res=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);fn(k);k<1?requestAnimationFrame(f):res()})(t0)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const STOP={};const W=async(g,ms)=>{await wait(ms);if(g!==gameId)throw STOP};const TW=async(g,ms,fn)=>{await tween(ms,k=>{if(g===gameId)fn(k)});if(g!==gameId)throw STOP};
-function drawPlayers(){$('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.turn?'on':''}" style="--c:${COLORS[i]}"><img src="img/${S.pins[i]}.webp" alt="">${p.name}<b>${p.pos}</b></div>`).join('')}
+function drawPlayers(){$('players').innerHTML=S.players.map((p,i)=>`<div class="pl ${i===S.turn?'on':''}" style="--c:${pc(i)}"><img src="img/${S.pins[i]}.webp" alt="">${p.name}<b>${p.pos}</b></div>`).join('')}
 function say(t){$('msg').textContent=t}
 function turnMsg(){const p=S.players[S.turn];return p.cpu?L().comTurn:L().turn(p.name)}
 const DOTS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -363,7 +370,7 @@ async function roll(){
   else{
     hideMark(p);
     for(let s=0;s<steps;s++){const[x0,y0]=[p.x,p.y],[x1,y1]=target(p,p.pos+1);speak(NUM[lang][s]);
-      await TW(gid,360,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*30));p.pos++;sfx.hop();passFx(p.pos,COLORS[p.i]);drawPlayers();await W(gid,190)}
+      await TW(gid,360,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*30));p.pos++;sfx.hop();passFx(p.pos,pc(p.i));drawPlayers();await W(gid,190)}
     await W(gid,250);
     if(LADDERS[p.pos]){say(L().ladder);sfx.cheer();speak('Alhamdulillah, yeay!');banner('good','🎉',L().banUp);confetti();emojis(['🥳','⭐','🎉','🤩','✨'],9);await W(gid,1300);sfx.up();const to=LADDERS[p.pos],[x0,y0]=[p.x,p.y],[x1,y1]=target(p,to);
       await TW(gid,800,k=>{const e=k*k*(3-2*k);setXY(p,x0+(x1-x0)*e,y0+(y1-y0)*e)});p.pos=to;await W(gid,500)}
@@ -395,7 +402,7 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 function begin(mode){S.mode=mode;tone(660,.1,'triangle');drawPick();show('pick')}
 /* choose your pin: one row per human player; picking a pin someone else has swaps the two */
 function drawPick(){const n=S.mode==='com'?1:S.n;
-  $('prows').innerHTML=Array.from({length:n},(_,i)=>`<div class="prow" style="--c:${COLORS[i]}"><b><i style="background:${COLORS[i]}"></i>${S.mode==='com'?L().you:L().p+' '+(i+1)}: ${pinName(S.pins[i])}</b><div class="pins">`+
+  $('prows').innerHTML=Array.from({length:n},(_,i)=>`<div class="prow" style="--c:${pc(i)}"><b><i style="background:${pc(i)}"></i>${S.mode==='com'?L().you:L().p+' '+(i+1)}: ${pinName(S.pins[i])}</b><div class="pins">`+
     PINS.map(id=>`<button data-p="${i}" data-id="${id}" class="${S.pins[i]===id?'sel':S.pins.slice(0,n).includes(id)?'taken':''}" aria-label="${pinName(id)}"><img src="img/${id}.webp" alt=""></button>`).join('')+'</div></div>').join('');
   $('prows').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,id=b.dataset.id,j=S.pins.indexOf(id);if(j!==i){S.pins[j]=S.pins[i];S.pins[i]=id}tone(700,.08,'triangle');speak(pinName(id));drawPick()})}
 function play(){tone(660,.1,'triangle');show('game');start();let seen=false;try{seen=localStorage.getItem('snl_how')==='1'}catch(e){}

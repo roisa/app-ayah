@@ -7597,18 +7597,6 @@
 },
 {
 "game": "SnakesAndLadders",
-"lang": "en",
-"text": "Cat",
-"when": "choosing a pin"
-},
-{
-"game": "SnakesAndLadders",
-"lang": "en",
-"text": "Sheep",
-"when": "choosing a pin"
-},
-{
-"game": "SnakesAndLadders",
 "lang": "id",
 "text": "Baby Mo",
 "when": "choosing a pin"
@@ -7621,14 +7609,26 @@
 },
 {
 "game": "SnakesAndLadders",
-"lang": "id",
-"text": "Kucing",
+"lang": "en",
+"text": "Adam",
+"when": "choosing a pin"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Hawa",
 "when": "choosing a pin"
 },
 {
 "game": "SnakesAndLadders",
 "lang": "id",
-"text": "Domba",
+"text": "Adam",
+"when": "choosing a pin"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Hawa",
 "when": "choosing a pin"
 }
 ]
