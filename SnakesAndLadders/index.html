@@ -83,11 +83,14 @@ button{font-family:inherit;cursor:pointer;border:0}
 .pl.on{opacity:1;background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,216,77,.5)}
 .pl i{width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .pl b{margin-left:auto;font-size:13px;color:#7a6a50}
-#dice{width:96px;height:96px;background:none;padding:0;perspective:520px;position:relative;margin:6px 0 2px}
-#dice::after{content:"";position:absolute;left:14px;right:14px;bottom:-8px;height:14px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px);transition:transform .45s}
+#dice{width:190px;height:190px;background:none;padding:0;perspective:520px;position:relative;margin:-30px 0 -10px}
+#dice3d{position:absolute;inset:0;width:100%;height:100%;display:none}
+#dice.gl #dice3d{display:block}#dice.gl .tilt,#dice.gl::after{display:none}
+#dice:active{transform:scale(.96)}
+#dice::after{content:"";position:absolute;left:61px;right:61px;bottom:39px;height:14px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px);transition:transform .45s}
 #dice.roll::after{transform:scale(.6)}
 #dice.wait{filter:grayscale(.6);opacity:.8}
-.tilt{position:absolute;inset:12px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(24deg);transition:translate .45s cubic-bezier(.3,0,.4,1)}
+.tilt{position:absolute;inset:59px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(24deg);transition:translate .45s cubic-bezier(.3,0,.4,1)}
 #dice.roll .tilt{translate:0 -34px}
 .cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.25,1)}
 .face{position:absolute;inset:0;border-radius:14px;background:linear-gradient(145deg,#fff,#e9e9f2);border:2px solid #c9c9d8;display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:3px;backface-visibility:hidden;box-shadow:inset 0 0 12px rgba(120,120,160,.25)}
@@ -101,7 +104,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 <section class="screen" id="game">
   <div id="boardWrap"><svg id="board" viewBox="0 0 1000 1000"></svg></div>
   <div id="status"><span class="pill" id="msg"></span></div>
-  <button id="dice" aria-label="Roll dice"><div class="tilt"><div class="cube" id="cube"></div></div></button>
+  <button id="dice" aria-label="Roll dice"><canvas id="dice3d" width="380" height="380"></canvas><div class="tilt"><div class="cube" id="cube"></div></div></button>
   <div class="players" id="players"></div>
 </section>
 
@@ -130,6 +133,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 <script src="../voice/manifest.js"></script>
 <script src="../mo-voice.js"></script>
 <script src="prayer.js"></script>
+<script src="../MoFishing/three.min.js"></script>
 <script>
 const T={
  en:{vsCom:"Play with Computer",vsFam:"Play with Family",players:"Players",bismTxt:"Let's say Bismillah before we play!",again:"Play again",home:"Home",
@@ -210,8 +214,46 @@ function say(t){$('msg').textContent=t}
 function turnMsg(){const p=S.players[S.turn];return p.cpu?L().comTurn:L().turn(p.name)}
 const DOTS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 $('cube').innerHTML=[1,2,3,4,5,6].map(v=>`<div class="face f${v}">`+Array.from({length:9},(_,i)=>`<span class="${DOTS[v].includes(i)?'d':''}"></span>`).join('')+'</div>').join('');
+/* the real 3D dice: a rounded cube drawn with three.js (shared copy in ../MoFishing). If WebGL is missing, the CSS cube above is used. */
+const D3=(()=>{try{
+  if(!window.THREE)return null;const T3=THREE,cv=$('dice3d');
+  const r=new T3.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2.5));r.setSize(190,190,false);r.outputEncoding=T3.sRGBEncoding;
+  const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,30);cam.position.set(1.0,1.5,3.95);cam.lookAt(0,.22,0);
+  // rounded cube: push every vertex of a finely cut box out from an inner box by the corner radius
+  const R=.19,H=.5,g=new T3.BoxGeometry(1,1,1,14,14,14),P=g.attributes.position,N=g.attributes.normal,v=new T3.Vector3(),c=new T3.Vector3();
+  for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);c.set(Math.max(-H+R,Math.min(H-R,v.x)),Math.max(-H+R,Math.min(H-R,v.y)),Math.max(-H+R,Math.min(H-R,v.z)));
+    v.sub(c);if(v.lengthSq()<1e-9)v.fromBufferAttribute(N,i);v.normalize();N.setXYZ(i,v.x,v.y,v.z);P.setXYZ(i,c.x+v.x*R,c.y+v.y*R,c.z+v.z*R)}
+  const PIP={1:[[.5,.5]],2:[[.3,.3],[.7,.7]],3:[[.28,.28],[.5,.5],[.72,.72]],4:[[.3,.3],[.7,.3],[.3,.7],[.7,.7]],5:[[.28,.28],[.72,.28],[.5,.5],[.28,.72],[.72,.72]],6:[[.3,.25],[.7,.25],[.3,.5],[.7,.5],[.3,.75],[.7,.75]]};
+  function tex(n,bump){const S=256,k=document.createElement('canvas');k.width=k.height=S;const x=k.getContext('2d');
+    if(bump){x.fillStyle='#fff';x.fillRect(0,0,S,S)}else{const gr=x.createLinearGradient(0,0,S,S);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#f1eee6');x.fillStyle=gr;x.fillRect(0,0,S,S)}
+    for(const[px,py]of PIP[n]){const cx=px*S,cy=py*S,rr=n===1?34:25;
+      if(bump){const gr=x.createRadialGradient(cx,cy,rr*.5,cx,cy,rr*1.12);gr.addColorStop(0,'#000');gr.addColorStop(1,'#fff');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,rr*1.12,0,7);x.fill()}
+      else{x.fillStyle='rgba(120,90,60,.22)';x.beginPath();x.arc(cx,cy,rr*1.1,0,7);x.fill();
+        const gr=x.createRadialGradient(cx-rr*.3,cy-rr*.35,rr*.1,cx,cy,rr);gr.addColorStop(0,n===1?'#ff6b6b':'#4a4f63');gr.addColorStop(.55,n===1?'#e01e2e':'#1d2030');gr.addColorStop(1,n===1?'#8e0a18':'#0b0d16');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,rr,0,7);x.fill();
+        x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(cx-rr*.3,cy-rr*.38,rr*.28,rr*.17,-.6,0,7);x.fill()}}
+    const t=new T3.CanvasTexture(k);if(!bump)t.encoding=T3.sRGBEncoding;t.anisotropy=4;return t}
+  const mats=[2,5,3,4,1,6].map(n=>new T3.MeshStandardMaterial({map:tex(n),bumpMap:tex(n,1),bumpScale:.035,roughness:.22,metalness:0}));
+  const die=new T3.Mesh(g,mats);sc.add(die);
+  sc.add(new T3.HemisphereLight(0xffffff,0x8fb79a,.78));const dl=new T3.DirectionalLight(0xffffff,.75);dl.position.set(2.5,4.5,3.5);sc.add(dl);
+  const pl=new T3.PointLight(0xfff2d6,.45,12);pl.position.set(-2.2,1.2,3.4);sc.add(pl);
+  // soft shadow on the ground
+  const sk=document.createElement('canvas');sk.width=sk.height=128;const sx=sk.getContext('2d'),sg=sx.createRadialGradient(64,64,6,64,64,62);sg.addColorStop(0,'rgba(0,30,10,.5)');sg.addColorStop(1,'rgba(0,30,10,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,128);
+  const sh=new T3.Mesh(new T3.PlaneGeometry(1.9,1.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sk),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.52;sc.add(sh);
+  const q=Math.PI/2,ROT={1:[0,0],2:[0,-q],3:[q,0],4:[-q,0],5:[0,q],6:[0,2*q]};let raf=0;
+  const draw=()=>r.render(sc,cam);
+  function show(n,tumble){cancelAnimationFrame(raf);const[tx,ty]=ROT[n];
+    if(!tumble){die.rotation.set(tx,ty,0);die.position.y=0;sh.scale.setScalar(1);sh.material.opacity=1;draw();return}
+    const TAU=Math.PI*2,m=a=>((a%TAU)+TAU)%TAU,x0=m(die.rotation.x),y0=m(die.rotation.y),dx=Math.random()<.5?1:-1,dy=Math.random()<.5?1:-1;
+    const x1=tx+TAU*2*dx,y1=ty+TAU*2*dy,z1=TAU*(Math.random()<.5?1:-1),t0=performance.now(),D=900;
+    (function f(now){const t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);
+      die.rotation.set(x0+(x1-x0)*e,y0+(y1-y0)*e,z1*e);
+      const h=t<.55?Math.sin(Math.PI*t/.55)*.72:t<.82?Math.sin(Math.PI*(t-.55)/.27)*.16:0;
+      die.position.y=h;sh.scale.setScalar(1-h*.45);sh.material.opacity=1-h*.6;draw();
+      if(t<1)raf=requestAnimationFrame(f);else{die.rotation.set(tx,ty,0);draw()}})(t0)}
+  $('dice').classList.add('gl');show(1);return{show}
+}catch(e){return null}})();
 const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};let spin=0;
-function face(v,tumble){if(tumble)spin++;const[rx,ry]=FACE[v];$('cube').style.transform=`rotateX(${rx+spin*720}deg) rotateY(${ry+spin*360}deg)`}
+function face(v,tumble){if(D3){D3.show(v,tumble);return}if(tumble)spin++;const[rx,ry]=FACE[v];$('cube').style.transform=`rotateX(${rx+spin*720}deg) rotateY(${ry+spin*360}deg)`}
 
 async function roll(){
   if(S.busy||S.over||locked())return;S.busy=true;
