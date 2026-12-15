@@ -10,6 +10,16 @@
   "batch": 1
  },
  {
+  "id": "mo-df1d5c97",
+  "key": "en|cat",
+  "lang": "en",
+  "text": "Cat",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 3
+ },
+ {
   "id": "mo-b4608cf3",
   "key": "en|five",
   "lang": "en",
@@ -48,6 +58,16 @@
    "SnakesAndLadders"
   ],
   "batch": 2
+ },
+ {
+  "id": "mo-d844c423",
+  "key": "en|sheep",
+  "lang": "en",
+  "text": "Sheep",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 3
  },
  {
   "id": "mo-a4266145",
@@ -90,6 +110,16 @@
   "batch": 1
  },
  {
+  "id": "mo-100d9227",
+  "key": "id|domba",
+  "lang": "id",
+  "text": "Domba",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 3
+ },
+ {
   "id": "mo-36ab743a",
   "key": "id|dua",
   "lang": "id",
@@ -118,6 +148,16 @@
    "SnakesAndLadders"
   ],
   "batch": 1
+ },
+ {
+  "id": "mo-25e57214",
+  "key": "id|kucing",
+  "lang": "id",
+  "text": "Kucing",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 3
  },
  {
   "id": "mo-b396c7a7",

@@ -3,7 +3,10 @@
 Classic snakes and ladders (ular tangga). Play: https://roisa.github.io/app-ayah/SnakesAndLadders/
 
 - **Play with Computer** (You against Com) or **Play with Family** (2 to 4 players passing the phone).
-- 100 squares, 7 ladders (`LADDERS`) and 9 snakes (`SNAKES`). A six rolls again, and so does stopping on a gold bonus tile (`BONUS`: 9, 22, 37, 63, 86); the exact number is needed to land on 100.
+- Two boards in `BOARDS`, chosen on the menu and remembered (`snl_board`): **Big** is 10×10 to 100 with 7 ladders, 9 snakes and gold bonus tiles 9, 22, 37, 63, 86; **Small** is 5×6 to 30 for little kids, with 3 ladders, 3 snakes and bonus tiles 10 and 23.
+- A six rolls again, and so does stopping on a gold bonus tile. On the big board the exact number is needed to land on 100; on the small board any roll that reaches the star wins (`easy`).
+- **Choose your pin** before each game: Baby Mo, Baby Ais, Cat or Sheep (`PINS`, round pictures in `img/` cropped from the Mo Games home art; placeholders until dedicated pin art is made). In family mode the player is called by the pin's name.
+- Made easy to read for kids: ladder-foot tiles are green with ▲, snake-head tiles red with ▼, a faint arrow on every tile shows the way, tile 1 says START, a bouncing 👆 on the dice shows when to tap, and a picture **How to play** card opens before the first game (`snl_how`) and from the menu.
 - One file, `index.html`. The board, snakes, ladders and tokens are SVG drawn by code; the dice is a real 3D rounded cube drawn with three.js (`D3`, using the shared `../MoFishing/three.min.js`) seen from above: it hops, tumbles and lands with the rolled number on its top face; a CSS cube is the fallback when WebGL is missing.
 - The dice number is spoken after each roll and the steps are counted aloud (one, two, three…) as the pin hops. A ladder is a celebration: **Alhamdulillah, yeay!**, banner, confetti, emoji and a fanfare. A snake is a shock: **Astaghfirullah**, a 😱 banner, shocked emoji, a red flash, a board shake and a falling sound.
 - Starts with **Bismillah** and ends with **Alhamdulillah** on the win, spoken through the shared `../mo-voice.js`. `prayer.js` is the shared prayer pause; rolling stops while `MoPrayer.locked` is true.
