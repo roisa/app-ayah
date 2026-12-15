@@ -6,7 +6,7 @@ Two water pipe games in one, by Baby Mo. Play: https://roisa.github.io/app-ayah/
 |---|---|---|
 | `index.html` | Mo Pipe menu | Picks a game; prayer times and settings |
 | `hose/` | Hose Rush | Drag hoses to sockets, open the tap, fill every friend before the clock or the tank runs out. 100 levels |
-| `twist/` | Pipe Twist | Tap pipes to turn them; bring water to every friend with no leaks. Levels 1-50 have no move limit (taps only affect stars); from level 51 there is a tap quota. 200 levels; boards grow from 4×5 to 7×9 and friends from 1 to 4 |
+| `twist/` | Pipe Twist | Tap pipes to turn them; bring water to every friend with no leaks. Levels 1-50 have no move limit (taps only affect stars); from level 51 there is a tap quota. 200 levels; boards grow from 2×2 (levels 1-2), 3×3 and 3×4 (levels 3-5), then 4×5 up to 7×9 and friends from 1 to 4 |
 
 - Starts with **Bismillah**, ends each level with **Alhamdulillah**, praises with **MasyaAllah**; theme: water is a gift, do not waste it.
 - `prayer.js` is the shared prayer pause (same Kemenag RI calculation and the same `nur:settings` / `nur:prayed` storage as the other Mo games). Both games stop while `MoPrayer.locked` is true.
