@@ -5,6 +5,7 @@ Classic snakes and ladders (ular tangga). Play: https://roisa.github.io/app-ayah
 - **Play with Computer** (You against Com) or **Play with Family** (2 to 4 players passing the phone).
 - 100 squares, 7 ladders (`LADDERS`) and 9 snakes (`SNAKES`). A six rolls again; the exact number is needed to land on 100.
 - One file, `index.html`. The board, snakes, ladders and tokens are SVG drawn by code; the dice is a real 3D rounded cube drawn with three.js (`D3`, using the shared `../MoFishing/three.min.js`) that hops, tumbles and lands on the rolled number; a CSS cube is the fallback when WebGL is missing.
-- Starts with **Bismillah**, says **MasyaAllah** on a ladder and **Alhamdulillah** on the win, spoken through the shared `../mo-voice.js`. `prayer.js` is the shared prayer pause; rolling stops while `MoPrayer.locked` is true.
+- The dice number is spoken after each roll and the steps are counted aloud (one, two, three…) as the pin hops. A ladder is a celebration: **Alhamdulillah, yeay!**, banner, confetti, emoji and a fanfare. A snake is a shock: **Astaghfirullah**, a 😱 banner, shocked emoji, a red flash, a board shake and a falling sound.
+- Starts with **Bismillah** and ends with **Alhamdulillah** on the win, spoken through the shared `../mo-voice.js`. `prayer.js` is the shared prayer pause; rolling stops while `MoPrayer.locked` is true.
 - English and Bahasa Indonesia, using the shared `moLang` setting. Portrait. Sound effects are synthesised in the browser.
 - `icons/` and `../home/ic/snakesandladders.webp` are code-drawn placeholders (no Baby Mo picture yet).

@@ -81,6 +81,20 @@ button{font-family:inherit;cursor:pointer;border:0}
 .mk{transform-box:fill-box;transform-origin:center;transform:scale(1.2);animation:mkpop .45s cubic-bezier(.3,1.6,.5,1)}
 .mk rect{fill:rgba(255,255,255,.5);stroke:url(#rb);stroke-width:9;filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}
 @keyframes mkpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.34);opacity:1}100%{transform:scale(1.2)}}
+/* big moments: ladder celebration and snake shock */
+.ban{position:fixed;left:50%;top:36%;z-index:9;pointer-events:none;text-align:center;font-weight:700;font-size:30px;white-space:nowrap;animation:banin 2.1s forwards}
+.ban b{display:block;font-size:92px;line-height:1.05;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ban span{display:inline-block;padding:8px 20px;border-radius:999px;box-shadow:0 6px 0 rgba(0,0,0,.25),0 12px 22px rgba(0,0,0,.3);border:4px solid #fff}
+.ban.good span{background:linear-gradient(#ffe25a,#ff9a1a);color:#5a2c00}.ban.bad span{background:linear-gradient(#ff6b6b,#c81e1e);color:#fff}
+@keyframes banin{0%{transform:translate(-50%,-50%) scale(.1) rotate(-14deg);opacity:0}12%{transform:translate(-50%,-50%) scale(1.3) rotate(5deg);opacity:1}22%{transform:translate(-50%,-50%) scale(.95) rotate(-2deg)}30%{transform:translate(-50%,-50%) scale(1)}82%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-60%) scale(1.15);opacity:0}}
+.flash{position:fixed;inset:0;z-index:8;pointer-events:none;animation:fl .8s forwards}.flash.good{background:radial-gradient(circle,rgba(255,240,120,.85),rgba(255,200,40,.35))}.flash.bad{background:rgba(225,25,35,.55)}
+@keyframes fl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+#boardWrap.shake{animation:shk .7s}
+@keyframes shk{0%,100%{transform:none}10%{transform:translate(-9px,4px) rotate(-1.5deg)}25%{transform:translate(9px,-5px) rotate(1.5deg)}40%{transform:translate(-8px,-3px) rotate(-1deg)}55%{transform:translate(7px,5px) rotate(1deg)}70%{transform:translate(-5px,2px)}85%{transform:translate(4px,-2px)}}
+#boardWrap.glow{animation:glw 1.8s}
+@keyframes glw{0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.35)}20%,60%{box-shadow:0 0 0 8px #fff,0 0 50px 22px #ffe25a;transform:scale(1.02)}40%,80%{box-shadow:0 0 0 5px #fff,0 0 34px 12px #ff9a1a;transform:scale(1)}}
+.emo{position:fixed;font-size:46px;z-index:9;pointer-events:none;animation:emo 1.7s ease-out forwards}
+@keyframes emo{0%{transform:scale(0) rotate(-25deg);opacity:0}18%{transform:scale(1.5) rotate(12deg);opacity:1}30%{transform:scale(1.1) rotate(-8deg)}70%{opacity:1}100%{transform:translateY(-110px) scale(1.2) rotate(8deg);opacity:0}}
 /* a tile the pin passes: it pops up in the player's colour and fades */
 .ps{transform-box:fill-box;transform-origin:center;animation:pspop .55s ease-out forwards;pointer-events:none}
 @keyframes pspop{0%{transform:scale(.7);opacity:.95}35%{transform:scale(1.22);opacity:.85}100%{transform:scale(1.05);opacity:0}}
@@ -147,21 +161,25 @@ button{font-family:inherit;cursor:pointer;border:0}
 const T={
  en:{vsCom:"Play with Computer",vsFam:"Play with Family",players:"Players",bismTxt:"Let's say Bismillah before we play!",again:"Play again",home:"Home",
      you:"You",com:"Com",p:"Player",turn:n=>`${n}: tap the dice!`,comTurn:"Computer is rolling…",rolled:(n,v)=>`${n} rolled ${v}`,
-     ladder:"MashaAllah! Up the ladder! 🪜",snake:"Oops, a snake! Stay patient 🐍",six:"A six! Roll again 🎉",exact:n=>`Need exactly ${n} to finish`,wins:n=>`${n} reached 100 first!`},
+     ladder:"Alhamdulillah, yeayy! Up the ladder! 🪜",snake:"Astaghfirullah! A snake! 🐍",banUp:"Alhamdulillah, yeayy!",banDn:"Astaghfirullah!",six:"A six! Roll again 🎉",exact:n=>`Need exactly ${n} to finish`,wins:n=>`${n} reached 100 first!`},
  id:{vsCom:"Main lawan Komputer",vsFam:"Main bareng Keluarga",players:"Pemain",bismTxt:"Yuk baca Bismillah dulu sebelum main!",again:"Main lagi",home:"Beranda",
      you:"Kamu",com:"Kom",p:"Pemain",turn:n=>`${n}: ketuk dadunya!`,comTurn:"Komputer melempar dadu…",rolled:(n,v)=>`${n} dapat ${v}`,
-     ladder:"MasyaAllah! Naik tangga! 🪜",snake:"Ups, ada ular! Sabar ya 🐍",six:"Dapat enam! Lempar lagi 🎉",exact:n=>`Butuh pas ${n} untuk sampai`,wins:n=>`${n} sampai di 100 duluan!`}
+     ladder:"Alhamdulillah, yeayy! Naik tangga! 🪜",snake:"Astaghfirullah! Ada ular! 🐍",banUp:"Alhamdulillah, yeayy!",banDn:"Astaghfirullah!",six:"Dapat enam! Lempar lagi 🎉",exact:n=>`Butuh pas ${n} untuk sampai`,wins:n=>`${n} sampai di 100 duluan!`}
 };
 let lang='en',sound=true;
 try{lang=localStorage.getItem('moLang')==='id'?'id':'en';sound=localStorage.getItem('snl_snd')!=='0'}catch(e){}
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const L=()=>T[lang];
+const NUM={en:['One','Two','Three','Four','Five','Six'],id:['Satu','Dua','Tiga','Empat','Lima','Enam']};
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L()[e.dataset.t]);$('langBtn').textContent=lang==='en'?'ID':'EN';$('sndBtn').textContent=sound?'🔊':'🔇';if(S.players.length){S.players.forEach((p,i)=>p.name=nameFor(i));drawPlayers();say(turnMsg())}}
 
 /* ---------- sound ---------- */
 let ac;
 function tone(f,d=.12,type='sine',when=0,vol=.18){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-const sfx={hop:()=>tone(520,.07,'triangle'),dice:()=>{for(let i=0;i<6;i++)tone(200+Math.random()*300,.05,'square',i*.07,.06)},
+function slide(f1,f2,d,type,when=0,vol=.14){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={cheer:()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.2,'triangle',i*.08,.16));[1568,2093,1760,2349].forEach((f,i)=>tone(f,.12,'sine',.55+i*.09,.1))},
+ shock:()=>{tone(196,.22,'sawtooth',0,.16);tone(147,.4,'sawtooth',.2,.18);tone(98,.5,'square',.2,.08);slide(900,110,1.1,'sawtooth',.75,.1);slide(700,90,1.1,'triangle',.75,.12)},
+ hop:()=>tone(520,.07,'triangle'),dice:()=>{for(let i=0;i<6;i++)tone(200+Math.random()*300,.05,'square',i*.07,.06)},
  up:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.15,'triangle',i*.1)),down:()=>[600,480,380,280].forEach((f,i)=>tone(f,.18,'sawtooth',i*.12,.08)),
  win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',i*.14))};
 
@@ -275,15 +293,16 @@ async function roll(){
   if(S.busy||S.over||locked())return;S.busy=true;
   const gid=gameId,p=S.players[S.turn],d=$('dice'),v=1+Math.floor(Math.random()*6);
   d.classList.add('roll');sfx.dice();face(v,true);await W(gid,450);d.classList.remove('roll');await W(gid,480);tone(180,.08,'square',0,.1);
-  say(L().rolled(p.name,v));await W(gid,350);
+  say(L().rolled(p.name,v));await Promise.all([speakW(NUM[lang][v-1],1100),wait(450)]);if(gid!==gameId)throw STOP;
   if(p.pos+v>100){say(L().exact(100-p.pos));await W(gid,1100)}
   else{
     hideMark(p);
-    for(let s=0;s<v;s++){const[x0,y0]=[p.x,p.y],[x1,y1]=target(p,p.pos+1);
-      await TW(gid,190,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*26));p.pos++;sfx.hop();passFx(p.pos,COLORS[p.i]);drawPlayers()}
-    if(LADDERS[p.pos]){say(L().ladder);sfx.up();speak('MasyaAllah');await W(gid,250);const to=LADDERS[p.pos],[x0,y0]=[p.x,p.y],[x1,y1]=target(p,to);
+    for(let s=0;s<v;s++){const[x0,y0]=[p.x,p.y],[x1,y1]=target(p,p.pos+1);speak(NUM[lang][s]);
+      await TW(gid,360,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*30));p.pos++;sfx.hop();passFx(p.pos,COLORS[p.i]);drawPlayers();await W(gid,190)}
+    await W(gid,250);
+    if(LADDERS[p.pos]){say(L().ladder);sfx.cheer();speak('Alhamdulillah, yeay!');banner('good','🎉',L().banUp);confetti();emojis(['🥳','⭐','🎉','🤩','✨'],9);await W(gid,1300);sfx.up();const to=LADDERS[p.pos],[x0,y0]=[p.x,p.y],[x1,y1]=target(p,to);
       await TW(gid,800,k=>{const e=k*k*(3-2*k);setXY(p,x0+(x1-x0)*e,y0+(y1-y0)*e)});p.pos=to;await W(gid,500)}
-    else if(SNAKES[p.pos]){say(L().snake);sfx.down();await W(gid,250);const path=snakeEl[p.pos],len=path.getTotalLength(),to=SNAKES[p.pos],o=OFF[p.i];
+    else if(SNAKES[p.pos]){say(L().snake);sfx.shock();speak('Astaghfirullah');banner('bad','😱',L().banDn);emojis(['😱','😨','😲','🙀','😵'],12);try{navigator.vibrate&&navigator.vibrate([90,50,200])}catch(e){}await W(gid,1250);sfx.down();const path=snakeEl[p.pos],len=path.getTotalLength(),to=SNAKES[p.pos],o=OFF[p.i];
       await TW(gid,1100,k=>{const e=k*k*(3-2*k),pt=path.getPointAtLength(len*e);setXY(p,pt.x+o[0]*k,pt.y+o[1]*k)});p.pos=to;place(p,to);await W(gid,500)}
     drawPlayers();showMark(p);
     if(p.pos===100){S.over=true;sfx.win();speak('Alhamdulillah');confetti();$('winTxt').textContent=L().wins(p.name);$('win').classList.add('on');return}
@@ -297,6 +316,12 @@ function next(){const p=S.players[S.turn];$('dice').classList.toggle('wait',p.cp
   if(p.cpu&&!S.over)cpuT=setTimeout(function go(){if(!$('game').classList.contains('on')||S.over)return;if(locked()||S.busy){cpuT=setTimeout(go,1000);return}roll().catch(e=>{if(e!==STOP)throw e})},900)}
 /* spoken words: the shared Baby Mo voice (../mo-voice.js) plays a recorded clip for each line */
 function speak(t){if(!sound||!window.speechSynthesis||locked())return;try{const u=new SpeechSynthesisUtterance(t);u.lang=lang==='id'?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speakW(t,max){return new Promise(res=>{let done=0;const fin=()=>{if(!done){done=1;res()}};setTimeout(fin,max);
+  if(!sound||!window.speechSynthesis||locked()){setTimeout(fin,Math.min(max,350));return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=lang==='id'?'id-ID':'en-US';u.onend=u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){fin()}})}
+function fx(cls,ms){const d=document.createElement('div');d.className=cls;document.body.appendChild(d);setTimeout(()=>d.remove(),ms);return d}
+function banner(kind,emoji,text){fx('flash '+kind,800);fx('ban '+kind,2100).innerHTML='<b>'+emoji+'</b><span>'+text+'</span>';const w=$('boardWrap'),c=kind==='good'?'glow':'shake';w.classList.remove('glow','shake');void w.offsetWidth;w.classList.add(c);setTimeout(()=>w.classList.remove(c),1900)}
+function emojis(list,n){const r=$('boardWrap').getBoundingClientRect();for(let i=0;i<n;i++){const e=fx('emo',2400);e.textContent=list[i%list.length];e.style.left=r.left+Math.random()*(r.width-50)+'px';e.style.top=r.top+Math.random()*(r.height-50)+'px';e.style.fontSize=34+Math.random()*30+'px';e.style.animationDelay=Math.random()*.6+'s'}}
 function confetti(){for(let i=0;i<70;i++){const c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=['#ff5d73','#ffd84d','#3aa0ff','#35c46a','#b45cf0'][i%5];c.style.animationDuration=1.6+Math.random()*2+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4600)}}
 
 /* ---------- navigation ---------- */

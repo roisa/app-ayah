@@ -7450,5 +7450,125 @@
 "lang": "id",
 "text": "Level 100",
 "when": "level splash at level start (not daily challenge)"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Bismillah",
+"when": "Bismillah button before each game"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "One",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Two",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Three",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Four",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Five",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Six",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Alhamdulillah, yeay!",
+"when": "the pin lands on a ladder"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Astaghfirullah",
+"when": "the pin lands on a snake"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Alhamdulillah",
+"when": "a player reaches square 100"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Bismillah",
+"when": "Bismillah button before each game"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Satu",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Dua",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Tiga",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Empat",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Lima",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Enam",
+"when": "the dice number after a roll, and counting the steps as the pin hops"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Alhamdulillah, yeay!",
+"when": "the pin lands on a ladder"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Astaghfirullah",
+"when": "the pin lands on a snake"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Alhamdulillah",
+"when": "a player reaches square 100"
 }
 ]

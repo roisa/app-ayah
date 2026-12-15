@@ -1,1 +1,152 @@
-[]
+[
+ {
+  "id": "mo-fc1d6867",
+  "key": "en|alhamdulillah, yeay",
+  "lang": "en",
+  "text": "Alhamdulillah, yeay!",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-b4608cf3",
+  "key": "en|five",
+  "lang": "en",
+  "text": "Five",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-c32cac2b",
+  "key": "en|four",
+  "lang": "en",
+  "text": "Four",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-2c61a3ba",
+  "key": "en|one",
+  "lang": "en",
+  "text": "One",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-a4266145",
+  "key": "en|six",
+  "lang": "en",
+  "text": "Six",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-af56e89d",
+  "key": "en|three",
+  "lang": "en",
+  "text": "Three",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-fae2c765",
+  "key": "en|two",
+  "lang": "en",
+  "text": "Two",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-2846ff1a",
+  "key": "id|alhamdulillah, yeay",
+  "lang": "id",
+  "text": "Alhamdulillah, yeay!",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-36ab743a",
+  "key": "id|dua",
+  "lang": "id",
+  "text": "Dua",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-a62be38d",
+  "key": "id|empat",
+  "lang": "id",
+  "text": "Empat",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-6d56b182",
+  "key": "id|enam",
+  "lang": "id",
+  "text": "Enam",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-e55daba9",
+  "key": "id|lima",
+  "lang": "id",
+  "text": "Lima",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-988a7052",
+  "key": "id|satu",
+  "lang": "id",
+  "text": "Satu",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-fae6d2b8",
+  "key": "id|tiga",
+  "lang": "id",
+  "text": "Tiga",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ },
+ {
+  "id": "mo-dd5dedd7",
+  "key": "tr|astaghfirullah",
+  "lang": "ar",
+  "text": "أَسْتَغْفِرُ اللهَ",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 1
+ }
+]
