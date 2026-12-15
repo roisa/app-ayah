@@ -98,5 +98,6 @@ function upd(){const t=MoPrayer.chip();if(t)chip.textContent='🕌 '+t}
 function tog(e){if(e)e.preventDefault();set.hidden=!set.hidden;if(!set.hidden){MoPrayer.settings(set);set.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 chip.onclick=tog;document.getElementById('pt').onclick=tog;upd();setInterval(upd,20000);
 </script>
+<script src="../mo-time.js?v=1" defer></script>
 </body>
 </html>
