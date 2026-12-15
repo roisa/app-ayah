@@ -62,8 +62,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 #nameI{font-family:inherit;font-size:17px;font-weight:600;text-align:center;border:2px solid #e2d6c0;border-radius:12px;padding:6px 10px;width:200px;max-width:100%;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
 .pick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 #headP button{width:44px;height:44px}
+#charP button{width:88px;height:40px;border-radius:20px}
 .tabs{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.tabs button{background:#fff;border-radius:12px;padding:5px 16px;font-weight:600;font-size:14px;color:var(--ink);opacity:.6}
+.tabs button{background:#fff;border-radius:12px;padding:5px 11px;font-weight:600;font-size:14px;color:var(--ink);opacity:.6}
 .tabs button.on{opacity:1;box-shadow:0 0 0 3px var(--moO)}
 .card.wide .col+.col{flex:1.35}
 @media(max-height:460px){.card.wide{padding:12px 18px}.card.wide h1{font-size:32px}}
@@ -94,8 +95,9 @@ button{font-family:inherit;cursor:pointer;border:0}
  <div class="col">
   <canvas id="pv" width="520" height="160"></canvas><br>
   <input id="nameI" maxlength="12" autocomplete="off" spellcheck="false">
-  <div class="tabs"><button id="tabB" class="on"></button><button id="tabH"></button></div>
-  <div id="secB"><div class="pick" id="bodyP"></div>
+  <div class="tabs"><button id="tabC" class="on"></button><button id="tabB"></button><button id="tabH"></button></div>
+  <div id="secC"><div class="pick" id="charP"></div></div>
+  <div id="secB" hidden><div class="pick" id="bodyP"></div>
   <div class="mixr" id="mixR"><span class="lab" id="lMix" style="margin:0"></span><input type="color" id="mixA"><input type="color" id="mixB"><button data-n="1">▮▯</button><button data-n="3">▮▮▯▯</button><button data-n="0">▮▮▮</button></div>
   </div>
   <div id="secH" hidden><div class="pick" id="headP"></div></div>
@@ -136,15 +138,15 @@ const angDiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 
 /* ---------- language ---------- */
 const STR={
- en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake'},
- id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku'}};
+ en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake'},
+ id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku'}};
 let lang='id';try{if(localStorage.getItem('bm_lang')==='en')lang='en'}catch(e){}
 let T=STR[lang];
 function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.lang=lang;
  $('playB').textContent=T.play;$('tTip').textContent=T.tip;$('tHint').textContent=T.hint;$('langB').textContent='🌐 '+T.lang;
  $('lScore').textContent=T.score;$('lKos').textContent=T.kos;$('lRank').textContent=T.rank;$('againB').textContent=T.again;
  $('lMix').textContent=T.mix;$('tSet').textContent='⚙️ '+T.set;$('lWorld').textContent=T.world;$('setOk').textContent=T.done;if(window.buildSet)buildSet();
- $('tabB').textContent='🎨 '+T.body;$('tabH').textContent='🙂 '+T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
+ $('tabC').textContent='⭐ '+T.chars;$('tabB').textContent='🎨 '+T.bodyS;$('tabH').textContent='🙂 '+T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
  if(player)player.name=myName()}
 $('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
 
@@ -232,13 +234,14 @@ const BODIES=[MO_SKIN,{c:['#ff6a00','#ffd23f'],n:2},{c:['#ff4d4d','#ff9a9a'],n:3
  {c:['#1c1c22','#39ff88'],n:3},{c:['#ffc83d','#fff6d6'],n:3},{c:['#1d3b8f','#7be0c3'],n:2},{c:['#ff5a7a','#ff5a7a','#2bb24c'],n:2},
  {c:['#0e7bd8','#22d3ee','#a5f3fc'],n:2},{c:['#ff5e62','#ff9966','#ffd56b'],n:2},{c:['#1f7a3a','#6cc24a','#c9e265'],n:2},
  {c:['#2a1a5e','#6b3fd4','#ff7ad9'],n:2},{c:['#ff7ad9','#b46bff','#3fa7ff'],n:2},{c:['#e8f7ff','#9bd8ff'],n:3}];
-const HEADS=['plain','cat','bunny','bear','panda','tiger','lion','fox','frog','chick','penguin','dragon','unicorn','robot','bee','monster','crown','peci','bow','shades'];
+const HEADS=['plain','cat','bunny','bear','panda','tiger','lion','fox','frog','chick','penguin','dragon','unicorn','robot','bee','monster','crown','peci','bow','shades','rocket','barongsai','fire'];
 const OLD_HEADS=['plain','cat','bunny','bear','crown','peci','bow','shades'];          // saves made before the list grew
 const BOT_HEADS=['plain','plain','plain','plain','cat','bunny','bear','panda','tiger','lion','fox','frog','chick','penguin','dragon','bee'];
 const HEXC=/^#[0-9a-f]{6}$/i;
-let cust={body:0,head:0,name:'',c1:'#ff6a00',c2:'#00aa0c',n:1};try{const c=JSON.parse(localStorage.getItem('mosnake:cust')||'null');if(c){cust.body=c.body<0?-1:(c.body|0)%BODIES.length;if(HEXC.test(c.c1))cust.c1=c.c1;if(HEXC.test(c.c2))cust.c2=c.c2;cust.n=[0,1,3].includes(c.n)?c.n:1;{const hn=HEADS.includes(c.headName)?c.headName:OLD_HEADS[c.head|0]||'plain';cust.head=HEADS.indexOf(hn)}cust.name=String(c.name||'').slice(0,12)}}catch(e){}
-const saveCust=()=>{cust.headName=HEADS[cust.head];try{localStorage.setItem('mosnake:cust',JSON.stringify(cust))}catch(e){}};
-const mySkin=()=>cust.body<0?(cust.n?{c:[cust.c1,cust.c2],n:cust.n}:{c:[cust.c1],n:1}):BODIES[cust.body];
+let cust={char:-1,body:0,head:0,name:'',c1:'#ff6a00',c2:'#00aa0c',n:1};try{const c=JSON.parse(localStorage.getItem('mosnake:cust')||'null');if(c){cust.body=c.body<0?-1:(c.body|0)%BODIES.length;if(HEXC.test(c.c1))cust.c1=c.c1;if(HEXC.test(c.c2))cust.c2=c.c2;cust.n=[0,1,3].includes(c.n)?c.n:1;{const hn=HEADS.includes(c.headName)?c.headName:OLD_HEADS[c.head|0]||'plain';cust.head=HEADS.indexOf(hn)}cust.char=CHARS.findIndex(q=>q.k===c.charName);cust.name=String(c.name||'').slice(0,12)}}catch(e){}
+const saveCust=()=>{cust.headName=HEADS[cust.head];cust.charName=cust.char>=0?CHARS[cust.char].k:'';try{localStorage.setItem('mosnake:cust',JSON.stringify(cust))}catch(e){}};
+const myHead=()=>cust.char>=0?CHARS[cust.char].head:HEADS[cust.head];
+const mySkin=()=>cust.char>=0?CHARS[cust.char].skin:cust.body<0?(cust.n?{c:[cust.c1,cust.c2],n:cust.n}:{c:[cust.c1],n:1}):BODIES[cust.body];
 const myName=()=>cust.name.trim()||T.you;
 const FOODC=['#ff4d6d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff','#ff7ad9','#2bd6c4'];
 const NAMES=['Ais','Ibra','Zaid','Hana','Yusuf','Salma','Umar','Aisha','Bilal','Maryam','Hamza','Zahra','Idris','Sofia','Adam','Layla','Musa','Fatih','Kiko','Nuh','Rayyan','Safa','Dani','Mika'];
@@ -256,8 +259,9 @@ function freePos(minD){for(let i=0;i<40;i++){const[x,y]=randPos(R*.78);let ok=tr
 function freeName(){const used=new Set(snakes.filter(s=>s.alive).map(s=>s.name));const free=NAMES.filter(n=>!used.has(n));return (free.length?free:NAMES)[Math.random()*(free.length||NAMES.length)|0]}
 function makeSnake(bot,score){const[x,y]=freePos(bot?420:620),a=rnd(0,TAU);
  const s={bot,x,y,a,ta:a,score,kos:0,alive:true,boost:false,age:0,segs:[],bx0:x,bx1:x,by0:y,by1:y,rank:0,topRank:99,
-  name:bot?freeName():myName(),skin:bot?SKINS[Math.random()*SKINS.length|0]:mySkin(),head:bot?BOT_HEADS[Math.random()*BOT_HEADS.length|0]:HEADS[cust.head],
+  name:bot?freeName():myName(),skin:bot?SKINS[Math.random()*SKINS.length|0]:mySkin(),head:bot?BOT_HEADS[Math.random()*BOT_HEADS.length|0]:myHead(),
   skill:rnd(.72,.97),think:rnd(0,.15),goalA:a,mode:'roam',modeT:0,prey:null,boostAcc:0,deadT:0};
+ if(bot&&Math.random()<.4){const ch=CHARS[Math.random()*CHARS.length|0];s.skin=ch.skin;s.head=ch.head}
  const n=segN(s),sp=rad(s)*.5;for(let i=0;i<n;i++)s.segs.push({x:x-Math.cos(a)*sp*i,y:y-Math.sin(a)*sp*i});return s}
 function botScore(fresh){if(fresh)return Math.floor(rnd(10,70));const r=Math.random();return Math.floor(r<.55?rnd(10,90):r<.85?rnd(90,320):rnd(320,760))}
 function newWorld(){snakes=[];foods=[];for(let i=0;i<BOTS;i++)snakes.push(makeSnake(true,botScore(false)));
@@ -418,7 +422,7 @@ function paintHead(g,col,head){
  const line=(x1,y1,x2,y2,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
  const both=f=>{f(-1);f(1)},clip=f=>{g.save();g.beginPath();g.arc(0,0,1,0,TAU);g.clip();f();g.restore()};
  const dark=mix(col,0,.25),lite=mix(col,1,.55),K='#14202b',PK='#ffb3c7',BEAK='#ff9a1f';
- let base=col,eyes=true;
+ let base=col,eyes=true,ball0=true;
  // ---- behind the head
  switch(head){
   case'cat':case'tiger':both(d=>{tri(.25,d*.72,-.62,d*.6,-.3,d*1.38,dark);tri(.05,d*.8,-.42,d*.74,-.27,d*1.16,PK)});break;
@@ -434,8 +438,17 @@ function paintHead(g,col,head){
   case'unicorn':both(d=>tri(.02,d*.75,-.45,d*.66,-.3,d*1.18,lite));circ(-.98,0,.3,'#ff7ad9');circ(-.82,.42,.26,'#b46bff');circ(-.82,-.42,.26,'#3fa7ff');break;
   case'robot':line(-.6,0,-1.3,0,.1,'#8b95a1');circ(-1.36,0,.17,'#ff4d4d');both(d=>circ(0,d*1.02,.17,'#9aa4b0'));break;
   case'bee':both(d=>{line(.6,d*.3,1.35,d*.55,.08,K);circ(1.38,d*.56,.12,K)});break;
-  case'monster':both(d=>tri(-.05,d*.72,-.5,d*.6,-.45,d*1.32,'#fff1c9'));break}
- g.drawImage(ball(base),-1,-1,2,2);
+  case'monster':both(d=>tri(-.05,d*.72,-.5,d*.6,-.45,d*1.32,'#fff1c9'));break;
+  case'barongsai':base='#e0262b';for(let i=0;i<14;i++){const a=i/14*TAU;circ(Math.cos(a)*1.02-.05,Math.sin(a)*1.02,.3,'#fff')}
+   both(d=>{circ(-.4,d*1.08,.32,'#ffd21f');circ(-.4,d*1.08,.15,'#e0262b')});break;
+  case'rocket':ball0=false;eyes=false;both(d=>tri(-.95,d*.5,-.15,d*.8,-1.4,d*1.3,'#e0262b'));
+   ell(0,0,1.1,.84,0,'#f2f4f8');ell(-.05,.34,1.0,.42,0,'rgba(20,40,70,.1)');
+   g.fillStyle='#e0262b';g.beginPath();g.moveTo(.55,-.76);g.quadraticCurveTo(1.5,-.5,1.75,0);g.quadraticCurveTo(1.5,.5,.55,.76);g.closePath();g.fill();
+   g.fillRect(-.98,-.6,.16,1.2);circ(0,0,.44,'#8a96a3');circ(0,0,.34,'#5cc8ff');circ(-.09,-.11,.1,'rgba(255,255,255,.75)');break;
+  case'fire':ball0=false;eyes=false;{const gr=g.createRadialGradient(.25,0,.1,0,0,1.25);gr.addColorStop(0,'#fff7c2');gr.addColorStop(.45,'#ffc21f');gr.addColorStop(1,'#ff4d1f');
+   g.fillStyle=gr;g.beginPath();g.arc(.1,0,1.05,-2.1,2.1);g.quadraticCurveTo(-1.1,.5,-1.75,.1);g.quadraticCurveTo(-1.1,0,-1.6,-.45);g.quadraticCurveTo(-1,-.5,-.43,-.9);g.closePath();g.fill();
+   both(d=>{ell(.42,d*.44,.32,.2,d*.45,'#fffbe0');ell(.48,d*.44,.14,.1,d*.45,'#8a2f00')})}break}
+ if(ball0)g.drawImage(ball(base),-1,-1,2,2);
  // ---- on the head
  switch(head){
   case'cat':circ(.93,0,.1,'#ff7a9c');both(d=>{line(.78,d*.22,1.12,d*.7,.035,'rgba(20,32,43,.5)');line(.7,d*.32,.9,d*.92,.035,'rgba(20,32,43,.5)')});break;
@@ -447,12 +460,15 @@ function paintHead(g,col,head){
   case'fox':clip(()=>both(d=>ell(.62,d*.78,.5,.34,d*-.5,'#fff')));circ(.95,0,.12,K);break;
   case'frog':eyes=false;both(d=>{circ(.27,d*.66,.34,'#fff');circ(.38,d*.66,.19,K);circ(.44,d*.6,.06,'#fff');circ(.9,d*.14,.05,K)});break;
   case'penguin':clip(()=>ell(.42,0,.66,.74,0,'#fff'));break;
-  case'dragon':eyes=false;tri(-.95,0,-.58,-.15,-.58,.15,dark);tri(-.52,0,-.15,-.15,-.15,.15,dark);
+  case'dragon':eyes=false;tri(-.95,0,-.58,-.15,-.58,.15,dark);tri(-.52,0,-.15,-.15,-.15,.15,dark);ell(.74,0,.4,.46,0,lite);both(d=>line(.95,d*.34,1.55,d*.8,.07,'#ffd21f'));
    both(d=>{circ(.38,d*.46,.32,'#ffe14d');ell(.42,d*.46,.22,.075,0,K);circ(.92,d*.16,.055,K)});break;
-  case'unicorn':tri(.3,-.17,.3,.17,1.32,0,'#ffd21f');line(.55,-.11,.55,.11,.045,'#c98a00');line(.8,-.075,.8,.075,.045,'#c98a00');break;
+  case'unicorn':tri(.25,-.2,.25,.2,1.5,0,'#ffd21f');line(.5,-.14,.5,.14,.05,'#c98a00');line(.75,-.1,.75,.1,.05,'#c98a00');line(1,-.06,1,.06,.05,'#c98a00');both(d=>circ(.7,d*.62,.13,'rgba(255,122,170,.55)'));break;
   case'robot':eyes=false;both(d=>{g.fillStyle='#0b2530';g.fillRect(.14,d*.46-.3,.54,.6);g.fillStyle='#3ff5ff';g.fillRect(.24,d*.46-.19,.34,.38)});line(.9,-.2,.9,.2,.06,'rgba(20,32,43,.6)');break;
   case'bee':clip(()=>{g.fillStyle=K;g.fillRect(-.8,-1,.28,2);g.fillRect(-.3,-1,.22,2)});break;
   case'monster':eyes=false;circ(.36,0,.52,'#fff');circ(.5,0,.27,K);circ(.59,-.09,.08,'#fff');both(d=>tri(.95,d*.3,.8,d*.16,.82,d*.42,'#fff'));break;
+  case'barongsai':eyes=false;tri(-.7,-.16,-.7,.16,-.28,0,'#ffd21f');circ(-.08,0,.24,'#ffd21f');circ(-.08,0,.14,'#fff');
+   both(d=>{circ(.42,d*.5,.4,'#ffd21f');circ(.42,d*.5,.32,'#fff');circ(.54,d*.5,.18,K);circ(.6,d*.44,.06,'#fff');ell(.05,d*.62,.13,.34,d*.5,'#fff');circ(1,d*.34,.17,'#fff')});
+   circ(.9,0,.2,'#ffd21f');circ(.96,0,.1,'#39b54a');break;
   case'shades':eyes=false;g.fillStyle=K;g.fillRect(.3,-.5,.16,1);both(d=>{circ(.4,d*.46,.36,K);circ(.5,d*.36,.09,'rgba(255,255,255,.7)')});break}
  if(eyes)both(d=>{circ(.38,d*.46,.34,'#fff');circ(.5,d*.46,.19,K);circ(.56,d*.4,.06,'#fff')});
  if(head==='crown'){g.fillStyle='#ffd21f';g.strokeStyle='#c98a00';g.lineWidth=.06;g.beginPath();
@@ -460,6 +476,52 @@ function paintHead(g,col,head){
   circ(-.2,0,.08,'#ff4d6d');circ(-.2,.3,.06,'#3fa7ff');circ(-.2,-.3,.06,'#3fa7ff')}
  else if(head==='peci'){ell(-.48,0,.5,.74,0,'#15151b');ell(-.5,0,.36,.58,0,'#2b2b36');g.strokeStyle='#ffd21f';g.lineWidth=.06;g.beginPath();g.ellipse(-.48,0,.44,.67,0,0,TAU);g.stroke();ell(-.6,-.18,.1,.2,0,'rgba(255,255,255,.16)')}
  else if(head==='bow'){tri(-.3,.62,-.75,.3,-.8,.95,'#ff5fa2');tri(-.3,.62,.12,.42,.02,1.02,'#ff5fa2');circ(-.3,.62,.15,'#ff8fc0')}}
+/* themed body pieces (scales, fur, flames...): painted once per colour, facing +x, 1 unit = body radius */
+let segSprites={};
+function segSprite(st,col,c2){const k=st+col+c2;let s=segSprites[k];if(s)return s;s=document.createElement('canvas');s.width=s.height=96;
+ const g=s.getContext('2d');g.translate(48,48);g.scale(32,32);
+ const circ=(cx,cy,r,f)=>{g.fillStyle=f;g.beginPath();g.arc(cx,cy,r,0,TAU);g.fill()};
+ const poly=(f,...q)=>{g.fillStyle=f;g.beginPath();g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1]);g.closePath();g.fill()};
+ const clip=f=>{g.save();g.beginPath();g.arc(0,0,1,0,TAU);g.clip();f();g.restore()};
+ const dark=mix(col,0,.3),K='#14202b';
+ if(st==='scale'){for(const d of[-1,1])poly(c2,.25,d*.9,-.4,d*.86,-.3,d*1.4);
+  g.drawImage(ball(col),-1,-1,2,2);g.strokeStyle=dark;g.lineWidth=.09;g.lineCap='round';
+  for(const[x,y]of[[.55,-.5],[.55,.5],[-.05,0],[-.55,-.55],[-.55,.55]]){g.beginPath();g.arc(x+.3,y,.42,Math.PI*.62,Math.PI*1.38);g.stroke()}
+  poly(c2,.42,0,0,-.2,-.5,0,0,.2)}
+ else if(st==='fur'){for(let i=0;i<12;i++){const a=i/12*TAU;circ(Math.cos(a)*.84,Math.sin(a)*.84,.3,i%2?col:mix(col,0,.1))}
+  g.drawImage(ball(col),-1,-1,2,2);if(c2){g.fillStyle=c2;g.beginPath();g.ellipse(0,0,.62,.27,0,0,TAU);g.fill()}}
+ else if(st==='flame'){const gr=g.createRadialGradient(.2,0,.05,0,0,1.2);gr.addColorStop(0,mix(col,1,.75));gr.addColorStop(.5,col);gr.addColorStop(1,mix(col,0,.12));
+  g.fillStyle=gr;g.beginPath();g.arc(.1,0,.95,-2,2);g.quadraticCurveTo(-.9,.45,-1.45,.05);g.quadraticCurveTo(-.9,-.1,-1.3,-.45);g.quadraticCurveTo(-.8,-.5,-.3,-.86);g.closePath();g.fill()}
+ else if(st==='metal'){g.drawImage(ball(col),-1,-1,2,2);clip(()=>{g.fillStyle='rgba(20,32,43,.35)';g.fillRect(-.14,-1,.28,2);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(-.2,-1,.06,2)});
+  for(const d of[-1,1])circ(.48,d*.5,.09,'rgba(20,32,43,.55)')}
+ else if(st==='fringe'){for(const x of[-.55,0,.55])for(const d of[-1,1])circ(x,d*.9,.24,'#fff');
+  g.drawImage(ball(col),-1,-1,2,2);for(const y of[-.62,-.31,0,.31,.62]){circ(-.5+y*y*.35,y,.2,c2);circ(-.5+y*y*.35,y,.09,col)}
+  poly(c2,.55,0,.28,-.2,0,0,.28,.2)}
+ else if(st==='stripe'){g.drawImage(ball(col),-1,-1,2,2);clip(()=>{for(const d of[-1,1]){poly(K,.3,d,-.05,d,.1,d*.3);poly(K,-.3,d,-.6,d,-.48,d*.42)}})}
+ return segSprites[k]=s}
+/* ready-made characters: a body style plus a matching head */
+const CHARS=[
+ {k:'dragon',head:'dragon',skin:{c:['#2bb24c','#239a41'],n:1,seg:'scale',c2:'#ffd23f'}},
+ {k:'unicorn',head:'unicorn',skin:{c:['#ffffff'],n:1,seg:'fur',c2:['#ff7ad9','#b46bff','#3fa7ff','#4cd964','#ffe14d','#ff9a3c']}},
+ {k:'rocket',head:'rocket',skin:{c:['#fff3a0','#ffd23f','#ff9a3c','#ff5a3c','#b9c0cb','#dfe4ea'],n:1,seg:'flame',grad:true}},
+ {k:'barongsai',head:'barongsai',skin:{c:['#e0262b'],n:1,seg:'fringe',c2:'#ffd21f'}},
+ {k:'fire',head:'fire',skin:{c:['#ffd23f','#ff9a3c','#ff5a3c'],n:2,seg:'flame'}},
+ {k:'ice',head:'dragon',skin:{c:['#6cc4ff','#4aa3f0'],n:1,seg:'scale',c2:'#e8f7ff'}},
+ {k:'tiger',head:'tiger',skin:{c:['#ff9a3c'],n:1,seg:'stripe'}},
+ {k:'lion',head:'lion',skin:{c:['#ffb347'],n:1,seg:'fur',c2:''}},
+ {k:'panda',head:'panda',skin:{c:['#ffffff','#ffffff','#2a2d35'],n:2,seg:'fur',c2:''}},
+ {k:'bunny',head:'bunny',skin:{c:['#ffffff','#ffe3ee'],n:2,seg:'fur',c2:''}},
+ {k:'robot',head:'robot',skin:{c:['#cfd8e3','#aab4c0'],n:2,seg:'metal'}},
+ {k:'bee',head:'bee',skin:{c:['#ffd400','#2a2d35'],n:2}}];
+/* one body, used by the game and the previews */
+function drawBody(g,sg,r,sk,x0,y0,x1,y1){const n=sg.length,L=sk.c.length,m=r*1.6;
+ const scl=i=>sk.grad?1-.6*i/n:sk.seg&&n-i<9?.5+.5*(n-i)/9:1;
+ for(let i=n-1;i>=0;i--){const p=sg[i];if(p.x<x0-m||p.x>x1+m||p.y<y0-m||p.y>y1+m)continue;const rr=r*scl(i);g.drawImage(shadow,p.x-rr+r*.12,p.y-rr+r*.28,rr*2,rr*2)}
+ for(let i=n-1;i>=1;i--){const p=sg[i];if(p.x<x0-m||p.x>x1+m||p.y<y0-m||p.y>y1+m)continue;const rr=r*scl(i);
+  const col=sk.c[sk.grad?Math.min(L-1,i*L/n|0):(i/sk.n|0)%L];
+  if(!sk.seg){g.drawImage(ball(col),p.x-rr,p.y-rr,rr*2,rr*2);continue}
+  const q=sg[i-1],c2=sk.c2?(Array.isArray(sk.c2)?sk.c2[(i>>1)%sk.c2.length]:sk.c2):'',w=rr*3;
+  g.save();g.translate(p.x,p.y);g.rotate(Math.atan2(q.y-p.y,q.x-p.x));g.drawImage(segSprite(sk.seg,col,c2),-w/2,-w/2,w,w);g.restore()}}
 let headSprites={};
 const HS=192,HU=40;                                   // sprite size and pixels per unit (covers ±2.4 units for ears and horns)
 function headSprite(head,col){const k=head+col;let s=headSprites[k];if(s)return s;s=document.createElement('canvas');s.width=s.height=HS;
@@ -468,10 +530,7 @@ function drawHead(g,x,y,a,hr,col,head){const w=HS/HU*hr;g.save();g.translate(x,y
 function drawSnake(s,vx0,vy0,vx1,vy1){const r=rad(s),sg=s.segs,sk=s.skin,m=r+8;
  if(s.bx1<vx0-m||s.bx0>vx1+m||s.by1<vy0-m||s.by0>vy1+m)return;
  const blink=s.age<2&&Math.floor(s.age*8)%2===0;if(blink)ctx.globalAlpha=.55;
- const d=r*2;
- for(let i=sg.length-1;i>=0;i--){const p=sg[i];if(p.x<vx0-m||p.x>vx1+m||p.y<vy0-m||p.y>vy1+m)continue;ctx.drawImage(shadow,p.x-r+r*.12,p.y-r+r*.28,d,d)}
- for(let i=sg.length-1;i>=1;i--){const p=sg[i];if(p.x<vx0-m||p.x>vx1+m||p.y<vy0-m||p.y>vy1+m)continue;
-  ctx.drawImage(ball(sk.c[(i/sk.n|0)%sk.c.length]),p.x-r,p.y-r,d,d)}
+ drawBody(ctx,sg,r,sk,vx0,vy0,vx1,vy1);
  const hr=r*1.12;drawHead(ctx,s.x,s.y,s.a,hr,sk.c[0],s.head);
  ctx.globalAlpha=1;
  // name (+ crown for the leader)
@@ -531,25 +590,27 @@ function showOver(){state='over';const p=player,sc=Math.floor(p.score);
  hud(false);$('over').classList.add('on');speak('Alhamdulillah')}
 /* personalisation pickers on the start card */
 function drawPreview(){const c=$('pv'),g=c.getContext('2d'),sk=mySkin();g.clearRect(0,0,c.width,c.height);
- for(let i=15;i>=1;i--){const x=400-i*23,y=84+Math.sin(i*.55)*20;g.drawImage(shadow,x-30+4,y-30+9,60,60)}
- for(let i=15;i>=1;i--){const x=400-i*23,y=84+Math.sin(i*.55)*20;g.drawImage(ball(sk.c[(i/sk.n|0)%sk.c.length]),x-30,y-30,60,60)}
- drawHead(g,400,84,0,34,sk.c[0],HEADS[cust.head])}
-function buildPickers(){const bp=$('bodyP'),hp=$('headP');bp.innerHTML='';hp.innerHTML='';
+ const pts=[];for(let i=0;i<=15;i++)pts.push({x:400-i*23,y:84+Math.sin(i*.55)*20});pts[0].y=84;
+ drawBody(g,pts,30,sk,-1e9,-1e9,1e9,1e9);drawHead(g,400,84,0,34,sk.c[0],myHead())}
+function buildPickers(){const bp=$('bodyP'),hp=$('headP'),cp=$('charP');bp.innerHTML='';hp.innerHTML='';cp.innerHTML='';
+ CHARS.forEach((ch,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=176;c.height=80;const g=c.getContext('2d');
+  const pts=[];for(let k=0;k<=6;k++)pts.push({x:128-k*17,y:40+Math.sin(k*.9)*5});pts[0].y=40;drawBody(g,pts,19,ch.skin,-1e9,-1e9,1e9,1e9);drawHead(g,128,40,0,21,ch.skin.c[0],ch.head);
+  b.appendChild(c);b.setAttribute('aria-label',ch.k);if(i===cust.char)b.className='on';b.onclick=()=>{cust.char=i;saveCust();buildPickers()};cp.appendChild(b)});
  BODIES.forEach((sk,i)=>{const b=document.createElement('button');const n=sk.c.length;
   b.style.background='linear-gradient(90deg,'+sk.c.map((c,k)=>c+' '+(k/n*100)+'%,'+c+' '+((k+1)/n*100)+'%').join(',')+')';
-  if(i===cust.body)b.className='on';b.onclick=()=>{cust.body=i;saveCust();buildPickers()};bp.appendChild(b)});
+  if(cust.char<0&&i===cust.body)b.className='on';b.onclick=()=>{cust.char=-1;cust.body=i;saveCust();buildPickers()};bp.appendChild(b)});
  HEADS.forEach((h,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=c.height=76;
   drawHead(c.getContext('2d'),38,42,-Math.PI/2,15,mySkin().c[0],h);b.appendChild(c);b.setAttribute('aria-label',h);
-  if(i===cust.head)b.className='on';b.onclick=()=>{cust.head=i;saveCust();buildPickers()};hp.appendChild(b)});
- const mr=$('mixR');mr.classList.toggle('on',cust.body<0);$('mixA').value=cust.c1;$('mixB').value=cust.c2;
- mr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',cust.body<0&&+b.dataset.n===cust.n));
+  if(cust.char<0&&i===cust.head)b.className='on';b.onclick=()=>{cust.char=-1;cust.head=i;saveCust();buildPickers()};hp.appendChild(b)});
+ const mr=$('mixR');mr.classList.toggle('on',cust.char<0&&cust.body<0);$('mixA').value=cust.c1;$('mixB').value=cust.c2;
+ mr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',cust.char<0&&cust.body<0&&+b.dataset.n===cust.n));
  drawPreview()}
 let mixT=0;
 function mixSet(){const a=$('mixA').value,b=$('mixB').value;for(const k of[cust.c1,cust.c2])if(k!==a&&k!==b)delete sprites[k];   // keep the sprite cache small
- headSprites={};cust.c1=a;cust.c2=b;cust.body=-1;saveCust();drawPreview();clearTimeout(mixT);mixT=setTimeout(buildPickers,250)}
+ headSprites={};cust.c1=a;cust.c2=b;cust.char=-1;cust.body=-1;saveCust();drawPreview();clearTimeout(mixT);mixT=setTimeout(buildPickers,250)}
 $('mixA').oninput=$('mixB').oninput=mixSet;
-$('mixR').querySelectorAll('button').forEach(b=>b.onclick=()=>{cust.n=+b.dataset.n;cust.body=-1;saveCust();buildPickers()});
-const tab=h=>{$('secB').hidden=h;$('secH').hidden=!h;$('tabB').classList.toggle('on',!h);$('tabH').classList.toggle('on',h)};$('tabB').onclick=()=>tab(false);$('tabH').onclick=()=>tab(true);
+$('mixR').querySelectorAll('button').forEach(b=>b.onclick=()=>{cust.n=+b.dataset.n;cust.char=-1;cust.body=-1;saveCust();buildPickers()});
+const tab=k=>{for(const q of'CBH'){$('sec'+q).hidden=q!==k;$('tab'+q).classList.toggle('on',q===k)}};for(const q of'CBH')$('tab'+q).onclick=()=>tab(q);
 $('nameI').value=cust.name;$('nameI').oninput=e=>{cust.name=e.target.value.slice(0,12);saveCust()};
 $('custB').onclick=()=>{$('over').classList.remove('on');$('start').classList.add('on');state='menu'};
 buildPickers();
