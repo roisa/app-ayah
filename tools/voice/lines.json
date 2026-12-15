@@ -7630,5 +7630,77 @@
 "lang": "id",
 "text": "Hawa",
 "when": "choosing a pin"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Baby Mo's turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Baby Ais's turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Adam's turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Hawa's turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Your turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "en",
+"text": "Computer's turn",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliran Baby Mo",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliran Baby Ais",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliran Adam",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliran Hawa",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliranmu",
+"when": "announcing whose turn it is to tap the dice"
+},
+{
+"game": "SnakesAndLadders",
+"lang": "id",
+"text": "Giliran komputer",
+"when": "announcing whose turn it is to tap the dice"
 }
 ]

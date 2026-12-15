@@ -10,6 +10,16 @@
   "batch": 4
  },
  {
+  "id": "mo-5a192cb3",
+  "key": "en|adam's turn",
+  "lang": "en",
+  "text": "Adam's turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
   "id": "mo-fc1d6867",
   "key": "en|alhamdulillah, yeay",
   "lang": "en",
@@ -18,6 +28,36 @@
    "SnakesAndLadders"
   ],
   "batch": 1
+ },
+ {
+  "id": "mo-da99cd4a",
+  "key": "en|baby ais's turn",
+  "lang": "en",
+  "text": "Baby Ais's turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-cef10851",
+  "key": "en|baby mo's turn",
+  "lang": "en",
+  "text": "Baby Mo's turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-30b73ff1",
+  "key": "en|computer's turn",
+  "lang": "en",
+  "text": "Computer's turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
  },
  {
   "id": "mo-b4608cf3",
@@ -48,6 +88,16 @@
    "SnakesAndLadders"
   ],
   "batch": 4
+ },
+ {
+  "id": "mo-081a32a5",
+  "key": "en|hawa's turn",
+  "lang": "en",
+  "text": "Hawa's turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
  },
  {
   "id": "mo-2c61a3ba",
@@ -100,6 +150,16 @@
   "batch": 1
  },
  {
+  "id": "mo-a9a0ca63",
+  "key": "en|your turn",
+  "lang": "en",
+  "text": "Your turn",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
   "id": "mo-79857375",
   "key": "id|adam",
   "lang": "id",
@@ -148,6 +208,66 @@
    "SnakesAndLadders"
   ],
   "batch": 1
+ },
+ {
+  "id": "mo-31ef5ef9",
+  "key": "id|giliran adam",
+  "lang": "id",
+  "text": "Giliran Adam",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-078fe987",
+  "key": "id|giliran baby ais",
+  "lang": "id",
+  "text": "Giliran Baby Ais",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-83bc3a5b",
+  "key": "id|giliran baby mo",
+  "lang": "id",
+  "text": "Giliran Baby Mo",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-ffb43c77",
+  "key": "id|giliran hawa",
+  "lang": "id",
+  "text": "Giliran Hawa",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-5f957c6d",
+  "key": "id|giliran komputer",
+  "lang": "id",
+  "text": "Giliran komputer",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
+ },
+ {
+  "id": "mo-5402f947",
+  "key": "id|giliranmu",
+  "lang": "id",
+  "text": "Giliranmu",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 5
  },
  {
   "id": "mo-8b965600",
