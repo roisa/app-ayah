@@ -12,7 +12,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const TXT={
 en:{tag:'Play Games the Islamic Way',legal:'No ads · No data collected · Works offline',inst:'Add to Home Screen',
  bismS:'Say Bismillah before we play',bismB:'Bismillah!',sayBism:'Bismillah',
- I:{piano:'Piano',xylo:'Xylophone',glock:'Glockenspiel',guitar:'Guitar',drums:'Drums',daff:'Daff',angklung:'Angklung',suling:'Flute',balloons:'Music Balloons'},
+ I:{piano:'Piano',xylo:'Xylophone',glock:'Glockenspiel',guitar:'Guitar',ukulele:'Ukulele',violin:'Violin',sax:'Saxophone',drums:'Drums',daff:'Daff',angklung:'Angklung',suling:'Flute',balloons:'Music Balloons'},
  songsT:'Songs',songsS:'Tap the one that shines and play the song!',free:'Free play',notesN:'{n} notes',
  alh:'Alhamdulillah!',sayAlh:'Alhamdulillah!',winSub:'You played “{s}”. MasyaAllah!',dyk:'Did you know?',again:'Again',more:'More songs',
  listenTip:'Listen to the song, then play it!',balTip:'Pop the balloons to play a song!',songDone:'MasyaAllah! You played “{s}”',
@@ -26,7 +26,7 @@ en:{tag:'Play Games the Islamic Way',legal:'No ads · No data collected · Works
  iosA:'Tap the Share button in Safari',iosB:'Choose “Add to Home Screen”',iosC:'Tap “Add”, then open Baby Mo Music from your Home Screen',anA:'Tap the menu button of your browser',anB:'Choose “Add to Home screen” or “Install app”',anC:'Confirm, then open Baby Mo Music from your Home Screen',instOk:'Baby Mo Music is on your Home Screen!'},
 id:{tag:'Bermain dengan Cara Islami',legal:'Tanpa iklan · Tanpa pengumpulan data · Bisa offline',inst:'Tambah ke Layar Utama',
  bismS:'Ucapkan Bismillah sebelum bermain',bismB:'Bismillah!',sayBism:'Bismillah',
- I:{piano:'Piano',xylo:'Xilofon',glock:'Glokenspil',guitar:'Gitar',drums:'Drum',daff:'Rebana',angklung:'Angklung',suling:'Suling',balloons:'Balon Musik'},
+ I:{piano:'Piano',xylo:'Xilofon',glock:'Glokenspil',guitar:'Gitar',ukulele:'Ukulele',violin:'Biola',sax:'Saksofon',drums:'Drum',daff:'Rebana',angklung:'Angklung',suling:'Suling',balloons:'Balon Musik'},
  songsT:'Lagu',songsS:'Ketuk yang bersinar dan mainkan lagunya!',free:'Main bebas',notesN:'{n} nada',
  alh:'Alhamdulillah!',sayAlh:'Alhamdulillah!',winSub:'Kamu sudah memainkan “{s}”. MasyaAllah!',dyk:'Tahukah kamu?',again:'Lagi',more:'Lagu lain',
  listenTip:'Dengarkan lagunya, lalu mainkan!',balTip:'Letuskan balonnya untuk memainkan lagu!',songDone:'MasyaAllah! Kamu memainkan “{s}”',
@@ -87,6 +87,9 @@ const SND={
      part(tt,f,a,.16,b,'sine',.003);part(tt,f*2,a*.55,.13,b,'sine',.003);part(tt,f*3.02,a*.12,.06,b,'triangle',.002);nz(tt,.012,a*.22,'bandpass',f*4,2,b)}},
  glock(m){const f=mf(m),t0=now(),b=bus(.3,.3),r=Math.min(2.6,1.5*Math.sqrt(1047/f)+.5);
    part(t0,f,1,r,b,'sine',.001);part(t0,f*2.756,.3,r*.25,b,'sine',.001);part(t0,f*5.404,.12,r*.1,b,'sine',.001);part(t0,f*8.933,.05,.07,b,'sine',.001);nz(t0,.012,.2,'highpass',6000,.7,b)},
+ sax(m){return held(m,{vol:.3,att:.05,rel:.12,vib:.006,oscs:[['sawtooth',1,.5],['square',1.0025,.22],['sine',1,.25]],lp:[700,2600,1.4],peaks:[[1100,6,1.2],[2400,3,1.5]],breath:[2,.05]})},
+ violin(m){return held(m,{vol:.26,att:.11,rel:.2,vib:.0055,vibDelay:.22,oscs:[['sawtooth',1,.45],['sawtooth',1.0035,.35],['triangle',2,.08]],lp:[2200,3800,.8],peaks:[[460,4,1.4],[2900,5,1.3]],breath:[3.5,.025]})},
+ uke(m){const a=AC,src=a.createBufferSource(),lp=a.createBiquadFilter(),hp=a.createBiquadFilter(),b=bus(.55,.22);src.buffer=ksBuf(m);src.playbackRate.value=1;lp.type='lowpass';lp.frequency.value=5200;hp.type='highpass';hp.frequency.value=160;src.connect(hp);hp.connect(lp);lp.connect(b);src.start(now())},
  kalimba(m,vol){const f=mf(m),t0=now(),b=bus(.38*(vol||1),.3);part(t0,f,1,1.3,b,'sine',.002);part(t0,f*2,.12,.4,b);part(t0,f*5.9,.15,.12,b,'sine',.001);nz(t0,.01,.15,'highpass',2500,.8,b)},
  suling(m){const f=mf(m),t0=now(),b=bus(.34,.35),g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(1,t0+.07);g.connect(b);
    const lfo=AC.createOscillator(),ld=AC.createGain();lfo.frequency.value=5.3;ld.gain.setValueAtTime(0,t0);ld.gain.linearRampToValueAtTime(f*.007,t0+.45);lfo.connect(ld);
@@ -115,6 +118,15 @@ const SND={
 /* every sound first makes sure the audio is switched on */
 for(const k in SND){const f=SND[k];SND[k]=(...a)=>ac()?f(...a):null}
 function jingle(t0,amp){const b=bus(amp,.15);for(let i=0;i<8;i++){const tt=t0+.003+i*.011+Math.random()*.008;nz(tt,.08+Math.random()*.05,.5*(1-i/10),'bandpass',6200+Math.random()*3200,5,b);part(tt,7000+Math.random()*2500,.04,.07,b)}}
+/* a held note (saxophone, violin): starts when the finger goes down, stops when it lifts */
+function held(m,o){const f=mf(m),t0=now(),b=bus(o.vol,.3),g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(1,t0+o.att);g.gain.linearRampToValueAtTime(.85,t0+o.att+.15);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(o.lp[0],t0);lp.frequency.linearRampToValueAtTime(o.lp[1],t0+o.att+.04);lp.Q.value=o.lp[2];
+  let last=lp;o.peaks.forEach(([fr,gn,q])=>{const pk=AC.createBiquadFilter();pk.type='peaking';pk.frequency.value=fr;pk.gain.value=gn;pk.Q.value=q;last.connect(pk);last=pk});last.connect(g);g.connect(b);
+  const lfo=AC.createOscillator(),ld=AC.createGain();lfo.frequency.value=5.4;ld.gain.setValueAtTime(0,t0);ld.gain.setValueAtTime(0,t0+(o.vibDelay||.3));ld.gain.linearRampToValueAtTime(f*o.vib,t0+(o.vibDelay||.3)+.35);lfo.connect(ld);
+  const oss=o.oscs.map(([ty,r,a])=>{const x=AC.createOscillator(),xg=AC.createGain();x.type=ty;x.frequency.value=f*r;ld.connect(x.frequency);xg.gain.value=a;x.connect(xg);xg.connect(lp);x.start(t0);return x});
+  const s=AC.createBufferSource(),bf=AC.createBiquadFilter(),ng=AC.createGain();s.buffer=noiseBuf;s.loop=true;bf.type='bandpass';bf.frequency.value=Math.min(8000,f*o.breath[0]);bf.Q.value=1;ng.gain.setValueAtTime(o.breath[1]*3,t0);ng.gain.exponentialRampToValueAtTime(o.breath[1],t0+.15);s.connect(bf);bf.connect(ng);ng.connect(g);s.start(t0);lfo.start(t0);
+  let done=false;return{stop(){if(done)return;done=true;const t1=Math.max(AC.currentTime,t0+.2);g.gain.cancelScheduledValues(t1);g.gain.setValueAtTime(.85,t1);g.gain.linearRampToValueAtTime(0,t1+o.rel);
+    [...oss,s,lfo].forEach(x=>{try{x.stop(t1+o.rel+.05)}catch(e){}})}}}
 /* plucked string (Karplus-Strong), made once per note */
 const KS={};
 function ksBuf(m){if(KS[m])return KS[m];const sr=AC.sampleRate,f=mf(m),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*Math.min(3.2,1.4+1.8*Math.sqrt(196/f))),buf=AC.createBuffer(1,len,sr),d=buf.getChannelData(0);
@@ -153,12 +165,12 @@ function box(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'
 /* every instrument is laid out sideways (landscape); in portrait the whole instrument turns a quarter turn */
 /* land: a landscape-only instrument (piano, xylophone, glockenspiel). In portrait it lies sideways as a whole,
    numbers included, so it reads right when the phone is turned. Other instruments keep their numbers upright. */
-function canon(st,W,H,ccw,land){const port=H>W*1.05,L=port?H:W,S=port?W:H,el=mk('div','inst'+(port?' port':'')+(land?' land':''),st);box(el,(W-L)/2,(H-S)/2,L,S);if(port)el.style.transform=`rotate(${ccw?-90:90}deg)`;return{el,L,S,port}}
+function canon(st,W,H,ccw,land){const port=H>W*1.05,L=port?H:W,S=port?W:H,el=mk('div','inst'+(port?' port':'')+(port&&ccw?' ccw':'')+(land?' land':''),st);box(el,(W-L)/2,(H-S)/2,L,S);if(port)el.style.transform=`rotate(${ccw?-90:90}deg)`;return{el,L,S,port}}
 const noteSvg=c=>`<svg viewBox="0 0 40 40"><path d="M15 7 L33 3 L33 26 A6.5 5 0 1 1 28 21.5 L28 11 L20 12.8 L20 30 A6.5 5 0 1 1 15 25.5 Z" fill="${c}" stroke="${OUT}" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
 
 /* icons for the home tiles and the title chip */
 /* instrument pictures: art/t-<instrument>.webp */
-const tileImg=k=>`<img src="art/t-${k}.webp" alt="" draggable="false">`;
+const tileImg=k=>INST[k]&&INST[k].icon?INST[k].icon:`<img src="art/t-${k}.webp" alt="" draggable="false">`;
 /* =================================================================
    Instruments
    ================================================================= */
@@ -189,21 +201,13 @@ const INST={
      const rv=bw*.2;rails.forEach(y=>{const r=mk('span','rv',b);r.style.top=(y-top-rv/2-3)+'px'})})},
   hit(el){SND.glock(+el.dataset.m)}},
  guitar:{c:['#ffb36b','#ff6a00'],glide:true,
-  build(st,W,H){const port=H>W*1.05;let cb,cols,rows,ar;
-   const n=chordList().length+1;
-   if(port){cols=allCh?(W>=8*38+42?8:6):n;rows=Math.ceil(n/cols);cb=Math.min(58,(W-(cols-1)*6)/cols);const ph=rows*cb+(rows-1)*8+12;ar=[0,ph,W,H-ph]}
-   else{cols=allCh?4:1;rows=Math.ceil(n/cols);cb=Math.min(58,(H-(rows-1)*8)/rows);const pw=cols*cb+(cols-1)*6+14;ar=[pw,0,W-pw,H]}
-   const pan=box(mk('div','chords',st),0,0,port?W:ar[0]-14,port?ar[1]-12:H);pan.style.gridTemplateColumns=`repeat(${cols},${cb}px)`;pan.style.setProperty('--cb',cb+'px');renderChords(pan);
-   pan.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();const b=e.target.closest('button');if(!b)return;ac();if(b.dataset.more!=null){allCh=!allCh;store.set('allCh',allCh);SND.tap();releaseAll();build();return}chord={r:+b.dataset.r,mn:b.dataset.mn==='1'};renderChords(pan);strumAll()});
-   const area=box(mk('div','',st),ar[0],ar[1],ar[2],ar[3]);area.style.position='absolute';st=area;W=ar[2];H=ar[3];
-   /* art/i-guitar.webp is 1200x538 */
-   const {el,L,S}=canon(st,W,H,true),A=1200/538;let gl=Math.min(L-6,(S-6)*A),gh=gl/A;const g=box(mk('div','gtr',el),(L-gl)/2,(S-gh)/2,gl,gh);
-   g.innerHTML='<img src="art/i-guitar.webp" alt="" draggable="false">';
-   const ys=[.415,.448,.481,.514,.547,.58],th=[3.4,3.1,2.8,2.5,2.2,1.9];
-   ys.forEach((y,k)=>{const top=k===0?0:(y+ys[k-1])/2,bot=k===5?1:(y+ys[k+1])/2,s=mk('div','str',g,'<i></i>');box(s,gl*.135,top*gh,gl*(.775-.135),(bot-top)*gh);
-     s.firstChild.style.top=((y-top)*gh)+'px';s.firstChild.style.setProperty('--th',Math.max(1.5,th[k]*gh/300)+'px');s.dataset.h=1;s.dataset.s=k;s.dataset.c=RAINBOW[chord.r]});
-   ksWarm()},
-  hit(el){const m=chordNotes()[+el.dataset.s];SND.guitar(m);restart(el,'vib',500)}},
+  /* art/i-guitar.webp is 1200x538 */
+  build(st,W,H){stringInst(st,W,H,{art:'<img src="art/i-guitar.webp" alt="" draggable="false">',A:1200/538,ys:[.415,.448,.481,.514,.547,.58],x0:.135,x1:.775,th:[3.4,3.1,2.8,2.5,2.2,1.9]})},
+  hit(el){SND.guitar(chordNotes()[+el.dataset.s]);restart(el,'vib',500)}},
+ ukulele:{c:['#ffe08a','#f5a400'],glide:true,
+  build(st,W,H){stringInst(st,W,H,{art:UKE_SVG,A:1000/420,ys:[.424,.474,.526,.576],x0:.185,x1:.865,th:[2.6,3.2,2.9,2.4],uke:true})},
+  hit(el){SND.uke(ukeNotes()[+el.dataset.s]);restart(el,'vib',450)},
+  icon:`<svg viewBox="0 0 120 120"><g transform="rotate(-40 60 60)" stroke="#4a2c14" stroke-width="4" stroke-linejoin="round"><rect x="58" y="53" width="46" height="14" rx="4" fill="url(#gGtr)"/><rect x="100" y="48" width="14" height="24" rx="5" fill="url(#gNeck)"/><circle cx="32" cy="60" r="21" fill="url(#gNeck)"/><circle cx="54" cy="60" r="15" fill="url(#gNeck)"/><circle cx="47" cy="60" r="7" fill="#3a1e08"/><rect x="20" y="53" width="5" height="14" rx="2" fill="#7a4a1e"/></g></svg>`},
  drums:{c:['#7fd3ff','#2f7bff'],
   build(st,W,H){const {el,L,S}=canon(st,W,H),u=Math.min(L/4.45,S/2.4),cx=L/2,cy=S/2+u*.02;
    [['crash',-1.58,-.6,.5,'cym'],['ride',1.6,-.6,.5,'cym'],['hat',-1.64,.56,.42,'cym'],['tom1',-.5,-.66,.42,'#ff6a00'],['tom2',.5,-.66,.42,'#00aa0c'],['snare',-.74,.55,.45,'#2f7bff'],['kick',.32,.42,.6,'#ff4b4b'],['floor',1.56,.55,.46,'#9b4bf0']]
@@ -231,10 +235,69 @@ const INST={
    SCALE.forEach((d,i)=>{const hx=tl*.22+sp*(i+.5),h=box(mk('div','hole',tb,`<span class="up">${lab(i)}</span>`),hx-dd/2,(th-dd)/2-4,dd,dd);h.dataset.h=1;h.dataset.m=72+d;h.dataset.i=i;h.dataset.c=RAINBOW[i];h.style.setProperty('--k',RAINBOW[i]);h.style.setProperty('--fs',Math.min(30,Math.max(15,dd*.36))+'px')})},
   hit(el){const w=$('.wind');if(w)w.classList.add('on');return SND.suling(+el.dataset.m)},
   up(){if(!PT.size){const w=$('.wind');if(w)w.classList.remove('on')}}},
+ sax:{c:['#fff09a','#e8b100'],melodic:true,glide:true,
+  build(st,W,H){padInst(st,W,H,{svg:SAX_SVG,vw:1000,vh:400,pads:SCALE.map((_,i)=>[205+i*80,206]),d:76,base:60})},
+  hit(el){return SND.sax(+el.dataset.m)},
+  icon:`<svg viewBox="0 0 120 120"><g transform="rotate(-30 60 60)" stroke="#4a2c14" stroke-width="4" stroke-linejoin="round"><path d="M18 52 H84 Q92 52 96 44 L104 26 H116 L104 68 Q100 74 90 74 H18 Q10 74 10 63 Q10 52 18 52Z" fill="url(#gSax)"/><rect x="2" y="58" width="10" height="8" rx="3" fill="#3a2a1a"/>${[0,1,2,3,4].map(i=>`<circle cx="${26+i*14}" cy="63" r="5" fill="${RAINBOW[i*2%8]}" stroke-width="2"/>`).join('')}</g></svg>`},
+ violin:{c:['#f3c39a','#b5561d'],melodic:true,glide:true,
+  build(st,W,H){padInst(st,W,H,{svg:VIOLIN_SVG,vw:1000,vh:360,pads:SCALE.map((_,i)=>[835-i*72,180]),d:66,base:72,ccw:true,bow:true})},
+  hit(el){const b=$('.bow');if(b)b.classList.add('bowing');return SND.violin(+el.dataset.m)},
+  up(){if(!PT.size){const b=$('.bow');if(b)b.classList.remove('bowing')}},
+  icon:`<svg viewBox="0 0 120 120"><g transform="rotate(-40 60 60)" stroke="#4a2c14" stroke-width="4" stroke-linejoin="round"><rect x="62" y="55" width="40" height="10" rx="3" fill="#2b1d14"/><circle cx="108" cy="60" r="7" fill="url(#gViolin)"/><ellipse cx="28" cy="60" rx="18" ry="20" fill="url(#gViolin)"/><ellipse cx="54" cy="60" rx="14" ry="16" fill="url(#gViolin)"/><path d="M20 60 H104" stroke="#eee" stroke-width="1.5"/></g><path d="M20 100 L100 30" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/><path d="M24 104 L104 34" stroke="#fff8ee" stroke-width="2"/></svg>`},
  balloons:{c:['#ff9ad5','#ff4fa0'],
   build(st){bal.list=[];bal.last=0;st.innerHTML=''},
   hit(el){popBalloon(el)}}};
-const ORDER=['piano','xylo','glock','drums','guitar','daff','angklung','suling','balloons'];
+const ORDER=['piano','xylo','glock','drums','guitar','ukulele','violin','sax','daff','angklung','suling','balloons'];
+
+/* string instruments (guitar, ukulele): chord buttons + strings to tap or strum across */
+function stringInst(st,W,H,o){const port=H>W*1.05;let cb,cols,rows,ar;
+  const n=chordList().length+1;
+  if(port){cols=allCh?(W>=8*38+42?8:6):n;rows=Math.ceil(n/cols);cb=Math.min(58,(W-(cols-1)*6)/cols);const ph=rows*cb+(rows-1)*8+12;ar=[0,ph,W,H-ph]}
+  else{cols=allCh?4:1;rows=Math.ceil(n/cols);cb=Math.min(58,(H-(rows-1)*8)/rows);const pw=cols*cb+(cols-1)*6+14;ar=[pw,0,W-pw,H]}
+  const pan=box(mk('div','chords',st),0,0,port?W:ar[0]-14,port?ar[1]-12:H);pan.style.gridTemplateColumns=`repeat(${cols},${cb}px)`;pan.style.setProperty('--cb',cb+'px');renderChords(pan);
+  pan.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();const b=e.target.closest('button');if(!b)return;ac();if(b.dataset.more!=null){allCh=!allCh;store.set('allCh',allCh);SND.tap();releaseAll();build();return}chord={r:+b.dataset.r,mn:b.dataset.mn==='1'};renderChords(pan);strumAll()});
+  const area=box(mk('div','',st),ar[0],ar[1],ar[2],ar[3]);area.style.position='absolute';
+  const {el,L,S}=canon(area,ar[2],ar[3],true),A=o.A;let gl=Math.min(L-6,(S-6)*A),gh=gl/A;const g=box(mk('div','gtr',el),(L-gl)/2,(S-gh)/2,gl,gh);g.innerHTML=o.art;
+  const ys=o.ys,last=ys.length-1;
+  ys.forEach((y,k)=>{const top=k===0?0:(y+ys[k-1])/2,bot=k===last?1:(y+ys[k+1])/2,s=mk('div','str',g,'<i></i>');box(s,gl*o.x0,top*gh,gl*(o.x1-o.x0),(bot-top)*gh);
+    s.firstChild.style.top=((y-top)*gh)+'px';s.firstChild.style.setProperty('--th',Math.max(1.5,o.th[k]*gh/300)+'px');s.dataset.h=1;s.dataset.s=k;s.dataset.c=RAINBOW[chord.r]});
+  ksWarm()}
+/* instruments with 8 note buttons on a drawn body (saxophone, violin); hold a button to keep the note sounding */
+function padInst(st,W,H,o){const {el,L,S}=canon(st,W,H,o.ccw),sc=Math.min((L-8)/o.vw,(S-8)/o.vh),ox=(L-o.vw*sc)/2,oy=(S-o.vh*sc)/2;
+  box(mk('div','vsvg',el,o.svg),ox,oy,o.vw*sc,o.vh*sc);
+  if(o.bow)box(mk('div','bow',el,BOW_SVG),ox+240*sc,oy-30*sc,40*sc,(o.vh+60)*sc);
+  const d=o.d*sc;
+  o.pads.forEach(([x,y],i)=>{const p=box(mk('div','pad',el,`<span class="up">${lab(i)}</span>`),ox+x*sc-d/2,oy+y*sc-d/2,d,d);p.dataset.h=1;p.dataset.m=o.base+SCALE[i];p.dataset.i=i;p.dataset.c=RAINBOW[i];p.style.setProperty('--k',RAINBOW[i]);p.style.setProperty('--fs',Math.min(30,Math.max(15,d*.42))+'px')})}
+
+/* ukulele (G C E A): each string goes to the nearest note of the chord at or a little above its open note */
+function ukeNotes(r=chord.r,mn=chord.mn){const root=ROOTS[r][1],tones=[0,mn?3:4,7].map(x=>(root+x)%12);
+  return [67,60,64,69].map(o=>{for(let u=0;u<5;u++)if(tones.includes((o+u)%12))return o+u;return o})}
+const UKE_SVG=`<svg viewBox="0 0 1000 420"><g stroke="#4a2c14" stroke-width="14" stroke-linejoin="round" fill="#4a2c14"><circle cx="250" cy="210" r="165"/><circle cx="440" cy="210" r="128"/><rect x="520" y="160" width="350" height="100" rx="14"/><path d="M860 125 Q990 115 990 170 L990 250 Q990 305 860 295 Z"/></g>
+ <g fill="url(#gNeck)"><circle cx="250" cy="210" r="158"/><circle cx="440" cy="210" r="121"/></g>
+ <path d="M140 140 Q120 210 140 280" stroke="#9ff09a" stroke-width="12" fill="none" opacity=".6" stroke-linecap="round"/>
+ <rect x="527" y="167" width="336" height="86" rx="10" fill="url(#gGtr)"/><path d="M866 132 Q983 122 983 172 L983 248 Q983 298 866 288 Z" fill="url(#gNeck)"/>
+ <g stroke="#fff8ee" stroke-width="7">${[600,680,750,815].map(x=>`<path d="M${x} 170 V250"/>`).join('')}</g>
+ <circle cx="410" cy="210" r="70" fill="#ffd400" stroke="#4a2c14" stroke-width="10"/><circle cx="410" cy="210" r="50" fill="#3a1e08" stroke="#4a2c14" stroke-width="6"/>
+ <rect x="168" y="140" width="36" height="140" rx="14" fill="#7a4a1e" stroke="#4a2c14" stroke-width="8"/>
+ <g fill="url(#gGold)" stroke="#4a2c14" stroke-width="6"><circle cx="905" cy="128" r="15"/><circle cx="950" cy="124" r="15"/><circle cx="905" cy="292" r="15"/><circle cx="950" cy="296" r="15"/></g></svg>`;
+const SAX_SVG=`<svg viewBox="0 0 1000 400"><g stroke="#4a2c14" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M150 190 Q110 186 82 196" stroke-width="46" fill="none"/><path d="M150 190 Q110 186 82 196" stroke="url(#gSax)" stroke-width="30" fill="none"/>
+ <rect x="18" y="180" width="70" height="34" rx="10" fill="#3a2a1a" stroke-width="8"/>
+ <path d="M160 150 H780 Q830 150 850 120 L900 50 Q905 40 920 40 H975 Q992 40 986 60 L930 232 Q906 264 850 264 H160 Q128 264 128 207 Q128 150 160 150 Z" fill="url(#gSax)" stroke-width="10"/>
+ <ellipse cx="950" cy="50" rx="30" ry="10" fill="#7a5200" stroke-width="6"/>
+ <path d="M190 160 H770" stroke="#f7d35a" stroke-width="7" opacity=".9"/>
+ <g fill="url(#gGold)" stroke-width="5">${[240,330,420,510,600,690].map(x=>`<circle cx="${x}" cy="158" r="11"/>`).join('')}</g></g></svg>`;
+const VIOLIN_SVG=`<svg viewBox="0 0 1000 360"><g fill="#4a2c14" stroke="#4a2c14" stroke-width="16" stroke-linejoin="round"><ellipse cx="190" cy="180" rx="138" ry="152"/><ellipse cx="425" cy="180" rx="112" ry="126"/><path d="M190 80 Q300 120 425 88 L425 272 Q300 240 190 280 Z"/><rect x="507" y="153" width="356" height="54" rx="10"/><rect x="857" y="147" width="88" height="66" rx="10"/><circle cx="950" cy="180" r="35"/></g>
+ <g fill="url(#gViolin)"><ellipse cx="190" cy="180" rx="138" ry="152"/><ellipse cx="425" cy="180" rx="112" ry="126"/><path d="M190 80 Q300 120 425 88 L425 272 Q300 240 190 280 Z"/><rect x="507" y="153" width="356" height="54" rx="10"/><rect x="857" y="147" width="88" height="66" rx="10"/><circle cx="950" cy="180" r="35"/></g>
+ <path d="M60 180 Q70 110 120 92" stroke="#f3a866" stroke-width="10" fill="none" opacity=".5" stroke-linecap="round"/>
+ <path d="M950 180 m-16 0 a16 16 0 1 0 16 -16 a9 9 0 1 0 -9 9" stroke="#4a2c14" stroke-width="6" fill="none"/>
+ <rect x="310" y="157" width="555" height="46" rx="10" fill="#2b1d14" stroke="#4a2c14" stroke-width="6"/>
+ <g stroke="#2b1d14" stroke-width="7" fill="none" stroke-linecap="round"><path d="M250 118 C275 98 305 140 330 118"/><path d="M250 242 C275 222 305 264 330 242"/></g>
+ <g fill="#2b1d14"><rect x="875" y="118" width="16" height="26" rx="5"/><rect x="915" y="118" width="16" height="26" rx="5"/><rect x="875" y="216" width="16" height="26" rx="5"/><rect x="915" y="216" width="16" height="26" rx="5"/>
+ <path d="M52 160 L122 152 L122 208 L52 200 Z" stroke="#4a2c14" stroke-width="6" stroke-linejoin="round"/></g>
+ <rect x="208" y="125" width="12" height="110" rx="4" fill="#e8c38a" stroke="#4a2c14" stroke-width="5"/>
+ <g stroke="#f2f2f2" stroke-width="3">${[166,176,186,196].map(y=>`<path d="M118 ${y} H862"/>`).join('')}</g></svg>`;
+const BOW_SVG=`<svg viewBox="0 0 40 420" width="100%" height="100%" preserveAspectRatio="none"><path d="M12 8 V412" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round"/><path d="M26 20 V396" stroke="#fff8ee" stroke-width="5"/><rect x="4" y="360" width="30" height="36" rx="6" fill="#2b1d14"/></svg>`;
 
 
 /* guitar chords: strings low to high. A chord button tunes all six strings, so any strum sounds nice.
@@ -245,10 +308,10 @@ const MAINCH=[{r:0,mn:false},{r:3,mn:false},{r:4,mn:false},{r:5,mn:true}];
 let chord={r:0,mn:false},allCh=store.get('allCh',false);
 const chordList=()=>allCh?ROOTS.flatMap((_,r)=>[{r,mn:false},{r,mn:true}]):MAINCH;
 function chordNotes(i=chord.r,mn=chord.mn){const [,r,ms]=ROOTS[i];return mn?ms.map(m=>((m-r)%12+12)%12===4?m-1:m):ms}
-function ksWarm(){if(!AC)return;let i=0;const all=[...new Set(ROOTS.flatMap((_,k)=>[...chordNotes(k,false),...chordNotes(k,true)]))];const step=()=>{if(i>=all.length)return;ksBuf(all[i++]);setTimeout(step,25)};step()}
+function ksWarm(){if(!AC)return;let i=0;const all=[...new Set(ROOTS.flatMap((_,k)=>[...chordNotes(k,false),...chordNotes(k,true),...ukeNotes(k,false),...ukeNotes(k,true)]))];const step=()=>{if(i>=all.length)return;ksBuf(all[i++]);setTimeout(step,25)};step()}
 function renderChords(pan){pan.innerHTML=chordList().map(c=>`<button data-r="${c.r}" data-mn="${c.mn?1:0}" class="${c.mn?'mi':''}${c.r===chord.r&&c.mn===chord.mn?' on':''}" style="background-color:${RAINBOW[c.r]}">${ROOTS[c.r][0]}${c.mn?'m':''}</button>`).join('')
   +`<button data-more class="more" aria-label="${allCh?'Main chords':'All chords'}">${allCh?'−':'+'}</button>`}
-function strumAll(){const n=chordNotes();document.querySelectorAll('.str').forEach((s,k)=>{s.dataset.c=RAINBOW[chord.r];setTimeout(()=>{SND.guitar(n[k]);restart(s,'vib',500)},k*35)})}
+function strumAll(){const uke=cur==='ukulele',n=uke?ukeNotes():chordNotes();document.querySelectorAll('.str').forEach((s,k)=>{s.dataset.c=RAINBOW[chord.r];setTimeout(()=>{(uke?SND.uke:SND.guitar)(n[k]);restart(s,'vib',500)},k*35)})}
 
 function restart(el,cls,ms){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);clearTimeout(el['_'+cls]);el['_'+cls]=setTimeout(()=>el.classList.remove(cls),ms)}
 

@@ -67,13 +67,15 @@ img{-webkit-user-drag:none}
 .tag{text-align:center;color:#fff;font-weight:800;font-size:clamp(13px,2.4vw,17px);text-shadow:0 2px 4px rgba(0,50,110,.6);flex:none}
 .pchip{display:block;width:max-content;max-width:100%;margin:4px auto 0;background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:3px 12px;font-weight:700;font-size:clamp(12px,2.2vw,14px);box-shadow:0 3px 0 rgba(0,60,120,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pchip:empty{display:none}.pchip b{color:var(--grn)}.pchip img{width:18px;height:18px;vertical-align:-3px}
-#tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:clamp(10px,2vw,18px);padding:clamp(8px,1.6vh,16px) 0 4px;width:100%;max-width:760px;margin:0 auto}
+#tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:clamp(10px,2vw,18px);padding:clamp(8px,1.6vh,16px) 0 4px;width:100%;max-width:760px;margin:0 auto}
 .tile{min-height:0;min-width:0;background:#fff;border-radius:clamp(22px,4vw,34px);padding:6px;box-shadow:0 6px 0 rgba(0,60,120,.22),0 12px 24px rgba(0,40,90,.16);display:flex;transition:transform .2s cubic-bezier(.3,1.6,.5,1);animation:bob 3s ease-in-out infinite}
 .tile:nth-child(2n){animation-delay:-1.5s}.tile:nth-child(3n){animation-delay:-.7s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .tile:active{transform:scale(.93)}
 .tile .in{flex:1;min-height:0;border-radius:clamp(17px,3.4vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--c1),var(--c2));padding:4px}
 .tile .in::before{content:"";position:absolute;left:-10%;right:-10%;top:-40%;height:70%;border-radius:50%;background:rgba(255,255,255,.22)}
+.tile .in svg{flex:1;min-height:0;width:100%;max-width:190px;position:relative;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2));pointer-events:none}
+.ttl svg{width:40px;height:40px;flex:none}
 .tile .in img{flex:1;min-height:0;width:100%;max-width:190px;object-fit:contain;position:relative;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2));pointer-events:none}
 .tile .lbl{flex:none;font:400 clamp(12px,min(3.7vw,3vh),28px)/1.05 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px rgba(74,44,20,.75);paint-order:stroke fill;text-shadow:0 3px 0 rgba(74,44,20,.4);padding:2px 4px 4px;text-align:center;position:relative}
 .tile.pick{animation:picked .45s cubic-bezier(.3,1.6,.5,1) forwards}
@@ -81,7 +83,7 @@ img{-webkit-user-drag:none}
 .foot{flex:none;text-align:center;color:#fff;font-size:12px;font-weight:700;text-shadow:0 2px 4px rgba(0,50,110,.6);padding-top:4px}
 #home .side,#home .right{display:contents}
 @media (orientation:landscape){
- #tiles{max-width:1000px}
+ #tiles{max-width:1100px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
  .tile .lbl{font-size:clamp(12px,min(2.2vw,3.6vh),28px)}}
 @media (orientation:landscape) and (max-height:600px){
  #home .bar{position:absolute;right:0;top:0;padding-left:0}
@@ -115,6 +117,7 @@ img{-webkit-user-drag:none}
 #stage{flex:1;min-height:0;position:relative;margin:0 calc(8px + var(--safeR)) calc(8px + var(--safeB)) calc(8px + var(--safeL));touch-action:none}
 .inst{position:absolute;transform-origin:50% 50%}
 .inst.port .up{transform:rotate(-90deg)}
+.inst.port.ccw .up{transform:rotate(90deg)}
 .inst.port.land .up{transform:none}
 .hi{position:relative;font-style:normal}
 .lo{position:relative;font-style:normal}
@@ -231,6 +234,17 @@ img{-webkit-user-drag:none}
 .lvl button img{display:block;width:44px;height:44px;margin:0 auto 2px;object-fit:contain}
 #fallBtn img{width:100%;height:100%;object-fit:contain}
 
+/* saxophone, violin, ukulele */
+.vsvg{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 0 rgba(74,44,20,.22))}
+.vsvg svg,.gtr svg{width:100%;height:100%;display:block;overflow:visible}
+.gtr svg{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 8px 0 rgba(74,44,20,.22))}
+.pad{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(255,255,255,0) 42%),var(--k);border:4px solid var(--brown);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 rgba(74,44,20,.4);transition:transform .08s}
+.pad.down{transform:scale(.9);box-shadow:0 0 0 6px rgba(255,255,255,.75),inset 0 -3px 0 rgba(0,0,0,.18)}
+.pad .up{position:absolute;left:50%;top:50%;width:1.6em;height:1.6em;margin:-.8em 0 0 -.8em;display:grid;place-items:center;font:400 var(--fs,22px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px rgba(74,44,20,.8);paint-order:stroke fill}
+.bow{position:absolute;pointer-events:none;transform-origin:50% 50%;filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
+.bow.bowing{animation:bowing .55s ease-in-out infinite alternate}
+@keyframes bowing{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+
 /* falling notes */
 .lanes{position:absolute;overflow:hidden;border-radius:18px 18px 0 0;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.4))}
 .lanes::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#ff4b4b,#ff6a00,#ffd400,#00aa0c,#19c3c0,#2f7bff,#9b4bf0,#ff5fa8);box-shadow:0 0 12px 2px #fff}
@@ -338,6 +352,8 @@ img.lmasjid{display:block;width:auto;height:110px;margin:6px auto 0;animation:bo
   <radialGradient id="gGold" cx=".35" cy=".35"><stop offset="0" stop-color="#fff7c0"/><stop offset=".6" stop-color="#f2b705"/><stop offset="1" stop-color="#a87800"/></radialGradient>
   <linearGradient id="gGtr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffa64d"/><stop offset=".55" stop-color="#ff6a00"/><stop offset="1" stop-color="#d94f00"/></linearGradient>
   <linearGradient id="gMet" x1="0" x2="1"><stop offset="0" stop-color="#8d96a3"/><stop offset=".3" stop-color="#fff"/><stop offset=".6" stop-color="#c8cfd8"/><stop offset="1" stop-color="#8d96a3"/></linearGradient>
+  <linearGradient id="gSax" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".45" stop-color="#ffcc33"/><stop offset="1" stop-color="#d99400"/></linearGradient>
+  <linearGradient id="gViolin" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e0843a"/><stop offset=".55" stop-color="#a8481a"/><stop offset="1" stop-color="#6e2a08"/></linearGradient>
   <linearGradient id="gNeck" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fd84a"/><stop offset="1" stop-color="#00870a"/></linearGradient>
  </defs>
 </svg>
@@ -470,6 +486,6 @@ img.lmasjid{display:block;width:auto;height:110px;margin:6px auto 0;animation:bo
 </div></div>
 
 <div id="toast"></div>
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>
