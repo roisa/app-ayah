@@ -26,6 +26,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 #lb div i{font-style:normal}
 #lb div.me{background:#fff;color:var(--ink);text-shadow:none;border-radius:6px;margin:1px -6px;padding:0 6px}
 #snd{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:19px}
+#mus{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(56px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:19px;font-weight:700}
+#mus.off{opacity:.45;text-decoration:line-through}
 #toast{left:50%;top:26%;transform:translate(-50%,-50%) scale(.6);font-size:34px;font-weight:700;color:var(--moY);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,50,70,.55);padding:16px}
@@ -58,6 +60,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 <div id="lb" class="hud"></div>
 <div id="toast" class="hud"></div>
 <button id="snd" aria-label="Sound">🔊</button>
+<button id="mus" aria-label="Music">♪</button>
 
 <div id="start" class="ov on"><div class="card wide">
  <div class="col">
@@ -128,6 +131,51 @@ function sDie(){beep(380,.5,'sawtooth',.09,70)}
 function speak(t){if(!sound||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang=lang==='id'?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function sndBtn(){$('snd').textContent=sound?'🔊':'🔇'}
 $('snd').onclick=()=>{sound=!sound;try{localStorage.setItem('mosnake:sound',sound?'1':'0')}catch(e){}sndBtn();if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};sndBtn();
+/* ---------- background music (synthesised, original tune: bouncy bass, sliding lead) ---------- */
+const M_STEP=.125,mf=m=>440*Math.pow(2,(m-69)/12);
+const M_CH=[[[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]]],          // A: C  Am F  G
+            [[41,[57,60,65]],[43,[59,62,67]],[40,[59,64,67]],[45,[57,60,64]]]];         // B: F  G  Em Am
+const M_MEL=[{0:[76,2],2:[79,2],4:[81,2],6:[79,2],8:[76,4],12:[72,2],14:[74,2],
+  16:[76,3],19:[74,1],20:[72,2],22:[69,2],24:[72,6],
+  32:[69,2],34:[72,2],36:[74,2],38:[72,2],40:[69,2],42:[72,2],44:[77,4],
+  48:[74,2],50:[76,2],52:[74,2],54:[71,2],56:[67,2],58:[71,2],60:[74,4]},
+ {0:[81,3],3:[79,1],4:[77,2],6:[81,2],8:[84,4],12:[81,4],
+  16:[79,3],19:[77,1],20:[74,2],22:[79,2],24:[83,4],28:[79,4],
+  32:[76,2],34:[79,2],36:[83,2],38:[79,2],40:[76,2],42:[79,2],44:[76,4],
+  48:[69,2],50:[72,2],52:[76,2],54:[81,4],58:[79,2],60:[74,4]}];
+const M_FORM=[0,0,1,0];
+let musicOn=true,mGain=null,mLP=null,mNoise=null,mNext=0,mStep=0,mPrev=0;
+try{musicOn=localStorage.getItem('mosnake:music')!=='0'}catch(e){}
+function mNote(t,f,len,type,vol,dest,from){const o=ac.createOscillator(),g=ac.createGain();o.type=type;
+ if(from){o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(f,t+.045)}else o.frequency.setValueAtTime(f,t);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.setValueAtTime(vol,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ o.connect(g).connect(dest);o.start(t);o.stop(t+len+.02)}
+function mSched(st,t){const sec=st>>6,form=M_FORM[sec],bar=(st>>4)&3,s=st&15,ch=M_CH[form][bar],root=ch[0];
+ // bass
+ const b=s===0?[root,3]:s===6?[root,2]:s===8?[root+7,3]:s===12?[root+12,2]:s===14?[root+7,2]:null;
+ if(b)mNote(t,mf(b[0]),b[1]*M_STEP,'triangle',.2,mGain);
+ // lead (slides into each note)
+ const m=M_MEL[form][bar*16+s];
+ if(m){const f=mf(m[0]);mNote(t,f,m[1]*M_STEP*.95,'square',.075,mLP,mPrev||0);mPrev=f}
+ // sparkle arpeggio on the repeats
+ if((sec&1)&&!(s&1))mNote(t,mf(ch[1][(s>>1)%3]+12),M_STEP*1.6,'sine',.045,mGain);
+ // soft kick and shaker
+ if(s===0||s===8){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.11);
+  g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(mGain);o.start(t);o.stop(t+.16)}
+ if((s&3)===2||s===15){const n=ac.createBufferSource(),g=ac.createGain(),h=ac.createBiquadFilter();n.buffer=mNoise;h.type='highpass';h.frequency.value=6000;
+  g.gain.setValueAtTime((s&7)===6?.09:.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);n.connect(h).connect(g).connect(mGain);n.start(t);n.stop(t+.06)}}
+function musicTick(){const a=ac;if(!a||a.state!=='running')return;
+ const on=musicOn&&sound&&!document.hidden&&!(window.MoPrayer&&MoPrayer.locked);
+ if(!mGain){mGain=a.createGain();mGain.gain.value=0;mGain.connect(a.destination);mLP=a.createBiquadFilter();mLP.type='lowpass';mLP.frequency.value=1700;mLP.connect(mGain);
+  mNoise=a.createBuffer(1,a.sampleRate*.1,a.sampleRate);const d=mNoise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ mGain.gain.setTargetAtTime(on?.55:0,a.currentTime,.1);
+ if(!on){mNext=0;return}
+ if(mNext<a.currentTime)mNext=a.currentTime+.06;
+ while(mNext<a.currentTime+.35){mSched(mStep,mNext);mStep=(mStep+1)%256;mNext+=M_STEP}}
+setInterval(musicTick,80);
+function musBtn(){$('mus').classList.toggle('off',!musicOn)}
+$('mus').onclick=()=>{musicOn=!musicOn;try{localStorage.setItem('mosnake:music',musicOn?'1':'0')}catch(e){}musBtn();audio()};musBtn();
+addEventListener('pointerdown',()=>audio(),{passive:true});
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1300)}
 
 /* ---------- sprites (glossy balls, made in code) ---------- */
