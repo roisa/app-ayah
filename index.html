@@ -406,14 +406,14 @@ html[data-calm="1"] .ci.on::before,html[data-calm="1"] .ci.on::after,html[data-c
 .stp .srow small,.stp .snote{color:#5e3f1d}
 .stp .sw{background:#8d96a0}.stp .sw[aria-checked="true"]{background:#0a8f1c}
 .stp .ssel{border-color:rgba(90,55,15,.3);color:#2e1c0a}
-/* background blur: 0 to 10 in settings, 3 by default */
-.bgx{filter:blur(var(--bgb,7.2px));inset:calc(var(--bgb,7.2px)*-2.5)}
+/* background blur: 0 to 10 in settings, 1 by default */
+.bgx{filter:blur(var(--bgb,2.4px));inset:calc(var(--bgb,2.4px)*-2.5)}
 html[data-bg=glow] .bgx{inset:-10%}
 .stp .sblur{margin-bottom:12px;gap:12px}
 .sblur span{flex:none}
 .sblur input{flex:1;min-width:0;height:34px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
-.sblur input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,30%),#c3c9cf var(--f,30%))}
-.sblur input::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,30%),#c3c9cf var(--f,30%))}
+.sblur input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,10%),#c3c9cf var(--f,10%))}
+.sblur input::-moz-range-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#0a8f1c var(--f,10%),#c3c9cf var(--f,10%))}
 .sblur input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid #0a8f1c;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 .sblur input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #0a8f1c;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 .sblur output{flex:none;width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
@@ -606,7 +606,7 @@ html[data-bg=glow] .bgx{inset:-10%}
 <div class="st" id="st" aria-hidden="true"><div class="stb"></div><div class="stp" role="dialog" aria-modal="true" aria-label="Settings">
   <button class="dsx" id="stX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 class="fun" data-t="sTitle">Settings</h2>
-  <h3 data-t="sBg">Background</h3><div class="srow sblur"><span data-t="sBlur">Background blur</span><input type="range" id="stBlur" min="0" max="10" step="1" value="3" aria-label="Background blur"><output id="stBlurV">3</output></div><div class="sto" id="stBg"></div>
+  <h3 data-t="sBg">Background</h3><div class="srow sblur"><span data-t="sBlur">Background blur</span><input type="range" id="stBlur" min="0" max="10" step="1" value="1" aria-label="Background blur"><output id="stBlurV">1</output></div><div class="sto" id="stBg"></div>
   <h3 data-t="sChar">Your friend</h3><div class="sto" id="stCh"></div>
   <h3 data-t="sSnd">Sound</h3>
   <div class="srow"><span data-t="sMus">Music</span><button class="sw" id="swMus" role="switch" aria-checked="true" aria-label="Music"></button></div>
@@ -787,7 +787,7 @@ function cityNow(){const n=nurSettings();if(n&&n.city)return n.city;let tz='';tr
 function citySet(v){const n=nurSettings()||{};n.city=v;try{localStorage.setItem('nur:settings',JSON.stringify(n))}catch(e){}}
 let calmOn=lsG('moHomeCalm','0')==='1';
 /* 0 to 10; a value saved on the old 0 to 100 scale is converted once */
-let blurV=parseInt(lsG('moHomeBlur10',''),10);if(isNaN(blurV)){const o=parseInt(lsG('moHomeBlur',''),10);blurV=isNaN(o)?3:Math.round(o/10)}blurV=Math.max(0,Math.min(10,blurV));
+let blurV=parseInt(lsG('moHomeBlur10',''),10);if(isNaN(blurV)){const o=parseInt(lsG('moHomeBlur',''),10);blurV=isNaN(o)?1:Math.round(o/10)}blurV=Math.max(0,Math.min(10,blurV));
 function blurApply(){document.documentElement.style.setProperty('--bgb',(blurV*2.4).toFixed(1)+'px');const r=document.getElementById('stBlur');r.value=blurV;r.style.setProperty('--f',blurV*10+'%');document.getElementById('stBlurV').textContent=blurV}
 document.getElementById('stBlur').oninput=e=>{blurV=+e.target.value;lsS('moHomeBlur10',blurV);blurApply()};
 function calmApply(){document.documentElement.dataset.calm=calmOn?'1':'0'}
