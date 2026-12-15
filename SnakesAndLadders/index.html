@@ -252,7 +252,7 @@ $('cube').innerHTML=[1,2,3,4,5,6].map(v=>`<div class="face f${v}">`+Array.from({
 const D3=(()=>{try{
   if(!window.THREE)return null;const T3=THREE,cv=$('dice3d');
   const r=new T3.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(window.devicePixelRatio||1,2.5));r.setSize(190,190,false);r.outputEncoding=T3.sRGBEncoding;
-  const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,30);cam.position.set(1.0,1.5,3.95);cam.lookAt(0,.22,0);
+  const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,30);cam.position.set(.45,4.15,1.75);cam.lookAt(0,.1,-.05);
   // rounded cube: push every vertex of a finely cut box out from an inner box by the corner radius
   const R=.19,H=.5,g=new T3.BoxGeometry(1,1,1,14,14,14),P=g.attributes.position,N=g.attributes.normal,v=new T3.Vector3(),c=new T3.Vector3();
   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);c.set(Math.max(-H+R,Math.min(H-R,v.x)),Math.max(-H+R,Math.min(H-R,v.y)),Math.max(-H+R,Math.min(H-R,v.z)));
@@ -273,17 +273,18 @@ const D3=(()=>{try{
   // soft shadow on the ground
   const sk=document.createElement('canvas');sk.width=sk.height=128;const sx=sk.getContext('2d'),sg=sx.createRadialGradient(64,64,6,64,64,62);sg.addColorStop(0,'rgba(0,30,10,.5)');sg.addColorStop(1,'rgba(0,30,10,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,128);
   const sh=new T3.Mesh(new T3.PlaneGeometry(1.9,1.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sk),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.52;sc.add(sh);
-  const q=Math.PI/2,ROT={1:[0,0],2:[0,-q],3:[q,0],4:[-q,0],5:[0,q],6:[0,2*q]};let raf=0;
+  /* seen from above: the rolled number is the TOP face. [x,z] turns that bring each number to the top */
+  const q=Math.PI/2,ROT={1:[-q,0],2:[0,q],3:[0,0],4:[2*q,0],5:[0,-q],6:[q,0]};let raf=0;
   const draw=()=>r.render(sc,cam);
-  function show(n,tumble){cancelAnimationFrame(raf);const[tx,ty]=ROT[n];
-    if(!tumble){die.rotation.set(tx,ty,0);die.position.y=0;sh.scale.setScalar(1);sh.material.opacity=1;draw();return}
-    const TAU=Math.PI*2,m=a=>((a%TAU)+TAU)%TAU,x0=m(die.rotation.x),y0=m(die.rotation.y),dx=Math.random()<.5?1:-1,dy=Math.random()<.5?1:-1;
-    const x1=tx+TAU*2*dx,y1=ty+TAU*2*dy,z1=TAU*(Math.random()<.5?1:-1),t0=performance.now(),D=900;
+  function show(n,tumble){cancelAnimationFrame(raf);const[tx,tz]=ROT[n];
+    if(!tumble){die.rotation.set(tx,0,tz);die.position.y=0;sh.scale.setScalar(1);sh.material.opacity=1;draw();return}
+    const TAU=Math.PI*2,m=a=>((a%TAU)+TAU)%TAU,x0=m(die.rotation.x),z0=m(die.rotation.z),dx=Math.random()<.5?1:-1,dz=Math.random()<.5?1:-1;
+    const x1=tx+TAU*2*dx,z1=tz+TAU*2*dz,y1=TAU*(Math.random()<.5?1:-1),t0=performance.now(),D=900;
     (function f(now){const t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);
-      die.rotation.set(x0+(x1-x0)*e,y0+(y1-y0)*e,z1*e);
-      const h=t<.55?Math.sin(Math.PI*t/.55)*.72:t<.82?Math.sin(Math.PI*(t-.55)/.27)*.16:0;
+      die.rotation.set(x0+(x1-x0)*e,y1*e,z0+(z1-z0)*e);
+      const h=t<.55?Math.sin(Math.PI*t/.55)*.6:t<.82?Math.sin(Math.PI*(t-.55)/.27)*.16:0;
       die.position.y=h;sh.scale.setScalar(1-h*.45);sh.material.opacity=1-h*.6;draw();
-      if(t<1)raf=requestAnimationFrame(f);else{die.rotation.set(tx,ty,0);draw()}})(t0)}
+      if(t<1)raf=requestAnimationFrame(f);else{die.rotation.set(tx,0,tz);draw()}})(t0)}
   $('dice').classList.add('gl');show(1);return{show}
 }catch(e){return null}})();
 const FACE={1:[0,0],2:[0,-90],3:[-90,0],4:[90,0],5:[0,90],6:[0,180]};let spin=0;
