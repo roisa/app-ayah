@@ -76,7 +76,16 @@ button{font-family:inherit;cursor:pointer;border:0}
 #game{justify-content:flex-start;gap:10px;padding-top:64px}
 .back{position:fixed;top:12px;left:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);font-size:20px;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:5;display:none}
 #boardWrap{width:min(100vw - 16px,100dvh - 270px,640px);aspect-ratio:1;border-radius:18px;padding:6px;background:linear-gradient(#ffd84d,#ff9a1a);box-shadow:0 10px 24px rgba(0,0,0,.35)}
-#board{width:100%;height:100%;display:block;border-radius:12px;background:var(--cream)}
+#board{width:100%;height:100%;display:block;border-radius:12px;background:var(--cream);overflow:visible}
+/* the tile a pin is standing on: bigger, with a moving rainbow line */
+.mk{transform-box:fill-box;transform-origin:center;transform:scale(1.2);animation:mkpop .45s cubic-bezier(.3,1.6,.5,1)}
+.mk rect{fill:rgba(255,255,255,.5);stroke:url(#rb);stroke-width:9;filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}
+@keyframes mkpop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.34);opacity:1}100%{transform:scale(1.2)}}
+/* a tile the pin passes: it pops up in the player's colour and fades */
+.ps{transform-box:fill-box;transform-origin:center;animation:pspop .55s ease-out forwards;pointer-events:none}
+@keyframes pspop{0%{transform:scale(.7);opacity:.95}35%{transform:scale(1.22);opacity:.85}100%{transform:scale(1.05);opacity:0}}
+.sp{transform-box:fill-box;transform-origin:center;animation:spfly .6s ease-out forwards;pointer-events:none}
+@keyframes spfly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
 #status{min-height:40px;text-align:center}
 .players{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;max-width:640px}
 .pl{flex:1 1 40%;max-width:170px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border-radius:14px;padding:6px 10px;font-weight:600;font-size:15px;border:3px solid transparent;opacity:.7}
@@ -164,11 +173,12 @@ const snakeEl={};
 function xy(n){const r=Math.floor((n-1)/10);let c=(n-1)%10;if(r%2)c=9-c;return[c*100+50,(9-r)*100+50]}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||$('board')).appendChild(e);return e}
 function buildBoard(){
-  const b=$('board');b.innerHTML='';
+  const b=$('board');b.innerHTML='<defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="120" spreadMethod="repeat"><stop offset="0" stop-color="#ff3b5c"/><stop offset=".17" stop-color="#ff9a1a"/><stop offset=".33" stop-color="#ffe600"/><stop offset=".5" stop-color="#2fd46a"/><stop offset=".67" stop-color="#2f9bff"/><stop offset=".83" stop-color="#b45cf0"/><stop offset="1" stop-color="#ff3b5c"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="120 120" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs>';
   for(let n=1;n<=100;n++){const[x,y]=xy(n),r=Math.floor((n-1)/10),c=(x-50)/100;
     el('rect',{x:x-50,y:y-50,width:100,height:100,fill:(r+c)%2?'#fff3c9':'#c9f0d2',stroke:'#fff',"stroke-width":2});
     const t=el('text',{x:x-42,y:y-22,"font-size":26,"font-weight":700,fill:(r+c)%2?'#c98a1a':'#2c8f55',"font-family":'Fredoka,sans-serif'});t.textContent=n}
   const[sx,sy]=xy(100);const st=el('text',{x:sx,y:sy+30,"font-size":54,"text-anchor":'middle'});st.textContent='⭐';
+  el('g',{id:'marks'});
   // ladders
   for(const a in LADDERS){const[x1,y1]=xy(+a),[x2,y2]=xy(LADDERS[a]),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len*17,ny=dx/len*17,g=el('g',{});
     for(let d=28;d<len-14;d+=36){const px=x1+dx*d/len,py=y1+dy*d/len;el('line',{x1:px-nx,y1:py-ny,x2:px+nx,y2:py+ny,stroke:'#8a4b12',"stroke-width":9,"stroke-linecap":'round'},g)}
@@ -205,6 +215,12 @@ function start(){
 }
 function target(p,n){const[x,y]=xy(n);return[x+OFF[p.i][0],y+OFF[p.i][1]]}
 function setXY(p,x,y,lift=0){p.x=x;p.y=y;p.g.setAttribute('transform',`translate(${x} ${y-lift})`)}
+function showMark(p){hideMark(p);const[x,y]=xy(p.pos),g=el('g',{transform:`translate(${x} ${y})`},$('marks')),k=el('g',{class:'mk'},g);
+  el('rect',{x:-50,y:-50,width:100,height:100,rx:14},k);const t=el('text',{x:-42,y:-22,"font-size":26,"font-weight":700,fill:'#3a2a12',"font-family":'Fredoka,sans-serif'},k);t.textContent=p.pos;p.mark=g}
+function hideMark(p){if(p.mark){p.mark.remove();p.mark=null}}
+function passFx(n,col){const[x,y]=xy(n),m=$('marks'),r=el('rect',{class:'ps',x:x-50,y:y-50,width:100,height:100,rx:14,fill:col,stroke:'#fff',"stroke-width":6},m);
+  setTimeout(()=>r.remove(),600);
+  for(let i=0;i<5;i++){const a=Math.PI*2*i/5+Math.random(),c=el('circle',{class:'sp',cx:x,cy:y,r:9,fill:i%2?'#fff':'#ffe600'},m);c.style.setProperty('--dx',Math.cos(a)*62+'px');c.style.setProperty('--dy',Math.sin(a)*62+'px');setTimeout(()=>c.remove(),650)}}
 function place(p,n){const[x,y]=target(p,n);setXY(p,x,y)}
 function tween(ms,fn){return new Promise(res=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);fn(k);k<1?requestAnimationFrame(f):res()})(t0)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -262,13 +278,14 @@ async function roll(){
   say(L().rolled(p.name,v));await W(gid,350);
   if(p.pos+v>100){say(L().exact(100-p.pos));await W(gid,1100)}
   else{
+    hideMark(p);
     for(let s=0;s<v;s++){const[x0,y0]=[p.x,p.y],[x1,y1]=target(p,p.pos+1);
-      await TW(gid,190,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*26));p.pos++;sfx.hop();drawPlayers()}
+      await TW(gid,190,k=>setXY(p,x0+(x1-x0)*k,y0+(y1-y0)*k,Math.sin(Math.PI*k)*26));p.pos++;sfx.hop();passFx(p.pos,COLORS[p.i]);drawPlayers()}
     if(LADDERS[p.pos]){say(L().ladder);sfx.up();speak('MasyaAllah');await W(gid,250);const to=LADDERS[p.pos],[x0,y0]=[p.x,p.y],[x1,y1]=target(p,to);
       await TW(gid,800,k=>{const e=k*k*(3-2*k);setXY(p,x0+(x1-x0)*e,y0+(y1-y0)*e)});p.pos=to;await W(gid,500)}
     else if(SNAKES[p.pos]){say(L().snake);sfx.down();await W(gid,250);const path=snakeEl[p.pos],len=path.getTotalLength(),to=SNAKES[p.pos],o=OFF[p.i];
       await TW(gid,1100,k=>{const e=k*k*(3-2*k),pt=path.getPointAtLength(len*e);setXY(p,pt.x+o[0]*k,pt.y+o[1]*k)});p.pos=to;place(p,to);await W(gid,500)}
-    drawPlayers();
+    drawPlayers();showMark(p);
     if(p.pos===100){S.over=true;sfx.win();speak('Alhamdulillah');confetti();$('winTxt').textContent=L().wins(p.name);$('win').classList.add('on');return}
   }
   if(v===6){say(L().six);await W(gid,900)}else S.turn=(S.turn+1)%S.players.length;
