@@ -1,8 +1,8 @@
 /* Mo Games: play time limiter, shared by the home page and every game.
    Play time is 60 minutes unless a parent changes it in the home page Settings. This file counts the
    time a Mo Games page is on screen (all games share one count), shows a banner when 10 and when 5
-   minutes are left, and when the time is used up covers the page with multiple-choice questions for
-   a parent. Correct answers open the extra-time choices and the game carries on where it was.
+   minutes are left, and when the time is used up covers the page with multiplication questions that
+   a parent answers by typing. Correct answers open the extra-time choices and the game carries on where it was.
    It is not a daily limit: the count belongs to one play session, and a new session starts after
    Mo Games has not been played for REST_MS.
    Saved on this device only (localStorage): moTimeLimit = minutes (missing = 60, 0 = off),
@@ -40,13 +40,13 @@ var TX={
  w5s:['Finish your game, then take a rest.','Selesaikan permainanmu, lalu istirahat ya.'],
  w10s:['Almost time for a rest.','Sebentar lagi waktunya istirahat.'],
  upT:["Time's up!",'Waktu bermain habis!'],
- upP:['Time to rest your eyes. To keep playing, ask a parent to answer these questions.','Saatnya mengistirahatkan mata. Untuk lanjut bermain, minta orang tua menjawab pertanyaan ini.'],
+ upP:['Time to rest your eyes. To keep playing, ask a parent to type the answers.','Saatnya mengistirahatkan mata. Untuk lanjut bermain, minta orang tua mengetik jawabannya.'],
  gT:['Parents only','Khusus orang tua'],
- gP:['Answer these questions to change the play time.','Jawab pertanyaan ini untuk mengubah waktu bermain.'],
+ gP:['Type the answers to change the play time.','Ketik jawabannya untuk mengubah waktu bermain.'],
  qN:['Question {i} of {n}','Pertanyaan {i} dari {n}'],
  gQ:['What is {a} × {b}?','Berapa {a} × {b}?'],
  bad:['Not quite. New questions in a moment…','Belum tepat. Pertanyaan baru sebentar lagi…'],
- cancel:['Cancel','Batal'],
+ ok:['OK','OK'],cancel:['Cancel','Batal'],
  addT:['Correct! Add play time','Benar! Tambah waktu bermain'],
  a15:['+15 minutes','+15 menit'],a30:['+30 minutes','+30 menit'],a60:['+60 minutes','+60 menit']};
 function t(k){return TX[k][isId()?1:0]}
@@ -71,18 +71,21 @@ var CSS='.mot,.mot *{box-sizing:border-box}'+
 '.mot-quiz small{display:block;font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#8a4a00}'+
 '.mot-quiz b{display:block;margin:2px 0 10px;font-size:25px;font-weight:800}'+
 '.mot-quiz .msg{min-height:1.3em;margin:8px 0 0;font-size:14.5px;font-weight:800;color:#c23a00}'+
-'.mot-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
+'.mot-row{display:flex;gap:10px;justify-content:center;align-items:stretch}'+
+'.mot-quiz input{width:118px;min-width:0;padding:8px;border-radius:18px;border:3px solid #c9b79e;background:#fff8ee;font:inherit;font-size:27px;font-weight:800;text-align:center;color:#2e1c0a;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}'+
+'.mot-quiz input:focus{outline:0;border-color:#00aa0c;background:#fff}'+
+'.mot-quiz input[disabled]{opacity:.45}'+
+'.mot-quiz .mot-btn.g{min-width:86px;font-size:19px}'+
+'.kb>.mot-card{margin-top:max(8px,env(safe-area-inset-top,0px))}.kb>.mot-card svg.big,.kb>.mot-card>p{display:none}'+
 '.mot-btn{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;padding:12px 18px;border-radius:999px;background:#ff6a00;color:#fff;box-shadow:0 4px 0 #b94a00;min-height:50px}'+
 '.mot-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b94a00}'+
-'.mot-btn.o{font-size:23px;border-radius:18px;background:#fff8ee;color:#2e1c0a;box-shadow:0 0 0 2.5px #ff6a00,0 4px 0 #ff6a00;min-height:56px}'+
-'.mot-btn.o:active{box-shadow:0 0 0 2.5px #ff6a00,0 2px 0 #ff6a00}'+
 '.mot-btn.q{margin-top:12px;background:#fff;color:#3d2a12;box-shadow:0 0 0 2px rgba(90,55,15,.25);font-size:15.5px;min-height:44px;padding:9px 18px}'+
 '.mot-btn.g{background:#00aa0c;box-shadow:0 4px 0 #00700a}'+
 '.mot-btn[disabled]{opacity:.45;pointer-events:none}'+
 '.mot-col{display:flex;flex-direction:column;gap:10px}'+
 '.mot-card.bad{animation:motShake .35s}'+
 '@keyframes motShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}'+
-'@media (max-height:520px){.mot-card{width:min(100%,560px);padding:12px 16px 12px}.mot-card svg.big{display:none}.mot-card h2{font-size:21px;margin-bottom:2px}.mot-card p{font-size:14.5px;margin-bottom:8px}.mot-opts{grid-template-columns:repeat(4,1fr)}.mot-btn.o{min-height:46px;font-size:21px;padding:6px}.mot-quiz b{font-size:21px;margin-bottom:6px}.mot-quiz{padding:8px 10px 10px}.mot-col{flex-direction:row}.mot-col .mot-btn{flex:1;padding:10px 6px;font-size:15.5px}}';
+'@media (max-height:520px){.mot-card{width:min(100%,560px);padding:12px 16px 12px}.mot-card svg.big{display:none}.mot-card h2{font-size:21px;margin-bottom:2px}.mot-card p{font-size:14.5px;margin-bottom:8px}.mot-quiz b{font-size:21px;margin-bottom:6px}.mot-quiz{padding:8px 10px 10px}.mot-col{flex-direction:row}.mot-col .mot-btn{flex:1;padding:10px 6px;font-size:15.5px}}';
 var cssDone=false;
 function css(){if(cssDone)return;cssDone=true;var e=document.createElement('style');e.textContent=CSS;(document.head||document.documentElement).appendChild(e)}
 var CLOCK='<circle cx="32" cy="34" r="24" fill="#fff" stroke="#ff6a00" stroke-width="6"/><path d="M32 20v15l9 6" fill="none" stroke="#00aa0c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 13l8-7M53 13l-8-7" stroke="#ff6a00" stroke-width="6" stroke-linecap="round"/>';
@@ -107,21 +110,25 @@ function toast(min){css();if(toastEl)toastEl.remove();
   requestAnimationFrame(function(){requestAnimationFrame(function(){if(toastEl)toastEl.classList.add('on')})});
   chime();clearTimeout(toastT);toastT=setTimeout(function(){if(!toastEl)return;toastEl.classList.remove('on');var e=toastEl;setTimeout(function(){e.remove();if(toastEl===e)toastEl=null},600)},7000)}
 
-/* ---------- the parent questions: NQ multiple-choice sums in a row ----------
-   One wrong tap starts again with new sums after a short wait, so tapping at random gets nowhere. */
-function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='';
-  var cnt=el('small'),q=el('b'),opts=el('div','mot-opts'),msg=el('div','msg');
-  box.appendChild(cnt);box.appendChild(q);box.appendChild(opts);box.appendChild(msg);
-  function ask(){var a,b;do{a=6+Math.floor(Math.random()*4);b=6+Math.floor(Math.random()*4)}while(a+'x'+b===lastQ);lastQ=a+'x'+b;
-    var c=a*b,set=[c],pool=[c+a,c-a,c+b,c-b,c+1,c-1,c+10,c-10,c+2,c-2].sort(function(){return Math.random()-.5});
-    for(var i=0;i<pool.length&&set.length<4;i++)if(pool[i]>0&&set.indexOf(pool[i])<0)set.push(pool[i]);
-    set.sort(function(){return Math.random()-.5});
-    cnt.textContent=t('qN').replace('{i}',n+1).replace('{n}',NQ);q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);q.setAttribute('data-ans',c);opts.innerHTML='';
-    set.forEach(function(v){var bt=el('button','mot-btn o',String(v));bt.type='button';bt.onclick=function(){if(busy)return;
-      if(v===c){n++;msg.textContent='';if(n>=NQ)done();else ask()}
-      else{busy=true;n=0;msg.textContent=t('bad');card.classList.remove('bad');void card.offsetWidth;card.classList.add('bad');
-        [].forEach.call(opts.children,function(x){x.disabled=true});setTimeout(function(){busy=false;msg.textContent='';ask()},4000)}};
-      opts.appendChild(bt)})}
+/* ---------- the parent questions: NQ multiplication sums in a row, answered by typing ----------
+   There is nothing to tap, so a child cannot guess. A wrong answer starts again from the first
+   question with new sums after a short wait. */
+function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=0;
+  var cnt=el('small'),q=el('b'),row=el('div','mot-row'),msg=el('div','msg');
+  var inp=el('input');inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*';inp.autocomplete='off';inp.maxLength=3;inp.enterKeyHint='done';
+  var ok=el('button','mot-btn g',t('ok'));ok.type='button';
+  row.appendChild(inp);row.appendChild(ok);box.appendChild(cnt);box.appendChild(q);box.appendChild(row);box.appendChild(msg);
+  function ask(){var a,b;do{a=6+Math.floor(Math.random()*4);b=6+Math.floor(Math.random()*4)}while(a+'x'+b===lastQ);lastQ=a+'x'+b;c=a*b;
+    cnt.textContent=t('qN').replace('{i}',n+1).replace('{n}',NQ);q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);
+    inp.value='';inp.setAttribute('aria-label',q.textContent)}
+  function check(){if(busy)return;var v=inp.value.replace(/\D/g,'');if(!v){inp.focus();return}
+    if(parseInt(v,10)===c){n++;msg.textContent='';if(n>=NQ){inp.blur();done()}else{ask();inp.focus()}}
+    else{busy=true;n=0;msg.textContent=t('bad');card.classList.remove('bad');void card.offsetWidth;card.classList.add('bad');inp.disabled=ok.disabled=true;
+      setTimeout(function(){busy=false;msg.textContent='';inp.disabled=ok.disabled=false;ask();inp.focus()},4000)}}
+  ok.onclick=check;inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+  inp.addEventListener('input',function(){var v=inp.value.replace(/\D/g,'');if(v!==inp.value)inp.value=v});
+  /* once the keyboard is up, the card moves to the top and drops its picture so the sum stays in view */
+  inp.addEventListener('focus',function(){var w=card.parentNode;if(w)w.classList.add('kb');setTimeout(function(){try{box.scrollIntoView({block:'nearest'})}catch(e){}},350)});
   ask();return box}
 /* a pop-up version, for changing the setting on the home page */
 function gate(done){css();var p=el('div','mot mot-gate');shield(p);
