@@ -328,7 +328,7 @@ body{background:#3aa0f5}
 :root[data-theme="dark"] .panel{background:rgba(43,29,18,.72);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.3)}
 /* card text sits in the middle */
 .cinf{align-items:center;text-align:center}
-.cinf b{max-width:100%}
+.cinf b,.cinf small{max-width:100%}
 /* the front card: a rainbow line runs round its edge, with a soft rainbow glow behind it */
 @property --rb{syntax:'<angle>';inherits:false;initial-value:0deg}
 .ci{overflow:visible}
@@ -895,7 +895,18 @@ document.getElementById('stLang').onclick=e=>{const b=e.target.closest('button')
 document.getElementById('stCity').onchange=e=>citySet(e.target.value);
 function cfLay(){cfStop();pos=Math.round(pos);cfDraw.done=0;cfSize();cf.classList.add('drag');cfDraw();void cf.offsetWidth;cf.classList.remove('drag')}
 addEventListener('resize',cfLay);
-cfLay();bgApply();blurApply();chApply();calmApply();window.stReady=1;stSync();
+/* on upright phones Baby Mo stands just under the front card's text, sized so he never covers it */
+function moFit(){const m=document.getElementById('mo');if(matchMedia('(min-width:900px) and (min-height:500px),(max-height:499px)').matches){m.style.height=m.style.minHeight='';return}
+  const c=document.querySelector('#cf .ci.on .cinf')||document.querySelector('#cf .ci .cinf');if(!c)return;
+  const r=c.getBoundingClientRect(),b=c.querySelector('b'),s=c.querySelector('small');if(!r.height||!b||!s)return;
+  const lh=parseFloat(getComputedStyle(s).lineHeight)||parseFloat(getComputedStyle(s).fontSize)*1.2,txt=b.getBoundingClientRect().height+lh*2+parseFloat(getComputedStyle(s).marginTop||0);
+  const textBottom=r.top+r.height/2+txt/2,feet=innerHeight-86,room=feet-textBottom-4,def=Math.max(150,innerHeight*.23);
+  let ht;if(room>=104)ht=Math.min(def,room);
+  else{/* no room under the text on a short phone: stand beside the card instead, small enough to clear its edge */
+    const im=m.querySelector('img'),ratio=im&&im.naturalHeight?im.naturalWidth/im.naturalHeight:.65,cardLeft=c.getBoundingClientRect().left-m.getBoundingClientRect().left;ht=Math.max(70,Math.min(130,(cardLeft-3)/ratio))}
+  m.style.minHeight='0';m.style.height=Math.round(ht)+'px'}
+addEventListener('resize',()=>setTimeout(moFit,60));
+cfLay();bgApply();blurApply();chApply();calmApply();setTimeout(moFit,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(moFit,50));window.stReady=1;stSync();
 </script>
 </body>
 </html>
