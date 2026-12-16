@@ -15,6 +15,9 @@
 html,body{height:100%;margin:0;overflow:hidden;background:#0d4f63;touch-action:none;overscroll-behavior:none}
 body{font-family:Fredoka,ui-rounded,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#rBest.new{color:var(--moO);font-weight:700;font-size:20px;animation:hs .6s ease-in-out infinite alternate}
+@keyframes hs{from{transform:scale(1)}to{transform:scale(1.12)}}
 button{font-family:inherit;cursor:pointer;border:0}
 .hud{position:fixed;pointer-events:none;text-shadow:0 2px 0 rgba(10,40,70,.55)}
 #score{top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:44px;font-weight:700;line-height:1;text-align:center}
@@ -82,6 +85,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 </head>
 <body>
 <canvas id="c"></canvas>
+<canvas id="fx"></canvas>
 <div id="score" class="hud">10<small></small></div>
 <div id="lb" class="hud"></div>
 <div id="toast" class="hud"></div>
@@ -150,8 +154,8 @@ const angDiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 
 /* ---------- language ---------- */
 const STR={
- en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake',xT:'Leave the game?',xP:'Do you want to exit to the main menu? This round will not be saved.',xStay:'Keep playing',xGo:'Yes, exit'},
- id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku',xT:'Keluar dari permainan?',xP:'Mau kembali ke menu utama? Ronde ini tidak disimpan.',xStay:'Lanjut main',xGo:'Ya, keluar'}};
+ en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',hs:'New high score!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake',xT:'Leave the game?',xP:'Do you want to exit to the main menu? This round will not be saved.',xStay:'Keep playing',xGo:'Yes, exit'},
+ id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',hs:'Skor tertinggi baru!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku',xT:'Keluar dari permainan?',xP:'Mau kembali ke menu utama? Ronde ini tidak disimpan.',xStay:'Lanjut main',xGo:'Ya, keluar'}};
 let lang='en';try{const l=localStorage.getItem('moLang')||localStorage.getItem('bm_lang');if(l==='id')lang='id'}catch(e){}
 let T=STR[lang];
 function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.lang=lang;
@@ -171,6 +175,15 @@ function beep(f,d,type,vol,slide){if(!sound)return;const a=audio();if(!a)return;
  g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d)}
 let lastEat=0;
 function sEat(){const n=performance.now();if(n-lastEat<70)return;lastEat=n;beep(rnd(620,820),.08,'sine',.05,1100)}
+function sFanfare(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,i===6?.5:.16,'triangle',.13),i*120))}
+/* confetti for a new high score: its own small layer above everything, running only while pieces fall */
+let confs=[],confOn=false;
+function confetti(n){const c=$('fx');c.width=innerWidth;c.height=innerHeight;const col=['#ff5a7a','#ffd400','#3fa7ff','#7be02a','#b46bff','#ff9a3c','#ffffff'];
+ for(let i=0;i<n;i++)confs.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.8,vy:150+Math.random()*220,ph:Math.random()*9,a:Math.random()*6.28,va:(Math.random()-.5)*12,w:8+Math.random()*8,c:col[Math.random()*col.length|0]});
+ if(confOn)return;confOn=true;let last=performance.now();const g=c.getContext('2d');
+ (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;g.clearRect(0,0,c.width,c.height);
+  for(let i=confs.length-1;i>=0;i--){const p=confs[i];p.y+=p.vy*dt;p.x+=Math.sin(p.y/40+p.ph)*70*dt;p.a+=p.va*dt;if(p.y>c.height+20){confs.splice(i,1);continue}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);g.restore()}
+  if(confs.length)requestAnimationFrame(loop);else{confOn=false;g.clearRect(0,0,c.width,c.height)}})(last)}
 function sKO(){beep(520,.12,'triangle',.1);setTimeout(()=>beep(780,.18,'triangle',.1),110);setTimeout(()=>beep(1040,.25,'triangle',.1),230)}
 function sWarn(){beep(880,.09,'square',.05);setTimeout(()=>beep(880,.09,'square',.05),130)}
 function sDie(){beep(380,.5,'sawtooth',.09,70)}
@@ -259,7 +272,7 @@ const FOODC=['#ff4d6d','#ff9a3c','#ffe14d','#4cd964','#3fa7ff','#b46bff','#ff7ad
 const NAMES=['Ais','Ibra','Zaid','Hana','Yusuf','Salma','Umar','Aisha','Bilal','Maryam','Hamza','Zahra','Idris','Sofia','Adam','Layla','Musa','Fatih','Kiko','Nuh','Rayyan','Safa','Dani','Mika'];
 
 /* ---------- world ---------- */
-let snakes=[],foods=[],player=null,state='menu',cam={x:0,y:0,z:1},time=0,overAt=0,best=0;
+let snakes=[],foods=[],player=null,state='menu',cam={x:0,y:0,z:1},time=0,overAt=0,best=0,best0=0,hsDone=false;
 try{best=+localStorage.getItem('mosnake:best')||0}catch(e){}
 const rad=s=>13+Math.min(22,Math.sqrt(s.score)*.5);
 const segN=s=>Math.min(460,Math.floor(s.score<600?8+s.score/3:208+(s.score-600)/8));
@@ -368,6 +381,7 @@ function step(dt){time+=dt;
  for(let i=snakes.length-1;i>=0;i--){const s=snakes[i];if(!s.alive&&s.deadT>(s.bot?2.2:.1)){if(s.bot)snakes[i]=makeSnake(true,botScore(true));else snakes.splice(i,1)}}
  // ranks
  const live=snakes.filter(s=>s.alive).sort((a,b)=>b.score-a.score);live.forEach((s,i)=>{s.rank=i+1;if(i+1<s.topRank)s.topRank=i+1});
+ if(player&&player.alive&&!hsDone&&best0>0&&Math.floor(player.score)>best0){hsDone=true;toast('🏆 '+T.hs);sFanfare();confetti(90);speak('MasyaAllah');buzz(120)}
  if(player&&player.alive&&player.rank===1&&!player.was1&&player.age>4){player.was1=true;toast('👑 '+T.first);speak('MasyaAllah')}
  if(state==='dead'&&time>=overAt)showOver();
  lbT-=dt;if(lbT<=0){lbT=.4;drawLB(live)}
@@ -736,11 +750,11 @@ function draw(){
 /* ---------- flow ---------- */
 const hud=on=>{for(const id of['score','lb'])$(id).style.display=on?'':'none'};
 function start(){audio();speak('Bismillah');if(player){const i=snakes.indexOf(player);if(i>=0)snakes.splice(i,1)}
- spawnPlayer();state='play';$('start').classList.remove('on');$('over').classList.remove('on');hud(true);lbT=0}
+ spawnPlayer();best0=best;hsDone=false;$('rBest').classList.remove('new');state='play';$('start').classList.remove('on');$('over').classList.remove('on');hud(true);lbT=0}
 function showOver(){state='over';const p=player,sc=Math.floor(p.score);
- if(sc>best){best=sc;try{localStorage.setItem('mosnake:best',best)}catch(e){}}
- $('rScore').textContent=sc;$('rKos').textContent=p.kos;$('rRank').textContent=p.topRank;$('rBest').textContent=T.best+': '+best;
- hud(false);$('over').classList.add('on');speak('Alhamdulillah')}
+ const isNew=sc>best0&&sc>10;if(sc>best){best=sc;try{localStorage.setItem('mosnake:best',best)}catch(e){}}
+ $('rScore').textContent=sc;$('rKos').textContent=p.kos;$('rRank').textContent=p.topRank;$('rBest').textContent=isNew?'🏆 '+T.hs+' '+best:T.best+': '+best;$('rBest').classList.toggle('new',isNew);
+ hud(false);$('over').classList.add('on');if(isNew){confetti(140);setTimeout(sFanfare,900)}speak('Alhamdulillah')}
 /* personalisation pickers on the start card */
 function drawPreview(){const c=$('pv'),g=c.getContext('2d'),sk=mySkin();g.clearRect(0,0,c.width,c.height);
  const pts=[];for(let i=0;i<=15;i++)pts.push({x:400-i*23,y:84+Math.sin(i*.55)*20});pts[0].y=84;
