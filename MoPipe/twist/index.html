@@ -241,5 +241,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(devicePix
 ['bg_twist','tank','star','star0','lock','tray','slot','holder','holder_on','b_menu','b_restart','pill_level','pill_taps'].concat(...['s','e','t','x'].map(a=>['y','b','g'].map(b=>'p_'+a+'_'+b))).concat(...FR.map(f=>['f_'+f[2]+'_0','f_'+f[2]+'_1'])).forEach(art);
 addEventListener('resize',fit);fit();load(li);draw();requestAnimationFrame(tick);
 </script>
+<script src="../../mo-time.js?v=1" defer></script>
+<script src="../../mo-full.js?v=1" defer></script>
 </body>
 </html>

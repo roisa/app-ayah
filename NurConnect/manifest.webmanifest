@@ -4,7 +4,7 @@
   "description": "Islamic pair-matching puzzle for Muslim families.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#2B1478",
   "theme_color": "#2B1478",

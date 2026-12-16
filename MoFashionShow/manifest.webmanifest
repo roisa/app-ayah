@@ -4,7 +4,7 @@
   "description": "Islamic dress-up game for kids with modest outfits. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#ff6fae",
   "theme_color": "#ff6fae",

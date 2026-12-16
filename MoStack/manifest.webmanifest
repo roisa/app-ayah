@@ -4,7 +4,7 @@
   "description": "Two one-tap stacking games for Muslim kids, Ice Cream Drop and Gift Boxes: tap to drop and keep the tower balanced. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#00aa0c",
   "theme_color": "#00aa0c",

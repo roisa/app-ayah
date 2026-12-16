@@ -307,5 +307,7 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(devicePix
 ['bg_hose','tank','mud','valve_r','valve_g','socket','stopper','star','star0','lock'].concat(...Object.keys(NEED).map(k=>['f_'+k+'_0','f_'+k+'_1'])).forEach(art);
 addEventListener('resize',fit);fit();load(li);step(0);draw();requestAnimationFrame(tick);
 </script>
+<script src="../../mo-time.js?v=1" defer></script>
+<script src="../../mo-full.js?v=1" defer></script>
 </body>
 </html>

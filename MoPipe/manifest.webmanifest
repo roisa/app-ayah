@@ -4,7 +4,7 @@
   "description": "Two water pipe games for Muslim kids with Baby Mo: Hose Rush and Pipe Twist. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#00aa0c",
   "theme_color": "#00aa0c",

@@ -4,7 +4,7 @@
   "description": "Islamic sliding block puzzle game for kids. No ads, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#ffa51f",
   "theme_color": "#ffa51f",

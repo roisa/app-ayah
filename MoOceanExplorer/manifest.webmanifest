@@ -4,7 +4,7 @@
   "description": "Islamic ocean exploration game for kids. No ads, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#2166dc",
   "theme_color": "#2f9fff",

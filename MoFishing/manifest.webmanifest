@@ -4,7 +4,7 @@
   "description": "3D fishing game for Muslim kids with Baby Mo. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#0B5E86",
   "theme_color": "#0B5E86",

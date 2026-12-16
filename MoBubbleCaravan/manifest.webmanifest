@@ -4,7 +4,7 @@
   "description": "Islamic bubble game for kids: stop the rolling bubble caravan. No ads, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#f0a040",
   "theme_color": "#f0a040",

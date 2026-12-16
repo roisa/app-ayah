@@ -4,7 +4,7 @@
   "description": "Drop cute fruits into the jar and merge two of a kind into a bigger one, from blueberry to watermelon. Classic and level modes. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#f7e6cb",
   "theme_color": "#ff5a8a",

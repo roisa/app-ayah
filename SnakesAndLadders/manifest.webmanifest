@@ -4,7 +4,7 @@
   "description": "Roll the 3D dice, climb the ladders and slide down the snakes to square 100. Play with the computer or with the family. No ads, no shop, no data collected.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#2fae5a",
   "theme_color": "#2fae5a",
