@@ -7,7 +7,7 @@
   OX.TEXT = OX.TEXT || {};
   const LANGS = ['en', 'id'];
   let lang = 'en';
-  try { const s = localStorage.getItem('moLang'); if (LANGS.includes(s)) lang = s; else if ((navigator.language || '').toLowerCase().startsWith('id')) lang = 'id'; } catch (e) {}
+  try { const s = localStorage.getItem('moLang'); if (LANGS.includes(s)) lang = s; } catch (e) {}
 
   const i18n = {
     LANGS,

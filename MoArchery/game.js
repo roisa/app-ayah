@@ -119,7 +119,7 @@ id:{tag:'Bermain dengan Cara Islami',play:'Main',playS:'100 level di 10 dunia',s
   owl:'Burung-burung terbang tinggi di langit, dan hanya Allah yang menahannya di sana. (QS An-Nahl: 79)',
   redbird:'Seekor burung merah kecil gelisah karena anak-anaknya diambil. Nabi ﷺ bersabda: "Siapa yang membuat burung ini sedih karena anaknya? Kembalikan anak-anaknya kepadanya." (HR. Abu Dawud 2675)',
   robin:'Jika kita benar-benar bertawakal kepada Allah, Allah akan memberi rezeki seperti Dia memberi rezeki kepada burung: pagi pergi dalam keadaan lapar, sore pulang dalam keadaan kenyang. (HR. Tirmidzi 2344)'}}};
-let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return /^id\b|^id-/i.test(navigator.language||'')?'id':'en'})());
+let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return 'en'})());
 let soundOn=store.get('sound',true),musicPref=store.get('music',true);
 let age=store.get('age','little');
 const t=k=>TXT[lang][k]??TXT.en[k];

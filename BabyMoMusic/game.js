@@ -38,7 +38,7 @@ id:{tag:'Bermain dengan Cara Islami',legal:'Tanpa iklan · Tanpa pengumpulan dat
  P:{fajr:'Subuh',sunrise:'Terbit',dhuhr:'Dzuhur',asr:'Ashar',maghrib:'Maghrib',isha:'Isya'},gateT:'Untuk orang tua',gateS:'Tahan tombol selama 3 detik',
  instT:'Tambahkan Baby Mo Music ke Layar Utama',instS:'Terbuka layar penuh seperti aplikasi, dan bisa dipakai offline.',
  iosA:'Ketuk tombol Bagikan di Safari',iosB:'Pilih “Tambah ke Layar Utama”',iosC:'Ketuk “Tambah”, lalu buka Baby Mo Music dari Layar Utama',anA:'Ketuk tombol menu di browser',anB:'Pilih “Tambahkan ke Layar utama” atau “Instal aplikasi”',anC:'Konfirmasi, lalu buka Baby Mo Music dari Layar Utama',instOk:'Baby Mo Music sudah ada di Layar Utama!'}};
-let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return /^id\b|^id-/i.test(navigator.language||'')?'id':'en'})());
+let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return 'en'})());
 const t=k=>TXT[lang][k]??TXT.en[k];
 const tf=(k,v)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 

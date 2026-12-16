@@ -37,7 +37,7 @@
   }
   function pageLang() {
     if (window.BM_LANG === "en" || window.BM_LANG === "id") return window.BM_LANG;
-    try { return localStorage.getItem("bm_lang") === "en" ? "en" : "id"; } catch (e) { return "id"; }
+    try { return (localStorage.getItem("moLang") || localStorage.getItem("bm_lang")) === "id" ? "id" : "en"; } catch (e) { return "en"; }
   }
   function langOf(text, ulang) {
     if (AR.test(String(text || ""))) return "ar";

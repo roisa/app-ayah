@@ -571,7 +571,7 @@ id:{tag:'Bermain dengan Cara Islami',play:'Main',adv:'Petualangan',advS:'60 leve
  setT:'Untuk orang tua',city:'Kota',customCity:'Lokasi kustom',wait:'Jeda sholat minimal',today:'Jadwal sholat hari ini',preview:'Coba jeda sholat',method:'Metode Kemenag RI · Subuh 20° · Isya 18° · ihtiyat +2 menit',nextP:'Berikutnya',
  P:{fajr:'Subuh',sunrise:'Terbit',dhuhr:'Dzuhur',asr:'Ashar',maghrib:'Maghrib',isha:'Isya'},gateT:'Untuk orang tua',gateS:'Tahan tombol selama 3 detik',
  lockedLv:'Selesaikan level sebelumnya untuk membuka level ini'}};
-let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return /^id\b|^id-/i.test(navigator.language||'')?'id':'en'})());
+let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return 'en'})());
 let soundOn=store.get('sound',true),musicPref=store.get('music',true);
 let age=store.get('age','little');
 const t=k=>TXT[lang][k]??TXT.en[k];

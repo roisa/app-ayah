@@ -30,10 +30,10 @@ function reflag(o){var r=leftOf(o);o.w10=r>600?0:1;o.w5=r>300?0:1}
 function fire(n){try{window.dispatchEvent(new CustomEvent('motime:'+n))}catch(e){}}
 
 /* Language: a page that has switched itself to Indonesian wins; otherwise the language picked on the
-   home page (moLang), which most games share; otherwise the device language. Every page starts with
+   home page (moLang), which most games share; otherwise English. Every page starts with
    lang="en" in its markup, so "en" there says nothing. */
 function isId(){if((document.documentElement.lang||'').toLowerCase().indexOf('id')===0)return true;
-  var m=g('moLang');if(m)return m==='id';return /^id/i.test(navigator.language||'')}
+  var m=g('moLang');return m==='id'}
 var TX={
  w10:['10 minutes left to play','Waktu bermain tinggal 10 menit'],
  w5:['5 minutes left to play','Waktu bermain tinggal 5 menit'],

@@ -689,7 +689,7 @@ id:{tag:'Bermain dengan Cara Islami',draw:'Menggambar',drawS:'Kertas kosong',col
  tools:{crayon:'Krayon',chalk:'Kapur',marker:'Stabilo',brush:'Kuas',pen:'Spidol',oil:'Kuas cat minyak',glitter:'Glitter',stamp:'Stempel',fill:'Ember cat',eraser:'Penghapus'},
  sayBism:'Bismillah',sayAlh:'Alhamdulillah! Gambarnya bagus sekali!'}};
 // language: saved choice here, else the one picked on the Mo Games landing page, else the device language
-let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return /^id\b|^id-/i.test(navigator.language||'')?'id':'en'})());
+let lang=store.get('lang',(()=>{try{const l=localStorage.getItem('moLang');if(l==='en'||l==='id')return l}catch(e){}return 'en'})());
 let soundOn=store.get('sound',true),musicPref=store.get('music',true);
 const t=k=>TXT[lang][k]??TXT.en[k];
 const tf=(k,v)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');

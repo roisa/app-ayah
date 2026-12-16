@@ -152,7 +152,7 @@ const $=s=>document.querySelector(s);
 
 /* ───── save + text ───── */
 const KEY='mo-puzzle.v1';let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const S=Object.assign({done:{},sound:true,music:true,lang:(navigator.language||'en').startsWith('id')?'id':'en'},sv);
+const S=Object.assign({done:{},sound:true,music:true,lang:'en'},sv);if(!S.l2){S.lang='en';S.l2=1}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const TX={shadow:{en:'Shadows',id:'Bayangan'},strip:{en:'Strips',id:'Potongan'},block:{en:'Blocks',id:'Balok'},jig:{en:'Jigsaw',id:'Jigsaw'},turn:{en:'Turn',id:'Putar'},hore:{en:'Hooray!',id:'Hore!'},
  win:{en:'Alhamdulillah!',id:'Alhamdulillah!'},praise:{en:['MasyaAllah!','Great!','Yes!','Well done!'],id:['MasyaAllah!','Hebat!','Betul!','Pintar!','Bagus!']},start:{en:'Bismillah!',id:'Bismillah!'}};

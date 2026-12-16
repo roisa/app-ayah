@@ -167,7 +167,7 @@ let ac=null;function beep(f,d,type,vol,to){if(mute||!sound)return;try{ac=ac||new
 const sGood=()=>beep(700,.1,'sine',.06,1200),sBad=()=>beep(300,.3,'sawtooth',.07,90),sHit=()=>beep(180,.08,'square',.06),sWin=()=>{beep(520,.12,'triangle',.09);setTimeout(()=>beep(780,.25,'triangle',.09),120)};
 /* ---------- sound switches ---------- */
 let sound=true,musicOn=true;try{sound=localStorage.getItem('mogames:sound')!=='0';musicOn=localStorage.getItem('mogames:music')!=='0'}catch(e){}
-function speak(t){if(!sound||mute)return;try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=window.BM_LANG==='en'?'en-US':'id-ID';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!sound||mute)return;try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);let id=false;try{id=localStorage.getItem('moLang')==='id'}catch(e){}u.lang=id?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 /* ---------- game values: praise for good moves, like the other Mo Games ---------- */
 const PRAISE=['MasyaAllah!','SubhanAllah!','Barakallahu fik!','Allahu Akbar!'];let prI=0,prT=-9;
 function praise(x,y){if(mute)return;const w=PRAISE[prI++%PRAISE.length];pop(w,x,y,'#ffe14d',38);beep(880,.16,'triangle',.07,1320);if(T-prT>3.5){prT=T;speak(w.replace('!',''))}}
@@ -279,6 +279,5 @@ GAMES.push((()=>{const S=1000,C=500;let cars,R,t,place,tk=0;
 window.__t={GAMES,open,begin,get G(){return G},get run(){return run},step(n,dt){for(let i=0;i<n&&run;i++)G.update(dt||1/60)}};
 open(GAMES[0]);requestAnimationFrame(frame);
 </script>
-<script src="../mo-time.js?v=1" defer></script>
 </body>
 </html>

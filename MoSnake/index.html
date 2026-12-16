@@ -140,7 +140,7 @@ const angDiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 const STR={
  en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake'},
  id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku'}};
-let lang='id';try{if(localStorage.getItem('bm_lang')==='en')lang='en'}catch(e){}
+let lang='en';try{const l=localStorage.getItem('moLang')||localStorage.getItem('bm_lang');if(l==='id')lang='id'}catch(e){}
 let T=STR[lang];
 function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.lang=lang;
  $('playB').textContent=T.play;$('tTip').textContent=T.tip;$('tHint').textContent=T.hint;$('langB').textContent='🌐 '+T.lang;
@@ -148,7 +148,7 @@ function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.la
  $('lMix').textContent=T.mix;$('tSet').textContent='⚙️ '+T.set;$('lWorld').textContent=T.world;$('setOk').textContent=T.done;if(window.buildSet)buildSet();
  $('tabC').textContent='⭐ '+T.chars;$('tabB').textContent='🎨 '+T.bodyS;$('tabH').textContent='🙂 '+T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
  if(player)player.name=myName()}
-$('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
+$('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('moLang',lang);localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
 
 /* ---------- sound + voice ---------- */
 let sound=true;try{sound=localStorage.getItem('mosnake:sound')!=='0'}catch(e){}

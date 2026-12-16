@@ -718,7 +718,7 @@ function setLang(l){L=l;document.documentElement.lang=l;els.forEach(e=>{const v=
   if(window.stReady)stSync();
   document.title=l==='id'?'Mo Games: Bermain dengan Cara Islami':'Mo Games: Play Games the Islamic Way';try{localStorage.setItem('moLang',l)}catch(e){}if(window.MoTime)MoTime.relang()}
 let s0=null;try{s0=localStorage.getItem('moLang')}catch(e){}
-setLang(new URLSearchParams(location.search).get('lang')||s0||((navigator.language||'').startsWith('id')?'id':'en'));
+setLang(new URLSearchParams(location.search).get('lang')||s0||'en');
 
 
 /* little pop sound on taps */
