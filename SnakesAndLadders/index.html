@@ -274,8 +274,13 @@ function buildBoard(){
   let i=0;for(const h in SNAKES){const[x1,y1]=xy(+h),[x2,y2]=xy(SNAKES[h]),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,w=Math.max(2,Math.round(len/160)),N=60,pts=[];
     for(let k=0;k<=N;k++){const t=k/N,a=34*Math.sin(Math.PI*t)*Math.sin(Math.PI*w*t)*(i%2?1:-1);pts.push([x1+dx*t+nx*a,y1+dy*t+ny*a])}
     const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),col=SN_COL[i%SN_COL.length],g=el('g',{fill:'none',"stroke-linecap":'round',"stroke-linejoin":'round'});
-    el('path',{d,stroke:col[1],"stroke-width":30},g);snakeEl[h]=el('path',{d,stroke:col[0],"stroke-width":22},g);
-    el('path',{d,stroke:col[2],"stroke-width":9,"stroke-dasharray":'0.1 30'},g);
+    // body: a filled shape that keeps its width for the first part, then narrows to a sharp tail tip
+    const HW=t=>t<.55?13:13*Math.pow(1-(t-.55)/.45,.85),Lf=[],Rt=[];
+    for(let k=0;k<=N;k++){const A=pts[Math.max(0,k-1)],Bp=pts[Math.min(N,k+1)],tl=Math.hypot(Bp[0]-A[0],Bp[1]-A[1])||1,ox=-(Bp[1]-A[1])/tl,oy=(Bp[0]-A[0])/tl,hw=HW(k/N);
+      Lf.push((pts[k][0]+ox*hw).toFixed(1)+' '+(pts[k][1]+oy*hw).toFixed(1));Rt.unshift((pts[k][0]-ox*hw).toFixed(1)+' '+(pts[k][1]-oy*hw).toFixed(1))}
+    el('path',{d:'M'+Lf.concat(Rt).join('L')+'Z',fill:col[0],stroke:col[1],"stroke-width":8,"stroke-linejoin":'miter',"stroke-miterlimit":10,style:'paint-order:stroke'},g);
+    snakeEl[h]=el('path',{d,stroke:'none'},g); // the line a pin slides along
+    el('path',{d:'M'+pts.slice(0,Math.round(N*.8)).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),stroke:col[2],"stroke-width":9,"stroke-dasharray":'0.1 30'},g);
     const ang=Math.atan2(pts[0][1]-pts[2][1],pts[0][0]-pts[2][0])*180/Math.PI,hg=el('g',{transform:`translate(${x1} ${y1}) rotate(${ang})`},g);
     el('line',{x1:20,y1:0,x2:42,y2:0,stroke:'#e11d48',"stroke-width":5},hg);
     el('ellipse',{cx:4,cy:0,rx:28,ry:23,fill:col[0],stroke:col[1],"stroke-width":5},hg);
