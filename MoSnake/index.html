@@ -28,6 +28,10 @@ button{font-family:inherit;cursor:pointer;border:0}
 #snd{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:19px}
 #mus{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(56px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:19px;font-weight:700}
 #mus.off{opacity:.45;text-decoration:line-through}
+#homeB{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(148px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:19px}
+#exit{z-index:6}
+#exit h2{margin:0 0 6px;font-size:26px;color:var(--moO)}
+.big.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #d8cdb8;margin-top:12px}
 #setB{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(102px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;background:rgba(20,70,120,.42);color:#fff;font-size:20px}
 #set{z-index:5}
 #set .card{max-width:460px;max-height:calc(100vh - 16px);overflow:auto}
@@ -83,6 +87,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 <button id="snd" aria-label="Sound">🔊</button>
 <button id="mus" aria-label="Music">♪</button>
 <button id="setB" aria-label="Settings">⚙️</button>
+<button id="homeB" aria-label="Home">🏠</button>
 
 <div id="start" class="ov on"><div class="card wide">
  <div class="col">
@@ -109,6 +114,12 @@ button{font-family:inherit;cursor:pointer;border:0}
   <div class="lab" id="lWorld" style="margin-top:0"></div><div class="worlds" id="worldP"></div>
   <div class="tg"><button id="sSnd"></button><button id="sMus"></button><button id="sLang"></button></div>
   <button class="big" id="setOk"></button>
+</div></div>
+
+<div id="exit" class="ov"><div class="card">
+  <h2 id="xT"></h2><p id="xP"></p>
+  <button class="big" id="xStay"></button>
+  <button class="big alt" id="xGo"></button>
 </div></div>
 
 <div id="over" class="ov"><div class="card">
@@ -138,14 +149,14 @@ const angDiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 
 /* ---------- language ---------- */
 const STR={
- en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake'},
- id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku'}};
+ en:{play:'Bismillah — Play',tip:"Eat to grow. Make other snakes bump into your body, and don't bump into theirs!",hint:'Drag to steer · hold the right side to sprint',score:'Score',kos:'KOs',rank:'Best rank',best:'Best score',again:'Play again',you:'You',len:'KO',lang:'Bahasa Indonesia',praise:'MasyaAllah!',first:'Number one!',warn:['Watch out!','Be careful!','Careful!'],body:'Body colour',bodyS:'Colour',chars:'Characters',head:'Head',mix:'Mix your own',set:'Settings',world:'World',snd:'Sound',mus:'Music',on:'on',off:'off',done:'Done',W:['Sky','Garden','Ocean','Desert','Night','Candy','Snow'],name:'Your name',cust:'Change my snake',xT:'Leave the game?',xP:'Do you want to exit to the main menu? This round will not be saved.',xStay:'Keep playing',xGo:'Yes, exit'},
+ id:{play:'Bismillah — Main',tip:'Makan supaya panjang. Buat ular lain menabrak badanmu, dan jangan tabrak badan mereka!',hint:'Geser untuk belok · tahan sisi kanan untuk ngebut',score:'Skor',kos:'KO',rank:'Peringkat terbaik',best:'Skor terbaik',again:'Main lagi',you:'Kamu',len:'KO',lang:'English',praise:'MasyaAllah!',first:'Nomor satu!',warn:['Awas!','Hati-hati!','Awas, hati-hati!'],body:'Warna badan',bodyS:'Warna',chars:'Karakter',head:'Kepala',mix:'Racik sendiri',set:'Pengaturan',world:'Dunia',snd:'Suara',mus:'Musik',on:'nyala',off:'mati',done:'Selesai',W:['Langit','Taman','Laut','Gurun','Malam','Permen','Salju'],name:'Namamu',cust:'Ganti ularku',xT:'Keluar dari permainan?',xP:'Mau kembali ke menu utama? Ronde ini tidak disimpan.',xStay:'Lanjut main',xGo:'Ya, keluar'}};
 let lang='en';try{const l=localStorage.getItem('moLang')||localStorage.getItem('bm_lang');if(l==='id')lang='id'}catch(e){}
 let T=STR[lang];
 function applyLang(){T=STR[lang];window.BM_LANG=lang;document.documentElement.lang=lang;
  $('playB').textContent=T.play;$('tTip').textContent=T.tip;$('tHint').textContent=T.hint;$('langB').textContent='🌐 '+T.lang;
  $('lScore').textContent=T.score;$('lKos').textContent=T.kos;$('lRank').textContent=T.rank;$('againB').textContent=T.again;
- $('lMix').textContent=T.mix;$('tSet').textContent='⚙️ '+T.set;$('lWorld').textContent=T.world;$('setOk').textContent=T.done;if(window.buildSet)buildSet();
+ $('xT').textContent='🏠 '+T.xT;$('xP').textContent=T.xP;$('xStay').textContent=T.xStay;$('xGo').textContent=T.xGo;$('lMix').textContent=T.mix;$('tSet').textContent='⚙️ '+T.set;$('lWorld').textContent=T.world;$('setOk').textContent=T.done;if(window.buildSet)buildSet();
  $('tabC').textContent='⭐ '+T.chars;$('tabB').textContent='🎨 '+T.bodyS;$('tabH').textContent='🙂 '+T.head;$('nameI').placeholder=T.name;$('custB').textContent='🎨 '+T.cust;
  if(player)player.name=myName()}
 $('langB').onclick=()=>{lang=lang==='id'?'en':'id';try{localStorage.setItem('moLang',lang);localStorage.setItem('bm_lang',lang)}catch(e){}applyLang()};
@@ -615,7 +626,9 @@ $('nameI').value=cust.name;$('nameI').oninput=e=>{cust.name=e.target.value.slice
 $('custB').onclick=()=>{$('over').classList.remove('on');$('start').classList.add('on');state='menu'};
 buildPickers();
 /* settings: world, sound, music, language (the game waits while it is open) */
-let setOpen=false;
+let setOpen=false,exitOpen=false;
+$('homeB').onclick=()=>{if(state!=='play'){location.href='../';return}exitOpen=true;inp.joy=null;inp.boostId=null;$('exit').classList.add('on')};
+$('xStay').onclick=()=>{exitOpen=false;$('exit').classList.remove('on')};$('xGo').onclick=()=>{location.href='../'};
 function buildSet(){const wp=$('worldP');wp.innerHTML='';
  WORLDS.forEach((w,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');c.width=168;c.height=92;
   const g=c.getContext('2d');g.fillStyle=g.createPattern(tileCanvas(w),'repeat');g.fillRect(0,0,168,92);b.appendChild(c);b.appendChild(document.createTextNode(T.W[i]));
@@ -628,7 +641,7 @@ $('playB').onclick=start;$('againB').onclick=start;
 
 let last=0,acc=0;const DT=1/60;
 function frame(t){requestAnimationFrame(frame);
- const paused=document.hidden||setOpen||(window.MoPrayer&&MoPrayer.locked);
+ const paused=document.hidden||setOpen||exitOpen||(window.MoPrayer&&MoPrayer.locked);
  let d=Math.min(.1,(t-last)/1000);last=t;if(paused)d=0;
  acc+=d;let n=0;while(acc>=DT&&n<4){step(DT);acc-=DT;n++}if(n===4)acc=0;
  draw()}
