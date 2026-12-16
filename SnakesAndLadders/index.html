@@ -274,17 +274,34 @@ function buildBoard(){
   let i=0;for(const h in SNAKES){const[x1,y1]=xy(+h),[x2,y2]=xy(SNAKES[h]),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,w=Math.max(2,Math.round(len/160)),N=60,pts=[];
     for(let k=0;k<=N;k++){const t=k/N,a=34*Math.sin(Math.PI*t)*Math.sin(Math.PI*w*t)*(i%2?1:-1);pts.push([x1+dx*t+nx*a,y1+dy*t+ny*a])}
     const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),col=SN_COL[i%SN_COL.length],g=el('g',{fill:'none',"stroke-linecap":'round',"stroke-linejoin":'round'});
-    // body: a filled shape that keeps its width for the first part, then narrows to a sharp tail tip
-    const HW=t=>t<.55?13:13*Math.pow(1-(t-.55)/.45,.85),Lf=[],Rt=[];
-    for(let k=0;k<=N;k++){const A=pts[Math.max(0,k-1)],Bp=pts[Math.min(N,k+1)],tl=Math.hypot(Bp[0]-A[0],Bp[1]-A[1])||1,ox=-(Bp[1]-A[1])/tl,oy=(Bp[0]-A[0])/tl,hw=HW(k/N);
-      Lf.push((pts[k][0]+ox*hw).toFixed(1)+' '+(pts[k][1]+oy*hw).toFixed(1));Rt.unshift((pts[k][0]-ox*hw).toFixed(1)+' '+(pts[k][1]-oy*hw).toFixed(1))}
-    el('path',{d:'M'+Lf.concat(Rt).join('L')+'Z',fill:col[0],stroke:col[1],"stroke-width":8,"stroke-linejoin":'miter',"stroke-miterlimit":10,style:'paint-order:stroke'},g);
+    /* ---- the snake, all drawn by code: soft shadow, tapering body with a sharp tail, its own skin pattern,
+       a shaded underside and a glossy highlight, then a shaped head with shiny eyes, cheeks, nostrils and a forked tongue ---- */
+    const HW=t=>t<.5?14:14*Math.pow(1-(t-.5)/.5,.85),F=n=>n.toFixed(1),fr=[];
+    for(let k=0;k<=N;k++){const A=pts[Math.max(0,k-1)],Bp=pts[Math.min(N,k+1)],tl=Math.hypot(Bp[0]-A[0],Bp[1]-A[1])||1;fr.push({x:pts[k][0],y:pts[k][1],tx:(Bp[0]-A[0])/tl,ty:(Bp[1]-A[1])/tl,ox:-(Bp[1]-A[1])/tl,oy:(Bp[0]-A[0])/tl,hw:HW(k/N)})}
+    const at=(f,o)=>F(f.x+f.ox*o)+' '+F(f.y+f.oy*o),band=(u,v)=>'M'+fr.map(f=>at(f,f.hw*u)).concat(fr.slice().reverse().map(f=>at(f,f.hw*v))).join('L')+'Z',body=band(1,-1);
+    el('path',{d:body,fill:'rgba(20,40,20,.22)',stroke:'rgba(20,40,20,.22)',"stroke-width":8,"stroke-linejoin":'round',transform:'translate(5 8)'},g);
+    el('path',{d:body,fill:col[0],stroke:col[1],"stroke-width":8,"stroke-linejoin":'miter',"stroke-miterlimit":10,style:'paint-order:stroke'},g);
     snakeEl[h]=el('path',{d,stroke:'none'},g); // the line a pin slides along
-    el('path',{d:'M'+pts.slice(0,Math.round(N*.8)).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),stroke:col[2],"stroke-width":9,"stroke-dasharray":'0.1 30'},g);
+    el('path',{d:body},el('clipPath',{id:'sc'+i},g));
+    const sk=el('g',{"clip-path":`url(#sc${i})`},g),stepN=Math.max(2,Math.round(30/(len/N))),kind=i%4;
+    for(let k=4;k<N*.9;k+=stepN){const f=fr[k],w2=f.hw;
+      if(kind===0){el('circle',{cx:F(f.x),cy:F(f.y),r:F(w2*.42),fill:col[2],stroke:'none'},sk);const f2=fr[Math.min(N,k+Math.round(stepN/2))];el('circle',{cx:F(f2.x+f2.ox*f2.hw*.62),cy:F(f2.y+f2.oy*f2.hw*.62),r:F(f2.hw*.2),fill:col[1],opacity:.45,stroke:'none'},sk);el('circle',{cx:F(f2.x-f2.ox*f2.hw*.62),cy:F(f2.y-f2.oy*f2.hw*.62),r:F(f2.hw*.2),fill:col[1],opacity:.45,stroke:'none'},sk)}
+      else if(kind===1){el('line',{x1:F(f.x+f.ox*20),y1:F(f.y+f.oy*20),x2:F(f.x-f.ox*20),y2:F(f.y-f.oy*20),stroke:col[1],"stroke-width":10,opacity:.6,"stroke-linecap":'butt'},sk);el('line',{x1:F(f.x+f.tx*8+f.ox*20),y1:F(f.y+f.ty*8+f.oy*20),x2:F(f.x+f.tx*8-f.ox*20),y2:F(f.y+f.ty*8-f.oy*20),stroke:col[2],"stroke-width":4,"stroke-linecap":'butt'},sk)}
+      else if(kind===2){el('path',{d:`M${F(f.x+f.tx*13)} ${F(f.y+f.ty*13)}L${at(f,w2*.8)}L${F(f.x-f.tx*13)} ${F(f.y-f.ty*13)}L${at(f,-w2*.8)}Z`,fill:col[2],stroke:col[1],"stroke-width":2.5,"stroke-linejoin":'round'},sk);el('circle',{cx:F(f.x),cy:F(f.y),r:F(w2*.2),fill:col[1],stroke:'none'},sk)}}
+    if(kind===3){let zz='',sg=1;for(let k=3;k<N*.92;k+=Math.max(1,Math.round(stepN/2))){zz+=(zz?'L':'M')+at(fr[k],fr[k].hw*.6*sg);sg=-sg}el('path',{d:zz,stroke:col[2],"stroke-width":6,"stroke-linejoin":'round'},sk);el('path',{d:zz,stroke:col[1],"stroke-width":1.5,opacity:.5,"stroke-linejoin":'round'},sk)}
+    el('path',{d:band(-.25,-1),fill:'#000',opacity:.17,stroke:'none'},sk);   // shaded side
+    el('path',{d:band(.82,.28),fill:'#fff',opacity:.3,stroke:'none'},sk);     // soft light
+    el('path',{d:band(.66,.5),fill:'#fff',opacity:.5,stroke:'none'},sk);      // glossy line
     const ang=Math.atan2(pts[0][1]-pts[2][1],pts[0][0]-pts[2][0])*180/Math.PI,hg=el('g',{transform:`translate(${x1} ${y1}) rotate(${ang})`},g);
-    el('line',{x1:20,y1:0,x2:42,y2:0,stroke:'#e11d48',"stroke-width":5},hg);
-    el('ellipse',{cx:4,cy:0,rx:28,ry:23,fill:col[0],stroke:col[1],"stroke-width":5},hg);
-    for(const s of[-1,1]){el('circle',{cx:10,cy:11*s,r:8,fill:'#fff',stroke:'none'},hg);el('circle',{cx:13,cy:11*s,r:4,fill:'#111',stroke:'none'},hg)}
+    el('path',{d:'M-24 0C-24-26-2-30 16-24C32-19 40-9 40 0C40 9 32 19 16 24C-2 30-24 26-24 0Z',fill:'rgba(20,40,20,.22)',stroke:'none',transform:'translate(4 7)'},hg);
+    el('path',{d:'M36 0L50 0M50 0L59-7M50 0L59 7',stroke:'#e11d48',"stroke-width":4.5,fill:'none'},hg);
+    el('path',{d:'M-24 0C-24-26-2-30 16-24C32-19 40-9 40 0C40 9 32 19 16 24C-2 30-24 26-24 0Z',fill:col[0],stroke:col[1],"stroke-width":5},hg);
+    el('path',{d:'M-18 0C-18-18-2-22 12-18C4-12 4 12 12 18C-2 22-18 18-18 0Z',fill:'#fff',opacity:.16,stroke:'none'},hg);
+    el('ellipse',{cx:-4,cy:-3,rx:9,ry:5,fill:'#fff',opacity:.35,stroke:'none'},hg);
+    for(const sd of[-1,1]){el('circle',{cx:24,cy:14*sd,r:5,fill:'#ff8fa3',opacity:.7,stroke:'none'},hg);
+      el('circle',{cx:8,cy:13*sd,r:10.5,fill:'#fff',stroke:col[1],"stroke-width":2.5},hg);el('circle',{cx:11.5,cy:13*sd,r:5.8,fill:'#1b1b1b',stroke:'none'},hg);
+      el('circle',{cx:13.5,cy:13*sd-2.2,r:2.1,fill:'#fff',stroke:'none'},hg);el('circle',{cx:9.5,cy:13*sd+2.4,r:1,fill:'#fff',opacity:.8,stroke:'none'},hg);
+      el('ellipse',{cx:33,cy:4.5*sd,rx:1.8,ry:1.3,fill:col[1],stroke:'none'},hg)}
     i++}
   el('g',{id:'tokens'});
 }
