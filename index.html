@@ -873,7 +873,7 @@ function timeSync(){if(!window.MoTime)return;const s=MoTime.state(),l=s.limit,cu
   const n=document.getElementById('stTimeN');if(document.activeElement!==n&&!tCust)n.value=cust?l:'';
   const id=L==='id',note=document.getElementById('stTimeNote');
   if(!l)note.textContent=id?'Tanpa batas waktu. Berlaku untuk semua game.':'No time limit. It applies to all games.';
-  else{const r=Math.ceil(s.left/60);note.textContent=id?`Sisa ${r} menit. Pengingat muncul saat sisa 10 dan 5 menit. Saat waktu habis, orang tua menjawab pertanyaan untuk menambah waktu. Berlaku untuk semua game.`:`${r} min left. A reminder shows at 10 and 5 minutes left. When time is up, a parent answers questions to add time. It counts across all games.`}}
+  else{const r=Math.ceil(s.left/60);note.textContent=id?`Sisa ${r} menit. Pengingat muncul saat sisa 10 dan 5 menit. Saat waktu habis, orang tua menjawab satu soal perkalian untuk menambah waktu. Berlaku untuk semua game.`:`${r} min left. A reminder shows at 10 and 5 minutes left. When time is up, a parent answers a multiplication question to add time. It counts across all games.`}}
 function timeApply(v){const go=()=>{tCust=false;MoTime.setLimit(v);timeSync()};MoTime.state().limit>0?MoTime.gate(go):go()}
 if(window.MoTime){
   document.getElementById('stTime').onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx('btn');

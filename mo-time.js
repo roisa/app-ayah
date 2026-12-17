@@ -1,7 +1,7 @@
 /* Mo Games: play time limiter, shared by the home page and every game.
    Play time is 60 minutes unless a parent changes it in the home page Settings. This file counts the
    time a Mo Games page is on screen (all games share one count), shows a banner when 10 and when 5
-   minutes are left, and when the time is used up covers the page with multiplication questions that
+   minutes are left, and when the time is used up covers the page with one multiplication question that
    a parent answers by typing. Correct answers open the extra-time choices and the game carries on where it was.
    It is not a daily limit: the count belongs to one play session, and a new session starts after
    Mo Games has not been played for REST_MS.
@@ -13,7 +13,7 @@
 if(window.MoTime)return;
 var SRC=(document.currentScript&&document.currentScript.getAttribute('src'))||'mo-time.js';
 var IS_HOME=!/^\.\.\//.test(SRC);
-var KL='moTimeLimit',KR='moTimeRun',DEF=60,MAXMIN=600,REST_MS=2*60*60*1000,NQ=3,Z=2147483600;
+var KL='moTimeLimit',KR='moTimeRun',DEF=60,MAXMIN=600,REST_MS=2*60*60*1000,NQ=1,Z=2147483600;
 
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -40,12 +40,12 @@ var TX={
  w5s:['Finish your game, then take a rest.','Selesaikan permainanmu, lalu istirahat ya.'],
  w10s:['Almost time for a rest.','Sebentar lagi waktunya istirahat.'],
  upT:["Time's up!",'Waktu bermain habis!'],
- upP:['Time to rest your eyes. To keep playing, ask a parent to type the answers.','Saatnya mengistirahatkan mata. Untuk lanjut bermain, minta orang tua mengetik jawabannya.'],
+ upP:['Time to rest your eyes. To keep playing, ask a parent to type the answer.','Saatnya mengistirahatkan mata. Untuk lanjut bermain, minta orang tua mengetik jawabannya.'],
  gT:['Parents only','Khusus orang tua'],
- gP:['Type the answers to change the play time.','Ketik jawabannya untuk mengubah waktu bermain.'],
- qN:['Question {i} of {n}','Pertanyaan {i} dari {n}'],
+ gP:['Type the answer to change the play time.','Ketik jawabannya untuk mengubah waktu bermain.'],
+ qN:['Question {i} of {n}','Pertanyaan {i} dari {n}'],gL:['For parents','Untuk orang tua'],
  gQ:['What is {a} × {b}?','Berapa {a} × {b}?'],
- bad:['Not quite. New questions in a moment…','Belum tepat. Pertanyaan baru sebentar lagi…'],
+ bad:['Not quite. A new question in a moment…','Belum tepat. Pertanyaan baru sebentar lagi…'],
  ok:['OK','OK'],cancel:['Cancel','Batal'],
  addT:['Correct! Add play time','Benar! Tambah waktu bermain'],
  a15:['+15 minutes','+15 menit'],a30:['+30 minutes','+30 menit'],a60:['+60 minutes','+60 menit']};
@@ -110,7 +110,7 @@ function toast(min){css();if(toastEl)toastEl.remove();
   requestAnimationFrame(function(){requestAnimationFrame(function(){if(toastEl)toastEl.classList.add('on')})});
   chime();clearTimeout(toastT);toastT=setTimeout(function(){if(!toastEl)return;toastEl.classList.remove('on');var e=toastEl;setTimeout(function(){e.remove();if(toastEl===e)toastEl=null},600)},7000)}
 
-/* ---------- the parent questions: NQ multiplication sums in a row, answered by typing ----------
+/* ---------- the parent question: one multiplication sum (NQ in a row), answered by typing ----------
    There is nothing to tap, so a child cannot guess. A wrong answer starts again from the first
    question with new sums after a short wait. */
 function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=0;
@@ -118,8 +118,9 @@ function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=
   var inp=el('input');inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*';inp.autocomplete='off';inp.maxLength=3;inp.enterKeyHint='done';
   var ok=el('button','mot-btn g',t('ok'));ok.type='button';
   row.appendChild(inp);row.appendChild(ok);box.appendChild(cnt);box.appendChild(q);box.appendChild(row);box.appendChild(msg);
-  function ask(){var a,b;do{a=6+Math.floor(Math.random()*4);b=6+Math.floor(Math.random()*4)}while(a+'x'+b===lastQ);lastQ=a+'x'+b;c=a*b;
-    cnt.textContent=t('qN').replace('{i}',n+1).replace('{n}',NQ);q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);
+  /* a two-digit number times a one-digit number, such as 15 x 6 */
+  function ask(){var a,b;do{a=12+Math.floor(Math.random()*8);b=3+Math.floor(Math.random()*7)}while(a+'x'+b===lastQ);lastQ=a+'x'+b;c=a*b;
+    cnt.textContent=NQ>1?t('qN').replace('{i}',n+1).replace('{n}',NQ):t('gL');q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);
     inp.value='';inp.setAttribute('aria-label',q.textContent)}
   function check(){if(busy)return;var v=inp.value.replace(/\D/g,'');if(!v){inp.focus();return}
     if(parseInt(v,10)===c){n++;msg.textContent='';if(n>=NQ){inp.blur();done()}else{ask();inp.focus()}}
