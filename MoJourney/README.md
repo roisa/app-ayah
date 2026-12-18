@@ -81,7 +81,7 @@ explains every field.
   follows every flag. The hand-made World 1 levels get a built second half (`TAIL`).
 - **Rainbow star:** every second gang has one. It gives a rainbow shield for `TUNE.shieldTime`
   seconds (10): running into Mischief Makers pops them, and sea animals cannot bump the hero.
-  The star ring and the shield are drawn in code (`Art.rainbowStar`, `Art.shield`).
+  Pictures: `art/rainbow-star.webp` and `art/shield.webp`.
 - **Grumble** (purple, with a crown) walks at the back of gangs from World 2. It needs two hits
   (arrows, hat or stomps); the shield pops it at once.
 - **Adding a world:** put `skyN.webp`, `groundN.webp` and `thN.webp` in `art/`, add one line to `MJ.WORLDS` (colours, platform picture, and `gap: 'lava'` or `'none'` if the gaps should not hold water) and its name as `W.N` in `js/data/text.js`. Levels are built automatically. `MJ.tier` sets how hard it plays: worlds after 8 go round 6, 7, 8. Backdrops of worlds 9 and up load when a level starts.

@@ -1,5 +1,5 @@
 // Journey to Jannah: offline support. Bump VERSION when files change.
-const VERSION = 'mojj-v18';
+const VERSION = 'mojj-v19';
 const FILES = [
   './',
   'art/ais-aim.webp',
@@ -95,6 +95,8 @@ const FILES = [
   'art/tog-off.webp',
   'art/tog-on.webp',
   'art/token-edge.webp',
+  'art/rainbow-star.webp',
+  'art/shield.webp',
   'art/th1.webp',
   'art/th2.webp',
   'art/th3.webp',
