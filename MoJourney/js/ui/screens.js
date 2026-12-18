@@ -8,10 +8,12 @@
   const tap = () => MJ.Audio.sfx.tap();
   const done = (id) => !!(S().levels[id] && S().levels[id].done);
 
+  const TEST = /[?&]test\b/.test(location.search);
   const Screens = {
     level: null,
     /* a level is open when it is the first one or the level before it has been finished */
-    open(id) { const i = MJ.ORDER.indexOf(id); return !!MJ.LEVELS[id] && (i <= 0 || done(MJ.ORDER[i - 1])); },
+    /* add ?test to the address to open every level for testing (nothing is saved as finished) */
+    open(id) { const i = MJ.ORDER.indexOf(id); return !!MJ.LEVELS[id] && (TEST || i <= 0 || done(MJ.ORDER[i - 1])); },
     /* the level the Play button goes to: the first one not finished yet */
     nextUp() { return MJ.ORDER.find((id) => MJ.LEVELS[id] && !done(id)) || MJ.ORDER[0]; },
     after(id) { const n = MJ.ORDER[MJ.ORDER.indexOf(id) + 1]; return n && MJ.LEVELS[n] ? n : null; },

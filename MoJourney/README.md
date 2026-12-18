@@ -84,6 +84,7 @@ explains every field.
   Pictures: `art/rainbow-star.webp` and `art/shield.webp`.
 - **Grumble** (purple, with a crown) walks at the back of gangs from World 2. It needs two hits
   (arrows, hat or stomps); the shield pops it at once.
+- **Testing a later world:** open the game with `?test` at the end of the address (`…/MoJourney/?test`). Every level is open on the map; progress is saved only for levels you actually finish.
 - **Adding a world:** put `skyN.webp`, `groundN.webp` and `thN.webp` in `art/`, add one line to `MJ.WORLDS` (colours, platform picture, and `gap: 'lava'` or `'none'` if the gaps should not hold water) and its name as `W.N` in `js/data/text.js`. Levels are built automatically. `MJ.tier` sets how hard it plays: worlds after 8 go round 6, 7, 8. Backdrops of worlds 9 and up load when a level starts.
 - **Worlds 2–8 are built by `build(world, level, seed)`** from nine small tested pieces (flat run,
   block row, stump, gap, gap with platform, stairs, stairs with a gap, platforms, islands). Later
