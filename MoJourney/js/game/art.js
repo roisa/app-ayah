@@ -17,7 +17,8 @@
   Art.heroURL = (kind, pose) => `art/${kind}-${pose || 'idle'}.webp`;
 
   /* Backdrops of worlds 9 and up are fetched when a level there starts, so the first load stays small. */
-  Art.world = (n) => { ['sky', 'ground'].forEach((k) => { const key = k + n; if (IMG[key] || FILES[key]) return; FILES[key] = `art/${key}.webp`; const im = new Image(); im.onload = () => { IMG[key] = im; }; im.src = FILES[key]; }); };
+  Art.MASJIDS = 28;   // worlds 1..MASJIDS have their own masjid pictures; a world beyond that uses art/masjid.webp
+  Art.world = (n) => { ['sky', 'ground', 'masjid', 'masjido'].forEach((k) => { const key = k === 'masjido' ? 'masjid' + n + 'o' : k + n; if (k.startsWith('masjid') && n > Art.MASJIDS) return; if (IMG[key] || FILES[key]) return; FILES[key] = `art/${key}.webp`; const im = new Image(); im.onload = () => { IMG[key] = im; }; im.src = FILES[key]; }); };
   Art.load = () => Promise.all(Object.keys(FILES).map((k) => new Promise((res) => {
     const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => { console.error('missing art', FILES[k]); res(); }; im.src = FILES[k];
   }))).then(() => { Art.ready = true; });

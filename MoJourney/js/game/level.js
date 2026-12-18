@@ -194,7 +194,12 @@
       const ex = this.goal.x + 70, ey = this.goal.feet;
       if (ex > cam - 260 && ex < cam + vw + 260) {
         const gl = c.createRadialGradient(ex, ey - 130, 20, ex, ey - 130, 230); gl.addColorStop(0, 'rgba(255,250,200,.8)'); gl.addColorStop(1, 'rgba(255,250,200,0)'); c.fillStyle = gl; c.fillRect(ex - 240, ey - 370, 480, 380);
-        A().shadow(c, ex, ey + 6, 150, 0.16); A().stand(c, im.masjid, ex, ey + 10, 300);
+        /* every world has its own masjid (art/masjidN.webp, and masjidNo.webp with the doors open); the doors swing open as the hero comes near */
+        const hr = MJ.Game.hero, near = MJ.Game.won || (hr && hr.cx > this.goal.x - 190), wid = this.world.id;
+        if (near && !this.doorOpen) { this.doorOpen = t; MJ.Audio.sfx.unlock(); MJ.Game.burst(ex, ey - 70, '#fff3a0'); }
+        const shut = im['masjid' + wid] || im.masjid, mi = (this.doorOpen && im['masjid' + wid + 'o']) || shut, mh = im['masjid' + wid] ? mi.height * 0.6 : 300;
+        const pop = this.doorOpen ? Math.max(0, 1 - (t - this.doorOpen) / 0.35) : 0;
+        A().shadow(c, ex, ey + 6, 150, 0.16); A().stand(c, mi, ex, ey + 10, mh, false, 0, 1 + pop * 0.05, 1 + pop * 0.05);
         for (let i = 0; i < 4; i++) { const a = (Math.sin(t * 2 + i * 1.7) + 1) / 2; c.globalAlpha = a; A().sparkle(c, ex - 142 + i * 95, ey - 290 + (i % 2) * 50, 11); } c.globalAlpha = 1;
       }
 
