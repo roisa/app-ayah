@@ -106,7 +106,27 @@ const SFX={
  oops(){tone(330,.18,'sawtooth',.1,220);tone(220,.3,'sawtooth',.1,130,.16)},
  win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,'triangle',.18,null,i*.1))},
  lose(){[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.15,null,i*.22))},
- turn(){tone(660,.08,'triangle',.1);tone(880,.1,'triangle',.1,null,.08)}};
+ turn(){tone(660,.08,'triangle',.1);tone(880,.1,'triangle',.1,null,.08)},
+ /* picking up the cue, and a ratchet tick that climbs in pitch as the cue is pulled back */
+ grab(){tone(420,.05,'triangle',.14,300);noise(.03,.07,'bandpass',1400)},
+ pull(p){tone(300+p*620,.035,'square',.045+p*.035,280+p*560);noise(.012,.05,'highpass',3000)},
+ /* a new rack: the balls rattle into the triangle, then a short "ready" jingle */
+ start(){for(let i=0;i<7;i++){tone(1500+Math.random()*900,.04,'sine',.13,1100,i*.045);noise(.014,.09,'highpass',3800,null,i*.045)}tone(523,.1,'triangle',.14,null,.36);tone(784,.16,'triangle',.14,null,.46)},
+ /* the 2nd, 3rd... ball in one shot: a brighter ding each time */
+ combo(n){n=Math.min(n,5);for(let i=0;i<n;i++)tone(1047*Math.pow(1.122,i*2+n),.16,'triangle',.15,null,.2+i*.07);noise(.12,.05,'highpass',6000,null,.2)},
+ /* potted and it is still your turn */
+ again(){tone(784,.09,'triangle',.13);tone(988,.09,'triangle',.13,null,.09);tone(1175,.16,'triangle',.13,null,.18)},
+ /* the white ball is put back on the table */
+ spot(){tone(520,.09,'sine',.18,760,.42);noise(.04,.06,'lowpass',1200,null,.42)},
+ /* result stars, one ding each */
+ stars(n){for(let i=0;i<n;i++){tone(988+i*247,.22,'triangle',.17,null,1.05+i*.3);tone(1976+i*494,.12,'sine',.07,null,1.05+i*.3)}},
+ /* the computer lines up its shot */
+ think(){tone(520,.05,'sine',.07);tone(620,.05,'sine',.07,null,.12)}};
+/* balls rolling on the cloth: a soft rumble that follows how fast they are moving */
+let rollG=null,rollF=null,rollV=0;
+function rollSet(v){if(!sound)v=0;if(v===rollV&&v===0)return;rollV=v;const a=ac;if(!a||!sG||!nz)return;
+ if(!rollG){if(v<=0)return;const n=a.createBufferSource();n.buffer=nz;n.loop=true;rollF=a.createBiquadFilter();rollF.type='lowpass';rollF.frequency.value=260;rollG=a.createGain();rollG.gain.value=0;n.connect(rollF).connect(rollG).connect(sG);n.start()}
+ rollG.gain.setTargetAtTime(v,a.currentTime,.07);rollF.frequency.setTargetAtTime(200+v*9000,a.currentTime,.09)}
 function speak(t){if(!sound)return;try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);let id=false;try{id=localStorage.getItem('moLang')==='id'}catch(e){}u.lang=id?'id-ID':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const PRAISE=['MasyaAllah!','SubhanAllah!','Barakallahu fik!','Allahu Akbar!'];let prI=0,prT=-9;
 function praise(x,y){const w=PRAISE[prI++%PRAISE.length];pop(w,x,y,'#ffe14d',64);if(T-prT>3){prT=T;speak(w.replace('!',''))}}
@@ -160,7 +180,7 @@ function rack(){balls=[];const fx=1420,gap=R*2+1.5,rows=[1,2,3,2,1];let order=[1
  rows.forEach((n,ri)=>{for(let i=0;i<n;i++)balls.push({n:order[k++],x:fx+ri*gap*.87,y:H/2+(i-(n-1)/2)*gap,vx:0,vy:0,tx:rnd(-1,1)*20,ty:rnd(-1,1)*20,in:false})});
  cue={n:0,x:480,y:H/2,vx:0,vy:0,tx:0,ty:0,in:false};balls.push(cue)}
 function newGame(m){mode=m;rack();turn=0;score=[0,0];potted=[[],[]];shots=0;shotPot=[];scratch=false;drag=null;aiShot=null;parts=[];pops=[];conf=[];state='aim';msg=mode==='solo'?'Clear the table!':names()[0]+(mode==='cpu'?'r':"'s")+' turn';msgT=2.5;
- for(const id of['menu','res','exit'])$(id).classList.remove('on');for(const id of['bHome','bSnd','bMus'])$(id).style.display='block';au();speak('Bismillah');mSt=0;hot()}
+ for(const id of['menu','res','exit'])$(id).classList.remove('on');for(const id of['bHome','bSnd','bMus'])$(id).style.display='block';au();SFX.start();speak('Bismillah');mSt=0;hot()}
 function freeSpot(x,y){for(let k=0;k<60;k++){const px=x+(k?rnd(-1,1)*k*12:0),py=y+(k?rnd(-1,1)*k*12:0);if(px<R+10||px>W-R-10||py<R+10||py>H-R-10)continue;if(balls.every(b=>b===cue||b.in||Math.hypot(b.x-px,b.y-py)>R*2+4))return[px,py]}return[x,y]}
 
 /* ---------- physics ---------- */
@@ -173,18 +193,18 @@ function physics(dt){const live=balls.filter(b=>!b.in);
   if(b.in||near)continue;
   if(b.x<R){b.x=R;if(b.vx<0){SFX.rail(-b.vx/1500);b.vx*=-.82}}else if(b.x>W-R){b.x=W-R;if(b.vx>0){SFX.rail(b.vx/1500);b.vx*=-.82}}
   if(b.y<R){b.y=R;if(b.vy<0){SFX.rail(-b.vy/1500);b.vy*=-.82}}else if(b.y>H-R){b.y=H-R;if(b.vy>0){SFX.rail(b.vy/1500);b.vy*=-.82}}}}
-function sink(b){SFX.pocket();burst(b.px,b.py,14,[b.n?COLS[b.n-1]:'#fff','#fff','#ffe14d'],260,.6,9);if(b===cue){scratch=true;return}shotPot.push(b.n);potted[turn].push(b.n);score[turn]++;
+function sink(b){SFX.pocket();burst(b.px,b.py,14,[b.n?COLS[b.n-1]:'#fff','#fff','#ffe14d'],260,.6,9);if(b===cue){scratch=true;return}shotPot.push(b.n);potted[turn].push(b.n);score[turn]++;if(shotPot.length>1)SFX.combo(shotPot.length);
  if(human())praise(clamp(b.px,260,W-260),clamp(b.py,170,H-120));else pop('+1',clamp(b.px,120,W-120),clamp(b.py,150,H-100),'#ffb37a',60)}
 function shoot(dx,dy,power){const sp=380+power*2350;cue.vx=dx*sp;cue.vy=dy*sp;state='roll';shotPot=[];scratch=false;shots++;strike=.18;SFX.cueHit(power);hot()}
 /* everything has stopped: work out whose turn it is, or who won */
 function settle(){const left=balls.filter(b=>b.n&&!b.in).length;
- if(scratch){const[x,y]=freeSpot(480,H/2);cue.in=false;cue.x=x;cue.y=y;cue.vx=cue.vy=0;if(mode==='solo')shots++;if(human()){pop('Astaghfirullah…',W/2,H/2-60,'#ffb3b3',60);speak('Astaghfirullah')}SFX.oops()}
- if(mode==='solo'){if(!left)return finish();state='aim';if(scratch){msg='White ball in the pocket: +1 shot';msgT=2.2}return}
+ if(scratch){const[x,y]=freeSpot(480,H/2);cue.in=false;cue.x=x;cue.y=y;cue.vx=cue.vy=0;if(mode==='solo')shots++;if(human()){pop('Astaghfirullah…',W/2,H/2-60,'#ffb3b3',60);speak('Astaghfirullah')}SFX.oops();SFX.spot()}
+ if(mode==='solo'){if(!left)return finish();state='aim';if(shotPot.length&&!scratch)SFX.again();if(scratch){msg='White ball in the pocket: +1 shot';msgT=2.2}return}
  if(score[0]>=5||score[1]>=5||!left)return finish();
- if(!shotPot.length||scratch){turn=1-turn;SFX.turn();msg=mode==='cpu'?(turn?'Computer\'s turn':'Your turn'):names()[turn]+"'s turn";msgT=1.8}else{msg=mode==='cpu'&&turn?'Computer shoots again':'Nice! Shoot again';msgT=1.5}
- state=human()?'aim':'ai';if(state==='ai'){aiT=1.1;aiShot=planAI()}}
+ if(!shotPot.length||scratch){turn=1-turn;SFX.turn();msg=mode==='cpu'?(turn?'Computer\'s turn':'Your turn'):names()[turn]+"'s turn";msgT=1.8}else{msg=mode==='cpu'&&turn?'Computer shoots again':'Nice! Shoot again';msgT=1.5;SFX.again()}
+ state=human()?'aim':'ai';if(state==='ai'){aiT=1.1;aiShot=planAI();SFX.think()}}
 function finish(){state='over';for(const id of['bHome'])$(id).style.display='block';let title,text,stars='';
- if(mode==='solo'){const st=shots<=12?3:shots<=18?2:1;stars='⭐'.repeat(st)+'☆'.repeat(3-st);title='Alhamdulillah!';text='You cleared the table in '+shots+' shots.';const best=+store.get('best',0);if(!best||shots<best){store.set('best',shots);text+=' That is your new best!'}else text+=' Your best is '+best+'.';SFX.win();confetti()}
+ if(mode==='solo'){const st=shots<=12?3:shots<=18?2:1;stars='⭐'.repeat(st)+'☆'.repeat(3-st);title='Alhamdulillah!';text='You cleared the table in '+shots+' shots.';const best=+store.get('best',0);if(!best||shots<best){store.set('best',shots);text+=' That is your new best!'}else text+=' Your best is '+best+'.';SFX.win();SFX.stars(st);confetti()}
  else{const w=score[0]>score[1]?0:1,me=mode==='2p'||w===0;title=mode==='2p'?'Alhamdulillah, '+names()[w]+' wins!':w===0?'Alhamdulillah, you won!':'Good game!';text=names()[0]+' '+score[0]+'  ·  '+names()[1]+' '+score[1]+(mode==='cpu'?'  ('+LVL[lvl].n+')':'');if(me){SFX.win();confetti()}else SFX.lose()}
  speak('Alhamdulillah');$('rT').textContent=title;$('rS').textContent=stars;$('rP').textContent=text;setTimeout(()=>$('res').classList.add('on'),900)}
 
@@ -203,8 +223,8 @@ function planAI(){let best=null;const err=LVL[lvl].err;
 /* ---------- input: pull back anywhere, let go to shoot ---------- */
 const PULL=560;
 function aimOf(){if(!drag)return null;const px=drag.sx-drag.x,py=drag.sy-drag.y,m=Math.hypot(px,py);if(m<34)return null;return{dx:px/m,dy:py/m,pw:clamp((m-34)/PULL,0,1)}}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();au();if(state!=='aim'||!human()||exitOpen||drag||locked())return;const p=toWorld(e.clientX,e.clientY);drag={id:e.pointerId,sx:p.x,sy:p.y,x:p.x,y:p.y};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id){const p=toWorld(e.clientX,e.clientY);drag.x=p.x;drag.y=p.y}});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();au();if(state!=='aim'||!human()||exitOpen||drag||locked())return;const p=toWorld(e.clientX,e.clientY);drag={id:e.pointerId,sx:p.x,sy:p.y,x:p.x,y:p.y,st:-1};SFX.grab();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id){const p=toWorld(e.clientX,e.clientY);drag.x=p.x;drag.y=p.y;const a=aimOf(),s=a?Math.floor(a.pw*10):-1;if(s!==drag.st){if(a)SFX.pull(a.pw);drag.st=s}}});
 function up(e){if(!drag||e.pointerId!==drag.id)return;const a=aimOf();drag=null;if(a&&state==='aim'&&e.type==='pointerup')shoot(a.dx,a.dy,a.pw)}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -260,7 +280,9 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(.033,(t-last)/1
  if(!exitOpen&&!document.hidden&&!locked()){msgT=Math.max(0,msgT-dt);strike=Math.max(0,strike-dt);
   if(state==='roll'){for(let i=0;i<4;i++)physics(dt/4);if(!moving()&&balls.every(b=>!b.in||b.pt>=1||b.pt>.6))settle()}
   else if(state==='ai'){aiT-=dt;if(aiT<=0&&aiShot){const s=aiShot;aiShot=null;shoot(s.dx,s.dy,s.pw)}}
-  for(const b of balls)if(b.in&&b.pt<1)b.pt=Math.min(1,b.pt+dt*3.5)}
+  for(const b of balls)if(b.in&&b.pt<1)b.pt=Math.min(1,b.pt+dt*3.5);
+  if(state==='roll'){let s=0;for(const b of balls)if(!b.in)s+=Math.hypot(b.vx,b.vy);rollSet(clamp(s/4500,0,1)*.14)}else rollSet(0)}
+ else rollSet(0);
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l+=dt;if(p.l>=p.m){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-2*dt;p.vy*=1-2*dt}
  for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.l+=dt;if(port)p.x+=70*dt;else p.y-=70*dt;if(p.l>1)pops.splice(i,1)}
  for(let i=conf.length-1;i>=0;i--){const p=conf[i];p.y+=p.vy*dt;p.x+=Math.sin(p.y/40+p.ph)*60*dt;p.a+=p.va*dt;if(p.y>ch+20)conf.splice(i,1)}
