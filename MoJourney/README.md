@@ -129,7 +129,7 @@ images are used. To change a picture, replace the file and keep its name and rou
 | Pony, sea animals | `pony`, `pony-run`, `jelly`, `puffer`, `coral` | |
 | Items | `token`, `token-edge`, `star`, `star-empty`, `bow`, `arrow`, `peci`, `flag-down`, `flag-up`, `bubble`, `stump`, `masjid`, `masjid-icon` | |
 | Blocks and platforms | `b-token b-plain b-used b-bow b-hat`, `plat-grass`, `plat-cloud` | |
-| Masjids | `masjid1–20.webp` (doors closed), `masjid1o–20o.webp` (doors open) | One design per world; the doors open as the hero comes near. Worlds without their own pair use `masjid.webp`. Raise `Art.MASJIDS` in `js/game/art.js` when more are added |
+| Masjids | `masjid1–28.webp` (doors closed), `masjid1o–28o.webp` (doors open) | One design per world; the doors open as the hero comes near. Worlds without their own pair use `masjid.webp`. Raise `Art.MASJIDS` in `js/game/art.js` when more are added |
 | Worlds | `sky1–28.webp`, `ground1–28.webp`, `th1–28.webp` (map thumbnails) | Cut from one 1536×1024 picture per world: everything above the road is the sky, the road strip fades into the `dirt` colour set in `MJ.WORLDS` (`js/data/levels.js`) |
 | Menus | `logo`, `menu-bg`, `pill-*`, `btn-*`, `panel`, `chip`, `ribbon`, `track`, `fill`, `node-*`, `tog-*`, `card-*`, `hintbar` | Applied in `css/skin.css` with `border-image`, so they stretch without losing their round ends |
 
