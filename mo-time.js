@@ -132,8 +132,8 @@ function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=
   inp.addEventListener('focus',function(){var w=card.parentNode;if(w)w.classList.add('kb');setTimeout(function(){try{box.scrollIntoView({block:'nearest'})}catch(e){}},350)});
   ask();return box}
 /* a pop-up version, for changing the setting on the home page */
-function gate(done){css();var p=el('div','mot mot-gate');shield(p);
-  var card=el('div','mot-card','<h2>'+t('gT')+'</h2><p>'+t('gP')+'</p>');
+function gate(done,title,text){css();var p=el('div','mot mot-gate');shield(p);
+  var card=el('div','mot-card','<h2>'+(title||t('gT'))+'</h2><p>'+(text||t('gP'))+'</p>');
   card.appendChild(quiz(card,function(){p.remove();done()}));
   var no=el('button','mot-btn q',t('cancel'));no.type='button';no.onclick=function(){p.remove()};card.appendChild(no);
   p.appendChild(card);root().appendChild(p)}

@@ -1,4 +1,350 @@
-<!doctype html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">
-<link rel="canonical" href="../NurConnect/store-kit/"><meta http-equiv="refresh" content="0; url=../NurConnect/store-kit/">
-<script>location.replace('../NurConnect/store-kit/'+location.search+location.hash)</script>
-<p>This page moved to <a href="../NurConnect/store-kit/">NurConnect/store-kit/</a>.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mo Games Store Kit</title>
+<link rel="icon" href="../NurConnect/assets/favicon-32.png?v=2">
+<script defer src="../NurConnect/store-kit/vendor/jszip-3.10.1.min.js"></script>
+<style>@font-face{font-family:Fredoka;font-weight:300 700;src:url(../NurConnect/v1/fonts/fredoka-latin-600-normal.woff2)}
+:root{--bg:#fff8ee;--card:#fff;--chip:#fbeedb;--line:#f0dfc4;--ink:#2e1c0a;--soft:#7a6248;--accent:#d95400;--accent-ink:#fff;--warn:#b5470b;--warn-bg:#fff4e5;--ok:#13895f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1a;--card:#1a1529;--chip:#241d38;--line:#2f2747;--ink:#f3f0ff;--soft:#aaa2c4;--accent:#ff9a4d;--accent-ink:#140b2e;--warn:#ffb46b;--warn-bg:#2d1d10;--ok:#3ad69a}}
+:root[data-theme="dark"]{--bg:#0f0c1a;--card:#1a1529;--chip:#241d38;--line:#2f2747;--ink:#f3f0ff;--soft:#aaa2c4;--accent:#ff9a4d;--accent-ink:#140b2e;--warn:#ffb46b;--warn-bg:#2d1d10;--ok:#3ad69a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Fredoka,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:26px;margin:44px 0 6px;letter-spacing:-.01em;scroll-margin-top:16px}
+h3{margin:0;font-size:17px}
+.lead{color:var(--soft);margin:6px 0 0;max-width:70ch}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.6;cursor:wait}.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.toc a{font-weight:700;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--chip);border-radius:999px;margin-top:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;padding:8px 16px;border-radius:999px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.group{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ghead p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tile{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.tile a{font-size:13px;font-weight:800;color:var(--accent);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;min-width:0}
+.fhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.fhead small{color:var(--soft);font-size:13px}
+.count{font-size:13px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}.count.over{color:#d9480f}
+.val{margin-top:8px;white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14.5px;max-height:340px;overflow:auto}
+.copy{min-height:36px;padding:6px 12px;font-size:14px}
+.fnote{color:var(--soft);display:block;margin-top:6px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.kv .field{margin-top:0}
+@media(min-width:760px){.kv{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}td:last-child{font-weight:800}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;margin-top:12px;overflow-x:auto}
+.check{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.check b{display:block}.check span{color:var(--soft);font-size:14.5px}
+.check code{background:var(--chip);border-radius:6px;padding:1px 5px;font-size:13px;word-break:break-all}
+.check li.done b{text-decoration:line-through;color:var(--soft)}
+.prog{font-weight:800;color:var(--soft);font-size:14px;margin-top:8px}
+.note{background:var(--warn-bg);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14.5px}
+.note b{color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:8px 0 0}
+.tile.big img{max-width:260px}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="top">
+    <img src="../store/app-icon-1024.png" alt="Mo Games app icon (draft)" width="84" height="84">
+    <div>
+      <h1>Mo Games · App Store Kit</h1>
+      <p class="lead">Everything for the App Store Connect submission of the all-in-one Mo Games app (27 games): screenshots at Apple's sizes, listing text with live character counts, the In-App Purchase form, questionnaire answers, review notes and a checklist. The single-game kit for Nur Connect is still <a href="../NurConnect/store-kit/">here</a>.</p>
+    </div>
+  </div>
+  <div class="bar">
+    <button class="btn pri" data-zip="all" type="button">⬇ Download everything (ZIP)</button>
+    <a class="btn" href="../store/app-icon-1024.png" download="mo-games-app-icon-1024.png">App icon 1024 (draft)</a>
+    <a class="btn" href="../?store=demo">Try the purchase screen ↗</a>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#screens">Screenshots</a><a href="#listing">Listing text</a><a href="#info">App information</a><a href="#iap">In-App Purchase</a><a href="#age">Age rating</a>
+    <a href="#privacy">App privacy</a><a href="#review">Review notes</a><a href="#checklist">Checklist</a><a href="#notes">Heads-up</a>
+  </nav>
+
+  <h2 id="screens">Screenshots</h2>
+  <p class="lead">Captured from the real games in a browser at each device's size, then framed with a caption. Apple takes up to 10 per device size and language; each set here has exactly 10. JPEG, no transparency.</p>
+  <div class="tabs" role="group" aria-label="Screenshot language"><button type="button" data-slang="en" aria-pressed="true">English</button><button type="button" data-slang="id" aria-pressed="false">Bahasa Indonesia</button></div>
+  <div id="groups"></div>
+
+  <h2 id="listing">App Store listing text</h2>
+  <p class="lead">Paste each field into App Store Connect. The counter shows Apple's limit (keywords count in bytes, so there are no spaces after the commas).</p>
+  <div class="tabs" role="group" aria-label="Listing language"><button type="button" data-llang="en" aria-pressed="true">English (U.S.) (primary)</button><button type="button" data-llang="id" aria-pressed="false">Bahasa Indonesia</button></div>
+  <div id="fields"></div>
+
+  <h2 id="info">App information</h2>
+  <p class="lead">The fixed facts for the New App form and the App Information page.</p>
+  <div class="kv" id="facts"></div>
+
+  <h2 id="iap">In-App Purchase</h2>
+  <p class="lead">App Store Connect → your app → Monetization → In-App Purchases → <b>+</b>. One product: a one-time unlock. 5 games are free; this opens the other 22.</p>
+  <div class="kv" id="iapFacts"></div>
+  <div class="tabs" role="group" aria-label="Purchase text language"><button type="button" data-ilang="en" aria-pressed="true">English (U.S.)</button><button type="button" data-ilang="id" aria-pressed="false">Bahasa Indonesia</button></div>
+  <div id="iapLoc"></div>
+  <section class="group"><div class="ghead"><div><h3>App Review screenshot for the purchase</h3><p>1320 × 2868 px · the real purchase card, price shown as $4.99 · upload the English one under "Review Information → Screenshot"</p></div></div>
+    <div class="grid" id="iapShots"></div></section>
+  <div id="iapReview"></div>
+
+  <h2 id="age">Age rating</h2>
+  <p class="lead">App Information → Age Rating. With these answers the rating comes out as <b>4+</b>.</p>
+  <div class="tbl"><table id="ageT"></table></div>
+
+  <h2 id="privacy">App privacy</h2>
+  <p class="lead">App Privacy → Data Types. The games send nothing anywhere: no analytics, no ads, no accounts. The label is <b>Data Not Collected</b>. The purchase is handled by Apple; the app keeps no record of it besides "unlocked" on the device.</p>
+  <div class="tbl"><table id="privT"></table></div>
+
+  <h2 id="review">Notes for App Review</h2>
+  <div id="review-box"></div>
+
+  <h2 id="checklist">Submission checklist</h2>
+  <p class="lead">Ticks are saved in this browser.</p>
+  <div class="prog" id="prog"></div>
+  <ul class="check" id="check"></ul>
+
+  <h2 id="notes">Heads-up</h2>
+  <div id="notesBox"></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BASE='https://roisa.github.io/app-ayah/';
+const PID='id.babymo.mogames.unlockall';
+const FILES=['01-home','02-bismillah','03-pray','04-nur-connect','05-mo-snake','06-mo-stack','07-mo-billiards','08-snakes-and-ladders','09-play-time','10-settings'];
+const CAPS={en:['27 games in one happy app','Every game starts with Bismillah','Play pauses at prayer time','Match, think and learn','Grow the longest snake','Stack it high with Baby Mo','A rainbow table for little hands','Game night for the whole family','Parents set the play time','Pick a wallpaper and a friend'],
+ id:['27 game dalam satu aplikasi','Mulai dengan Bismillah','Game berhenti saat waktu salat','Cocokkan, berpikir, dan belajar','Jadilah ular terpanjang','Susun yang tinggi bersama Baby Mo','Meja pelangi untuk tangan mungil','Seru bermain sekeluarga','Orang tua atur waktu bermain','Pilih latar dan temanmu']};
+const RAW=['home','bismillah','prayer-pause','nur-connect','nur-connect-worlds','mo-snake','mo-stack','mo-billiards','mo-billiards-menu','snakes-and-ladders','play-time-limit','settings','home-with-locks'];
+const cap=d=>l=>FILES.map((f,i)=>[`screens/${d}/${l}/${f}.jpg`,`${f.slice(0,2)} ${CAPS[l][i]}`]);
+const GROUPS=[
+ {id:'iphone-69',title:'iPhone 6.9" display (captioned)',size:'1320 × 2868 px',note:'Upload this set. App Store Connect scales it down for smaller iPhones.',files:cap('iphone-6.9')},
+ {id:'iphone-63',title:'iPhone 6.3" display (captioned)',size:'1206 × 2622 px',note:'Only if App Store Connect asks for this slot. Same pictures, resized.',files:cap('iphone-6.3')},
+ {id:'ipad-13',title:'iPad 13" display (captioned)',size:'2064 × 2752 px',note:'Needed only if the app is offered on iPad.',files:cap('ipad-13')},
+ {id:'raw-iphone',title:'Plain iPhone screens (no caption)',size:'1320 × 2868 px',note:'For social posts, the website or another caption style.',files:l=>RAW.map(s=>[`raw/iphone-6.9/${l}/${s}.jpg`,s])},
+ {id:'raw-ipad',title:'Plain iPad screens (no caption)',size:'2064 × 2752 px',note:'Same scenes at iPad size.',files:l=>RAW.map(s=>[`raw/ipad-13/${l}/${s}.jpg`,s])},
+];
+let SL='en';
+function renderGroups(){document.getElementById('groups').innerHTML=GROUPS.map(g=>`<section class="group" id="g-${g.id}"><div class="ghead"><div><h3>${g.title}</h3><p>${g.size} · ${g.files(SL).length} images · ${g.note}</p></div><button class="btn" data-zip="g-${g.id}" type="button">⬇ Download group (ZIP)</button></div>
+ <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="../store/thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="../store/${f}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
+
+const GAMES=["Nur Connect", "Mo Color & Draw", "Mo Block Pop", "Mo Block Go!", "Mo Fashion Show", "Mo Bubble Shot", "Mo Bubble Caravan", "Mo Archery", "Baby Mo Music", "Mo Factory", "Mo Ocean Explorer", "Journey to Jannah", "Mo Fishing", "Mo Pipe", "Mo Puzzle", "Mo Stack", "Mo Fruit Merge", "Snakes and Ladders", "Mo Snake", "Mo Paint Race", "Mo Hungry Fish", "Mo Bumper Cars", "Mo Tag", "Mo Kite Fight", "Mo Bee Garden", "Mo Marble", "Mo Billiards"];
+const DESC={en:`Mo Games is one app full of games for Muslim children and their families, starring Baby Mo and Baby Ais. There are ${GAMES.length} games inside: puzzles, drawing, music, stacking, snakes, fishing, billiards and more. Five are free to play. One purchase opens all the others. No ads and no subscription.
+
+PLAY GAMES THE ISLAMIC WAY
+• Start with Bismillah: games open with Bismillah.
+• Salah comes first: at prayer time the game pauses until you have prayed.
+• Remember Allah: the cheers are words like MasyaAllah and Alhamdulillah, in a friendly recorded voice.
+• End with Alhamdulillah: wins close with Alhamdulillah.
+
+${GAMES.length} GAMES IN ONE APP
+${GAMES.join(', ')}.
+
+FREE TO START
+Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders and Mo Snake are free. "Unlock all games" is a single purchase that opens the other ${GAMES.length-5} games. It works with Family Sharing, and Restore purchase brings it back on a new device.
+
+MADE FOR PARENTS TOO
+• Play time limit: 60 minutes by default, and you can change it or turn it off. A reminder shows at 10 and 5 minutes left.
+• When time is up, a parent types the answer to a multiplication question to add more time.
+• The purchase sits behind the same parent question.
+• Pick your city for the prayer pause. Times are worked out on the device; the app does not ask for your location.
+
+SAFE FOR KIDS
+• No ads
+• No accounts or sign-in
+• No data collected: progress stays on the device
+• No chat and no online players
+
+MAKE IT YOURS
+Choose Baby Mo or Baby Ais as your friend on the home screen, pick a wallpaper (garden, space, dinosaurs, harbour and more), and play in English or Bahasa Indonesia.
+
+Made with love by Mo Games, the team behind Baby Mo.`,
+id:`Mo Games adalah satu aplikasi berisi banyak game untuk anak Muslim dan keluarganya, bersama Baby Mo dan Baby Ais. Ada ${GAMES.length} game di dalamnya: puzzle, menggambar, musik, menyusun, ular, memancing, biliar, dan lainnya. Lima game gratis. Satu kali beli membuka semua game lainnya. Tanpa iklan dan tanpa langganan.
+
+BERMAIN DENGAN CARA ISLAMI
+• Mulai dengan Bismillah: game dibuka dengan Bismillah.
+• Salat nomor satu: saat masuk waktu salat, game berhenti sampai kamu selesai salat.
+• Ingat Allah: sorakannya adalah kalimat seperti MasyaAllah dan Alhamdulillah, dengan suara rekaman yang ramah.
+• Akhiri dengan Alhamdulillah: kemenangan ditutup dengan Alhamdulillah.
+
+${GAMES.length} GAME DALAM SATU APLIKASI
+${GAMES.join(', ')}.
+
+GRATIS UNTUK MULAI
+Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders, dan Mo Snake gratis. "Buka semua game" adalah satu kali pembelian yang membuka ${GAMES.length-5} game lainnya. Bisa dengan Keluarga Berbagi, dan Pulihkan pembelian mengembalikannya di perangkat baru.
+
+DIBUAT JUGA UNTUK ORANG TUA
+• Batas waktu bermain: 60 menit secara bawaan, bisa diubah atau dimatikan. Pengingat muncul saat sisa 10 dan 5 menit.
+• Saat waktu habis, orang tua mengetik jawaban satu soal perkalian untuk menambah waktu.
+• Pembelian berada di balik soal orang tua yang sama.
+• Pilih kotamu untuk jeda salat. Waktu dihitung di perangkat; aplikasi tidak meminta lokasimu.
+
+AMAN UNTUK ANAK
+• Tanpa iklan
+• Tanpa akun atau login
+• Tanpa pengumpulan data: progres tersimpan di perangkat
+• Tanpa chat dan tanpa pemain online
+
+BUAT JADI MILIKMU
+Pilih Baby Mo atau Baby Ais sebagai teman di layar utama, pilih latar (taman, luar angkasa, dinosaurus, pelabuhan, dan lainnya), dan bermain dalam Bahasa Indonesia atau Inggris.
+
+Dibuat dengan cinta oleh Mo Games, tim di balik Baby Mo.`};
+const LST={name:{en:'Mo Games: Islamic Kids Games',id:'Mo Games: Game Anak Islami'},
+ subtitle:{en:'27 games, pause for prayer',id:'27 game, jeda waktu salat'},
+ promo:{en:'Bismillah! 27 games with Baby Mo in one app. Play pauses at prayer time, and parents set the play time. 5 games are free. No ads.',
+        id:'Bismillah! 27 game bersama Baby Mo dalam satu aplikasi. Game berhenti saat waktu salat, dan orang tua mengatur waktu bermain. 5 game gratis. Tanpa iklan.'},
+ keywords:{en:'muslim,baby mo,puzzle,snake,ladders,billiards,drawing,music,toddler,family,salah,bismillah,halal',
+           id:'muslim,baby mo,puzzle,ular tangga,biliar,mewarnai,musik,balita,keluarga,sholat,bismillah,edukasi'},
+ whatsNew:{en:'The first release of Mo Games. Bismillah!',id:'Rilis pertama Mo Games. Bismillah!'}};
+const fields=l=>[
+ ['Name',LST.name[l],30,0,'App Information → Localizable Information'],
+ ['Subtitle',LST.subtitle[l],30,0,'App Information → Localizable Information'],
+ ['Promotional Text',LST.promo[l],170,0,'Version → Promotional Text (can change any time without a review)'],
+ ['Description',DESC[l],4000,0,'Version → Description'],
+ ['Keywords',LST.keywords[l],100,1,'Version → Keywords (comma-separated, no spaces after commas)'],
+ ["What's New in This Version",LST.whatsNew[l],4000,0,"Version → What's New (shown for updates only, not for 1.0)"]];
+const FACTS=[
+ ['Primary language','English (U.S.)','App Information','Add Indonesian as a second localization.'],
+ ['Bundle ID','id.babymo.mogames','Xcode → Signing & Capabilities','A proposal that follows Baby Mo (id.babymo.app). If the Xcode project already has one, use that and change the product ID below to match. It can never change after the first upload.'],
+ ['SKU','mogames-ios-001','New App form','Any unique code you like.'],
+ ['Version','1.0 (build 1)','Xcode → General → Identity',''],
+ ['Primary category','Games → Family','App Information → Category','Second game subcategory: Puzzle.'],
+ ['Secondary category','Education','App Information → Category',''],
+ ['Price','Free','Pricing and Availability','The app is free to download. The money comes from the one In-App Purchase below.'],
+ ['Support URL',BASE+'support/','Version → Support URL (required)','New page in this update.'],
+ ['Marketing URL',BASE,'Version → Marketing URL (optional)',''],
+ ['Privacy Policy URL',BASE+'privacy/','App Privacy → Privacy Policy URL (required)','New page in this update. It covers every game.'],
+ ['Copyright','2026 IBRAZ Group','Version → Copyright','Apple adds the © sign. The Baby Mo app uses "2026 Ibra Creative": use whichever company holds the developer account.'],
+ ['Sign-in required for review','No: the app has no accounts','App Review Information → Sign-In Information (uncheck)',''],
+ ['Content rights','No third-party content','App Information → Content Rights','The art, music and sounds are your own or generated for you. The Fredoka font is open-licensed (SIL OFL).'],
+];
+const IAPF=[
+ ['Type','Non-Consumable','Create In-App Purchase','Bought once, never used up, restorable. This cannot be changed later.'],
+ ['Reference Name','Unlock all games','Create In-App Purchase','Only you see it (reports and App Store Connect). Up to 64 characters.'],
+ ['Product ID',PID,'Create In-App Purchase','Must match ios/MoStore.swift exactly. It cannot be edited or reused after saving.'],
+ ['Price','USD 4.99','Pricing → Add Pricing → base country United States','Apple fills in every other country from this, including the rupiah price. Check the Indonesia row in the price table and adjust it there if you want a rounder number.'],
+ ['Availability','All countries or regions','Availability','Same as the app.'],
+ ['Family Sharing','On','Family Sharing → Turn On','The purchase card in the app says it works with Family Sharing. Once turned on it cannot be turned off.'],
+ ['Tax Category','Match to parent app','Tax Category','Leave as it is unless your accountant says otherwise.'],
+];
+const IAPL={en:[['Display Name','Unlock All Games',30],['Description','Opens all 27 games. Pay once, keep forever.',45]],
+            id:[['Display Name','Buka Semua Game',30],['Description','Buka semua 27 game. Bayar sekali saja.',45]]};
+const IAPR=`This non-consumable purchase unlocks 22 of the 27 games. Five games are free: Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders and Mo Snake.
+
+To find it: on the home screen, swipe to any game with a lock (the first card, Nur Connect, is one) and tap it. A parent question appears (a multiplication such as 14 × 6; type the answer and tap OK). The purchase card then shows the price, the Unlock button and Restore purchase. The same card opens from Settings (gear, top right) → Unlock all games.
+
+After the purchase the locks disappear and every game opens. Nothing else is sold in the app.`;
+const AGE=[['Cartoon or fantasy violence','None (see Heads-up)'],['Realistic violence','None'],['Prolonged graphic or sadistic violence','None'],['Profanity or crude humor','None'],['Mature or suggestive themes','None'],['Horror or fear themes','None'],['Medical or treatment information','None'],['Alcohol, tobacco or drug use or references','None'],['Sexual content or nudity','None'],['Simulated gambling','None'],['Contests','None'],['Unrestricted web access','No'],['User-generated content','No'],['Messaging and chat','No'],['Advertising','No'],['In-App Purchases','Yes'],['Parental controls','Yes: play time limit, and a parent question before the purchase'],['Age assurance','No'],['Loot boxes / paid random items','No']];
+const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Not requested. Prayer times come from the city picked in Settings'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
+const REVIEW=`Mo Games is a collection of 27 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
+
+How to test:
+• The home screen is a row of game cards. Swipe left or right and tap the front card to play.
+• Free games (marked "Free"): Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders, Mo Snake.
+• Inside a game, the orange controller button returns to the home screen and the green button returns to that game's menu.
+
+In-App Purchase (one non-consumable, "Unlock all games"):
+• Tap any locked card, for example the first one (Nur Connect), or open Settings (gear, top right) → Unlock all games.
+• A parent question appears first: a multiplication such as 14 × 6. Type the answer and tap OK.
+• The purchase card shows the price, Unlock, Restore purchase, Privacy Policy and Terms of Use.
+• After buying, all 27 games are open.
+
+Prayer-time pause:
+• At each prayer time for the city chosen in Settings, games pause with a "Time to pray" card. This is intended behaviour, not a freeze. Prayer times are calculated on the device from the chosen city; the app does not request location.
+
+Play time limit:
+• After 60 minutes of play (the default; change it or turn it off in Settings → Play time limit) a "Time's up" card covers the game. A parent types the answer to one multiplication question to add 15, 30 or 60 minutes.
+
+Privacy policy: ${BASE}privacy/ · Support: ${BASE}support/`;
+const CHECK=[
+ ['Decide the free games','The five free games are one line at the top of <code>mo-store.js</code> (<code>FREE=[...]</code>). If you change them, change the names in the description, the purchase review notes and the review notes on this page too.'],
+ ['App icon','The 1024 icon here is a draft made from the Baby Mo picture on the home page. Replace <code>store/app-icon-1024.png</code> with your final art (1024 × 1024, no transparency, no rounded corners), then Xcode → Assets → AppIcon.'],
+ ['Game files inside the app','Bundle the whole <code>app-ayah</code> folder in the app and load <code>index.html</code> from the bundle, not from roisa.github.io. Apple rejects apps that only show a website (Guideline 4.2), and bundled files make the app work offline.'],
+ ['Add the purchase code','Drag <code>ios/MoStore.swift</code> into the Xcode project. Where the <code>WKWebViewConfiguration</code> is created add <code>MoStore.install(on: configuration)</code>. Target → Signing & Capabilities → + Capability → In-App Purchase. Steps: <code>ios/README.md</code>.'],
+ ['Info.plist','Add <code>ITSAppUsesNonExemptEncryption</code> = NO (Boolean). No location, camera or microphone strings are needed.'],
+ ['Web view fills the screen','On the WKWebView: <code>scrollView.contentInsetAdjustmentBehavior = .never</code>, <code>isScrollEnabled = false</code>, <code>bounces = false</code>, pinned to the screen edges. Allow inline media playback without a user gesture so music and voices play.'],
+ ['Orientation and iPad','The games work upright and sideways, so keep all orientations. If you offer the app on iPad, upload the iPad 13" set; if not, remove iPad under Supported Destinations.'],
+ ['Paid Apps agreement','App Store Connect → Business: the Paid Apps agreement, bank account and tax forms must be active, or the purchase never loads (the button stays on "Loading the price…").'],
+ ['Create the In-App Purchase','Use the In-App Purchase section above: type, reference name, product ID, price, Family Sharing, both languages, the review screenshot and the review notes.'],
+ ['Test the purchase','Xcode StoreKit configuration file or a Sandbox Apple Account on a real iPhone: buy, cancel, Restore purchase on a fresh install, and Ask to Buy (the card says the purchase is waiting for approval).'],
+ ['Test on a real iPhone','Music and voices, the ring/silent switch, the prayer pause (pick a city whose next prayer is minutes away), the play time limit (set 1 minute under Other), full screen, EN/ID, and several games upright and sideways.'],
+ ['Archive and upload','Xcode → Product → Archive → Distribute App → App Store Connect. New app record with the name, SKU, language and bundle ID above.'],
+ ['Fill in the listing','Paste the English text, add Indonesian and paste its text, upload the 6.9" screenshots for both languages, and add URLs, categories and copyright.'],
+ ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all games". A first In-App Purchase must be submitted together with an app version.'],
+ ['Age Rating and App Privacy','Use the answers above. Rating 4+, label Data Not Collected.'],
+ ['App Review details','Your name, phone and email, then paste the review notes.'],
+ ['Choose manual release','Version Release → Manually release this version.'],
+];
+const NOTES=[
+ '<b>The website is still free.</b> Every game is open at roisa.github.io/app-ayah, because the locks only appear inside the app. Parents who find the website get all 27 games without paying. Decide whether the website should also show only the free games (it is a small change) before you launch.',
+ '<b>The purchase code is not tested on an iPhone.</b> The purchase card and locks were checked in a browser with a pretend store (<code>?store=demo</code>). <code>ios/MoStore.swift</code> was written without a compiler here, so build it in Xcode and run the purchase tests in the checklist before submitting.',
+ '<b>Bundle ID and product ID are proposals.</b> <code>id.babymo.mogames</code> and <code>id.babymo.mogames.unlockall</code> follow the Baby Mo app. If you pick other IDs, change <code>productID</code> in <code>ios/MoStore.swift</code> too.',
+ '<b>Nur Connect is also its own app.</b> It is one of the 22 locked games here. If the separate Nur Connect app is paid, think about whether buyers of one should have to pay again in the other.',
+ '<b>Cartoon violence answer.</b> Mo Bumper Cars (bumping cars into water), Mo Kite Fight (cutting strings), Mo Hungry Fish (fish eat fish) and Mo Archery (arrows at barriers) are gentle, with no people hurt. "None" is a fair answer; if a reviewer disagrees, "Infrequent/Mild" still gives 4+.',
+ '<b>Kids Category.</b> The app qualifies to be listed "Made for Kids" (no ads, no tracking, parent question before the purchase and before links out). It is optional and brings stricter review. Once chosen it is hard to leave.',
+ '<b>Some screens stay in English.</b> In the Indonesian screenshot set, Mo Stack and Mo Billiards show English words, because those games have little or no Indonesian text yet.',
+ '<b>Review during prayer time or after 60 minutes.</b> The review notes explain the prayer pause and the play time card, so a reviewer who meets one won\'t report a freeze.',
+ '<b>Religious content.</b> Have an ustadz check the Arabic phrases, the Prophet stories in Nur Connect and the "Holy Mosques" wallpaper before release.',
+ '<b>Name check.</b> Search the App Store for "Mo Games" before creating the app record. If the name is taken, try "Baby Mo Games".',
+ '<b>Google Play is not in this kit.</b> An Android app would need Google Play Billing for the unlock, which is not built yet.',
+ '<b>"File dimensions are invalid".</b> The 6.9" slot takes 1320 × 2868. If App Store Connect only shows a 6.3" slot, use the 1206 × 2622 set. iPad 13" takes 2064 × 2752.',
+];
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const len=(s,b)=>b?new TextEncoder().encode(s).length:[...s].length;
+const fieldHTML=(id,[label,value,limit,bytes,where])=>{const n=len(value,bytes);return `<div class="field"><div class="fhead"><div><b>${label}</b> <small>· ${where}</small></div><div style="display:flex;gap:10px;align-items:center">${limit?`<span class="count${n>limit?' over':''}">${n} / ${limit}</span>`:''}<button class="btn copy" type="button" data-copy="${id}">Copy</button></div></div><div class="val" id="${id}">${esc(value)}</div></div>`};
+const factHTML=(pre,a)=>a.map(([k,v,w,n],i)=>`<div class="field"><div class="fhead"><div><b>${k}</b> <small>· ${w}</small></div><button class="btn copy" type="button" data-copy="${pre}${i}">Copy</button></div><div class="val" id="${pre}${i}">${esc(v)}</div>${n?`<small class="fnote">${n}</small>`:''}</div>`).join('');
+function renderFields(l){document.getElementById('fields').innerHTML=fields(l).map((f,i)=>fieldHTML('f'+i,f)).join('')}
+function renderIap(l){document.getElementById('iapLoc').innerHTML=IAPL[l].map(([a,v,n],i)=>fieldHTML('il'+i,[a,v,n,0,'In-App Purchase → App Store Localization → '+(l==='en'?'English (U.S.)':'Indonesian')])).join('')}
+document.getElementById('facts').innerHTML=factHTML('k',FACTS);
+document.getElementById('iapFacts').innerHTML=factHTML('i',IAPF);
+document.getElementById('iapShots').innerHTML=['iphone-6.9-en','iphone-6.9-id','ipad-13-en','ipad-13-id'].map(n=>`<div class="tile"><img loading="lazy" src="../store/thumbs/iap-review-${n}.webp" alt="Purchase card ${n}"><a href="../store/iap-review-${n}.jpg" download="mo-games-iap-review-${n}.jpg">⬇ ${n}</a></div>`).join('');
+document.getElementById('iapReview').innerHTML=fieldHTML('ir',['Review Notes',IAPR,4000,0,'In-App Purchase → Review Information → Review Notes']);
+const rows=a=>a.map(([q,v])=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('');
+document.getElementById('ageT').innerHTML=rows(AGE);document.getElementById('privT').innerHTML=rows(PRIV);
+document.getElementById('review-box').innerHTML=fieldHTML('rv',['Notes',REVIEW,4000,0,'App Review Information → Notes']);
+document.getElementById('notesBox').innerHTML=NOTES.map(n=>`<div class="note">${n}</div>`).join('');
+document.getElementById('check').innerHTML=CHECK.map(([t,d],i)=>`<li><input type="checkbox" id="c${i}"><label for="c${i}"><b>${t}</b><span>${d}</span></label></li>`).join('');
+function prog(){const a=[...document.querySelectorAll('.check input')];document.getElementById('prog').textContent=a.filter(x=>x.checked).length+' of '+a.length+' done'}
+document.querySelectorAll('.check input').forEach(cb=>{const k='mokit-'+cb.id;try{cb.checked=localStorage.getItem(k)==='1'}catch(e){}cb.closest('li').classList.toggle('done',cb.checked);
+ cb.addEventListener('change',()=>{try{localStorage.setItem(k,cb.checked?'1':'0')}catch(e){}cb.closest('li').classList.toggle('done',cb.checked);prog()})});prog();
+renderGroups();renderFields('en');renderIap('en');
+
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+function tab(attr,v,fn){document.querySelectorAll(`[${attr}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===v)));fn(v)}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-copy]');if(c){const el=document.getElementById(c.dataset.copy),txt=el.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>say('Copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected: press Copy')})}
+ const s=e.target.closest('[data-slang]');if(s)tab('data-slang',s.dataset.slang,v=>{SL=v;renderGroups()});
+ const l=e.target.closest('[data-llang]');if(l)tab('data-llang',l.dataset.llang,renderFields);
+ const i=e.target.closest('[data-ilang]');if(i)tab('data-ilang',i.dataset.ilang,renderIap);
+ const z=e.target.closest('[data-zip]');if(z)zip(z)});
+function zip(btn){if(!window.JSZip){say('ZIP tool is still loading. Try again.');return}
+ const sel=btn.dataset.zip;let list;
+ if(sel==='all'){list=['app-icon-1024.png','iap-review-iphone-6.9-en.jpg','iap-review-iphone-6.9-id.jpg','iap-review-ipad-13-en.jpg','iap-review-ipad-13-id.jpg'];GROUPS.forEach(g=>['en','id'].forEach(l=>g.files(l).forEach(([f])=>list.push(f))))}
+ else{const g=GROUPS.find(x=>'g-'+x.id===sel);list=['en','id'].flatMap(l=>g.files(l).map(([f])=>f))}
+ const z=new JSZip(),label=btn.textContent;let done=0;btn.disabled=true;
+ Promise.all(list.map(name=>fetch('../store/'+name).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{z.file(name,b);btn.textContent='Preparing '+(++done)+'/'+list.length+'…'})))
+ .then(()=>z.generateAsync({type:'blob'})).then(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(sel==='all'?'mo-games-store-kit':'mo-games-'+sel.slice(2))+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)})
+ .catch(()=>say('Download failed. Check your connection.')).then(()=>{btn.disabled=false;btn.textContent=label})}
+</script>
+</body>
+</html>
