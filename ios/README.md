@@ -1,4 +1,4 @@
-# Mo Games iOS: the "Unlock all games" purchase
+# Mo Games iOS: the "Unlock all levels" purchase
 
 1. Drag `MoStore.swift` (this folder) into the Xcode project (tick "Copy items if needed" and the app target).
 2. Where the `WKWebViewConfiguration` is created, before the `WKWebView`, add:
@@ -6,8 +6,9 @@
 3. Target → Signing & Capabilities → + Capability → In-App Purchase.
 4. In App Store Connect create the Non-Consumable product `id.babymo.mogames.unlockall`
    (all fields: https://roisa.github.io/app-ayah/store-kit/#iap). If you use another ID, change `productID` in the Swift file.
-5. The home page shows the locks and the purchase card only when the handler `moStore` exists, so the website is unchanged.
-   The five free games are the `FREE` line at the top of `mo-store.js`.
+5. The games ask for the purchase only when the handler `moStore` exists, so the website is unchanged.
+   Every game opens for free. A game with levels calls `MoStore.paid(level, free)` before it starts a level;
+   `free` is how many levels are free in that game (half of them).
 
 How the two sides talk:
 - web → app: `{cmd: "state" | "buy" | "restore"}`

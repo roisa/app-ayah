@@ -464,7 +464,7 @@ function modal(items) {
 }
 function closeModal() { $('ov').classList.remove('show'); modalOpen = false; }
 function startClassic() { mode = 'classic'; reset(); }
-function startLevel(n) { mode = 'level'; lvl = pick = n; reset(); }
+function startLevel(n) { if (window.MoStore&&MoStore.paid(n, 10)) { pick = 10; menu(); MoStore.open(); return; } mode = 'level'; lvl = pick = n; reset(); }
 function menu() {
   pick = Math.max(1, Math.min(unlocked, pick));
   modal([
@@ -732,5 +732,6 @@ window.__fm = {drop, startLevel, startClassic, menu, setX: x => { holdX = x; }, 
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>

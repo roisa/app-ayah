@@ -44,6 +44,8 @@
 
     /* ---------- level introduction: choose a hero, then Bismillah ---------- */
     intro(id) {
+      /* app: the first half of the road is free */
+      if (window.MoStore&&MoStore.paid(MJ.ORDER.indexOf(id) + 1, Math.ceil(MJ.ORDER.length / 2))) { MoStore.open(); return; }
       Screens.level = id; const d = MJ.LEVELS[id], L = new MJ.Level(id);
       $('#inWorld').textContent = `${t('W.' + d.world)} · ${t('level')} ${id.split('-')[1]}`; $('#inName').textContent = MJ.TEXT.en['L.' + id] ? t('L.' + id) : t('roadN', { n: id.split('-')[1] });
       $('#inFind').innerHTML = `<span><img src="${MJ.Art.tokenURL}" alt="">${L.total.tokens}</span><span><img src="art/star.webp" alt="">${L.total.stars}</span>`;

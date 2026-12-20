@@ -112,7 +112,7 @@ function flow(){const {w,h,sx,cols,T}=L;wet=new Uint8Array(w*h);leaks=[];fed=col
       if(!t||!(t.m&OPP[d])){leaks.push([x,y,d]);continue}
       if(!wet[n]){wet[n]=1;q.push(n)}}}}
 let lastTap=0,hintK=-1,flood=0;
-function load(i,keep){lastTap=now;li=i;L=gen(i);if(!keep)tries=0;ended=null;shown=false;flow();maxU=Math.max(maxU,i);save()}
+function load(i,keep){if(window.MoStore&&MoStore.paid(i+1,NLV/2)){showMap();MoStore.open();return}lastTap=now;li=i;L=gen(i);if(!keep)tries=0;ended=null;shown=false;flow();maxU=Math.max(maxU,i);save()}
 function tap(x,y){if(ended||(window.MoPrayer&&MoPrayer.locked))return;const {w,h,cell,gx,gy,T}=L,cx=Math.floor((x-gx)/cell),cy=Math.floor((y-gy)/cell);
   if(cx<0||cy<0||cx>=w||cy>=h)return;const t=T[cy*w+cx];if(!t)return;
   if(t.fixed){shake=now;snd(140,.12,'square',.08);return}
@@ -246,5 +246,6 @@ addEventListener('resize',fit);fit();load(li);draw();requestAnimationFrame(tick)
 <script src="../../mo-time.js?v=1" defer></script>
 <script src="../../mo-full.js?v=1" defer></script>
 <script src="../../mo-nav.js?v=1" defer></script>
+<script src="../../mo-store.js?v=1" defer></script>
 </body>
 </html>

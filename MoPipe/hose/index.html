@@ -107,7 +107,7 @@ function hosePts(h){const a=P(h.an),e=h.at?P(h.at):[h.x,h.y];const dx=e[0]-a[0],
   const sag=Math.sqrt(Math.max(h.len*h.len-d*d,0))*.42;const cx=(a[0]+e[0])/2,cy=Math.min((a[1]+e[1])/2+sag,612);
   const pts=[];for(let i=0;i<=22;i++){const t=i/22,u=1-t;pts.push([u*u*a[0]+2*u*t*cx+t*t*e[0],u*u*a[1]+2*u*t*cy+t*t*e[1]])}return pts}
 function plen(pts){let s=0;for(let i=1;i<pts.length;i++)s+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return s}
-function load(i,keep){li=i;L=LV[i];if(!keep)tries=0;drag=null;
+function load(i,keep){if(window.MoStore&&MoStore.paid(i+1,LV.length/2)){showMap();MoStore.open();return}li=i;L=LV[i];if(!keep)tries=0;drag=null;
   hoses=L.h.map(h=>({an:h[0],len:h[1],x:h[2],y:h[3],at:null}));
   mudPre=new Set();const seen=new Set(),q=Object.keys(L.n).filter(k=>L.n[k][2]=='m');
   while(q.length){const u=q.pop();if(seen.has(u))continue;seen.add(u);
@@ -310,5 +310,6 @@ addEventListener('resize',fit);fit();load(li);step(0);draw();requestAnimationFra
 <script src="../../mo-time.js?v=1" defer></script>
 <script src="../../mo-full.js?v=1" defer></script>
 <script src="../../mo-nav.js?v=1" defer></script>
+<script src="../../mo-store.js?v=1" defer></script>
 </body>
 </html>

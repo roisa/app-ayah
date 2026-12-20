@@ -670,7 +670,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.lv[data-l]'),function(b
 function chips(id,list,cur,set,dId){var box=$(id);box.innerHTML='';list.forEach(function(g){var b=document.createElement('button');b.className='lv'+(g===cur?' on':'');b.textContent=g.n;
   if(!unl(g)){b.disabled=true;var sm=document.createElement('small');sm.textContent='find '+g.need+' fish';b.appendChild(sm)}
   b.onclick=function(){set(g);gear()};box.appendChild(b)});$(dId).textContent=cur.d}
-function gear(){if(!unl(world))world=WORLDS[0];chips('worlds',WORLDS,world,function(g){world=g},'worldD');G3.setWorld(world.id);if(!unl(rod))rod=RODS[0];if(!unl(line))line=LINES[0];
+function gear(){if(!unl(world)||(window.MoStore&&MoStore.paid(WORLDS.indexOf(world)+1,3)))world=WORLDS[0];chips('worlds',WORLDS,world,function(g){if(window.MoStore&&MoStore.paid(WORLDS.indexOf(g)+1,3)){MoStore.open();return}world=g},'worldD');G3.setWorld(world.id);if(!unl(rod))rod=RODS[0];if(!unl(line))line=LINES[0];
  chips('rods',RODS,rod,function(g){rod=g},'rodD');chips('lns',LINES,line,function(g){line=g},'lnD');$('allBtn').classList.toggle('on',all)}
 $('allBtn').onclick=function(){all=!all;gear()};
 $('sndBtn').onclick=function(){mute=!mute;$('sndBtn').textContent='Sound: '+(mute?'off':'on')};
@@ -1139,5 +1139,6 @@ var MUS={on:true,g:null,t:0,i:0,bpm:92,nz:null};try{MUS.on=localStorage.getItem(
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>

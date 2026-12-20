@@ -1138,6 +1138,7 @@ function makeSpace(){
    Start / end of games
    ================================================================= */
 function startGame(mode,level,resume){
+  if(mode==='adv'&&window.MoStore&&MoStore.paid(level,LEVELS/2)){openMap();MoStore.open();return}
   ({C,ROWS}=sizeFor(age));
   G={mode,level,grid:[],off:0,score:0,shots:0,miss:0,since:0,pending:0,goals:{},left:{},got:{},cur:null,next:null,aim:Math.PI/2,aimOn:false,aiming:null,shot:null,k:4};
   pops=[];drops=[];parts=[];flys=[];
@@ -1430,5 +1431,6 @@ window.__mbs={get G(){return G},trace,cellXY,shooter,get U(){return U},get C(){r
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>

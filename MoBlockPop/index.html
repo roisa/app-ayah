@@ -1681,6 +1681,7 @@ function nextBg(){let id;do{id=BGS[Math.floor(Math.random()*BGS.length)]}while(i
 function chapterBg(level){const id=CH[chOf(level)].bg;if(bgNow!==id){bgNow=id;store.set('bg',id);showBg(id)}}
 const fmtDay=k=>{try{return new Intl.DateTimeFormat(lang==='id'?'id-ID':'en-GB',{day:'numeric',month:'short'}).format(keyDate(k))}catch(e){return k}};
 function startGame(mode,level,resume){
+  if(mode==='adv'&&window.MoStore&&MoStore.paid(level,LEVELS/2)){openMap();MoStore.open();return}
   rng=Math.random;N=(mode==='sq'||(resume&&resume.mode==='sq'))?9:8;
   const base={score:0,streak:0,moves:0,tray:[],pending:0};
   if(mode==='adv'){chapterBg(level);const L=genLevel(level);G={...base,mode,level,grid:L.grid,goals:L.goals,left:{...L.goals},got:{},par:L.par,limit:L.limit}}
@@ -2054,5 +2055,6 @@ window.__mbp={rest:sec=>{playSec=sec},fever:()=>startFever(),get feverOn(){retur
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>

@@ -26,6 +26,8 @@
     },
     start(n) {
       const levels = MF.LEVELS[Game.world], level = levels[n - 1]; if (!level) return;
+      /* app: the first half of a factory's levels is free */
+      if (window.MoStore&&MoStore.paid(n, Math.ceil(levels.length / 2))) { ['win', 'pause'].forEach((id) => MF.UI.ov(id, false)); MF.UI.show('map'); MoStore.open(); return; }
       Game.level = level;
       if (MF.scene !== 'play') MF.UI.show('play');
       ['win', 'pause'].forEach((id) => MF.UI.ov(id, false));

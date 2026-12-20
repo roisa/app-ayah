@@ -894,6 +894,7 @@ function zPos(s){const P=Z.path,c=P.cum;if(s<=0)return P.pts[0];if(s>=P.L)return
 const zVisible=b=>b.ds>zEntry()-.3;   // bubbles still inside the cave can't be seen or hit
 /* ---------- start a stage ---------- */
 function zStart(stage){
+  if(window.MoStore&&MoStore.paid(stage,10)){Z=null;goHome();MoStore.open();return}   /* app: stages 1 to 10 are free */
   const little=age==='little',kinds=['spiral','snake','square'];
   const kind=kinds[(stage-1)%3],mirror=Math.floor((stage-1)/3)%2===1;
   const k=little?(stage<=3?3:stage<=8?4:5):(stage<=2?4:stage<=6?5:6);
@@ -1217,5 +1218,6 @@ window.__mbz={get Z(){return Z},zStart,zShoot,zPos,zHitAt,setAim(a){Z.aim=a}};
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>

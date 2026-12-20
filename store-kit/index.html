@@ -69,7 +69,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
     <img src="../store/app-icon-1024.png" alt="Mo Games app icon (draft)" width="84" height="84">
     <div>
       <h1>Mo Games · App Store Kit</h1>
-      <p class="lead">Everything for the App Store Connect submission of the all-in-one Mo Games app (27 games): screenshots at Apple's sizes, listing text with live character counts, the In-App Purchase form, questionnaire answers, review notes and a checklist. The single-game kit for Nur Connect is still <a href="../NurConnect/store-kit/">here</a>.</p>
+      <p class="lead">Everything for the App Store Connect submission of the all-in-one Mo Games app (25 games): screenshots at Apple's sizes, listing text with live character counts, the In-App Purchase form, questionnaire answers, review notes and a checklist. The single-game kit for Nur Connect is still <a href="../NurConnect/store-kit/">here</a>.</p>
     </div>
   </div>
   <div class="bar">
@@ -97,11 +97,11 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
   <div class="kv" id="facts"></div>
 
   <h2 id="iap">In-App Purchase</h2>
-  <p class="lead">App Store Connect → your app → Monetization → In-App Purchases → <b>+</b>. One product: a one-time unlock. 5 games are free; this opens the other 22.</p>
+  <p class="lead">App Store Connect → your app → Monetization → In-App Purchases → <b>+</b>. One product: a one-time unlock. Every game is free to open, and games with levels keep their first half free; this opens the rest.</p>
   <div class="kv" id="iapFacts"></div>
   <div class="tabs" role="group" aria-label="Purchase text language"><button type="button" data-ilang="en" aria-pressed="true">English (U.S.)</button><button type="button" data-ilang="id" aria-pressed="false">Bahasa Indonesia</button></div>
   <div id="iapLoc"></div>
-  <section class="group"><div class="ghead"><div><h3>App Review screenshot for the purchase</h3><p>1320 × 2868 px · the real purchase card, price shown as $4.99 · upload the English one under "Review Information → Screenshot"</p></div></div>
+  <section class="group"><div class="ghead"><div><h3>App Review screenshot for the purchase</h3><p>1320 × 2868 px · the real purchase card (opened from a paid level in Mo Block Pop), price shown as $4.99 · upload the English one under "Review Information → Screenshot"</p></div></div>
     <div class="grid" id="iapShots"></div></section>
   <div id="iapReview"></div>
 
@@ -130,9 +130,9 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 const BASE='https://roisa.github.io/app-ayah/';
 const PID='id.babymo.mogames.unlockall';
 const FILES=['01-home','02-bismillah','03-pray','04-nur-connect','05-mo-snake','06-mo-stack','07-mo-billiards','08-snakes-and-ladders','09-play-time','10-settings'];
-const CAPS={en:['27 games in one happy app','Every game starts with Bismillah','Play pauses at prayer time','Match, think and learn','Grow the longest snake','Stack it high with Baby Mo','A rainbow table for little hands','Game night for the whole family','Parents set the play time','Pick a wallpaper and a friend'],
- id:['27 game dalam satu aplikasi','Mulai dengan Bismillah','Game berhenti saat waktu salat','Cocokkan, berpikir, dan belajar','Jadilah ular terpanjang','Susun yang tinggi bersama Baby Mo','Meja pelangi untuk tangan mungil','Seru bermain sekeluarga','Orang tua atur waktu bermain','Pilih latar dan temanmu']};
-const RAW=['home','bismillah','prayer-pause','nur-connect','nur-connect-worlds','mo-snake','mo-stack','mo-billiards','mo-billiards-menu','snakes-and-ladders','play-time-limit','settings','home-with-locks'];
+const CAPS={en:['25 games in one happy app','Every game starts with Bismillah','Play pauses at prayer time','Match, think and learn','Grow the longest snake','Stack it high with Baby Mo','A rainbow table for little hands','Game night for the whole family','Parents set the play time','Pick a wallpaper and a friend'],
+ id:['25 game dalam satu aplikasi','Mulai dengan Bismillah','Game berhenti saat waktu salat','Cocokkan, berpikir, dan belajar','Jadilah ular terpanjang','Susun yang tinggi bersama Baby Mo','Meja pelangi untuk tangan mungil','Seru bermain sekeluarga','Orang tua atur waktu bermain','Pilih latar dan temanmu']};
+const RAW=['home','bismillah','prayer-pause','nur-connect','nur-connect-worlds','mo-snake','mo-stack','mo-billiards','mo-billiards-menu','snakes-and-ladders','play-time-limit','settings'];
 const cap=d=>l=>FILES.map((f,i)=>[`screens/${d}/${l}/${f}.jpg`,`${f.slice(0,2)} ${CAPS[l][i]}`]);
 const GROUPS=[
  {id:'iphone-69',title:'iPhone 6.9" display (captioned)',size:'1320 × 2868 px',note:'Upload this set. App Store Connect scales it down for smaller iPhones.',files:cap('iphone-6.9')},
@@ -145,8 +145,8 @@ let SL='en';
 function renderGroups(){document.getElementById('groups').innerHTML=GROUPS.map(g=>`<section class="group" id="g-${g.id}"><div class="ghead"><div><h3>${g.title}</h3><p>${g.size} · ${g.files(SL).length} images · ${g.note}</p></div><button class="btn" data-zip="g-${g.id}" type="button">⬇ Download group (ZIP)</button></div>
  <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="../store/thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="../store/${f}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
 
-const GAMES=["Nur Connect", "Mo Color & Draw", "Mo Block Pop", "Mo Block Go!", "Mo Fashion Show", "Mo Bubble Shot", "Mo Bubble Caravan", "Mo Archery", "Baby Mo Music", "Mo Factory", "Mo Ocean Explorer", "Journey to Jannah", "Mo Fishing", "Mo Pipe", "Mo Puzzle", "Mo Stack", "Mo Fruit Merge", "Snakes and Ladders", "Mo Snake", "Mo Paint Race", "Mo Hungry Fish", "Mo Bumper Cars", "Mo Tag", "Mo Kite Fight", "Mo Bee Garden", "Mo Marble", "Mo Billiards"];
-const DESC={en:`Mo Games is one app full of games for Muslim children and their families, starring Baby Mo and Baby Ais. There are ${GAMES.length} games inside: puzzles, drawing, music, stacking, snakes, fishing, billiards and more. Five are free to play. One purchase opens all the others. No ads and no subscription.
+const GAMES=["Nur Connect", "Mo Color & Draw", "Mo Block Pop", "Mo Block Go!", "Mo Bubble Shot", "Mo Bubble Caravan", "Mo Archery", "Baby Mo Music", "Mo Factory", "Journey to Jannah", "Mo Fishing", "Mo Pipe", "Mo Puzzle", "Mo Stack", "Mo Fruit Merge", "Snakes and Ladders", "Mo Snake", "Mo Paint Race", "Mo Hungry Fish", "Mo Bumper Cars", "Mo Tag", "Mo Kite Fight", "Mo Bee Garden", "Mo Marble", "Mo Billiards"];
+const DESC={en:`Mo Games is one app full of games for Muslim children and their families, starring Baby Mo and Baby Ais. There are ${GAMES.length} games inside: puzzles, drawing, music, stacking, snakes, fishing, billiards and more. Every game is free to play. Games with levels have their first half free, and one purchase opens all the rest. No ads and no subscription.
 
 PLAY GAMES THE ISLAMIC WAY
 • Start with Bismillah: games open with Bismillah.
@@ -157,8 +157,10 @@ PLAY GAMES THE ISLAMIC WAY
 ${GAMES.length} GAMES IN ONE APP
 ${GAMES.join(', ')}.
 
-FREE TO START
-Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders and Mo Snake are free. "Unlock all games" is a single purchase that opens the other ${GAMES.length-5} games. It works with Family Sharing, and Restore purchase brings it back on a new device.
+FREE TO PLAY
+• Games without levels are completely free, for example Mo Snake, Mo Billiards, Snakes and Ladders, Mo Stack, Baby Mo Music and Mo Color & Draw.
+• Games with levels are free for the first half, for example the first 6 worlds of Nur Connect and the first 50 Adventure levels of Mo Block Pop.
+• "Unlock all levels" is a single purchase that opens every level in every game. It works with Family Sharing, and Restore purchase brings it back on a new device.
 
 MADE FOR PARENTS TOO
 • Play time limit: 60 minutes by default, and you can change it or turn it off. A reminder shows at 10 and 5 minutes left.
@@ -176,7 +178,7 @@ MAKE IT YOURS
 Choose Baby Mo or Baby Ais as your friend on the home screen, pick a wallpaper (garden, space, dinosaurs, harbour and more), and play in English or Bahasa Indonesia.
 
 Made with love by Mo Games, the team behind Baby Mo.`,
-id:`Mo Games adalah satu aplikasi berisi banyak game untuk anak Muslim dan keluarganya, bersama Baby Mo dan Baby Ais. Ada ${GAMES.length} game di dalamnya: puzzle, menggambar, musik, menyusun, ular, memancing, biliar, dan lainnya. Lima game gratis. Satu kali beli membuka semua game lainnya. Tanpa iklan dan tanpa langganan.
+id:`Mo Games adalah satu aplikasi berisi banyak game untuk anak Muslim dan keluarganya, bersama Baby Mo dan Baby Ais. Ada ${GAMES.length} game di dalamnya: puzzle, menggambar, musik, menyusun, ular, memancing, biliar, dan lainnya. Semua game gratis dimainkan. Game yang punya level gratis untuk separuh pertamanya, dan satu kali beli membuka semua sisanya. Tanpa iklan dan tanpa langganan.
 
 BERMAIN DENGAN CARA ISLAMI
 • Mulai dengan Bismillah: game dibuka dengan Bismillah.
@@ -187,8 +189,10 @@ BERMAIN DENGAN CARA ISLAMI
 ${GAMES.length} GAME DALAM SATU APLIKASI
 ${GAMES.join(', ')}.
 
-GRATIS UNTUK MULAI
-Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders, dan Mo Snake gratis. "Buka semua game" adalah satu kali pembelian yang membuka ${GAMES.length-5} game lainnya. Bisa dengan Keluarga Berbagi, dan Pulihkan pembelian mengembalikannya di perangkat baru.
+GRATIS DIMAINKAN
+• Game tanpa level sepenuhnya gratis, misalnya Mo Snake, Mo Billiards, Snakes and Ladders, Mo Stack, Baby Mo Music, dan Mo Color & Draw.
+• Game yang punya level gratis untuk separuh pertama, misalnya 6 dunia pertama Nur Connect dan 50 level Petualangan pertama Mo Block Pop.
+• "Buka semua level" adalah satu kali pembelian yang membuka semua level di semua game. Bisa dengan Keluarga Berbagi, dan Pulihkan pembelian mengembalikannya di perangkat baru.
 
 DIBUAT JUGA UNTUK ORANG TUA
 • Batas waktu bermain: 60 menit secara bawaan, bisa diubah atau dimatikan. Pengingat muncul saat sisa 10 dan 5 menit.
@@ -207,9 +211,9 @@ Pilih Baby Mo atau Baby Ais sebagai teman di layar utama, pilih latar (taman, lu
 
 Dibuat dengan cinta oleh Mo Games, tim di balik Baby Mo.`};
 const LST={name:{en:'Mo Games: Islamic Kids Games',id:'Mo Games: Game Anak Islami'},
- subtitle:{en:'27 games, pause for prayer',id:'27 game, jeda waktu salat'},
- promo:{en:'Bismillah! 27 games with Baby Mo in one app. Play pauses at prayer time, and parents set the play time. 5 games are free. No ads.',
-        id:'Bismillah! 27 game bersama Baby Mo dalam satu aplikasi. Game berhenti saat waktu salat, dan orang tua mengatur waktu bermain. 5 game gratis. Tanpa iklan.'},
+ subtitle:{en:'25 games, pause for prayer',id:'25 game, jeda waktu salat'},
+ promo:{en:'Bismillah! 25 games with Baby Mo in one app. Play pauses at prayer time, and parents set the play time. Every game is free to start. No ads.',
+        id:'Bismillah! 25 game bersama Baby Mo dalam satu aplikasi. Game berhenti saat waktu salat, dan orang tua mengatur waktu bermain. Semua game gratis dicoba. Tanpa iklan.'},
  keywords:{en:'muslim,baby mo,puzzle,snake,ladders,billiards,drawing,music,toddler,family,salah,bismillah,halal',
            id:'muslim,baby mo,puzzle,ular tangga,biliar,mewarnai,musik,balita,keluarga,sholat,bismillah,edukasi'},
  whatsNew:{en:'The first release of Mo Games. Bismillah!',id:'Rilis pertama Mo Games. Bismillah!'}};
@@ -237,34 +241,48 @@ const FACTS=[
 ];
 const IAPF=[
  ['Type','Non-Consumable','Create In-App Purchase','Bought once, never used up, restorable. This cannot be changed later.'],
- ['Reference Name','Unlock all games','Create In-App Purchase','Only you see it (reports and App Store Connect). Up to 64 characters.'],
+ ['Reference Name','Unlock all levels','Create In-App Purchase','Only you see it (reports and App Store Connect). Up to 64 characters.'],
  ['Product ID',PID,'Create In-App Purchase','Must match ios/MoStore.swift exactly. It cannot be edited or reused after saving.'],
  ['Price','USD 4.99','Pricing → Add Pricing → base country United States','Apple fills in every other country from this, including the rupiah price. Check the Indonesia row in the price table and adjust it there if you want a rounder number.'],
  ['Availability','All countries or regions','Availability','Same as the app.'],
  ['Family Sharing','On','Family Sharing → Turn On','The purchase card in the app says it works with Family Sharing. Once turned on it cannot be turned off.'],
  ['Tax Category','Match to parent app','Tax Category','Leave as it is unless your accountant says otherwise.'],
 ];
-const IAPL={en:[['Display Name','Unlock All Games',30],['Description','Opens all 27 games. Pay once, keep forever.',45]],
-            id:[['Display Name','Buka Semua Game',30],['Description','Buka semua 27 game. Bayar sekali saja.',45]]};
-const IAPR=`This non-consumable purchase unlocks 22 of the 27 games. Five games are free: Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders and Mo Snake.
+const IAPL={en:[['Display Name','Unlock All Levels',30],['Description','All levels in every game. Pay once.',45]],
+            id:[['Display Name','Buka Semua Level',30],['Description','Semua level di semua game. Bayar sekali.',45]]};
+const IAPR=`This non-consumable purchase unlocks the paid levels in the games that have levels. All 25 games open for free, and 14 of them are completely free.
 
-To find it: on the home screen, swipe to any game with a lock (the first card, Nur Connect, is one) and tap it. A parent question appears (a multiplication such as 14 × 6; type the answer and tap OK). The purchase card then shows the price, the Unlock button and Restore purchase. The same card opens from Settings (gear, top right) → Unlock all games.
+What is free and what is paid:
+• Nur Connect: worlds 1 to 6 free, worlds 7 to 12 paid
+• Mo Block Pop: Adventure levels 1 to 50 free, 51 to 100 paid (Block Drop, Block Crush and the other modes are free)
+• Mo Block Go!: Adventure, first half of the levels free
+• Mo Bubble Shot: levels 1 to 30 free, 31 to 60 paid
+• Mo Bubble Caravan: stages 1 to 10 free
+• Mo Archery: levels 1 to 50 free, 51 to 100 paid
+• Mo Factory: levels 1 to 15 free, 16 to 30 paid
+• Journey to Jannah: levels 1 to 42 free, 43 to 84 paid
+• Mo Fishing: Pond, River and Beach free; Coral reef and Ocean paid
+• Mo Pipe: Hose Rush levels 1 to 50 free, Pipe Twist levels 1 to 100 free
+• Mo Fruit Merge: Classic free; level mode 1 to 10 free
 
-After the purchase the locks disappear and every game opens. Nothing else is sold in the app.`;
+Fastest way to see it: Settings (gear, top right of the home screen) → Unlock all levels. A parent question appears (a multiplication such as 14 × 6; type the answer and tap OK), then the purchase card with the price, the Unlock button and Restore purchase. The same card appears when a player reaches the first paid level of a game, for example by finishing level 50 in Mo Block Pop Adventure and tapping Next.
+
+After the purchase every level opens. Nothing else is sold in the app.`;
 const AGE=[['Cartoon or fantasy violence','None (see Heads-up)'],['Realistic violence','None'],['Prolonged graphic or sadistic violence','None'],['Profanity or crude humor','None'],['Mature or suggestive themes','None'],['Horror or fear themes','None'],['Medical or treatment information','None'],['Alcohol, tobacco or drug use or references','None'],['Sexual content or nudity','None'],['Simulated gambling','None'],['Contests','None'],['Unrestricted web access','No'],['User-generated content','No'],['Messaging and chat','No'],['Advertising','No'],['In-App Purchases','Yes'],['Parental controls','Yes: play time limit, and a parent question before the purchase'],['Age assurance','No'],['Loot boxes / paid random items','No']];
 const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Not requested. Prayer times come from the city picked in Settings'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
-const REVIEW=`Mo Games is a collection of 27 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
+const REVIEW=`Mo Games is a collection of 25 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
 
 How to test:
-• The home screen is a row of game cards. Swipe left or right and tap the front card to play.
-• Free games (marked "Free"): Baby Mo Music, Mo Color & Draw, Mo Stack, Snakes and Ladders, Mo Snake.
+• The home screen is a row of game cards. Swipe left or right and tap the front card to play. Every game opens without paying.
 • Inside a game, the orange controller button returns to the home screen and the green button returns to that game's menu.
 
-In-App Purchase (one non-consumable, "Unlock all games"):
-• Tap any locked card, for example the first one (Nur Connect), or open Settings (gear, top right) → Unlock all games.
+In-App Purchase (one non-consumable, "Unlock all levels"):
+• Games without levels are completely free. Games with levels have their first half free (the full list is in the In-App Purchase review notes).
+• To see the purchase: Settings (gear, top right of the home screen) → Unlock all levels.
 • A parent question appears first: a multiplication such as 14 × 6. Type the answer and tap OK.
 • The purchase card shows the price, Unlock, Restore purchase, Privacy Policy and Terms of Use.
-• After buying, all 27 games are open.
+• The same card appears when a player reaches a paid level, for example world 7 in Nur Connect.
+• After buying, every level in every game is open.
 
 Prayer-time pause:
 • At each prayer time for the city chosen in Settings, games pause with a "Time to pray" card. This is intended behaviour, not a freeze. Prayer times are calculated on the device from the chosen city; the app does not request location.
@@ -274,7 +292,7 @@ Play time limit:
 
 Privacy policy: ${BASE}privacy/ · Support: ${BASE}support/`;
 const CHECK=[
- ['Decide the free games','The five free games are one line at the top of <code>mo-store.js</code> (<code>FREE=[...]</code>). If you change them, change the names in the description, the purchase review notes and the review notes on this page too.'],
+ ['Check the free part of each game','How many levels are free is set inside each game, in the line that calls <code>MoStore.paid(level, free)</code>. The list is in the purchase review notes above. If you change a number, change it in those notes and in the description too.'],
  ['App icon','The 1024 icon here is a draft made from the Baby Mo picture on the home page. Replace <code>store/app-icon-1024.png</code> with your final art (1024 × 1024, no transparency, no rounded corners), then Xcode → Assets → AppIcon.'],
  ['Game files inside the app','Bundle the whole <code>app-ayah</code> folder in the app and load <code>index.html</code> from the bundle, not from roisa.github.io. Apple rejects apps that only show a website (Guideline 4.2), and bundled files make the app work offline.'],
  ['Add the purchase code','Drag <code>ios/MoStore.swift</code> into the Xcode project. Where the <code>WKWebViewConfiguration</code> is created add <code>MoStore.install(on: configuration)</code>. Target → Signing & Capabilities → + Capability → In-App Purchase. Steps: <code>ios/README.md</code>.'],
@@ -283,20 +301,22 @@ const CHECK=[
  ['Orientation and iPad','The games work upright and sideways, so keep all orientations. If you offer the app on iPad, upload the iPad 13" set; if not, remove iPad under Supported Destinations.'],
  ['Paid Apps agreement','App Store Connect → Business: the Paid Apps agreement, bank account and tax forms must be active, or the purchase never loads (the button stays on "Loading the price…").'],
  ['Create the In-App Purchase','Use the In-App Purchase section above: type, reference name, product ID, price, Family Sharing, both languages, the review screenshot and the review notes.'],
- ['Test the purchase','Xcode StoreKit configuration file or a Sandbox Apple Account on a real iPhone: buy, cancel, Restore purchase on a fresh install, and Ask to Buy (the card says the purchase is waiting for approval).'],
+ ['Test the purchase','Xcode StoreKit configuration file or a Sandbox Apple Account on a real iPhone: reach a paid level (Nur Connect world 7 is the quickest), buy, cancel, Restore purchase on a fresh install, and Ask to Buy (the card says the purchase is waiting for approval).'],
  ['Test on a real iPhone','Music and voices, the ring/silent switch, the prayer pause (pick a city whose next prayer is minutes away), the play time limit (set 1 minute under Other), full screen, EN/ID, and several games upright and sideways.'],
  ['Archive and upload','Xcode → Product → Archive → Distribute App → App Store Connect. New app record with the name, SKU, language and bundle ID above.'],
  ['Fill in the listing','Paste the English text, add Indonesian and paste its text, upload the 6.9" screenshots for both languages, and add URLs, categories and copyright.'],
- ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all games". A first In-App Purchase must be submitted together with an app version.'],
+ ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all levels". A first In-App Purchase must be submitted together with an app version.'],
  ['Age Rating and App Privacy','Use the answers above. Rating 4+, label Data Not Collected.'],
  ['App Review details','Your name, phone and email, then paste the review notes.'],
  ['Choose manual release','Version Release → Manually release this version.'],
 ];
 const NOTES=[
- '<b>The website is still free.</b> Every game is open at roisa.github.io/app-ayah, because the locks only appear inside the app. Parents who find the website get all 27 games without paying. Decide whether the website should also show only the free games (it is a small change) before you launch.',
- '<b>The purchase code is not tested on an iPhone.</b> The purchase card and locks were checked in a browser with a pretend store (<code>?store=demo</code>). <code>ios/MoStore.swift</code> was written without a compiler here, so build it in Xcode and run the purchase tests in the checklist before submitting.',
+ '<b>The website is still free.</b> Every level is open at roisa.github.io/app-ayah, because the paid levels only exist inside the app. Parents who find the website get everything without paying. Decide whether the website should follow the same rule (it is a small change) before you launch.',
+ '<b>Paid levels have no lock picture yet.</b> Only Nur Connect shows a lock on its paid worlds. In the other games the level map looks the same, and the purchase card appears when a player reaches the first paid level. Lock icons on each level map are a possible next step.',
+ '<b>Mo Fashion Show and Mo Ocean Explorer are left out.</b> Their cards are gone from the home page because they are not ready. Their folders are still in the project, so leave those two folders out when you bundle the files into the app.',
+ '<b>The purchase code is not tested on an iPhone.</b> The purchase card and the half-free rule were checked in a browser with a pretend store (<code>?store=demo</code>), level by level in all 12 games that have levels. <code>ios/MoStore.swift</code> was written without a compiler here, so build it in Xcode and run the purchase tests in the checklist before submitting.',
  '<b>Bundle ID and product ID are proposals.</b> <code>id.babymo.mogames</code> and <code>id.babymo.mogames.unlockall</code> follow the Baby Mo app. If you pick other IDs, change <code>productID</code> in <code>ios/MoStore.swift</code> too.',
- '<b>Nur Connect is also its own app.</b> It is one of the 22 locked games here. If the separate Nur Connect app is paid, think about whether buyers of one should have to pay again in the other.',
+ '<b>Nur Connect is also its own app.</b> Here its worlds 7 to 12 are paid. If the separate Nur Connect app sells the same worlds, think about whether buyers of one should have to pay again in the other.',
  '<b>Cartoon violence answer.</b> Mo Bumper Cars (bumping cars into water), Mo Kite Fight (cutting strings), Mo Hungry Fish (fish eat fish) and Mo Archery (arrows at barriers) are gentle, with no people hurt. "None" is a fair answer; if a reviewer disagrees, "Infrequent/Mild" still gives 4+.',
  '<b>Kids Category.</b> The app qualifies to be listed "Made for Kids" (no ads, no tracking, parent question before the purchase and before links out). It is optional and brings stricter review. Once chosen it is hard to leave.',
  '<b>Some screens stay in English.</b> In the Indonesian screenshot set, Mo Stack and Mo Billiards show English words, because those games have little or no Indonesian text yet.',

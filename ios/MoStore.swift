@@ -1,10 +1,10 @@
 // MoStore.swift — Mo Games
 //
-// The "Unlock all games" purchase (one non-consumable In-App Purchase), using StoreKit 2 (iOS 15 or later).
+// The "Unlock all levels" purchase (one non-consumable In-App Purchase), using StoreKit 2 (iOS 15 or later).
 // The home page (index.html + mo-store.js) talks to this class through the message handler "moStore":
 //   web → app:  { cmd: "state" | "buy" | "restore" }
 //   app → web:  MoStore.set({ owned: true|false, price: "Rp 79.000" })   and   MoStore.fail("cancel" | "pending" | "none" | "error")
-// The page shows the locks and the purchase card only when this handler exists, so the website stays free.
+// The games ask for the purchase only when this handler exists, so the website stays free.
 //
 // Setup (one line): where the WKWebViewConfiguration is created, before the WKWebView is made:
 //     MoStore.install(on: configuration)

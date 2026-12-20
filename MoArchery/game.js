@@ -1055,6 +1055,7 @@ function ammoFor(lv){const n=lv.n,av=arrowsAt(n),lit=age==='little',need={};
   return a}
 const sumA=a=>Object.values(a).reduce((x,y)=>x+y,0);
 function startGame(n,lvo){
+  if(!lvo&&window.MoStore&&MoStore.paid(n,LEVELS/2)){openMap();MoStore.open();return}
   const lv=lvo||genLevel(n);if(lvo)n=lv.n;G={daily:!!lvo,n,lv,sim:makeSim(lv,{dmgK:BOWK[upLv('bow')]}),state:'bism',shots:0,used:0,aim:null,won:false,shotT:0,idle:0,newB:[],coins:0,av:arrowsAt(n)};
   G.ammo=G.daily?dailyAmmo(lv):ammoFor(lv);G.shots=sumA(G.ammo);
   const pref=store.get('asel','normal');G.asel=G.av.includes(pref)&&G.ammo[pref]>0?pref:'normal';

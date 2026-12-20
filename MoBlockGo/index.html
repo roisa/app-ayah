@@ -1029,6 +1029,7 @@ let idleT=0;function idleReset(){clearTimeout(idleT);$('#hintBtn').classList.rem
    Start / end of a level
    ================================================================= */
 function startGame(mode,level){
+  if(mode==='adv'&&window.MoStore&&MoStore.paid(level,Math.ceil(NLV(age)/2))){openMap();MoStore.open();return}
   let L;if(mode==='adv')L=unpack(LV[age][level]);else{L=endlessLevel(endBest[age+'Run']||0);level=(endBest[age+'Run']||0)+1}
   G={mode,level,L,pos:L.blocks.map(b=>b.y*L.w+b.x),vis:L.blocks.map(b=>({x:b.x,y:b.y})),out:0,picks:0,undo:[],busy:true,ended:false,hint:null,par:L.par};
   exits=[];parts=[];drag=null;wiggle=null;
@@ -1257,5 +1258,6 @@ window.__mbg={get G(){return G},CORE,LV,startGame,goHome,showHint,get prog(){ret
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>
