@@ -1,7 +1,10 @@
-/* Mo Games: two small buttons on every game and sub game page.
-   - Home: back to the Mo Games home page.
-   - Main menu: back to this game's own first screen (for a sub game, back to the game it belongs to).
+/* Mo Games: a Home button and a Main menu button for every game and sub game page.
+   - Home (the orange game controller): back to the Mo Games home page.
+   - Main menu (the green squares): back to this game's own first screen (for a sub game, back to the game it belongs to).
    Both ask "are you sure?" first, because leaving in the middle of a level loses it.
+   NO DOUBLES: a button is only shown when the screen does not already offer the same thing.
+   Many games have their own home, back or menu button, and their first screen usually has a link to
+   Mo Games, so on most screens only one of the two is shown, and often neither. See need() below.
    Every game lays out its screen differently, so the pair is not pinned to one corner: it stands in
    the first free spot down the left edge (then the right edge) that does not cover one of the game's
    own buttons, and moves if a game button later appears underneath it. A game whose buttons are
@@ -21,7 +24,18 @@ var SPOT={
  'MoStack':{p:{side:'L',top:.17},l:{side:'L',top:.3}}, /* below the hearts and the gift counter */
  'MoFishing':{p:{side:'R',top:.008},l:{side:'R',top:.02}}
 };
-var Z=2147483000,SZ=40,GAP=6,PAD=6;
+/* What a game's own buttons do, where it cannot be told from the page.
+   {see: selector, is:'hub'}   that button of the game goes to Mo Games, so Home is not needed while it shows
+   {see: selector, hide:'m'}   while this is on screen the player is at the game's first screen: no Main menu
+   {see: selector, hide:'hm'}  both are already there */
+var MINI=[{see:'#back',is:'hub'},{see:'.ov.on',hide:'m'}];
+var RULE={
+ 'MoBeeGarden':MINI,'MoBumperCars':MINI,'MoHungryFish':MINI,'MoKiteFight':MINI,'MoMarble':MINI,'MoPaintRace':MINI,'MoTag':MINI,
+ 'MoSnake':[{see:'#homeB',is:'hub'},{see:'#start.on',hide:'m'}],
+ 'MoBilliards':[{see:'#menu.on',hide:'hm'}],            /* on its menu the house goes to Mo Games; in play it goes to the menu */
+ 'MoPuzzle':[{see:'#sHome.on',hide:'m'}]
+};
+var Z=2147483000,SZ=40,GAP=6,PAD=6,N=2;
 function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function isId(){if((document.documentElement.lang||'').toLowerCase().indexOf('id')===0)return true;var m=g('moLang');if(m)return m==='id';return /^id/i.test(navigator.language||'')}
 var TX={home:['Mo Games home','Beranda Mo Games'],menu:['Main menu','Menu utama'],
@@ -47,10 +61,11 @@ var CSS='._mgNav,._mgNav *{box-sizing:border-box}'+
 '._mgCard .no{background:#00aa0c;color:#fff;box-shadow:0 4px 0 #00700a}'+
 '._mgCard .yes{background:#fff;color:#3d2a12;box-shadow:0 0 0 2px rgba(90,55,15,.25)}'+
 '._mgCard button:active{transform:translateY(2px)}';
-var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.6 11.4a1 1 0 0 0 .66 1.76H4.6V19a1.6 1.6 0 0 0 1.6 1.6h3.5v-5.2h4.6v5.2h3.5a1.6 1.6 0 0 0 1.6-1.6v-5.84h1.34a1 1 0 0 0 .66-1.76Z" fill="#fff"/></svg>';
+/* Mo Games is shown as a game controller, never as a house: many games use a house for their own menu */
+var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 6.6h9.6a5.2 5.2 0 0 1 5.1 4.2l.9 4.7a2.7 2.7 0 0 1-4.6 2.4l-1.9-1.9H7.7l-1.9 1.9a2.7 2.7 0 0 1-4.6-2.4l.9-4.7a5.2 5.2 0 0 1 5.1-4.2Z" fill="#fff"/><path d="M7.9 9.3v4.4M5.7 11.5h4.4" stroke="#ff6a00" stroke-width="1.9" stroke-linecap="round"/><circle cx="15.4" cy="12.7" r="1.25" fill="#ff6a00"/><circle cx="18.1" cy="10.4" r="1.25" fill="#ff6a00"/></svg>';
 var GRID='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2.2" fill="#fff"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2.2" fill="#fff"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2.2" fill="#fff"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2.2" fill="#fff"/></svg>';
 
-var box=null,slot=null;
+var box=null,slot=null,bH=null,bM=null;
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function stop(e){e.stopPropagation()}
 function ask(kind){if(document.querySelector('._mgAsk'))return;var home=kind==='home';
@@ -60,6 +75,25 @@ function ask(kind){if(document.querySelector('._mgAsk'))return;var home=kind==='
   no.onclick=function(){w.remove()};w.addEventListener('click',function(e){if(e.target===w)w.remove()});
   yes.onclick=function(){var to=home?HUB:(MENU||location.pathname);try{location.href=to}catch(e){location.reload()}};
   (document.body||document.documentElement).appendChild(w)}
+
+/* ---------- which of the two are needed on this screen ---------- */
+var HUBP=new URL(HUB,location.href).pathname,MENUP=MENU?new URL(MENU,location.href).pathname:null;
+function onScreen(e){if(box&&box.contains(e))return false;if(e.closest('._mgAsk,.mot'))return false;var r=e.getBoundingClientRect();return r.width>=6&&r.height>=6&&r.right>0&&r.bottom>0&&r.left<vw()&&r.top<vh()&&shown(e)}
+function anyOn(sel){try{var l=document.querySelectorAll(sel);for(var i=0;i<l.length;i++)if(onScreen(l[i]))return true}catch(e){}return false}
+function goesTo(a,path){try{return new URL(a.getAttribute('href'),location.href).pathname.replace(/index\.html$/,'')===path}catch(e){return false}}
+var LAB=/^(home|menu|main menu|back|beranda|kembali|change game|ganti game|finish|close|tutup|quit|exit|keluar)\b/i;
+/* a button of the game's own that takes the player back: by its label, else by its text, class or id */
+function ownNav(e){var lab=(e.getAttribute('aria-label')||e.title||'').trim();if(lab)return LAB.test(lab);
+  var txt=(e.textContent||'').trim();if(txt&&txt.length<=18&&(/^(\uD83C\uDFE0|\u2630|\u2039|\u2190|\u276E|\u2715|\u2716|\u00D7)/.test(txt)||LAB.test(txt)))return true;
+  var c=typeof e.className==='string'?' '+e.className+' ':'';if(/ (back|home|menu) /.test(c))return true;
+  return /(?:Home|Back|[mM]enuBtn)$/.test(e.id||'')}
+function need(){var hideH=false,hideM=anyOn('#splash.on'),rules=RULE[GAME]||[],hubSel=[],i;   /* a "tap to start" splash is the first screen */
+  for(i=0;i<rules.length;i++){var r=rules[i],on=anyOn(r.see);if(r.is==='hub'){hubSel.push(r.see);if(on)hideH=true}else if(on){if(r.hide.indexOf('h')>=0)hideH=true;if(r.hide.indexOf('m')>=0)hideM=true}}
+  var as=document.querySelectorAll('a[href]');
+  for(i=0;i<as.length;i++){if(!onScreen(as[i]))continue;if(goesTo(as[i],HUBP)){hideH=true;hideM=true}else if(MENUP&&goesTo(as[i],MENUP))hideM=true}
+  if(!hideM){var bs=document.querySelectorAll('button,a,[role=button]');
+    for(i=0;i<bs.length&&!hideM;i++){var e=bs[i],skip=false;for(var k=0;k<hubSel.length;k++){try{if(e.matches(hubSel[k]))skip=true}catch(x){}}if(!skip&&onScreen(e)&&ownNav(e))hideM=true}}
+  return {h:!hideH,m:!hideM}}
 
 /* ---------- finding a free spot ---------- */
 function vw(){return document.documentElement.clientWidth||innerWidth}
@@ -71,21 +105,21 @@ function blockers(){var out=[],W=vw(),H=vh(),all=document.querySelectorAll('a[hr
   return out}
 function hits(s,bs){for(var i=0;i<bs.length;i++){var r=bs[i];if(!(s.x+s.w+4<=r.left||s.x-4>=r.right||s.y+s.h+4<=r.top||s.y-4>=r.bottom))return true}return false}
 function safe(side){try{var v=getComputedStyle(document.documentElement).getPropertyValue(side==='L'?'--mon-sl':'--mon-sr');return parseFloat(v)||0}catch(e){return 0}}
-function make(side,y){var W=vw();return {side:side,x:side==='L'?PAD+safe('L'):W-PAD-SZ-safe('R'),y:Math.round(y),w:SZ,h:SZ*2+GAP}}
-function fixed(f){var W=vw(),H=vh(),h=SZ*2+GAP;if(f.row){var x=f.x<0?W+f.x-h:f.x;return {row:1,x:Math.max(PAD,Math.min(W-h-PAD,x)),y:f.y,w:h,h:SZ}}return make(f.side,Math.min(H-h-PAD,Math.max(PAD,H*f.top)))}
-function pick(){var H=vh(),W=vw(),fix=SPOT[GAME],bs=blockers(),h=SZ*2+GAP;
+function make(side,y){var W=vw();return {side:side,x:side==='L'?PAD+safe('L'):W-PAD-SZ-safe('R'),y:Math.round(y),w:SZ,h:N*SZ+(N-1)*GAP}}
+function fixed(f){var W=vw(),H=vh(),h=N*SZ+(N-1)*GAP;if(f.row){var x=f.x<0?W+f.x-h:f.x;return {row:1,x:Math.max(PAD,Math.min(W-h-PAD,x)),y:f.y,w:h,h:SZ}}return make(f.side,Math.min(H-h-PAD,Math.max(PAD,H*f.top)))}
+function pick(){var H=vh(),W=vw(),fix=SPOT[GAME],bs=blockers(),h=N*SZ+(N-1)*GAP;
   var f=fix&&(W>H?fix.l:fix.p);if(f){var s=fixed(f);if(!hits(s,bs))return s}
   if(slot&&!slot.row&&!hits(slot,bs)&&slot.y+h<=H-PAD&&slot.x+SZ<=W)return make(slot.side,slot.y);          /* stay put while the spot is still free */
   var sides=['L','R'];for(var k=0;k<2;k++)for(var y=PAD+2;y+h<=H*.8;y+=23){var c=make(sides[k],y);if(!hits(c,bs))return c}
   return make('L',H*.4)}
-function place(){if(!box)return;var s=pick();slot=s;box.style.flexDirection=s.row?'row':'column';box.style.transform='translate('+s.x+'px,'+s.y+'px)'}
+function place(){if(!box)return;var n=need();bH.style.display=n.h?'':'none';bM.style.display=n.m?'':'none';N=(n.h?1:0)+(n.m?1:0);if(!N){box.style.display='none';return}box.style.display='';var s=pick();slot=s;box.style.flexDirection=s.row?'row':'column';box.style.transform='translate('+s.x+'px,'+s.y+'px)'}
 
 function build(){if(box)return;var st=el('style');st.textContent=CSS+':root{--mon-sl:env(safe-area-inset-left,0px);--mon-sr:env(safe-area-inset-right,0px)}';(document.head||document.documentElement).appendChild(st);
   box=el('div','_mgNav');box.setAttribute('role','navigation');
   var h=el('button','h',HOUSE),m=el('button','m',GRID);h.type=m.type='button';h.setAttribute('aria-label',t('home'));m.setAttribute('aria-label',t('menu'));h.title=t('home');m.title=t('menu');
   h.onclick=function(){ask('home')};m.onclick=function(){ask('menu')};
   ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','click'].forEach(function(n){box.addEventListener(n,stop)});
-  box.appendChild(h);box.appendChild(m);document.body.appendChild(box);place();
-  setInterval(place,1200);addEventListener('resize',function(){setTimeout(place,80)});addEventListener('orientationchange',function(){setTimeout(place,300)})}
+  bH=h;bM=m;box.appendChild(h);box.appendChild(m);box.style.display='none';document.body.appendChild(box);place();
+  setInterval(place,900);var soon=function(){setTimeout(place,180);setTimeout(place,600)};addEventListener('click',soon,true);addEventListener('pointerup',soon,true);addEventListener('resize',function(){setTimeout(place,80)});addEventListener('orientationchange',function(){setTimeout(place,300)})}
 if(document.body)setTimeout(build,350);else document.addEventListener('DOMContentLoaded',function(){setTimeout(build,350)});
 })();
