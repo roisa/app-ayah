@@ -1,0 +1,53 @@
+<!doctype html><html><head><style>
+html,body{margin:0;background:transparent}
+#c{position:relative;width:1024px;height:1024px;overflow:hidden}
+#c>*{position:absolute}
+#mo{left:-24px;top:150px;width:820px;filter:drop-shadow(0 18px 22px rgba(120,40,0,.35))}
+</style></head><body>
+<div id="c">
+<svg id="bg" width="1024" height="1024" viewBox="0 0 1024 1024" style="left:0;top:0">
+ <defs>
+  <radialGradient id="sky" cx="55%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd23a"/><stop offset=".45" stop-color="#ff9a12"/><stop offset="1" stop-color="#ff6a00"/></radialGradient>
+  <radialGradient id="ray" cx="72%" cy="42%" r="60%"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd94a"/><stop offset=".35" stop-color="#1fbf1f"/><stop offset="1" stop-color="#00aa0c"/></linearGradient>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#sky)"/>
+ <circle cx="740" cy="430" r="420" fill="url(#ray)"/>
+ <g fill="#fff8ee" opacity=".9">
+  <path d="M120 300l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/>
+  <path d="M560 140l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" opacity=".8"/>
+  <path d="M930 640l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" opacity=".85"/>
+ </g>
+ <!-- crescent and star -->
+ <g transform="translate(790 200) scale(.92)">
+  <path d="M0-92a92 92 0 1 0 78 140A74 74 0 1 1 0-92z" fill="#fff8ee"/>
+  <path d="M62-44l11 23 25 4-18 18 4 25-22-12-22 12 4-25-18-18 25-4z" fill="#ffff01" stroke="#ffd000" stroke-width="3" stroke-linejoin="round"/>
+ </g>
+ <path d="M-40 1024V860C180 760 420 740 620 790S930 880 1080 830V1024z" fill="url(#hill)"/>
+ <path d="M-40 870C180 770 420 750 620 800S930 890 1080 840" fill="none" stroke="#a6f59a" stroke-width="10" opacity=".55"/>
+</svg>
+<img id="mo" src="../home/mo-present.webp">
+<svg width="430" height="330" viewBox="-215 -165 430 330" style="left:532px;top:352px;width:380px;height:292px;transform:rotate(-10deg);filter:drop-shadow(0 22px 20px rgba(90,20,0,.4))">
+ <defs>
+  <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset=".55" stop-color="#8a2be2"/><stop offset="1" stop-color="#6a14c4"/></linearGradient>
+  <linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffff6a"/><stop offset="1" stop-color="#ffc400"/></linearGradient>
+  <radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <!-- shoulder buttons -->
+ <rect x="-150" y="-150" width="90" height="50" rx="22" fill="url(#yl)"/>
+ <rect x="60" y="-150" width="90" height="50" rx="22" fill="url(#yl)"/>
+ <path d="M-110-120h220c70 0 105 55 118 130 12 70-6 135-58 140-40 4-62-26-86-60-16-22-32-30-56-30h-112c-24 0-40 8-56 30-24 34-46 64-86 60-52-5-70-70-58-140 13-75 48-130 118-130z" fill="url(#pb)"/>
+ <path d="M-110-104h220c40 0 70 20 88 55" fill="none" stroke="#e3c6ff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+ <!-- d-pad -->
+ <g transform="translate(-118 2)"><path d="M-18-62h36a6 6 0 0 1 6 6v38h38a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-38v38a6 6 0 0 1-6 6h-36a6 6 0 0 1-6-6v-38h-38a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6h38v-38a6 6 0 0 1 6-6z" fill="url(#yl)" stroke="#e0a000" stroke-width="3"/>
+  <ellipse cx="-10" cy="-30" rx="10" ry="16" fill="#fff" opacity=".55"/></g>
+ <!-- buttons -->
+ <g>
+  <circle cx="118" cy="-46" r="30" fill="#ff2d2d"/><circle cx="118" cy="-46" r="30" fill="url(#g1)"/>
+  <circle cx="70" cy="2" r="30" fill="#18c418"/><circle cx="70" cy="2" r="30" fill="url(#g1)"/>
+  <circle cx="166" cy="2" r="30" fill="#ffc400"/><circle cx="166" cy="2" r="30" fill="url(#g1)"/>
+  <circle cx="118" cy="50" r="30" fill="#1e7bff"/><circle cx="118" cy="50" r="30" fill="url(#g1)"/>
+ </g>
+ <rect x="-22" y="4" width="44" height="18" rx="9" fill="#f1e2ff"/>
+</svg>
+</div></body></html>

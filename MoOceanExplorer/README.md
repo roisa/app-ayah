@@ -1,7 +1,7 @@
 # Mo Ocean Explorer
 
 An underwater exploration game for children aged 3–9, in English and Bahasa Indonesia.
-Play: https://roisa.github.io/app-ayah/MoOceanExplorer/
+Play: https://babymo.id/mogames/MoOceanExplorer/
 
 Children dive with Baby Mo in his explorer sub, meet sea animals, find hidden treasure, help the
 reef, fill an Ocean Book and decorate their own aquarium.

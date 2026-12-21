@@ -125,7 +125,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const BASE='https://roisa.github.io/app-ayah/NurConnect/';
+const BASE='https://babymo.id/mogames/NurConnect/';
 const SCENES=['01-intro','02-worlds','03-style','04-map','05-play','06-win','07-story','08-pray','09-album','10-little'];
 const CAPS={en:['Play games the Islamic way','Connect pairs, collect stars','Salah comes first','Even 3-year-olds can play','A level for every age','12 worlds to explore','Stories of the Prophets','Every win ends with Alhamdulillah','A journey map for every world','Collect 300+ stickers'],
  id:['Bermain dengan cara Islami','Hubungkan pasangan, kumpulkan bintang','Salat nomor satu','Anak 3 tahun pun bisa main','Level untuk semua usia','12 dunia untuk dijelajahi','Kisah para Nabi','Setiap menang ditutup Alhamdulillah','Peta petualangan di setiap dunia','Kumpulkan 300+ stiker']};
@@ -273,7 +273,7 @@ const PLAYQA=[['App access','All functionality is available without special acce
 const CHECK=[
  ['App icon','Xcode → Assets → AppIcon → drag <code>NurConnect/store/app-icon-1024.png</code> (1024 × 1024, no transparency) into the 1024 slot. Download: '+BASE+'store/app-icon-1024.png'],
  ['Prayer-time notifications (native feature)','Add <code>NurConnect/ios/PrayerReminders.swift</code> to the Xcode project, and where the <code>WKWebViewConfiguration</code> is created add <code>PrayerReminders.install(on: configuration)</code>. Steps: NurConnect/ios/README.md in the repo.'],
- ['Game files inside the app (recommended for Guideline 4.2)','Apple rejects apps that only show a website. Loading the game files bundled in the app (not roisa.github.io) is the safest; ask Claude for the Swift code.'],
+ ['Game files inside the app (recommended for Guideline 4.2)','Apple rejects apps that only show a website. Loading the game files bundled in the app (not babymo.id) is the safest; ask Claude for the Swift code.'],
  ['iPhone only, portrait only (for 1.0)','Xcode → General → Supported Destinations: keep iPhone; remove iPad, Mac and Apple Vision (or, to keep Mac, Signing & Capabilities → App Sandbox → Outgoing Connections). Device Orientation: Portrait only.'],
  ['Info.plist','Add <code>ITSAppUsesNonExemptEncryption</code> = NO (Boolean). No location, camera or microphone usage strings are needed.'],
  ['Web view fills the screen','On the WKWebView: <code>scrollView.contentInsetAdjustmentBehavior = .never</code>, <code>isScrollEnabled = false</code>, <code>bounces = false</code>, and pin it to the screen edges. Otherwise the bottom buttons are cut off (the game handles the notch and home bar itself).'],
@@ -287,10 +287,10 @@ const CHECK=[
  ['After approval: update the marketing page','Replace the "SOON" store badges in about/index.html with the real App Store and Google Play links.'],
 ];
 const NOTES=[
- '<b>Price vs. the free web version.</b> The full game is free at roisa.github.io/app-ayah/NurConnect. If you sell the app, most buyers will find the free version. Options: make the store apps free (and use them to grow Mo Games), or keep them paid and limit the web version to a demo (for example the first 2 worlds). Decide before release, because a paid app can be made free later but switching a free app to paid upsets users.',
+ '<b>Price vs. the free web version.</b> The full game is free at babymo.id/mogames/NurConnect. If you sell the app, most buyers will find the free version. Options: make the store apps free (and use them to grow Mo Games), or keep them paid and limit the web version to a demo (for example the first 2 worlds). Decide before release, because a paid app can be made free later but switching a free app to paid upsets users.',
  '<b>Google Play testing rule.</b> A personal developer account created after November 2023 must run a closed test with at least 12 testers for 14 days before it can publish to production. An organisation account (with a D-U-N-S number for IBRAZ Group) skips this.',
  '<b>Kids Category (Apple) and Teacher Approved (Google).</b> Nur Connect has no ads, analytics, links out or purchases, so it meets the rules. Joining is optional: it brings more visibility with parents but stricter review. You can leave it off for 1.0 and opt in later.',
- '<b>Guideline 4.2 (minimum functionality).</b> Apple rejects apps that only load a website. The prayer notifications, haptics and share help; loading the game files from inside the app instead of roisa.github.io makes it much safer (and lets the review notes say it works offline).',
+ '<b>Guideline 4.2 (minimum functionality).</b> Apple rejects apps that only load a website. The prayer notifications, haptics and share help; loading the game files from inside the app instead of babymo.id makes it much safer (and lets the review notes say it works offline).',
  '<b>Review during prayer time.</b> The review notes explain the prayer pause and how to preview it, so a reviewer who meets it won\'t report a freeze.',
  '<b>Religious content.</b> Have an ustadz check the Prophet stories, "Did you know?" facts and Arabic phrases before release. Reviews from Muslim parents will notice any mistake.',
  '<b>Name check.</b> Search the App Store and Google Play for "Nur Connect" before you create the app record. If the name is taken, try "Nur Connect: Tile Match".',

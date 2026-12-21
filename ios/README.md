@@ -1,11 +1,18 @@
-# Mo Games iOS: the "Unlock all levels" purchase
+# Mo Games iOS
+
+Start with **`XCODE.md`**: project setup and the prompt for Claude in Xcode. Files here:
+- `MoStore.swift`: the "Unlock all levels" purchase (StoreKit 2)
+- `MoGames.storekit`: StoreKit test file (same product, $4.99, Family Sharing on)
+- `PrivacyInfo.xcprivacy`: privacy manifest (no tracking, no data collected)
+
+## The "Unlock all levels" purchase
 
 1. Drag `MoStore.swift` (this folder) into the Xcode project (tick "Copy items if needed" and the app target).
 2. Where the `WKWebViewConfiguration` is created, before the `WKWebView`, add:
    `MoStore.install(on: configuration)`
 3. Target → Signing & Capabilities → + Capability → In-App Purchase.
 4. In App Store Connect create the Non-Consumable product `id.babymo.mogames.unlockall`
-   (all fields: https://roisa.github.io/app-ayah/store-kit/#iap). If you use another ID, change `productID` in the Swift file.
+   (all fields: https://babymo.id/mogames/store-kit/#iap). If you use another ID, change `productID` in the Swift file.
 5. The games ask for the purchase only when the handler `moStore` exists, so the website is unchanged.
    Every game opens for free. A game with levels calls `MoStore.paid(level, free)` before it starts a level;
    `free` is how many levels are free in that game (half of them).

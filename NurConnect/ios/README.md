@@ -2,7 +2,7 @@
 
 ## 1. App icon
 Download `NurConnect/store/app-icon-1024.png` (1024 × 1024 PNG, no transparency):
-https://roisa.github.io/app-ayah/NurConnect/store/app-icon-1024.png
+https://babymo.id/mogames/NurConnect/store/app-icon-1024.png
 In Xcode: `Assets` → `AppIcon` → drag the file into the 1024 × 1024 slot ("Any Appearance").
 
 ## 2. Prayer-time notifications (native feature for Guideline 4.2)

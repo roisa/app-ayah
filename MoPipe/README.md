@@ -1,6 +1,6 @@
 # Mo Pipe
 
-Two water pipe games in one, by Baby Mo. Play: https://roisa.github.io/app-ayah/MoPipe/
+Two water pipe games in one, by Baby Mo. Play: https://babymo.id/mogames/MoPipe/
 
 | Path | Game | How it plays |
 |---|---|---|

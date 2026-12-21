@@ -1,18 +1,26 @@
-# Mo Games (roisa.github.io/app-ayah)
+# Mo Games (babymo.id/mogames)
+
+The Mo Games website and the source of the Mo Games iOS app.
+
+- Website: https://babymo.id/mogames/ (GitHub Pages from `main`, see `docs/GITHUB-SETUP.md`)
+- iOS app: `ios/` (start with `ios/XCODE.md`)
+- App Store kit (listing text, screenshots, In-App Purchase form, checklist): https://babymo.id/mogames/store-kit/
+- App icon: `store/app-icon-1024.png` (+ `-dark`, `-tinted`), source `brand/app-icon.html`
+
 
 | Folder | URL | What |
 |---|---|---|
-| `/` | https://roisa.github.io/app-ayah/ | Mo Games landing page: game shelf, games, values, parents (art in `home/`) |
-| `NurConnect/` | https://roisa.github.io/app-ayah/NurConnect/ | Nur Connect, current version (v2) |
-| `NurConnect/v1/` | https://roisa.github.io/app-ayah/NurConnect/v1/ | Nur Connect, first simple version |
-| `MoColorAndDraw/` | https://roisa.github.io/app-ayah/MoColorAndDraw/ | Mo Color & Draw: coloring and drawing for kids 3+ (see below) |
-| `MoFactory/` | https://roisa.github.io/app-ayah/MoFactory/ | Mo Factory – Build & Sort!: factory and sorting game for kids 3+ (see `MoFactory/README.md`) |
-| `MoOceanExplorer/` | https://roisa.github.io/app-ayah/MoOceanExplorer/ | Mo Ocean Explorer: underwater exploration, sea animals and aquarium for kids 3–9 (see `MoOceanExplorer/README.md`) |
-| `MoJourney/` | https://roisa.github.io/app-ayah/MoJourney/ | Baby Mo & Baby Ais: Journey to Jannah: simple classic platformer for kids 3–7 (see `MoJourney/README.md`) |
-| `MoFishing/` | https://roisa.github.io/app-ayah/MoFishing/ | Mo Fishing: 3D fishing game for kids 5+ (see `MoFishing/README.md`) |
-| `MoPipe/` | https://roisa.github.io/app-ayah/MoPipe/ | Mo Pipe: two water pipe games for kids 5+, Hose Rush (`hose/`) and Pipe Twist (`twist/`) (see `MoPipe/README.md`) |
-| `MoStack/` | https://roisa.github.io/app-ayah/MoStack/ | Mo Stack: two one-tap stacking games for kids 3+, Ice Cream Drop and Gift Boxes (see `MoStack/README.md`); the old `MoIceCreamDrop/` link redirects here |
-| `MoFruitMerge/` | https://roisa.github.io/app-ayah/MoFruitMerge/ | Mo Fruit Merge: drop-and-merge fruit puzzle for kids 5+, Classic and Levels (see `MoFruitMerge/README.md`) |
+| `/` | https://babymo.id/mogames/ | Mo Games landing page: game shelf, games, values, parents (art in `home/`) |
+| `NurConnect/` | https://babymo.id/mogames/NurConnect/ | Nur Connect, current version (v2) |
+| `NurConnect/v1/` | https://babymo.id/mogames/NurConnect/v1/ | Nur Connect, first simple version |
+| `MoColorAndDraw/` | https://babymo.id/mogames/MoColorAndDraw/ | Mo Color & Draw: coloring and drawing for kids 3+ (see below) |
+| `MoFactory/` | https://babymo.id/mogames/MoFactory/ | Mo Factory – Build & Sort!: factory and sorting game for kids 3+ (see `MoFactory/README.md`) |
+| `MoOceanExplorer/` | https://babymo.id/mogames/MoOceanExplorer/ | Mo Ocean Explorer: underwater exploration, sea animals and aquarium for kids 3–9 (see `MoOceanExplorer/README.md`) |
+| `MoJourney/` | https://babymo.id/mogames/MoJourney/ | Baby Mo & Baby Ais: Journey to Jannah: simple classic platformer for kids 3–7 (see `MoJourney/README.md`) |
+| `MoFishing/` | https://babymo.id/mogames/MoFishing/ | Mo Fishing: 3D fishing game for kids 5+ (see `MoFishing/README.md`) |
+| `MoPipe/` | https://babymo.id/mogames/MoPipe/ | Mo Pipe: two water pipe games for kids 5+, Hose Rush (`hose/`) and Pipe Twist (`twist/`) (see `MoPipe/README.md`) |
+| `MoStack/` | https://babymo.id/mogames/MoStack/ | Mo Stack: two one-tap stacking games for kids 3+, Ice Cream Drop and Gift Boxes (see `MoStack/README.md`); the old `MoIceCreamDrop/` link redirects here |
+| `MoFruitMerge/` | https://babymo.id/mogames/MoFruitMerge/ | Mo Fruit Merge: drop-and-merge fruit puzzle for kids 5+, Classic and Levels (see `MoFruitMerge/README.md`) |
 
 The old links (`/v1/`, `/about/`, `/store-kit/`, `/privacy/`, `/support/`) redirect to their new place under `NurConnect/`. Paths inside the Nur Connect README below are relative to `NurConnect/`.
 
@@ -26,7 +34,7 @@ Islamic pair-matching puzzle for Muslim families, by Baby Mo.
 - Pauses the game at every prayer time (Kemenag RI method, Fajr 20°, Isha 18°) until the player has prayed
 - English and Bahasa Indonesia
 
-Play: https://roisa.github.io/app-ayah/NurConnect/
+Play: https://babymo.id/mogames/NurConnect/
 
 ## Fonts and sound
 
@@ -52,7 +60,7 @@ Worlds are listed in `WORLDS` in `index.html`: 12 categories, each keeping its o
 
 ## v2 gameplay
 
-- **v1 (simple gameplay) is kept at `NurConnect/v1/`** (https://roisa.github.io/app-ayah/NurConnect/v1/), with its own saved progress.
+- **v1 (simple gameplay) is kept at `NurConnect/v1/`** (https://babymo.id/mogames/NurConnect/v1/), with its own saved progress.
 - 20 levels per world on a map; 1-3 stars per level; clearing level 10 unlocks the next world; level 20 completes the world.
 - Board shapes (diamond, heart, frame, cross, hourglass, dome, split), a hard level every 5th and a boss every 10th.
 - Special tiles: ice (match a neighbour to melt), stone (match twice), gold (+5 stars), bomb (match before 0 or lose 15 s).
@@ -65,10 +73,10 @@ Worlds are listed in `WORLDS` in `index.html`: 12 categories, each keeping its o
 
 | Page | URL | Source |
 |---|---|---|
-| Marketing page (EN/ID) | https://roisa.github.io/app-ayah/NurConnect/about/ | `NurConnect/about/` |
-| Store kit (App Store + Google Play) | https://roisa.github.io/app-ayah/NurConnect/store-kit/ | `NurConnect/store-kit/` |
-| Privacy policy | https://roisa.github.io/app-ayah/NurConnect/privacy/ | `NurConnect/privacy/` |
-| Support | https://roisa.github.io/app-ayah/NurConnect/support/ | `NurConnect/support/` |
+| Marketing page (EN/ID) | https://babymo.id/mogames/NurConnect/about/ | `NurConnect/about/` |
+| Store kit (App Store + Google Play) | https://babymo.id/mogames/NurConnect/store-kit/ | `NurConnect/store-kit/` |
+| Privacy policy | https://babymo.id/mogames/NurConnect/privacy/ | `NurConnect/privacy/` |
+| Support | https://babymo.id/mogames/NurConnect/support/ | `NurConnect/support/` |
 
 Store images live in `NurConnect/store/`: captioned screenshots for iPhone 6.9" (1320×2868), iPhone 6.3" (1206×2622) and Google Play (1080×1920), raw game captures, the Play feature graphic (1024×500) and the 512 px Play icon. They were captured from the real game with Playwright.
 

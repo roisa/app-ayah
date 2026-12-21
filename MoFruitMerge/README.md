@@ -1,6 +1,6 @@
 # Mo Fruit Merge
 
-Drop-and-merge fruit puzzle (watermelon-game style). Play: https://roisa.github.io/app-ayah/MoFruitMerge/
+Drop-and-merge fruit puzzle (watermelon-game style). Play: https://babymo.id/mogames/MoFruitMerge/
 
 - Aim and drop a fruit into the jar. Two fruits of the same kind that touch merge into the next bigger one: blueberry, raspberry, strawberry, lime, peach, orange, apple, dragon fruit, coconut, pineapple, watermelon. Only the five smallest drop.
 - **Classic**: endless, high score. The game ends when fruit stays above the dashed line.

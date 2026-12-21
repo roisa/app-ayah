@@ -1,0 +1,47 @@
+{
+  "identifier" : "6F0B8C1E-3A55-4C1F-9C2B-0D9A4B6E7A11",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6739000001",
+      "localizations" : [
+        {
+          "description" : "All levels in every game. Pay once.",
+          "displayName" : "Unlock All Levels",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Semua level di semua game. Bayar sekali.",
+          "displayName" : "Buka Semua Level",
+          "locale" : "id"
+        }
+      ],
+      "productID" : "id.babymo.mogames.unlockall",
+      "referenceName" : "Unlock all levels",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

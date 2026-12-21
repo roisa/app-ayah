@@ -1,6 +1,6 @@
 # Snakes and Ladders
 
-Classic snakes and ladders (ular tangga). Play: https://roisa.github.io/app-ayah/SnakesAndLadders/
+Classic snakes and ladders (ular tangga). Play: https://babymo.id/mogames/SnakesAndLadders/
 
 - **Play with Computer** (You against Com) or **Play with Family** (2 to 4 players passing the phone).
 - Two boards in `BOARDS`, chosen on the menu and remembered (`snl_board`): **Big** is 10×10 to 100 with 7 ladders, 9 snakes and gold bonus tiles 9, 22, 37, 63, 86; **Small** is 5×6 to 30 for little kids, with 3 ladders, 3 snakes and bonus tiles 10 and 23.

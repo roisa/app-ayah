@@ -1,7 +1,7 @@
 # Baby Mo & Baby Ais: Journey to Jannah
 
 A simple, classic side-scrolling platformer for Muslim children aged 3–7, in English and Bahasa
-Indonesia. Play: https://roisa.github.io/app-ayah/MoJourney/
+Indonesia. Play: https://babymo.id/mogames/MoJourney/
 
 **The story:** Baby Mo (or Baby Ais) is walking to the masjid. Every level is one stretch of the
 road, with challenges on the way, and ends at the masjid door.

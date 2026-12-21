@@ -66,7 +66,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <body>
 <main class="w">
   <div class="top">
-    <img src="../store/app-icon-1024.png" alt="Mo Games app icon (draft)" width="84" height="84">
+    <img src="../store/app-icon-1024.png" alt="Mo Games app icon" width="84" height="84">
     <div>
       <h1>Mo Games · App Store Kit</h1>
       <p class="lead">Everything for the App Store Connect submission of the all-in-one Mo Games app (25 games): screenshots at Apple's sizes, listing text with live character counts, the In-App Purchase form, questionnaire answers, review notes and a checklist. The single-game kit for Nur Connect is still <a href="../NurConnect/store-kit/">here</a>.</p>
@@ -74,7 +74,9 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
   </div>
   <div class="bar">
     <button class="btn pri" data-zip="all" type="button">⬇ Download everything (ZIP)</button>
-    <a class="btn" href="../store/app-icon-1024.png" download="mo-games-app-icon-1024.png">App icon 1024 (draft)</a>
+    <a class="btn" href="../store/app-icon-1024.png" download="mo-games-app-icon-1024.png">App icon 1024</a>
+    <a class="btn" href="../store/app-icon-1024-dark.png" download="mo-games-app-icon-1024-dark.png">Dark icon</a>
+    <a class="btn" href="../store/app-icon-1024-tinted.png" download="mo-games-app-icon-1024-tinted.png">Tinted icon</a>
     <a class="btn" href="../?store=demo">Try the purchase screen ↗</a>
   </div>
   <nav class="toc" aria-label="Sections">
@@ -127,7 +129,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const BASE='https://roisa.github.io/app-ayah/';
+const BASE='https://babymo.id/mogames/';
 const PID='id.babymo.mogames.unlockall';
 const FILES=['01-home','02-bismillah','03-pray','04-nur-connect','05-mo-snake','06-mo-stack','07-mo-billiards','08-snakes-and-ladders','09-play-time','10-settings'];
 const CAPS={en:['25 games in one happy app','Every game starts with Bismillah','Play pauses at prayer time','Match, think and learn','Grow the longest snake','Stack it high with Baby Mo','A rainbow table for little hands','Game night for the whole family','Parents set the play time','Pick a wallpaper and a friend'],
@@ -293,9 +295,11 @@ Play time limit:
 Privacy policy: ${BASE}privacy/ · Support: ${BASE}support/`;
 const CHECK=[
  ['Check the free part of each game','How many levels are free is set inside each game, in the line that calls <code>MoStore.paid(level, free)</code>. The list is in the purchase review notes above. If you change a number, change it in those notes and in the description too.'],
- ['App icon','The 1024 icon here is a draft made from the Baby Mo picture on the home page. Replace <code>store/app-icon-1024.png</code> with your final art (1024 × 1024, no transparency, no rounded corners), then Xcode → Assets → AppIcon.'],
- ['Game files inside the app','Bundle the whole <code>app-ayah</code> folder in the app and load <code>index.html</code> from the bundle, not from roisa.github.io. Apple rejects apps that only show a website (Guideline 4.2), and bundled files make the app work offline.'],
+ ['App icon','Baby Mo presenting a glossy game controller under a crescent and star, in the Baby Mo colours. Xcode → Assets → AppIcon → Single Size: drop <code>store/app-icon-1024.png</code> into Any Appearance, <code>store/app-icon-1024-dark.png</code> into Dark and <code>store/app-icon-1024-tinted.png</code> into Tinted. All are 1024 × 1024 with square corners (iOS rounds them); the light one has no transparency, as Apple requires. Source: <code>brand/app-icon.html</code>.'],
+ ['Game files inside the app','Bundle the game files in the app (the Copy Web Files build phase in <code>ios/XCODE.md</code>) and load <code>index.html</code> from the bundle, not from babymo.id. Apple rejects apps that only show a website (Guideline 4.2), and bundled files make the app work offline.'],
  ['Add the purchase code','Drag <code>ios/MoStore.swift</code> into the Xcode project. Where the <code>WKWebViewConfiguration</code> is created add <code>MoStore.install(on: configuration)</code>. Target → Signing & Capabilities → + Capability → In-App Purchase. Steps: <code>ios/README.md</code>.'],
+ ['Privacy manifest','Add <code>ios/PrivacyInfo.xcprivacy</code> to the app target: no tracking, no data collected, and the reason code for UserDefaults (CA92.1). Apple asks for this file on every new app.'],
+ ['StoreKit test file','Add <code>ios/MoGames.storekit</code> to the project and pick it under Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration. The purchase then works in the Simulator with no App Store Connect setup.'],
  ['Info.plist','Add <code>ITSAppUsesNonExemptEncryption</code> = NO (Boolean). No location, camera or microphone strings are needed.'],
  ['Web view fills the screen','On the WKWebView: <code>scrollView.contentInsetAdjustmentBehavior = .never</code>, <code>isScrollEnabled = false</code>, <code>bounces = false</code>, pinned to the screen edges. Allow inline media playback without a user gesture so music and voices play.'],
  ['Orientation and iPad','The games work upright and sideways, so keep all orientations. If you offer the app on iPad, upload the iPad 13" set; if not, remove iPad under Supported Destinations.'],
@@ -303,6 +307,8 @@ const CHECK=[
  ['Create the In-App Purchase','Use the In-App Purchase section above: type, reference name, product ID, price, Family Sharing, both languages, the review screenshot and the review notes.'],
  ['Test the purchase','Xcode StoreKit configuration file or a Sandbox Apple Account on a real iPhone: reach a paid level (Nur Connect world 7 is the quickest), buy, cancel, Restore purchase on a fresh install, and Ask to Buy (the card says the purchase is waiting for approval).'],
  ['Test on a real iPhone','Music and voices, the ring/silent switch, the prayer pause (pick a city whose next prayer is minutes away), the play time limit (set 1 minute under Other), full screen, EN/ID, and several games upright and sideways.'],
+ ['Website live on babymo.id','Open https://babymo.id/mogames/, /privacy/ and /support/ on a phone. Apple opens the Support and Privacy Policy URLs during review; a 404 is a rejection. Steps: <code>docs/GITHUB-SETUP.md</code>.'],
+ ['Support email works','Send a test message to hello@babymo.id and check it arrives. The support and privacy pages, and the App Review contact, point to it.'],
  ['Archive and upload','Xcode → Product → Archive → Distribute App → App Store Connect. New app record with the name, SKU, language and bundle ID above.'],
  ['Fill in the listing','Paste the English text, add Indonesian and paste its text, upload the 6.9" screenshots for both languages, and add URLs, categories and copyright.'],
  ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all levels". A first In-App Purchase must be submitted together with an app version.'],
@@ -311,7 +317,7 @@ const CHECK=[
  ['Choose manual release','Version Release → Manually release this version.'],
 ];
 const NOTES=[
- '<b>The website is still free.</b> Every level is open at roisa.github.io/app-ayah, because the paid levels only exist inside the app. Parents who find the website get everything without paying. Decide whether the website should follow the same rule (it is a small change) before you launch.',
+ '<b>The website is still free.</b> Every level is open at babymo.id/mogames, because the paid levels only exist inside the app. Parents who find the website get everything without paying. Decide whether the website should follow the same rule (it is a small change) before you launch.',
  '<b>Paid levels have no lock picture yet.</b> Only Nur Connect shows a lock on its paid worlds. In the other games the level map looks the same, and the purchase card appears when a player reaches the first paid level. Lock icons on each level map are a possible next step.',
  '<b>Mo Fashion Show and Mo Ocean Explorer are left out.</b> Their cards are gone from the home page because they are not ready. Their folders are still in the project, so leave those two folders out when you bundle the files into the app.',
  '<b>The purchase code is not tested on an iPhone.</b> The purchase card and the half-free rule were checked in a browser with a pretend store (<code>?store=demo</code>), level by level in all 12 games that have levels. <code>ios/MoStore.swift</code> was written without a compiler here, so build it in Xcode and run the purchase tests in the checklist before submitting.',
@@ -359,7 +365,7 @@ document.addEventListener('click',e=>{
  const z=e.target.closest('[data-zip]');if(z)zip(z)});
 function zip(btn){if(!window.JSZip){say('ZIP tool is still loading. Try again.');return}
  const sel=btn.dataset.zip;let list;
- if(sel==='all'){list=['app-icon-1024.png','iap-review-iphone-6.9-en.jpg','iap-review-iphone-6.9-id.jpg','iap-review-ipad-13-en.jpg','iap-review-ipad-13-id.jpg'];GROUPS.forEach(g=>['en','id'].forEach(l=>g.files(l).forEach(([f])=>list.push(f))))}
+ if(sel==='all'){list=['app-icon-1024.png','app-icon-1024-dark.png','app-icon-1024-tinted.png','iap-review-iphone-6.9-en.jpg','iap-review-iphone-6.9-id.jpg','iap-review-ipad-13-en.jpg','iap-review-ipad-13-id.jpg'];GROUPS.forEach(g=>['en','id'].forEach(l=>g.files(l).forEach(([f])=>list.push(f))))}
  else{const g=GROUPS.find(x=>'g-'+x.id===sel);list=['en','id'].flatMap(l=>g.files(l).map(([f])=>f))}
  const z=new JSZip(),label=btn.textContent;let done=0;btn.disabled=true;
  Promise.all(list.map(name=>fetch('../store/'+name).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{z.file(name,b);btn.textContent='Preparing '+(++done)+'/'+list.length+'…'})))

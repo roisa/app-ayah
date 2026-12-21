@@ -1,6 +1,6 @@
 # Mo Stack
 
-Two one-tap stacking games in one. Play: https://roisa.github.io/app-ayah/MoStack/
+Two one-tap stacking games in one. Play: https://babymo.id/mogames/MoStack/
 
 Was "Mo Ice Cream Drop" (folder `MoIceCreamDrop/`, which now redirects here). Ice Cream Drop and Gift Boxes are the games inside it.
 

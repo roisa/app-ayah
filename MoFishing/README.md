@@ -1,6 +1,6 @@
 # Mo Fishing
 
-3D fishing game with Baby Mo, for kids 5+. Play: https://roisa.github.io/app-ayah/MoFishing/
+3D fishing game with Baby Mo, for kids 5+. Play: https://babymo.id/mogames/MoFishing/
 
 ## How it plays
 

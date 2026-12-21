@@ -1,7 +1,7 @@
 # Mo Factory – Build & Sort!
 
 A factory and sorting game for children aged 3–10, in English and Bahasa Indonesia.
-Play: https://roisa.github.io/app-ayah/MoFactory/
+Play: https://babymo.id/mogames/MoFactory/
 
 Children run Baby Mo's fruit factory: fruit comes down the conveyor belt, they sort it, count
 out orders, finish patterns, run the washing and juice machines, pack the box and send the

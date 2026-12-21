@@ -1,6 +1,6 @@
 # Mo Puzzle
 
-Five easy puzzles with Baby Mo. Play: https://roisa.github.io/app-ayah/MoPuzzle/
+Five easy puzzles with Baby Mo. Play: https://babymo.id/mogames/MoPuzzle/
 
 | Mode | How it plays | Levels |
 |---|---|---|
